@@ -977,7 +977,8 @@ def canal_choisi(choisi: str | None, stx: str | None) -> str | None:
     recevable : la forme « zN », et un stade qui a des tiers à accompagner (ST3 et plus). Une ST2 travaille sur son
     Âme : son canal est z1, la règle de la base le dit, l'écran n'a pas voix au chapitre. Pur, sans réseau."""
     c = (choisi or "").strip().lower()
-    if not re.fullmatch(r"z[1-9]\d?", c):
+    # z1 à z100 (Patrick, 30.11.2026 : « nous allons définir z1 à z100 pour le DiGiSha sur Clé Electro »).
+    if not re.fullmatch(r"z(?:[1-9]\d?|100)", c):
         return None
     s = str(stx or "").upper()
     if not (s.startswith("ST") and s[2:3].isdigit() and int(s[2:3]) >= 3):
@@ -1022,9 +1023,10 @@ async def est_proxy(authorization: str | None) -> bool | None:
 
 
 async def canal_permis(authorization: str | None, canal: str) -> bool:
-    """Le canal choisi par l'écran est-il une porte que cette personne peut choisir ? list_portes() et, hors B2C, son rôle,
-    lus avec SON jeton. Toute panne = non : la base décide alors du canal (digisha_canal), le tour n'est jamais perdu."""
-    portes = await _rpc_personne(authorization, "list_portes", {})
+    """Le canal choisi par l'écran est-il une porte que cette personne peut choisir ? digisha_canaux() — list_portes() et,
+    pour le propriétaire, z13 à z100 (pose 2026-11-30g) — et, hors B2C, son rôle, lus avec SON jeton. Toute panne = non : la
+    base décide alors du canal (digisha_canal), le tour n'est jamais perdu."""
+    portes = await _rpc_personne(authorization, "digisha_canaux", {})
     if porte_permise(portes, canal, proxy=None):          # porte B2C : ouverte à toutes, le rôle n'est pas lu
         return True
     if not porte_permise(portes, canal, proxy=False):     # pas une porte du sélecteur (ou catalogue illisible)
@@ -1032,11 +1034,12 @@ async def canal_permis(authorization: str | None, canal: str) -> bool:
     return porte_permise(portes, canal, await est_proxy(authorization))
 
 
-CANAL_PROPRIETAIRE = re.compile(r"z(?:[6-9]|1[0-2])")
+CANAL_PROPRIETAIRE = re.compile(r"z(?:[6-9]|[1-9]\d|100)")
 
 
 def canal_reserve(canal: str | None) -> bool:
-    """z6 à z12 : réservés au propriétaire (DEC Patrick 21.10.2026, « Canaux a) »). z1 à z5 ne changent pas. Pur."""
+    """z6 à z100 : réservés au propriétaire (DEC Patrick 21.10.2026, « Canaux a) » ; étendu de z12 à z100 le 30.11.2026,
+    pose 2026-11-30g). z1 à z5 ne changent pas. Pur."""
     return bool(canal) and CANAL_PROPRIETAIRE.fullmatch(canal) is not None
 
 
@@ -1054,6 +1057,10 @@ async def canal_digisha(authorization: str | None, moi: str | None, sur_soi: boo
         voulu = None          # z6–z12 choisi par une autre personne (ou propriété illisible) : ignoré, la base décide
     if voulu and await canal_permis(authorization, voulu):
         return voulu
+    if choisi and (choisi or "").strip():
+        # Un choix de l'écran écarté : le tour part sur le canal de la base. Avant le 30.11.2026, ce repli ne laissait aucune
+        # trace (z94 choisi dans Clé électro serait reparti en z12 sans que rien ne le dise).
+        log.warning("digisha — canal choisi %r écarté (stade %r) : la base décide", choisi, stx)
     canal = await _rpc_personne(authorization, "digisha_canal", {"p_svlbh": moi, "p_sur_soi": sur_soi}) if moi else None
     if isinstance(canal, str) and re.fullmatch(r"z\d+", canal):
         return canal
