@@ -2,7 +2,7 @@
 // Les savoirs des apps, pour DiGiSha (fable, 06.11.2026 — Patrick : « je trouve que DiGiSha n'utilise pas encore assez les
 // savoirs croisés de mes app » ; « oui tu construis la marque corrigé et les 5 savoirs »).
 //
-// Extrait TELS QUELS les sept savoirs les plus croisés des dépôts des apps (~/Developer) vers data/savoirs_apps.json :
+// Extrait TELS QUELS les huit savoirs les plus croisés des dépôts des apps (~/Developer) vers data/savoirs_apps.json :
 // rien n'est recopié à la main, rien n'est réécrit. Chaque version porte le STADE à partir duquel elle se lit — Patrick,
 // 06.11 : « les 3 savoirs ne se contredisent pas - ils sont le savoir au stade ST2, ST3 et ST4 ». Le stade d'une version
 // est celui du canal de l'app qui la porte (table canal_app, relevée le 06.11 : Priv 1 à 5 et Priv Core en z2 → ST2 ;
@@ -35,16 +35,23 @@ const S = {
   dimAncrage: ['svlbh-cercle-android', 'src/data/dimensions.ts', 'Ancrage Conscience Classique', 3],
   dimModeles: ['svlbh-pro-core-android', 'src/dimensionModels.ts', 'SVLBH Pro Core', 4],
   chakrasPro: ['svlbh-pro-core-android', 'src/chakraCatalog.ts', 'SVLBH Pro Core', 4],
-  portes: ['svlbh-core', 'Sources/SVLBHCore/Models/SVLBHPorteEnergetique.swift', 'Portes énergétiques (socle)', 2],
+  // 02.12.2026 (digisha) : les portes et les branches terrestres sont descendues dans svlbh-socle (« Priv core on the shared
+  // base: svlbh-socle 0.1.0 », 686ab22) — le script ne tournait plus ; les fichiers y sont identiques octet pour octet.
+  portes: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHPorteEnergetique.swift', 'Portes énergétiques (socle)', 2],
   // 07.11.2026 — Patrick : « j'ai besoin que DiGiSha puisse apprendre le savoir des faces Dodécaèdre qui contient l'app
   // svlbh-pro-1 - la face 5 fenêtre 7h-9h Na Zi Fa Chén 5ème des 12 branches terrestres ». Trois niveaux, GATÉS par stade
   // (DEC Patrick 04.08.2026 : Niveau 1 = ST2 · Niveau 2 = ST3 · Niveau 3 = ST5) : le stade de la version est celui du niveau.
-  dodeca: ['svlbh-core', 'Sources/SVLBHCore/Models/SVLBHEarthlyBranches.swift', 'VLBH Chroma 5 Abondance (dodécaèdre)', 2],
-  dodecaVue: ['svlbh-pro-1', 'ios-app/SVLBHPro1App/Dodecaedre/PentagonEditorView.swift', 'VLBH Chroma 5 Abondance (dodécaèdre)', 5],
+  dodeca: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHEarthlyBranches.swift', 'VLBH Chroma 5 Abondance (dodécaèdre)', 2],
+  // 02.12.2026 (digisha) : la vue est montée dans svlbh-pro-core (SVLBHSolides, b0a73de) ; même texte, rendu public.
+  dodecaVue: ['svlbh-pro-core', 'Sources/SVLBHSolides/PentagonEditorView.swift', 'VLBH Chroma 5 Abondance (dodécaèdre)', 5],
   // 07.11.2026 — Patrick : « j'ai besoin que DiGiSha puisse ouvrir la table des méridiens dans svlbh-priv-4 pour extraire
   // les informations Chong Mai », puis « pourquoi la version android ce savoir devrait être un savoir core ? non ? » : la
   // table est montée au cœur le soir même (svlbh-core v0.198.0, SVLBHMeridiens20, TE et non TH) ; on lit le cœur.
   meridiensCoeur: ['svlbh-core', 'Sources/SVLBHCore/Models/SVLBHMeridiens20.swift', 'SVLBH Priv 4 VIFA (table des méridiens, cœur)', 2],
+  // 02.12.2026 — Patrick, à la voix digisha : « bee srotas a créé un décodeur des srotas dont le savoir doit être incorporé à
+  // DiGiSha de manière empirique - ce décodeur de srotas est une page sur cockpit.svlbh.com/srotas » ; puis, à la question du
+  // stade : « ST3 et plus ». Le type Biblical Dark Entity garde le seuil que le décodeur lui donne (stade_min 5).
+  srotas: ['svlbh-cockpit-web', 'src/lib/srotas/decodeur-srotas-spec.json', 'Décodeur des srotas (cockpit /srotas)', 3],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -326,7 +333,11 @@ function swiftEnJSON(k, principal, nom) {
   const dossier = mkdtempSync(join(tmpdir(), `savoir-${nom}-`));
   writeFileSync(join(dossier, 'main.swift'), principal);
   const bin = join(dossier, nom);
-  execFileSync('swiftc', ['-O', chemin(k), join(dossier, 'main.swift'), '-o', bin], { stdio: ['ignore', 'ignore', 'inherit'] });
+  // 02.12.2026 (digisha) : le cœur importe désormais svlbh-socle (`@_spi(Coeur) import SVLBHSocle`, 686ab22) ; la table n'en
+  // a pas besoin pour se compiler seule — on compile une copie sans cette ligne, le reste tel quel.
+  const source = join(dossier, basename(chemin(k)));
+  writeFileSync(source, lire(k).replace(/^@_spi\(\w+\) import SVLBHSocle\n|^import SVLBHSocle\n/m, ''));
+  execFileSync('swiftc', ['-O', source, join(dossier, 'main.swift'), '-o', bin], { stdio: ['ignore', 'ignore', 'inherit'] });
   return JSON.parse(execFileSync(bin, { encoding: 'utf8' }));
 }
 
@@ -345,6 +356,66 @@ async function meridiens() {
   };
 }
 
+// ── Le décodeur des srotas (bee srotas, 02.12.2026) ───────────────────────────────────────────────────────────────
+function srotas() {
+  const d = JSON.parse(lire('srotas'));
+  const n = d.numerotation;
+  const freq = d.frequences_vibratoires ?? {};
+  const bde = d.gu.biblical_dark_entity;
+  const parSrotas = n.srotas.map((s) => {
+    const donnees = n.donnees.filter((x) => x.srotas_no === s.no);
+    const couches = {};
+    for (const x of donnees) {
+      const c = n.couches[x.couche_no] ?? x.couche;
+      (couches[c] ??= []).push({ numero: x.numero, code: x.code, texte_source: x.texte_source, notion: x.notion,
+        ...(freq[x.numero] ? { frequences_vibratoires: freq[x.numero] } : {}) });
+    }
+    const ponts = n.ponts.filter((p) => p.srotas.includes(s.nom)).map((p) => `${p.pont} ${p.notion}`);
+    return { cle: `${String(s.no).padStart(2, '0')} ${s.nom}`, genre: 'srotas', no: s.no, nom: s.nom, couches,
+      ...(ponts.length ? { ponts } : {}) };
+  });
+  // Patrick, 02.12 22h5x : « j'ai un urgent besoin de nomenclature si j'écris 01 Prana bloqué dans la relation par 31 immunity
+  // et 18 mucous membrane, il s'agit du contenu du tableau » — chaque numéro global (1..149) est une entrée à lui : « 31 » se
+  // résout seul, avec son code SS.C.I, son srotas, sa couche et ses ponts.
+  const parNumero = n.donnees.map((x) => {
+    const ps = n.ponts.filter((p) => p.numeros.includes(x.numero)).map((p) => `${p.pont} ${p.notion}`);
+    return { cle: `${x.numero} ${x.texte_source}`, genre: 'donnée du tableau', numero: x.numero, code: x.code,
+      srotas: `${String(x.srotas_no).padStart(2, '0')} ${x.srotas}`, couche: `${x.couche_no} ${n.couches[x.couche_no] ?? x.couche}`,
+      texte_source: x.texte_source, notion: x.notion, ...(ps.length ? { ponts: ps } : {}),
+      ...(freq[x.numero] ? { frequences_vibratoires: freq[x.numero] } : {}) };
+  });
+  const ponts = n.ponts.map((p) => ({ cle: `${p.pont} ${p.notion}`, genre: 'pont entre srotas', ...p,
+    statut: n.ponts_statut }));
+  const { liste: _l, ...emotion } = d.emotion_code;
+  const usage = [
+    { cle: 'Décodeur des srotas — lecture', genre: 'mode d\'emploi', par: d.par, version: d.version, source: d.source,
+      nomenclature: '« 01 Prāna ⟵ 31 · 18 » = le srotas 01 Prāna bloqué dans la relation par les données n° 31 et n° 18 du tableau '
+        + '(numéro global 1..N, unique) ; « 01 » seul = un srotas, « P07 » = un pont.',
+      numerotation: n.schema, couches: n.couches, points: d.points,
+      interrupteur_disembodied_entities: d.interrupteur_disembodied_entities },
+    { cle: 'Emotion Code', genre: 'menu du décodeur', ...emotion },
+    { cle: 'Gu — les 17 types', genre: 'menu du décodeur', liste: d.gu.liste, source: d.gu.source },
+    ...Object.values(d.choix_unique).map((c) => ({ cle: c.titre, genre: 'menu du décodeur (choix unique)', options: c.options })),
+    { cle: 'Body Parts or System affected', genre: 'menu du décodeur', ...d.body_parts_or_system_affected },
+    { cle: 'Fréquences vibratoires (température du corps)', genre: 'menu du décodeur', par_numero: freq },
+  ];
+  return {
+    titre: 'Décodeur des srotas — 16 srotas × 4 couches, ponts, Gu',
+    description: `Le décodeur des srotas de bee srotas (${d.version}) : les ${n.srotas.length} srotas (Prāna, Ambu, Anna…), `
+      + `chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — ${n.donnees.length} données numérotées `
+      + `(code SS.C.I) ; les ${n.ponts.length} ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et `
+      + 'de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System '
+      + 'affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données '
+      + 'n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »).',
+    versions: [
+      version('srotas', `${n.srotas.length} srotas · ${n.donnees.length} données · ${n.ponts.length} ponts`,
+        [...usage, ...parSrotas, ...parNumero, ...ponts]),
+      { ...version('srotas', 'Biblical Dark Entity — types', [
+        { cle: 'Biblical Dark Entity', genre: 'type de Gu (ST5+)', types: bde.types }]), stade: bde.stade_min },
+    ],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -353,6 +424,7 @@ const savoirs = {
   hdom_phantom: await hdom(),
   dodecaedre_branches: await dodecaedre(),
   meridiens_vifa: await meridiens(),
+  srotas: srotas(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

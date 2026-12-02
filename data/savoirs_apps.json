@@ -2452,7 +2452,7 @@
      "app": "Hotline (socle)",
      "nom": "Séphiroth : nom, Monde, thème",
      "source": "svlbh-core-android/src/components/HotlineSidebar.tsx",
-     "commit": "218a117 2026-10-18",
+     "commit": "7ce4471 2026-11-30",
      "entrees": [
       {
        "cle": "Kether",
@@ -4393,8 +4393,8 @@
      "stade": 2,
      "app": "Portes énergétiques (socle)",
      "nom": "Portes énergétiques d'entrée",
-     "source": "svlbh-core/Sources/SVLBHCore/Models/SVLBHPorteEnergetique.swift",
-     "commit": "22b52d6 2026-08-08",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHPorteEnergetique.swift",
+     "commit": "c06a083 2026-11-20",
      "entrees": [
       {
        "cle": "CV12",
@@ -5600,8 +5600,8 @@
      "stade": 2,
      "app": "VLBH Chroma 5 Abondance (dodécaèdre)",
      "nom": "Niveau 1 — L'image (face, branche, fenêtre, méridien)",
-     "source": "svlbh-core/Sources/SVLBHCore/Models/SVLBHEarthlyBranches.swift",
-     "commit": "9383863 2026-08-10",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHEarthlyBranches.swift",
+     "commit": "c06a083 2026-11-20",
      "entrees": [
       {
        "cle": "Dodécaèdre — les 12 faces",
@@ -5834,8 +5834,8 @@
      "stade": 3,
      "app": "VLBH Chroma 5 Abondance (dodécaèdre)",
      "nom": "Niveau 2 — La structure (élément, harmonie, opposition, triangle)",
-     "source": "svlbh-core/Sources/SVLBHCore/Models/SVLBHEarthlyBranches.swift",
-     "commit": "9383863 2026-08-10",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHEarthlyBranches.swift",
+     "commit": "c06a083 2026-11-20",
      "entrees": [
       {
        "cle": "Dodécaèdre — les 12 faces",
@@ -6132,8 +6132,8 @@
      "stade": 5,
      "app": "VLBH Chroma 5 Abondance (dodécaèdre)",
      "nom": "Niveau 3 — L'usage opératoire (porte d'organe, Na Zi / Na Jia, Linggui Bafa)",
-     "source": "svlbh-core/Sources/SVLBHCore/Models/SVLBHEarthlyBranches.swift · svlbh-pro-1/ios-app/SVLBHPro1App/Dodecaedre/PentagonEditorView.swift",
-     "commit": "9383863 2026-08-10",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHEarthlyBranches.swift · svlbh-pro-core/Sources/SVLBHSolides/PentagonEditorView.swift",
+     "commit": "c06a083 2026-11-20",
      "entrees": [
       {
        "cle": "Dodécaèdre — les 12 faces",
@@ -6845,7 +6845,7 @@
      "app": "SVLBH Priv 4 VIFA (table des méridiens, cœur)",
      "nom": "20 méridiens · 8 vaisseaux extraordinaires",
      "source": "svlbh-core/Sources/SVLBHCore/Models/SVLBHMeridiens20.swift",
-     "commit": "e8a8fe3 2026-11-07",
+     "commit": "686ab22 2026-11-21",
      "entrees": [
       {
        "cle": "LU — Poumon",
@@ -7486,6 +7486,3528 @@
        "yuanAction": "Point clé Yang Qiao Mai — clarifie l'esprit, traite l'insomnie Yang, épilepsie",
        "yuanPoint": "BL62 Shenmai",
        "zh": "陽蹻脈"
+      }
+     ]
+    }
+   ]
+  },
+  "srotas": {
+   "titre": "Décodeur des srotas — 16 srotas × 4 couches, ponts, Gu",
+   "description": "Le décodeur des srotas de bee srotas (prototype-2026-12-02) : les 16 srotas (Prāna, Ambu, Anna…), chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — 149 données numérotées (code SS.C.I) ; les 23 ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »).",
+   "versions": [
+    {
+     "stade": 3,
+     "app": "Décodeur des srotas (cockpit /srotas)",
+     "nom": "16 srotas · 149 données · 23 ponts",
+     "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
+     "commit": "7fc54da 2026-12-02",
+     "entrees": [
+      {
+       "cle": "Décodeur des srotas — lecture",
+       "genre": "mode d'emploi",
+       "par": "bee srotas",
+       "version": "prototype-2026-12-02",
+       "source": "prototype validé par Patrick le 02.12.2026 ~16h50 (« nous avons un bon prototype pour en faire une extension »)",
+       "nomenclature": "« 01 Prāna ⟵ 31 · 18 » = le srotas 01 Prāna bloqué dans la relation par les données n° 31 et n° 18 du tableau (numéro global 1..N, unique) ; « 01 » seul = un srotas, « P07 » = un pont.",
+       "numerotation": "numero global 1..N ; code SS.C.I = srotas (01-16) . couche (1 Fonctions, 2 Mūla, 3 Marga, 4 Mukha) . rang dans la case",
+       "couches": {
+        "1": "Fonctions",
+        "2": "Mūla (racine)",
+        "3": "Marga (chemin)",
+        "4": "Mukha (ouverture)"
+       },
+       "points": {
+        "arrivee_defaut": "Os frontal",
+        "consolidation_defaut": "Méat acoustique externe"
+       },
+       "interrupteur_disembodied_entities": {
+        "emplacement": "en-tête de la colonne 1 Fonctions",
+        "effet": "bouton Fonctions rouge sur chaque srotas touché (sauf si ses fonctions qui bloquent sont toutes libérées)"
+       }
+      },
+      {
+       "cle": "Emotion Code",
+       "genre": "menu du décodeur",
+       "sur": [
+        2
+       ],
+       "max": 9,
+       "ou_exclusif": "Clé chromatique",
+       "lien_palette": "https://priv.svlbh.com/palette",
+       "charte": [
+        {
+         "r": 1,
+         "organes": "Cœur ou intestin grêle",
+         "A": [
+          "Abandonment",
+          "Betrayal",
+          "Forlorn",
+          "Lost",
+          "Love Unreceived"
+         ],
+         "B": [
+          "Effort Unreceived",
+          "Heartache",
+          "Insecurity",
+          "Overjoy",
+          "Vulnerability"
+         ]
+        },
+        {
+         "r": 2,
+         "organes": "Rate ou estomac",
+         "A": [
+          "Anxiety",
+          "Despair",
+          "Disgust",
+          "Nervousness",
+          "Worry"
+         ],
+         "B": [
+          "Failure",
+          "Helplessness",
+          "Hopelessness",
+          "Lack of Control",
+          "Low Self-Esteem"
+         ]
+        },
+        {
+         "r": 3,
+         "organes": "Poumon ou côlon",
+         "A": [
+          "Crying",
+          "Discouragement",
+          "Rejection",
+          "Sadness",
+          "Sorrow"
+         ],
+         "B": [
+          "Confusion",
+          "Defensiveness",
+          "Grief",
+          "Self-Abuse",
+          "Stubbornness"
+         ]
+        },
+        {
+         "r": 4,
+         "organes": "Foie ou vésicule biliaire",
+         "A": [
+          "Anger",
+          "Bitterness",
+          "Guilt",
+          "Hatred",
+          "Resentment"
+         ],
+         "B": [
+          "Depression",
+          "Frustration",
+          "Indecisiveness",
+          "Panic",
+          "Taken for Granted"
+         ]
+        },
+        {
+         "r": 5,
+         "organes": "Reins ou vessie",
+         "A": [
+          "Blaming",
+          "Dread",
+          "Fear",
+          "Horror",
+          "Peeved"
+         ],
+         "B": [
+          "Conflict",
+          "Creative Insecurity",
+          "Terror",
+          "Unsupported",
+          "Wishy Washy"
+         ]
+        },
+        {
+         "r": 6,
+         "organes": "Glandes et organes sexuels",
+         "A": [
+          "Humiliation",
+          "Jealousy",
+          "Longing",
+          "Lust",
+          "Overwhelm"
+         ],
+         "B": [
+          "Pride",
+          "Shame",
+          "Shock",
+          "Unworthy",
+          "Worthless"
+         ]
+        }
+       ],
+       "statut": "charte posée de mémoire (Bradley Nelson, 60 émotions), à comparer à celle de Patrick"
+      },
+      {
+       "cle": "Gu — les 17 types",
+       "genre": "menu du décodeur",
+       "liste": [
+        "Black Magick",
+        "Spell",
+        "Biblical Dark Entity",
+        "Impersonation Energy",
+        "Spiritual Bypassing",
+        "Stain",
+        "Anchors/Chains/Hooks",
+        "Energetic Rope",
+        "Abuse Energy",
+        "Archon/Reptilian",
+        "Sabotage Energy",
+        "In Limbo",
+        "Incubus/Succubus",
+        "Entity on Heart",
+        "Bitch Energy",
+        "Core Wound",
+        "Secondary Gain"
+       ],
+       "source": "GU_TYPES de cockpit lib/cercle/audit-entites.ts = socle SVLBHAuditEntites.swift"
+      },
+      {
+       "cle": "Type of Dark Entities & Spirit Attachments",
+       "genre": "menu du décodeur (choix unique)",
+       "options": [
+        "2. Demon Consciousness",
+        "3. Thought Form Entity Conciousness",
+        "5. Spirit Entity Imprint",
+        "7. Draco Reptilian or Reptile",
+        "9. Implant from a Dark E.T.",
+        "13. Entity Possession",
+        "14. Reptilian Grey",
+        "15. Disembodied Spirit",
+        "19. Archon Reptilian",
+        "21. FAllen Angel"
+       ]
+      },
+      {
+       "cle": "Body Parts or System affected",
+       "genre": "menu du décodeur",
+       "emplacement": "au-dessus de Solution",
+       "choix_multiple": true,
+       "liste": [
+        "Spiritual Body",
+        "Thyroid Gland",
+        "Heart",
+        "Stomach",
+        "Colon",
+        "Kidney",
+        "Liver"
+       ],
+       "sous_choix": {
+        "Spiritual Body": [
+         "Hidden",
+         "Secret",
+         "UNexpressed",
+         "Buried",
+         "Cannot be released in this life time",
+         "Will never be released in any lifetime",
+         "Intent to dsicriminate"
+        ]
+       }
+      },
+      {
+       "cle": "Fréquences vibratoires (température du corps)",
+       "genre": "menu du décodeur",
+       "par_numero": {
+        "10": [
+         "Jus de Gingembre / Curcuma / Citron"
+        ],
+        "127": [
+         "Jus de Gingembre / Curcuma / Citron"
+        ]
+       }
+      },
+      {
+       "cle": "01 Prāna",
+       "genre": "srotas",
+       "no": 1,
+       "nom": "Prāna",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 1,
+          "code": "01.1.1",
+          "texte_source": "Respiration",
+          "notion": "respiration"
+         },
+         {
+          "numero": 2,
+          "code": "01.1.2",
+          "texte_source": "Emotions",
+          "notion": "émotions"
+         },
+         {
+          "numero": 3,
+          "code": "01.1.3",
+          "texte_source": "Thinking",
+          "notion": "pensée"
+         },
+         {
+          "numero": 4,
+          "code": "01.1.4",
+          "texte_source": "Communication",
+          "notion": "communication"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 5,
+          "code": "01.2.1",
+          "texte_source": "Left chamber of heart",
+          "notion": "cœur"
+         },
+         {
+          "numero": 6,
+          "code": "01.2.2",
+          "texte_source": "GI tract",
+          "notion": "tube digestif"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 7,
+          "code": "01.3.1",
+          "texte_source": "Respiratory tract",
+          "notion": "voies respiratoires"
+         },
+         {
+          "numero": 8,
+          "code": "01.3.2",
+          "texte_source": "bronchial tree",
+          "notion": "arbre bronchique"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 9,
+          "code": "01.4.1",
+          "texte_source": "Nose (nasa)",
+          "notion": "nez"
+         }
+        ]
+       },
+       "ponts": [
+        "P01 cœur",
+        "P02 communication",
+        "P07 tube digestif",
+        "P17 pensée"
+       ]
+      },
+      {
+       "cle": "02 Ambu",
+       "genre": "srotas",
+       "no": 2,
+       "nom": "Ambu",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 10,
+          "code": "02.1.1",
+          "texte_source": "Body temperature",
+          "notion": "température du corps",
+          "frequences_vibratoires": [
+           "Jus de Gingembre / Curcuma / Citron"
+          ]
+         },
+         {
+          "numero": 11,
+          "code": "02.1.2",
+          "texte_source": "Lubrication",
+          "notion": "lubrification"
+         },
+         {
+          "numero": 12,
+          "code": "02.1.3",
+          "texte_source": "Energy",
+          "notion": "énergie"
+         },
+         {
+          "numero": 13,
+          "code": "02.1.4",
+          "texte_source": "Electrolyte balance",
+          "notion": "équilibre électrolytique"
+         },
+         {
+          "numero": 14,
+          "code": "02.1.5",
+          "texte_source": "Selection of wastes",
+          "notion": "déchets"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 15,
+          "code": "02.2.1",
+          "texte_source": "Pancreas (kloma)",
+          "notion": "pancréas"
+         },
+         {
+          "numero": 16,
+          "code": "02.2.2",
+          "texte_source": "Soft palate (talu)",
+          "notion": "voile du palais"
+         },
+         {
+          "numero": 17,
+          "code": "02.2.3",
+          "texte_source": "Choroid plexus",
+          "notion": "plexus choroïde"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 18,
+          "code": "02.3.1",
+          "texte_source": "GI mucous membrane",
+          "notion": "tube digestif"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 19,
+          "code": "02.4.1",
+          "texte_source": "Kidneys",
+          "notion": "reins"
+         },
+         {
+          "numero": 20,
+          "code": "02.4.2",
+          "texte_source": "Tongue",
+          "notion": "langue"
+         },
+         {
+          "numero": 21,
+          "code": "02.4.3",
+          "texte_source": "Sweat glands",
+          "notion": "glandes sudoripares"
+         }
+        ]
+       },
+       "ponts": [
+        "P03 glandes sudoripares",
+        "P04 lubrification",
+        "P07 tube digestif",
+        "P08 équilibre électrolytique",
+        "P10 déchets",
+        "P20 reins",
+        "P22 température du corps"
+       ]
+      },
+      {
+       "cle": "03 Anna",
+       "genre": "srotas",
+       "no": 3,
+       "nom": "Anna",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 22,
+          "code": "03.1.1",
+          "texte_source": "Digestion",
+          "notion": "digestion"
+         },
+         {
+          "numero": 23,
+          "code": "03.1.2",
+          "texte_source": "Assimilation",
+          "notion": "assimilation"
+         },
+         {
+          "numero": 24,
+          "code": "03.1.3",
+          "texte_source": "Absorption",
+          "notion": "absorption"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 25,
+          "code": "03.2.1",
+          "texte_source": "Esophagus",
+          "notion": "œsophage"
+         },
+         {
+          "numero": 26,
+          "code": "03.2.2",
+          "texte_source": "Stomach-fundus",
+          "notion": "estomac"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 27,
+          "code": "03.3.1",
+          "texte_source": "GI tract, lips through to ileocecal",
+          "notion": "tube digestif"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 28,
+          "code": "03.4.1",
+          "texte_source": "Ileocecal valve",
+          "notion": "valve iléo-cæcale"
+         }
+        ]
+       },
+       "ponts": [
+        "P07 tube digestif",
+        "P09 absorption"
+       ]
+      },
+      {
+       "cle": "04 Rasa",
+       "genre": "srotas",
+       "no": 4,
+       "nom": "Rasa",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 29,
+          "code": "04.1.1",
+          "texte_source": "Nutrition",
+          "notion": "nutrition"
+         },
+         {
+          "numero": 30,
+          "code": "04.1.2",
+          "texte_source": "Affection",
+          "notion": "affection"
+         },
+         {
+          "numero": 31,
+          "code": "04.1.3",
+          "texte_source": "Immunity",
+          "notion": "immunité"
+         },
+         {
+          "numero": 32,
+          "code": "04.1.4",
+          "texte_source": "Faith",
+          "notion": "foi"
+         },
+         {
+          "numero": 33,
+          "code": "04.1.5",
+          "texte_source": "blood pressure and volume",
+          "notion": "tension artérielle"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 34,
+          "code": "04.2.1",
+          "texte_source": "Right chamber of heart",
+          "notion": "cœur"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 35,
+          "code": "04.3.1",
+          "texte_source": "Venous system",
+          "notion": "système veineux"
+         },
+         {
+          "numero": 36,
+          "code": "04.3.2",
+          "texte_source": "Lymphatic system",
+          "notion": "système lymphatique"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 37,
+          "code": "04.4.1",
+          "texte_source": "Arteriole/Venous junction",
+          "notion": "jonction artério-veineuse"
+         }
+        ]
+       },
+       "ponts": [
+        "P01 cœur",
+        "P12 jonction artério-veineuse",
+        "P23 tension artérielle"
+       ]
+      },
+      {
+       "cle": "05 Rakta",
+       "genre": "srotas",
+       "no": 5,
+       "nom": "Rakta",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 38,
+          "code": "05.1.1",
+          "texte_source": "Oxygenation",
+          "notion": "oxygénation"
+         },
+         {
+          "numero": 39,
+          "code": "05.1.2",
+          "texte_source": "Enthusiasm",
+          "notion": "enthousiasme"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 40,
+          "code": "05.2.1",
+          "texte_source": "Liver",
+          "notion": "foie"
+         },
+         {
+          "numero": 41,
+          "code": "05.2.2",
+          "texte_source": "Spleen",
+          "notion": "rate"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 42,
+          "code": "05.3.1",
+          "texte_source": "Arteriole system",
+          "notion": "artérioles"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 43,
+          "code": "05.4.1",
+          "texte_source": "Arteriole/Venous junction",
+          "notion": "jonction artério-veineuse"
+         }
+        ]
+       },
+       "ponts": [
+        "P12 jonction artério-veineuse"
+       ]
+      },
+      {
+       "cle": "06 Mamsa",
+       "genre": "srotas",
+       "no": 6,
+       "nom": "Mamsa",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 44,
+          "code": "06.1.1",
+          "texte_source": "Plastering (lepana)",
+          "notion": "enduit (lepana)"
+         },
+         {
+          "numero": 45,
+          "code": "06.1.2",
+          "texte_source": "Form",
+          "notion": "forme"
+         },
+         {
+          "numero": 46,
+          "code": "06.1.3",
+          "texte_source": "Movement",
+          "notion": "mouvement"
+         },
+         {
+          "numero": 47,
+          "code": "06.1.4",
+          "texte_source": "Support",
+          "notion": "soutien"
+         },
+         {
+          "numero": 48,
+          "code": "06.1.5",
+          "texte_source": "Protection",
+          "notion": "protection"
+         },
+         {
+          "numero": 49,
+          "code": "06.1.6",
+          "texte_source": "Strength",
+          "notion": "force"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 50,
+          "code": "06.2.1",
+          "texte_source": "Fascia and small tendons",
+          "notion": "fascias et tendons"
+         },
+         {
+          "numero": 51,
+          "code": "06.2.2",
+          "texte_source": "Mesoderm",
+          "notion": "mésoderme"
+         },
+         {
+          "numero": 52,
+          "code": "06.2.3",
+          "texte_source": "6 layers of skin",
+          "notion": "peau"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 53,
+          "code": "06.3.1",
+          "texte_source": "Entire muscle system",
+          "notion": "système musculaire"
+         },
+         {
+          "numero": 54,
+          "code": "06.3.2",
+          "texte_source": "heart and involuntary muscles",
+          "notion": "cœur"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 55,
+          "code": "06.4.1",
+          "texte_source": "Pores of skin",
+          "notion": "pores"
+         }
+        ]
+       },
+       "ponts": [
+        "P01 cœur",
+        "P06 soutien",
+        "P11 force",
+        "P18 pores",
+        "P19 protection"
+       ]
+      },
+      {
+       "cle": "07 Meda",
+       "genre": "srotas",
+       "no": 7,
+       "nom": "Meda",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 56,
+          "code": "07.1.1",
+          "texte_source": "Lubrication (snehan)",
+          "notion": "lubrification"
+         },
+         {
+          "numero": 57,
+          "code": "07.1.2",
+          "texte_source": "Personal love",
+          "notion": "amour de soi"
+         },
+         {
+          "numero": 58,
+          "code": "07.1.3",
+          "texte_source": "Beauty",
+          "notion": "beauté"
+         },
+         {
+          "numero": 59,
+          "code": "07.1.4",
+          "texte_source": "Insulation",
+          "notion": "isolation"
+         },
+         {
+          "numero": 60,
+          "code": "07.1.5",
+          "texte_source": "Bulk to body",
+          "notion": "volume du corps"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 61,
+          "code": "07.2.1",
+          "texte_source": "Omentum",
+          "notion": "épiploon"
+         },
+         {
+          "numero": 62,
+          "code": "07.2.2",
+          "texte_source": "Adrenal glands (vrukka)",
+          "notion": "surrénales"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 63,
+          "code": "07.3.1",
+          "texte_source": "Subcutaneous fat",
+          "notion": "graisse sous-cutanée"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 64,
+          "code": "07.4.1",
+          "texte_source": "Sweat glands",
+          "notion": "glandes sudoripares"
+         }
+        ]
+       },
+       "ponts": [
+        "P03 glandes sudoripares",
+        "P04 lubrification"
+       ]
+      },
+      {
+       "cle": "08 Asthi",
+       "genre": "srotas",
+       "no": 8,
+       "nom": "Asthi",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 65,
+          "code": "08.1.1",
+          "texte_source": "Support (dharana)",
+          "notion": "soutien"
+         },
+         {
+          "numero": 66,
+          "code": "08.1.2",
+          "texte_source": "Structure",
+          "notion": "structure"
+         },
+         {
+          "numero": 67,
+          "code": "08.1.3",
+          "texte_source": "Protection of vital organs",
+          "notion": "protection"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 68,
+          "code": "08.2.1",
+          "texte_source": "Pelvic girdle",
+          "notion": "bassin"
+         },
+         {
+          "numero": 69,
+          "code": "08.2.2",
+          "texte_source": "Sacrum",
+          "notion": "sacrum"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 70,
+          "code": "08.3.1",
+          "texte_source": "Skeletal system",
+          "notion": "squelette"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 71,
+          "code": "08.4.1",
+          "texte_source": "Nails",
+          "notion": "ongles"
+         },
+         {
+          "numero": 72,
+          "code": "08.4.2",
+          "texte_source": "Hair",
+          "notion": "cheveux"
+         }
+        ]
+       },
+       "ponts": [
+        "P06 soutien",
+        "P19 protection"
+       ]
+      },
+      {
+       "cle": "09 Majjā",
+       "genre": "srotas",
+       "no": 9,
+       "nom": "Majjā",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 73,
+          "code": "09.1.1",
+          "texte_source": "Fill bone space",
+          "notion": "moelle"
+         },
+         {
+          "numero": 74,
+          "code": "09.1.2",
+          "texte_source": "Sensation",
+          "notion": "sensation"
+         },
+         {
+          "numero": 75,
+          "code": "09.1.3",
+          "texte_source": "Communication",
+          "notion": "communication"
+         },
+         {
+          "numero": 76,
+          "code": "09.1.4",
+          "texte_source": "Learning",
+          "notion": "apprentissage"
+         },
+         {
+          "numero": 77,
+          "code": "09.1.5",
+          "texte_source": "Memory",
+          "notion": "mémoire"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 78,
+          "code": "09.2.1",
+          "texte_source": "Brain",
+          "notion": "cerveau"
+         },
+         {
+          "numero": 79,
+          "code": "09.2.2",
+          "texte_source": "Spinal cord",
+          "notion": "moelle épinière"
+         },
+         {
+          "numero": 80,
+          "code": "09.2.3",
+          "texte_source": "Joints",
+          "notion": "articulations"
+         },
+         {
+          "numero": 81,
+          "code": "09.2.4",
+          "texte_source": "junctions between dhatus",
+          "notion": "jonctions entre dhatus"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 82,
+          "code": "09.3.1",
+          "texte_source": "Central nervous system",
+          "notion": "système nerveux"
+         },
+         {
+          "numero": 83,
+          "code": "09.3.2",
+          "texte_source": "Sympathetic nervous system",
+          "notion": "système nerveux"
+         },
+         {
+          "numero": 84,
+          "code": "09.3.3",
+          "texte_source": "Parasympathetic nervous system",
+          "notion": "système nerveux"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 85,
+          "code": "09.4.1",
+          "texte_source": "Synaptic space",
+          "notion": "synapse"
+         },
+         {
+          "numero": 86,
+          "code": "09.4.2",
+          "texte_source": "Neuromuscular cleft",
+          "notion": "jonction neuromusculaire"
+         }
+        ]
+       },
+       "ponts": [
+        "P02 communication",
+        "P15 mémoire"
+       ]
+      },
+      {
+       "cle": "10 Shukra",
+       "genre": "srotas",
+       "no": 10,
+       "nom": "Shukra",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 87,
+          "code": "10.1.1",
+          "texte_source": "Reproduction",
+          "notion": "reproduction"
+         },
+         {
+          "numero": 88,
+          "code": "10.1.2",
+          "texte_source": "Produces ojas",
+          "notion": "ojas"
+         },
+         {
+          "numero": 89,
+          "code": "10.1.3",
+          "texte_source": "Emotional release",
+          "notion": "libération émotionnelle"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 90,
+          "code": "10.2.1",
+          "texte_source": "Testicles",
+          "notion": "testicules"
+         },
+         {
+          "numero": 91,
+          "code": "10.2.2",
+          "texte_source": "Nipples",
+          "notion": "mamelons"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 92,
+          "code": "10.3.1",
+          "texte_source": "Vas deferens",
+          "notion": "canal déférent"
+         },
+         {
+          "numero": 93,
+          "code": "10.3.2",
+          "texte_source": "Epididymis",
+          "notion": "épididyme"
+         },
+         {
+          "numero": 94,
+          "code": "10.3.3",
+          "texte_source": "Prostate",
+          "notion": "prostate"
+         },
+         {
+          "numero": 95,
+          "code": "10.3.4",
+          "texte_source": "Urinogenital tract",
+          "notion": "voies urogénitales"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 96,
+          "code": "10.4.1",
+          "texte_source": "Urethral opening",
+          "notion": "méat urétral"
+         }
+        ]
+       },
+       "ponts": [
+        "P05 mamelons",
+        "P13 libération émotionnelle",
+        "P14 méat urétral",
+        "P16 ojas",
+        "P21 reproduction"
+       ]
+      },
+      {
+       "cle": "11 Artava",
+       "genre": "srotas",
+       "no": 11,
+       "nom": "Artava",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 97,
+          "code": "11.1.1",
+          "texte_source": "Reproduction",
+          "notion": "reproduction"
+         },
+         {
+          "numero": 98,
+          "code": "11.1.2",
+          "texte_source": "Produces ojas",
+          "notion": "ojas"
+         },
+         {
+          "numero": 99,
+          "code": "11.1.3",
+          "texte_source": "Emotional release",
+          "notion": "libération émotionnelle"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 100,
+          "code": "11.2.1",
+          "texte_source": "Ovaries",
+          "notion": "ovaires"
+         },
+         {
+          "numero": 101,
+          "code": "11.2.2",
+          "texte_source": "Areola of nipples",
+          "notion": "mamelons"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 102,
+          "code": "11.3.1",
+          "texte_source": "Fallopian tubes",
+          "notion": "trompes"
+         },
+         {
+          "numero": 103,
+          "code": "11.3.2",
+          "texte_source": "Uterus",
+          "notion": "utérus"
+         },
+         {
+          "numero": 104,
+          "code": "11.3.3",
+          "texte_source": "Cervical canal",
+          "notion": "col de l'utérus"
+         },
+         {
+          "numero": 105,
+          "code": "11.3.4",
+          "texte_source": "Vagina",
+          "notion": "vagin"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 106,
+          "code": "11.4.1",
+          "texte_source": "Labia minor/major (yoni oshtha)",
+          "notion": "lèvres (yoni)"
+         }
+        ]
+       },
+       "ponts": [
+        "P05 mamelons",
+        "P13 libération émotionnelle",
+        "P16 ojas",
+        "P21 reproduction"
+       ]
+      },
+      {
+       "cle": "12 Purisha",
+       "genre": "srotas",
+       "no": 12,
+       "nom": "Purisha",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 107,
+          "code": "12.1.1",
+          "texte_source": "Absorption of minerals",
+          "notion": "absorption"
+         },
+         {
+          "numero": 108,
+          "code": "12.1.2",
+          "texte_source": "Strength",
+          "notion": "force"
+         },
+         {
+          "numero": 109,
+          "code": "12.1.3",
+          "texte_source": "Support",
+          "notion": "soutien"
+         },
+         {
+          "numero": 110,
+          "code": "12.1.4",
+          "texte_source": "Formation and elimination of feces",
+          "notion": "selles"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 111,
+          "code": "12.2.1",
+          "texte_source": "Cecum",
+          "notion": "cæcum"
+         },
+         {
+          "numero": 112,
+          "code": "12.2.2",
+          "texte_source": "Rectum",
+          "notion": "rectum"
+         },
+         {
+          "numero": 113,
+          "code": "12.2.3",
+          "texte_source": "Sigmoid colon",
+          "notion": "côlon sigmoïde"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 114,
+          "code": "12.3.1",
+          "texte_source": "Large intestine",
+          "notion": "gros intestin"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 115,
+          "code": "12.4.1",
+          "texte_source": "Anal orifice",
+          "notion": "anus"
+         }
+        ]
+       },
+       "ponts": [
+        "P06 soutien",
+        "P09 absorption",
+        "P11 force"
+       ]
+      },
+      {
+       "cle": "13 Mutra",
+       "genre": "srotas",
+       "no": 13,
+       "nom": "Mutra",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 116,
+          "code": "13.1.1",
+          "texte_source": "Electrolyte balance",
+          "notion": "équilibre électrolytique"
+         },
+         {
+          "numero": 117,
+          "code": "13.1.2",
+          "texte_source": "Elimination of urine",
+          "notion": "urine"
+         },
+         {
+          "numero": 118,
+          "code": "13.1.3",
+          "texte_source": "Maintenance of blood pressure",
+          "notion": "tension artérielle"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 119,
+          "code": "13.2.1",
+          "texte_source": "Kidneys",
+          "notion": "reins"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 120,
+          "code": "13.3.1",
+          "texte_source": "Ureter (kidney to bladder)",
+          "notion": "uretère"
+         },
+         {
+          "numero": 121,
+          "code": "13.3.2",
+          "texte_source": "Bladder",
+          "notion": "vessie"
+         },
+         {
+          "numero": 122,
+          "code": "13.3.3",
+          "texte_source": "Urethra",
+          "notion": "urètre"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 123,
+          "code": "13.4.1",
+          "texte_source": "Urethral opening",
+          "notion": "méat urétral"
+         }
+        ]
+       },
+       "ponts": [
+        "P08 équilibre électrolytique",
+        "P14 méat urétral",
+        "P20 reins",
+        "P23 tension artérielle"
+       ]
+      },
+      {
+       "cle": "14 Sveda",
+       "genre": "srotas",
+       "no": 14,
+       "nom": "Sveda",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 124,
+          "code": "14.1.1",
+          "texte_source": "Elimination of liquid wastes",
+          "notion": "déchets"
+         },
+         {
+          "numero": 125,
+          "code": "14.1.2",
+          "texte_source": "Sweat",
+          "notion": "sueur"
+         },
+         {
+          "numero": 126,
+          "code": "14.1.3",
+          "texte_source": "Electrolyte balance",
+          "notion": "équilibre électrolytique"
+         },
+         {
+          "numero": 127,
+          "code": "14.1.4",
+          "texte_source": "Body temperature",
+          "notion": "température du corps",
+          "frequences_vibratoires": [
+           "Jus de Gingembre / Curcuma / Citron"
+          ]
+         },
+         {
+          "numero": 128,
+          "code": "14.1.5",
+          "texte_source": "Lubrication",
+          "notion": "lubrification"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 129,
+          "code": "14.2.1",
+          "texte_source": "Sweat glands",
+          "notion": "glandes sudoripares"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 130,
+          "code": "14.3.1",
+          "texte_source": "Sweat ducts",
+          "notion": "canaux sudoripares"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 131,
+          "code": "14.4.1",
+          "texte_source": "Sweat duct",
+          "notion": "canaux sudoripares"
+         },
+         {
+          "numero": 132,
+          "code": "14.4.2",
+          "texte_source": "Openings in pores",
+          "notion": "pores"
+         }
+        ]
+       },
+       "ponts": [
+        "P03 glandes sudoripares",
+        "P04 lubrification",
+        "P08 équilibre électrolytique",
+        "P10 déchets",
+        "P18 pores",
+        "P22 température du corps"
+       ]
+      },
+      {
+       "cle": "15 Mano",
+       "genre": "srotas",
+       "no": 15,
+       "nom": "Mano",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 133,
+          "code": "15.1.1",
+          "texte_source": "Thinking",
+          "notion": "pensée"
+         },
+         {
+          "numero": 134,
+          "code": "15.1.2",
+          "texte_source": "Feeling",
+          "notion": "ressenti"
+         },
+         {
+          "numero": 135,
+          "code": "15.1.3",
+          "texte_source": "Inquiring",
+          "notion": "questionnement"
+         },
+         {
+          "numero": 136,
+          "code": "15.1.4",
+          "texte_source": "Deciding",
+          "notion": "décision"
+         },
+         {
+          "numero": 137,
+          "code": "15.1.5",
+          "texte_source": "Discrimination",
+          "notion": "discernement"
+         },
+         {
+          "numero": 138,
+          "code": "15.1.6",
+          "texte_source": "Desire",
+          "notion": "désir"
+         },
+         {
+          "numero": 139,
+          "code": "15.1.7",
+          "texte_source": "Memory",
+          "notion": "mémoire"
+         },
+         {
+          "numero": 140,
+          "code": "15.1.8",
+          "texte_source": "Communication",
+          "notion": "communication"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 141,
+          "code": "15.2.1",
+          "texte_source": "Heart",
+          "notion": "cœur"
+         },
+         {
+          "numero": 142,
+          "code": "15.2.2",
+          "texte_source": "5 bilateral nādi pairs, 1 for each of the 5 senses",
+          "notion": "nādis des 5 sens"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 143,
+          "code": "15.3.1",
+          "texte_source": "Entire body",
+          "notion": "corps entier"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 144,
+          "code": "15.4.1",
+          "texte_source": "Sense organs",
+          "notion": "organes des sens"
+         },
+         {
+          "numero": 145,
+          "code": "15.4.2",
+          "texte_source": "Marmani (marma points)",
+          "notion": "marmas"
+         }
+        ]
+       },
+       "ponts": [
+        "P01 cœur",
+        "P02 communication",
+        "P15 mémoire",
+        "P17 pensée"
+       ]
+      },
+      {
+       "cle": "16 Stanya",
+       "genre": "srotas",
+       "no": 16,
+       "nom": "Stanya",
+       "couches": {
+        "Fonctions": [
+         {
+          "numero": 146,
+          "code": "16.1.1",
+          "texte_source": "Lactation",
+          "notion": "lactation"
+         }
+        ],
+        "Mūla (racine)": [
+         {
+          "numero": 147,
+          "code": "16.2.1",
+          "texte_source": "Lactiferous glands",
+          "notion": "glandes lactifères"
+         }
+        ],
+        "Marga (chemin)": [
+         {
+          "numero": 148,
+          "code": "16.3.1",
+          "texte_source": "Lactiferous glands",
+          "notion": "glandes lactifères"
+         }
+        ],
+        "Mukha (ouverture)": [
+         {
+          "numero": 149,
+          "code": "16.4.1",
+          "texte_source": "Duct openings in nipples",
+          "notion": "mamelons"
+         }
+        ]
+       },
+       "ponts": [
+        "P05 mamelons"
+       ]
+      },
+      {
+       "cle": "1 Respiration",
+       "genre": "donnée du tableau",
+       "numero": 1,
+       "code": "01.1.1",
+       "srotas": "01 Prāna",
+       "couche": "1 Fonctions",
+       "texte_source": "Respiration",
+       "notion": "respiration"
+      },
+      {
+       "cle": "2 Emotions",
+       "genre": "donnée du tableau",
+       "numero": 2,
+       "code": "01.1.2",
+       "srotas": "01 Prāna",
+       "couche": "1 Fonctions",
+       "texte_source": "Emotions",
+       "notion": "émotions"
+      },
+      {
+       "cle": "3 Thinking",
+       "genre": "donnée du tableau",
+       "numero": 3,
+       "code": "01.1.3",
+       "srotas": "01 Prāna",
+       "couche": "1 Fonctions",
+       "texte_source": "Thinking",
+       "notion": "pensée",
+       "ponts": [
+        "P17 pensée"
+       ]
+      },
+      {
+       "cle": "4 Communication",
+       "genre": "donnée du tableau",
+       "numero": 4,
+       "code": "01.1.4",
+       "srotas": "01 Prāna",
+       "couche": "1 Fonctions",
+       "texte_source": "Communication",
+       "notion": "communication",
+       "ponts": [
+        "P02 communication"
+       ]
+      },
+      {
+       "cle": "5 Left chamber of heart",
+       "genre": "donnée du tableau",
+       "numero": 5,
+       "code": "01.2.1",
+       "srotas": "01 Prāna",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Left chamber of heart",
+       "notion": "cœur",
+       "ponts": [
+        "P01 cœur"
+       ]
+      },
+      {
+       "cle": "6 GI tract",
+       "genre": "donnée du tableau",
+       "numero": 6,
+       "code": "01.2.2",
+       "srotas": "01 Prāna",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "GI tract",
+       "notion": "tube digestif",
+       "ponts": [
+        "P07 tube digestif"
+       ]
+      },
+      {
+       "cle": "7 Respiratory tract",
+       "genre": "donnée du tableau",
+       "numero": 7,
+       "code": "01.3.1",
+       "srotas": "01 Prāna",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Respiratory tract",
+       "notion": "voies respiratoires"
+      },
+      {
+       "cle": "8 bronchial tree",
+       "genre": "donnée du tableau",
+       "numero": 8,
+       "code": "01.3.2",
+       "srotas": "01 Prāna",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "bronchial tree",
+       "notion": "arbre bronchique"
+      },
+      {
+       "cle": "9 Nose (nasa)",
+       "genre": "donnée du tableau",
+       "numero": 9,
+       "code": "01.4.1",
+       "srotas": "01 Prāna",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Nose (nasa)",
+       "notion": "nez"
+      },
+      {
+       "cle": "10 Body temperature",
+       "genre": "donnée du tableau",
+       "numero": 10,
+       "code": "02.1.1",
+       "srotas": "02 Ambu",
+       "couche": "1 Fonctions",
+       "texte_source": "Body temperature",
+       "notion": "température du corps",
+       "ponts": [
+        "P22 température du corps"
+       ],
+       "frequences_vibratoires": [
+        "Jus de Gingembre / Curcuma / Citron"
+       ]
+      },
+      {
+       "cle": "11 Lubrication",
+       "genre": "donnée du tableau",
+       "numero": 11,
+       "code": "02.1.2",
+       "srotas": "02 Ambu",
+       "couche": "1 Fonctions",
+       "texte_source": "Lubrication",
+       "notion": "lubrification",
+       "ponts": [
+        "P04 lubrification"
+       ]
+      },
+      {
+       "cle": "12 Energy",
+       "genre": "donnée du tableau",
+       "numero": 12,
+       "code": "02.1.3",
+       "srotas": "02 Ambu",
+       "couche": "1 Fonctions",
+       "texte_source": "Energy",
+       "notion": "énergie"
+      },
+      {
+       "cle": "13 Electrolyte balance",
+       "genre": "donnée du tableau",
+       "numero": 13,
+       "code": "02.1.4",
+       "srotas": "02 Ambu",
+       "couche": "1 Fonctions",
+       "texte_source": "Electrolyte balance",
+       "notion": "équilibre électrolytique",
+       "ponts": [
+        "P08 équilibre électrolytique"
+       ]
+      },
+      {
+       "cle": "14 Selection of wastes",
+       "genre": "donnée du tableau",
+       "numero": 14,
+       "code": "02.1.5",
+       "srotas": "02 Ambu",
+       "couche": "1 Fonctions",
+       "texte_source": "Selection of wastes",
+       "notion": "déchets",
+       "ponts": [
+        "P10 déchets"
+       ]
+      },
+      {
+       "cle": "15 Pancreas (kloma)",
+       "genre": "donnée du tableau",
+       "numero": 15,
+       "code": "02.2.1",
+       "srotas": "02 Ambu",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Pancreas (kloma)",
+       "notion": "pancréas"
+      },
+      {
+       "cle": "16 Soft palate (talu)",
+       "genre": "donnée du tableau",
+       "numero": 16,
+       "code": "02.2.2",
+       "srotas": "02 Ambu",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Soft palate (talu)",
+       "notion": "voile du palais"
+      },
+      {
+       "cle": "17 Choroid plexus",
+       "genre": "donnée du tableau",
+       "numero": 17,
+       "code": "02.2.3",
+       "srotas": "02 Ambu",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Choroid plexus",
+       "notion": "plexus choroïde"
+      },
+      {
+       "cle": "18 GI mucous membrane",
+       "genre": "donnée du tableau",
+       "numero": 18,
+       "code": "02.3.1",
+       "srotas": "02 Ambu",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "GI mucous membrane",
+       "notion": "tube digestif",
+       "ponts": [
+        "P07 tube digestif"
+       ]
+      },
+      {
+       "cle": "19 Kidneys",
+       "genre": "donnée du tableau",
+       "numero": 19,
+       "code": "02.4.1",
+       "srotas": "02 Ambu",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Kidneys",
+       "notion": "reins",
+       "ponts": [
+        "P20 reins"
+       ]
+      },
+      {
+       "cle": "20 Tongue",
+       "genre": "donnée du tableau",
+       "numero": 20,
+       "code": "02.4.2",
+       "srotas": "02 Ambu",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Tongue",
+       "notion": "langue"
+      },
+      {
+       "cle": "21 Sweat glands",
+       "genre": "donnée du tableau",
+       "numero": 21,
+       "code": "02.4.3",
+       "srotas": "02 Ambu",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Sweat glands",
+       "notion": "glandes sudoripares",
+       "ponts": [
+        "P03 glandes sudoripares"
+       ]
+      },
+      {
+       "cle": "22 Digestion",
+       "genre": "donnée du tableau",
+       "numero": 22,
+       "code": "03.1.1",
+       "srotas": "03 Anna",
+       "couche": "1 Fonctions",
+       "texte_source": "Digestion",
+       "notion": "digestion"
+      },
+      {
+       "cle": "23 Assimilation",
+       "genre": "donnée du tableau",
+       "numero": 23,
+       "code": "03.1.2",
+       "srotas": "03 Anna",
+       "couche": "1 Fonctions",
+       "texte_source": "Assimilation",
+       "notion": "assimilation"
+      },
+      {
+       "cle": "24 Absorption",
+       "genre": "donnée du tableau",
+       "numero": 24,
+       "code": "03.1.3",
+       "srotas": "03 Anna",
+       "couche": "1 Fonctions",
+       "texte_source": "Absorption",
+       "notion": "absorption",
+       "ponts": [
+        "P09 absorption"
+       ]
+      },
+      {
+       "cle": "25 Esophagus",
+       "genre": "donnée du tableau",
+       "numero": 25,
+       "code": "03.2.1",
+       "srotas": "03 Anna",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Esophagus",
+       "notion": "œsophage"
+      },
+      {
+       "cle": "26 Stomach-fundus",
+       "genre": "donnée du tableau",
+       "numero": 26,
+       "code": "03.2.2",
+       "srotas": "03 Anna",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Stomach-fundus",
+       "notion": "estomac"
+      },
+      {
+       "cle": "27 GI tract, lips through to ileocecal",
+       "genre": "donnée du tableau",
+       "numero": 27,
+       "code": "03.3.1",
+       "srotas": "03 Anna",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "GI tract, lips through to ileocecal",
+       "notion": "tube digestif",
+       "ponts": [
+        "P07 tube digestif"
+       ]
+      },
+      {
+       "cle": "28 Ileocecal valve",
+       "genre": "donnée du tableau",
+       "numero": 28,
+       "code": "03.4.1",
+       "srotas": "03 Anna",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Ileocecal valve",
+       "notion": "valve iléo-cæcale"
+      },
+      {
+       "cle": "29 Nutrition",
+       "genre": "donnée du tableau",
+       "numero": 29,
+       "code": "04.1.1",
+       "srotas": "04 Rasa",
+       "couche": "1 Fonctions",
+       "texte_source": "Nutrition",
+       "notion": "nutrition"
+      },
+      {
+       "cle": "30 Affection",
+       "genre": "donnée du tableau",
+       "numero": 30,
+       "code": "04.1.2",
+       "srotas": "04 Rasa",
+       "couche": "1 Fonctions",
+       "texte_source": "Affection",
+       "notion": "affection"
+      },
+      {
+       "cle": "31 Immunity",
+       "genre": "donnée du tableau",
+       "numero": 31,
+       "code": "04.1.3",
+       "srotas": "04 Rasa",
+       "couche": "1 Fonctions",
+       "texte_source": "Immunity",
+       "notion": "immunité"
+      },
+      {
+       "cle": "32 Faith",
+       "genre": "donnée du tableau",
+       "numero": 32,
+       "code": "04.1.4",
+       "srotas": "04 Rasa",
+       "couche": "1 Fonctions",
+       "texte_source": "Faith",
+       "notion": "foi"
+      },
+      {
+       "cle": "33 blood pressure and volume",
+       "genre": "donnée du tableau",
+       "numero": 33,
+       "code": "04.1.5",
+       "srotas": "04 Rasa",
+       "couche": "1 Fonctions",
+       "texte_source": "blood pressure and volume",
+       "notion": "tension artérielle",
+       "ponts": [
+        "P23 tension artérielle"
+       ]
+      },
+      {
+       "cle": "34 Right chamber of heart",
+       "genre": "donnée du tableau",
+       "numero": 34,
+       "code": "04.2.1",
+       "srotas": "04 Rasa",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Right chamber of heart",
+       "notion": "cœur",
+       "ponts": [
+        "P01 cœur"
+       ]
+      },
+      {
+       "cle": "35 Venous system",
+       "genre": "donnée du tableau",
+       "numero": 35,
+       "code": "04.3.1",
+       "srotas": "04 Rasa",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Venous system",
+       "notion": "système veineux"
+      },
+      {
+       "cle": "36 Lymphatic system",
+       "genre": "donnée du tableau",
+       "numero": 36,
+       "code": "04.3.2",
+       "srotas": "04 Rasa",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Lymphatic system",
+       "notion": "système lymphatique"
+      },
+      {
+       "cle": "37 Arteriole/Venous junction",
+       "genre": "donnée du tableau",
+       "numero": 37,
+       "code": "04.4.1",
+       "srotas": "04 Rasa",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Arteriole/Venous junction",
+       "notion": "jonction artério-veineuse",
+       "ponts": [
+        "P12 jonction artério-veineuse"
+       ]
+      },
+      {
+       "cle": "38 Oxygenation",
+       "genre": "donnée du tableau",
+       "numero": 38,
+       "code": "05.1.1",
+       "srotas": "05 Rakta",
+       "couche": "1 Fonctions",
+       "texte_source": "Oxygenation",
+       "notion": "oxygénation"
+      },
+      {
+       "cle": "39 Enthusiasm",
+       "genre": "donnée du tableau",
+       "numero": 39,
+       "code": "05.1.2",
+       "srotas": "05 Rakta",
+       "couche": "1 Fonctions",
+       "texte_source": "Enthusiasm",
+       "notion": "enthousiasme"
+      },
+      {
+       "cle": "40 Liver",
+       "genre": "donnée du tableau",
+       "numero": 40,
+       "code": "05.2.1",
+       "srotas": "05 Rakta",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Liver",
+       "notion": "foie"
+      },
+      {
+       "cle": "41 Spleen",
+       "genre": "donnée du tableau",
+       "numero": 41,
+       "code": "05.2.2",
+       "srotas": "05 Rakta",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Spleen",
+       "notion": "rate"
+      },
+      {
+       "cle": "42 Arteriole system",
+       "genre": "donnée du tableau",
+       "numero": 42,
+       "code": "05.3.1",
+       "srotas": "05 Rakta",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Arteriole system",
+       "notion": "artérioles"
+      },
+      {
+       "cle": "43 Arteriole/Venous junction",
+       "genre": "donnée du tableau",
+       "numero": 43,
+       "code": "05.4.1",
+       "srotas": "05 Rakta",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Arteriole/Venous junction",
+       "notion": "jonction artério-veineuse",
+       "ponts": [
+        "P12 jonction artério-veineuse"
+       ]
+      },
+      {
+       "cle": "44 Plastering (lepana)",
+       "genre": "donnée du tableau",
+       "numero": 44,
+       "code": "06.1.1",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Plastering (lepana)",
+       "notion": "enduit (lepana)"
+      },
+      {
+       "cle": "45 Form",
+       "genre": "donnée du tableau",
+       "numero": 45,
+       "code": "06.1.2",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Form",
+       "notion": "forme"
+      },
+      {
+       "cle": "46 Movement",
+       "genre": "donnée du tableau",
+       "numero": 46,
+       "code": "06.1.3",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Movement",
+       "notion": "mouvement"
+      },
+      {
+       "cle": "47 Support",
+       "genre": "donnée du tableau",
+       "numero": 47,
+       "code": "06.1.4",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Support",
+       "notion": "soutien",
+       "ponts": [
+        "P06 soutien"
+       ]
+      },
+      {
+       "cle": "48 Protection",
+       "genre": "donnée du tableau",
+       "numero": 48,
+       "code": "06.1.5",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Protection",
+       "notion": "protection",
+       "ponts": [
+        "P19 protection"
+       ]
+      },
+      {
+       "cle": "49 Strength",
+       "genre": "donnée du tableau",
+       "numero": 49,
+       "code": "06.1.6",
+       "srotas": "06 Mamsa",
+       "couche": "1 Fonctions",
+       "texte_source": "Strength",
+       "notion": "force",
+       "ponts": [
+        "P11 force"
+       ]
+      },
+      {
+       "cle": "50 Fascia and small tendons",
+       "genre": "donnée du tableau",
+       "numero": 50,
+       "code": "06.2.1",
+       "srotas": "06 Mamsa",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Fascia and small tendons",
+       "notion": "fascias et tendons"
+      },
+      {
+       "cle": "51 Mesoderm",
+       "genre": "donnée du tableau",
+       "numero": 51,
+       "code": "06.2.2",
+       "srotas": "06 Mamsa",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Mesoderm",
+       "notion": "mésoderme"
+      },
+      {
+       "cle": "52 6 layers of skin",
+       "genre": "donnée du tableau",
+       "numero": 52,
+       "code": "06.2.3",
+       "srotas": "06 Mamsa",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "6 layers of skin",
+       "notion": "peau"
+      },
+      {
+       "cle": "53 Entire muscle system",
+       "genre": "donnée du tableau",
+       "numero": 53,
+       "code": "06.3.1",
+       "srotas": "06 Mamsa",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Entire muscle system",
+       "notion": "système musculaire"
+      },
+      {
+       "cle": "54 heart and involuntary muscles",
+       "genre": "donnée du tableau",
+       "numero": 54,
+       "code": "06.3.2",
+       "srotas": "06 Mamsa",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "heart and involuntary muscles",
+       "notion": "cœur",
+       "ponts": [
+        "P01 cœur"
+       ]
+      },
+      {
+       "cle": "55 Pores of skin",
+       "genre": "donnée du tableau",
+       "numero": 55,
+       "code": "06.4.1",
+       "srotas": "06 Mamsa",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Pores of skin",
+       "notion": "pores",
+       "ponts": [
+        "P18 pores"
+       ]
+      },
+      {
+       "cle": "56 Lubrication (snehan)",
+       "genre": "donnée du tableau",
+       "numero": 56,
+       "code": "07.1.1",
+       "srotas": "07 Meda",
+       "couche": "1 Fonctions",
+       "texte_source": "Lubrication (snehan)",
+       "notion": "lubrification",
+       "ponts": [
+        "P04 lubrification"
+       ]
+      },
+      {
+       "cle": "57 Personal love",
+       "genre": "donnée du tableau",
+       "numero": 57,
+       "code": "07.1.2",
+       "srotas": "07 Meda",
+       "couche": "1 Fonctions",
+       "texte_source": "Personal love",
+       "notion": "amour de soi"
+      },
+      {
+       "cle": "58 Beauty",
+       "genre": "donnée du tableau",
+       "numero": 58,
+       "code": "07.1.3",
+       "srotas": "07 Meda",
+       "couche": "1 Fonctions",
+       "texte_source": "Beauty",
+       "notion": "beauté"
+      },
+      {
+       "cle": "59 Insulation",
+       "genre": "donnée du tableau",
+       "numero": 59,
+       "code": "07.1.4",
+       "srotas": "07 Meda",
+       "couche": "1 Fonctions",
+       "texte_source": "Insulation",
+       "notion": "isolation"
+      },
+      {
+       "cle": "60 Bulk to body",
+       "genre": "donnée du tableau",
+       "numero": 60,
+       "code": "07.1.5",
+       "srotas": "07 Meda",
+       "couche": "1 Fonctions",
+       "texte_source": "Bulk to body",
+       "notion": "volume du corps"
+      },
+      {
+       "cle": "61 Omentum",
+       "genre": "donnée du tableau",
+       "numero": 61,
+       "code": "07.2.1",
+       "srotas": "07 Meda",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Omentum",
+       "notion": "épiploon"
+      },
+      {
+       "cle": "62 Adrenal glands (vrukka)",
+       "genre": "donnée du tableau",
+       "numero": 62,
+       "code": "07.2.2",
+       "srotas": "07 Meda",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Adrenal glands (vrukka)",
+       "notion": "surrénales"
+      },
+      {
+       "cle": "63 Subcutaneous fat",
+       "genre": "donnée du tableau",
+       "numero": 63,
+       "code": "07.3.1",
+       "srotas": "07 Meda",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Subcutaneous fat",
+       "notion": "graisse sous-cutanée"
+      },
+      {
+       "cle": "64 Sweat glands",
+       "genre": "donnée du tableau",
+       "numero": 64,
+       "code": "07.4.1",
+       "srotas": "07 Meda",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Sweat glands",
+       "notion": "glandes sudoripares",
+       "ponts": [
+        "P03 glandes sudoripares"
+       ]
+      },
+      {
+       "cle": "65 Support (dharana)",
+       "genre": "donnée du tableau",
+       "numero": 65,
+       "code": "08.1.1",
+       "srotas": "08 Asthi",
+       "couche": "1 Fonctions",
+       "texte_source": "Support (dharana)",
+       "notion": "soutien",
+       "ponts": [
+        "P06 soutien"
+       ]
+      },
+      {
+       "cle": "66 Structure",
+       "genre": "donnée du tableau",
+       "numero": 66,
+       "code": "08.1.2",
+       "srotas": "08 Asthi",
+       "couche": "1 Fonctions",
+       "texte_source": "Structure",
+       "notion": "structure"
+      },
+      {
+       "cle": "67 Protection of vital organs",
+       "genre": "donnée du tableau",
+       "numero": 67,
+       "code": "08.1.3",
+       "srotas": "08 Asthi",
+       "couche": "1 Fonctions",
+       "texte_source": "Protection of vital organs",
+       "notion": "protection",
+       "ponts": [
+        "P19 protection"
+       ]
+      },
+      {
+       "cle": "68 Pelvic girdle",
+       "genre": "donnée du tableau",
+       "numero": 68,
+       "code": "08.2.1",
+       "srotas": "08 Asthi",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Pelvic girdle",
+       "notion": "bassin"
+      },
+      {
+       "cle": "69 Sacrum",
+       "genre": "donnée du tableau",
+       "numero": 69,
+       "code": "08.2.2",
+       "srotas": "08 Asthi",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Sacrum",
+       "notion": "sacrum"
+      },
+      {
+       "cle": "70 Skeletal system",
+       "genre": "donnée du tableau",
+       "numero": 70,
+       "code": "08.3.1",
+       "srotas": "08 Asthi",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Skeletal system",
+       "notion": "squelette"
+      },
+      {
+       "cle": "71 Nails",
+       "genre": "donnée du tableau",
+       "numero": 71,
+       "code": "08.4.1",
+       "srotas": "08 Asthi",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Nails",
+       "notion": "ongles"
+      },
+      {
+       "cle": "72 Hair",
+       "genre": "donnée du tableau",
+       "numero": 72,
+       "code": "08.4.2",
+       "srotas": "08 Asthi",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Hair",
+       "notion": "cheveux"
+      },
+      {
+       "cle": "73 Fill bone space",
+       "genre": "donnée du tableau",
+       "numero": 73,
+       "code": "09.1.1",
+       "srotas": "09 Majjā",
+       "couche": "1 Fonctions",
+       "texte_source": "Fill bone space",
+       "notion": "moelle"
+      },
+      {
+       "cle": "74 Sensation",
+       "genre": "donnée du tableau",
+       "numero": 74,
+       "code": "09.1.2",
+       "srotas": "09 Majjā",
+       "couche": "1 Fonctions",
+       "texte_source": "Sensation",
+       "notion": "sensation"
+      },
+      {
+       "cle": "75 Communication",
+       "genre": "donnée du tableau",
+       "numero": 75,
+       "code": "09.1.3",
+       "srotas": "09 Majjā",
+       "couche": "1 Fonctions",
+       "texte_source": "Communication",
+       "notion": "communication",
+       "ponts": [
+        "P02 communication"
+       ]
+      },
+      {
+       "cle": "76 Learning",
+       "genre": "donnée du tableau",
+       "numero": 76,
+       "code": "09.1.4",
+       "srotas": "09 Majjā",
+       "couche": "1 Fonctions",
+       "texte_source": "Learning",
+       "notion": "apprentissage"
+      },
+      {
+       "cle": "77 Memory",
+       "genre": "donnée du tableau",
+       "numero": 77,
+       "code": "09.1.5",
+       "srotas": "09 Majjā",
+       "couche": "1 Fonctions",
+       "texte_source": "Memory",
+       "notion": "mémoire",
+       "ponts": [
+        "P15 mémoire"
+       ]
+      },
+      {
+       "cle": "78 Brain",
+       "genre": "donnée du tableau",
+       "numero": 78,
+       "code": "09.2.1",
+       "srotas": "09 Majjā",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Brain",
+       "notion": "cerveau"
+      },
+      {
+       "cle": "79 Spinal cord",
+       "genre": "donnée du tableau",
+       "numero": 79,
+       "code": "09.2.2",
+       "srotas": "09 Majjā",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Spinal cord",
+       "notion": "moelle épinière"
+      },
+      {
+       "cle": "80 Joints",
+       "genre": "donnée du tableau",
+       "numero": 80,
+       "code": "09.2.3",
+       "srotas": "09 Majjā",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Joints",
+       "notion": "articulations"
+      },
+      {
+       "cle": "81 junctions between dhatus",
+       "genre": "donnée du tableau",
+       "numero": 81,
+       "code": "09.2.4",
+       "srotas": "09 Majjā",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "junctions between dhatus",
+       "notion": "jonctions entre dhatus"
+      },
+      {
+       "cle": "82 Central nervous system",
+       "genre": "donnée du tableau",
+       "numero": 82,
+       "code": "09.3.1",
+       "srotas": "09 Majjā",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Central nervous system",
+       "notion": "système nerveux"
+      },
+      {
+       "cle": "83 Sympathetic nervous system",
+       "genre": "donnée du tableau",
+       "numero": 83,
+       "code": "09.3.2",
+       "srotas": "09 Majjā",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Sympathetic nervous system",
+       "notion": "système nerveux"
+      },
+      {
+       "cle": "84 Parasympathetic nervous system",
+       "genre": "donnée du tableau",
+       "numero": 84,
+       "code": "09.3.3",
+       "srotas": "09 Majjā",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Parasympathetic nervous system",
+       "notion": "système nerveux"
+      },
+      {
+       "cle": "85 Synaptic space",
+       "genre": "donnée du tableau",
+       "numero": 85,
+       "code": "09.4.1",
+       "srotas": "09 Majjā",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Synaptic space",
+       "notion": "synapse"
+      },
+      {
+       "cle": "86 Neuromuscular cleft",
+       "genre": "donnée du tableau",
+       "numero": 86,
+       "code": "09.4.2",
+       "srotas": "09 Majjā",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Neuromuscular cleft",
+       "notion": "jonction neuromusculaire"
+      },
+      {
+       "cle": "87 Reproduction",
+       "genre": "donnée du tableau",
+       "numero": 87,
+       "code": "10.1.1",
+       "srotas": "10 Shukra",
+       "couche": "1 Fonctions",
+       "texte_source": "Reproduction",
+       "notion": "reproduction",
+       "ponts": [
+        "P21 reproduction"
+       ]
+      },
+      {
+       "cle": "88 Produces ojas",
+       "genre": "donnée du tableau",
+       "numero": 88,
+       "code": "10.1.2",
+       "srotas": "10 Shukra",
+       "couche": "1 Fonctions",
+       "texte_source": "Produces ojas",
+       "notion": "ojas",
+       "ponts": [
+        "P16 ojas"
+       ]
+      },
+      {
+       "cle": "89 Emotional release",
+       "genre": "donnée du tableau",
+       "numero": 89,
+       "code": "10.1.3",
+       "srotas": "10 Shukra",
+       "couche": "1 Fonctions",
+       "texte_source": "Emotional release",
+       "notion": "libération émotionnelle",
+       "ponts": [
+        "P13 libération émotionnelle"
+       ]
+      },
+      {
+       "cle": "90 Testicles",
+       "genre": "donnée du tableau",
+       "numero": 90,
+       "code": "10.2.1",
+       "srotas": "10 Shukra",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Testicles",
+       "notion": "testicules"
+      },
+      {
+       "cle": "91 Nipples",
+       "genre": "donnée du tableau",
+       "numero": 91,
+       "code": "10.2.2",
+       "srotas": "10 Shukra",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Nipples",
+       "notion": "mamelons",
+       "ponts": [
+        "P05 mamelons"
+       ]
+      },
+      {
+       "cle": "92 Vas deferens",
+       "genre": "donnée du tableau",
+       "numero": 92,
+       "code": "10.3.1",
+       "srotas": "10 Shukra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Vas deferens",
+       "notion": "canal déférent"
+      },
+      {
+       "cle": "93 Epididymis",
+       "genre": "donnée du tableau",
+       "numero": 93,
+       "code": "10.3.2",
+       "srotas": "10 Shukra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Epididymis",
+       "notion": "épididyme"
+      },
+      {
+       "cle": "94 Prostate",
+       "genre": "donnée du tableau",
+       "numero": 94,
+       "code": "10.3.3",
+       "srotas": "10 Shukra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Prostate",
+       "notion": "prostate"
+      },
+      {
+       "cle": "95 Urinogenital tract",
+       "genre": "donnée du tableau",
+       "numero": 95,
+       "code": "10.3.4",
+       "srotas": "10 Shukra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Urinogenital tract",
+       "notion": "voies urogénitales"
+      },
+      {
+       "cle": "96 Urethral opening",
+       "genre": "donnée du tableau",
+       "numero": 96,
+       "code": "10.4.1",
+       "srotas": "10 Shukra",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Urethral opening",
+       "notion": "méat urétral",
+       "ponts": [
+        "P14 méat urétral"
+       ]
+      },
+      {
+       "cle": "97 Reproduction",
+       "genre": "donnée du tableau",
+       "numero": 97,
+       "code": "11.1.1",
+       "srotas": "11 Artava",
+       "couche": "1 Fonctions",
+       "texte_source": "Reproduction",
+       "notion": "reproduction",
+       "ponts": [
+        "P21 reproduction"
+       ]
+      },
+      {
+       "cle": "98 Produces ojas",
+       "genre": "donnée du tableau",
+       "numero": 98,
+       "code": "11.1.2",
+       "srotas": "11 Artava",
+       "couche": "1 Fonctions",
+       "texte_source": "Produces ojas",
+       "notion": "ojas",
+       "ponts": [
+        "P16 ojas"
+       ]
+      },
+      {
+       "cle": "99 Emotional release",
+       "genre": "donnée du tableau",
+       "numero": 99,
+       "code": "11.1.3",
+       "srotas": "11 Artava",
+       "couche": "1 Fonctions",
+       "texte_source": "Emotional release",
+       "notion": "libération émotionnelle",
+       "ponts": [
+        "P13 libération émotionnelle"
+       ]
+      },
+      {
+       "cle": "100 Ovaries",
+       "genre": "donnée du tableau",
+       "numero": 100,
+       "code": "11.2.1",
+       "srotas": "11 Artava",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Ovaries",
+       "notion": "ovaires"
+      },
+      {
+       "cle": "101 Areola of nipples",
+       "genre": "donnée du tableau",
+       "numero": 101,
+       "code": "11.2.2",
+       "srotas": "11 Artava",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Areola of nipples",
+       "notion": "mamelons",
+       "ponts": [
+        "P05 mamelons"
+       ]
+      },
+      {
+       "cle": "102 Fallopian tubes",
+       "genre": "donnée du tableau",
+       "numero": 102,
+       "code": "11.3.1",
+       "srotas": "11 Artava",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Fallopian tubes",
+       "notion": "trompes"
+      },
+      {
+       "cle": "103 Uterus",
+       "genre": "donnée du tableau",
+       "numero": 103,
+       "code": "11.3.2",
+       "srotas": "11 Artava",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Uterus",
+       "notion": "utérus"
+      },
+      {
+       "cle": "104 Cervical canal",
+       "genre": "donnée du tableau",
+       "numero": 104,
+       "code": "11.3.3",
+       "srotas": "11 Artava",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Cervical canal",
+       "notion": "col de l'utérus"
+      },
+      {
+       "cle": "105 Vagina",
+       "genre": "donnée du tableau",
+       "numero": 105,
+       "code": "11.3.4",
+       "srotas": "11 Artava",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Vagina",
+       "notion": "vagin"
+      },
+      {
+       "cle": "106 Labia minor/major (yoni oshtha)",
+       "genre": "donnée du tableau",
+       "numero": 106,
+       "code": "11.4.1",
+       "srotas": "11 Artava",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Labia minor/major (yoni oshtha)",
+       "notion": "lèvres (yoni)"
+      },
+      {
+       "cle": "107 Absorption of minerals",
+       "genre": "donnée du tableau",
+       "numero": 107,
+       "code": "12.1.1",
+       "srotas": "12 Purisha",
+       "couche": "1 Fonctions",
+       "texte_source": "Absorption of minerals",
+       "notion": "absorption",
+       "ponts": [
+        "P09 absorption"
+       ]
+      },
+      {
+       "cle": "108 Strength",
+       "genre": "donnée du tableau",
+       "numero": 108,
+       "code": "12.1.2",
+       "srotas": "12 Purisha",
+       "couche": "1 Fonctions",
+       "texte_source": "Strength",
+       "notion": "force",
+       "ponts": [
+        "P11 force"
+       ]
+      },
+      {
+       "cle": "109 Support",
+       "genre": "donnée du tableau",
+       "numero": 109,
+       "code": "12.1.3",
+       "srotas": "12 Purisha",
+       "couche": "1 Fonctions",
+       "texte_source": "Support",
+       "notion": "soutien",
+       "ponts": [
+        "P06 soutien"
+       ]
+      },
+      {
+       "cle": "110 Formation and elimination of feces",
+       "genre": "donnée du tableau",
+       "numero": 110,
+       "code": "12.1.4",
+       "srotas": "12 Purisha",
+       "couche": "1 Fonctions",
+       "texte_source": "Formation and elimination of feces",
+       "notion": "selles"
+      },
+      {
+       "cle": "111 Cecum",
+       "genre": "donnée du tableau",
+       "numero": 111,
+       "code": "12.2.1",
+       "srotas": "12 Purisha",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Cecum",
+       "notion": "cæcum"
+      },
+      {
+       "cle": "112 Rectum",
+       "genre": "donnée du tableau",
+       "numero": 112,
+       "code": "12.2.2",
+       "srotas": "12 Purisha",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Rectum",
+       "notion": "rectum"
+      },
+      {
+       "cle": "113 Sigmoid colon",
+       "genre": "donnée du tableau",
+       "numero": 113,
+       "code": "12.2.3",
+       "srotas": "12 Purisha",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Sigmoid colon",
+       "notion": "côlon sigmoïde"
+      },
+      {
+       "cle": "114 Large intestine",
+       "genre": "donnée du tableau",
+       "numero": 114,
+       "code": "12.3.1",
+       "srotas": "12 Purisha",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Large intestine",
+       "notion": "gros intestin"
+      },
+      {
+       "cle": "115 Anal orifice",
+       "genre": "donnée du tableau",
+       "numero": 115,
+       "code": "12.4.1",
+       "srotas": "12 Purisha",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Anal orifice",
+       "notion": "anus"
+      },
+      {
+       "cle": "116 Electrolyte balance",
+       "genre": "donnée du tableau",
+       "numero": 116,
+       "code": "13.1.1",
+       "srotas": "13 Mutra",
+       "couche": "1 Fonctions",
+       "texte_source": "Electrolyte balance",
+       "notion": "équilibre électrolytique",
+       "ponts": [
+        "P08 équilibre électrolytique"
+       ]
+      },
+      {
+       "cle": "117 Elimination of urine",
+       "genre": "donnée du tableau",
+       "numero": 117,
+       "code": "13.1.2",
+       "srotas": "13 Mutra",
+       "couche": "1 Fonctions",
+       "texte_source": "Elimination of urine",
+       "notion": "urine"
+      },
+      {
+       "cle": "118 Maintenance of blood pressure",
+       "genre": "donnée du tableau",
+       "numero": 118,
+       "code": "13.1.3",
+       "srotas": "13 Mutra",
+       "couche": "1 Fonctions",
+       "texte_source": "Maintenance of blood pressure",
+       "notion": "tension artérielle",
+       "ponts": [
+        "P23 tension artérielle"
+       ]
+      },
+      {
+       "cle": "119 Kidneys",
+       "genre": "donnée du tableau",
+       "numero": 119,
+       "code": "13.2.1",
+       "srotas": "13 Mutra",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Kidneys",
+       "notion": "reins",
+       "ponts": [
+        "P20 reins"
+       ]
+      },
+      {
+       "cle": "120 Ureter (kidney to bladder)",
+       "genre": "donnée du tableau",
+       "numero": 120,
+       "code": "13.3.1",
+       "srotas": "13 Mutra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Ureter (kidney to bladder)",
+       "notion": "uretère"
+      },
+      {
+       "cle": "121 Bladder",
+       "genre": "donnée du tableau",
+       "numero": 121,
+       "code": "13.3.2",
+       "srotas": "13 Mutra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Bladder",
+       "notion": "vessie"
+      },
+      {
+       "cle": "122 Urethra",
+       "genre": "donnée du tableau",
+       "numero": 122,
+       "code": "13.3.3",
+       "srotas": "13 Mutra",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Urethra",
+       "notion": "urètre"
+      },
+      {
+       "cle": "123 Urethral opening",
+       "genre": "donnée du tableau",
+       "numero": 123,
+       "code": "13.4.1",
+       "srotas": "13 Mutra",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Urethral opening",
+       "notion": "méat urétral",
+       "ponts": [
+        "P14 méat urétral"
+       ]
+      },
+      {
+       "cle": "124 Elimination of liquid wastes",
+       "genre": "donnée du tableau",
+       "numero": 124,
+       "code": "14.1.1",
+       "srotas": "14 Sveda",
+       "couche": "1 Fonctions",
+       "texte_source": "Elimination of liquid wastes",
+       "notion": "déchets",
+       "ponts": [
+        "P10 déchets"
+       ]
+      },
+      {
+       "cle": "125 Sweat",
+       "genre": "donnée du tableau",
+       "numero": 125,
+       "code": "14.1.2",
+       "srotas": "14 Sveda",
+       "couche": "1 Fonctions",
+       "texte_source": "Sweat",
+       "notion": "sueur"
+      },
+      {
+       "cle": "126 Electrolyte balance",
+       "genre": "donnée du tableau",
+       "numero": 126,
+       "code": "14.1.3",
+       "srotas": "14 Sveda",
+       "couche": "1 Fonctions",
+       "texte_source": "Electrolyte balance",
+       "notion": "équilibre électrolytique",
+       "ponts": [
+        "P08 équilibre électrolytique"
+       ]
+      },
+      {
+       "cle": "127 Body temperature",
+       "genre": "donnée du tableau",
+       "numero": 127,
+       "code": "14.1.4",
+       "srotas": "14 Sveda",
+       "couche": "1 Fonctions",
+       "texte_source": "Body temperature",
+       "notion": "température du corps",
+       "ponts": [
+        "P22 température du corps"
+       ],
+       "frequences_vibratoires": [
+        "Jus de Gingembre / Curcuma / Citron"
+       ]
+      },
+      {
+       "cle": "128 Lubrication",
+       "genre": "donnée du tableau",
+       "numero": 128,
+       "code": "14.1.5",
+       "srotas": "14 Sveda",
+       "couche": "1 Fonctions",
+       "texte_source": "Lubrication",
+       "notion": "lubrification",
+       "ponts": [
+        "P04 lubrification"
+       ]
+      },
+      {
+       "cle": "129 Sweat glands",
+       "genre": "donnée du tableau",
+       "numero": 129,
+       "code": "14.2.1",
+       "srotas": "14 Sveda",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Sweat glands",
+       "notion": "glandes sudoripares",
+       "ponts": [
+        "P03 glandes sudoripares"
+       ]
+      },
+      {
+       "cle": "130 Sweat ducts",
+       "genre": "donnée du tableau",
+       "numero": 130,
+       "code": "14.3.1",
+       "srotas": "14 Sveda",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Sweat ducts",
+       "notion": "canaux sudoripares"
+      },
+      {
+       "cle": "131 Sweat duct",
+       "genre": "donnée du tableau",
+       "numero": 131,
+       "code": "14.4.1",
+       "srotas": "14 Sveda",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Sweat duct",
+       "notion": "canaux sudoripares"
+      },
+      {
+       "cle": "132 Openings in pores",
+       "genre": "donnée du tableau",
+       "numero": 132,
+       "code": "14.4.2",
+       "srotas": "14 Sveda",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Openings in pores",
+       "notion": "pores",
+       "ponts": [
+        "P18 pores"
+       ]
+      },
+      {
+       "cle": "133 Thinking",
+       "genre": "donnée du tableau",
+       "numero": 133,
+       "code": "15.1.1",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Thinking",
+       "notion": "pensée",
+       "ponts": [
+        "P17 pensée"
+       ]
+      },
+      {
+       "cle": "134 Feeling",
+       "genre": "donnée du tableau",
+       "numero": 134,
+       "code": "15.1.2",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Feeling",
+       "notion": "ressenti"
+      },
+      {
+       "cle": "135 Inquiring",
+       "genre": "donnée du tableau",
+       "numero": 135,
+       "code": "15.1.3",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Inquiring",
+       "notion": "questionnement"
+      },
+      {
+       "cle": "136 Deciding",
+       "genre": "donnée du tableau",
+       "numero": 136,
+       "code": "15.1.4",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Deciding",
+       "notion": "décision"
+      },
+      {
+       "cle": "137 Discrimination",
+       "genre": "donnée du tableau",
+       "numero": 137,
+       "code": "15.1.5",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Discrimination",
+       "notion": "discernement"
+      },
+      {
+       "cle": "138 Desire",
+       "genre": "donnée du tableau",
+       "numero": 138,
+       "code": "15.1.6",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Desire",
+       "notion": "désir"
+      },
+      {
+       "cle": "139 Memory",
+       "genre": "donnée du tableau",
+       "numero": 139,
+       "code": "15.1.7",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Memory",
+       "notion": "mémoire",
+       "ponts": [
+        "P15 mémoire"
+       ]
+      },
+      {
+       "cle": "140 Communication",
+       "genre": "donnée du tableau",
+       "numero": 140,
+       "code": "15.1.8",
+       "srotas": "15 Mano",
+       "couche": "1 Fonctions",
+       "texte_source": "Communication",
+       "notion": "communication",
+       "ponts": [
+        "P02 communication"
+       ]
+      },
+      {
+       "cle": "141 Heart",
+       "genre": "donnée du tableau",
+       "numero": 141,
+       "code": "15.2.1",
+       "srotas": "15 Mano",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Heart",
+       "notion": "cœur",
+       "ponts": [
+        "P01 cœur"
+       ]
+      },
+      {
+       "cle": "142 5 bilateral nādi pairs, 1 for each of the 5 senses",
+       "genre": "donnée du tableau",
+       "numero": 142,
+       "code": "15.2.2",
+       "srotas": "15 Mano",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "5 bilateral nādi pairs, 1 for each of the 5 senses",
+       "notion": "nādis des 5 sens"
+      },
+      {
+       "cle": "143 Entire body",
+       "genre": "donnée du tableau",
+       "numero": 143,
+       "code": "15.3.1",
+       "srotas": "15 Mano",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Entire body",
+       "notion": "corps entier"
+      },
+      {
+       "cle": "144 Sense organs",
+       "genre": "donnée du tableau",
+       "numero": 144,
+       "code": "15.4.1",
+       "srotas": "15 Mano",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Sense organs",
+       "notion": "organes des sens"
+      },
+      {
+       "cle": "145 Marmani (marma points)",
+       "genre": "donnée du tableau",
+       "numero": 145,
+       "code": "15.4.2",
+       "srotas": "15 Mano",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Marmani (marma points)",
+       "notion": "marmas"
+      },
+      {
+       "cle": "146 Lactation",
+       "genre": "donnée du tableau",
+       "numero": 146,
+       "code": "16.1.1",
+       "srotas": "16 Stanya",
+       "couche": "1 Fonctions",
+       "texte_source": "Lactation",
+       "notion": "lactation"
+      },
+      {
+       "cle": "147 Lactiferous glands",
+       "genre": "donnée du tableau",
+       "numero": 147,
+       "code": "16.2.1",
+       "srotas": "16 Stanya",
+       "couche": "2 Mūla (racine)",
+       "texte_source": "Lactiferous glands",
+       "notion": "glandes lactifères"
+      },
+      {
+       "cle": "148 Lactiferous glands",
+       "genre": "donnée du tableau",
+       "numero": 148,
+       "code": "16.3.1",
+       "srotas": "16 Stanya",
+       "couche": "3 Marga (chemin)",
+       "texte_source": "Lactiferous glands",
+       "notion": "glandes lactifères"
+      },
+      {
+       "cle": "149 Duct openings in nipples",
+       "genre": "donnée du tableau",
+       "numero": 149,
+       "code": "16.4.1",
+       "srotas": "16 Stanya",
+       "couche": "4 Mukha (ouverture)",
+       "texte_source": "Duct openings in nipples",
+       "notion": "mamelons",
+       "ponts": [
+        "P05 mamelons"
+       ]
+      },
+      {
+       "cle": "P01 cœur",
+       "genre": "pont entre srotas",
+       "notion": "cœur",
+       "numeros": [
+        5,
+        34,
+        54,
+        141
+       ],
+       "srotas": [
+        "Prāna",
+        "Rasa",
+        "Mamsa",
+        "Mano"
+       ],
+       "pont": "P01",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P02 communication",
+       "genre": "pont entre srotas",
+       "notion": "communication",
+       "numeros": [
+        4,
+        75,
+        140
+       ],
+       "srotas": [
+        "Prāna",
+        "Majjā",
+        "Mano"
+       ],
+       "pont": "P02",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P03 glandes sudoripares",
+       "genre": "pont entre srotas",
+       "notion": "glandes sudoripares",
+       "numeros": [
+        21,
+        64,
+        129
+       ],
+       "srotas": [
+        "Ambu",
+        "Meda",
+        "Sveda"
+       ],
+       "pont": "P03",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P04 lubrification",
+       "genre": "pont entre srotas",
+       "notion": "lubrification",
+       "numeros": [
+        11,
+        56,
+        128
+       ],
+       "srotas": [
+        "Ambu",
+        "Meda",
+        "Sveda"
+       ],
+       "pont": "P04",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P05 mamelons",
+       "genre": "pont entre srotas",
+       "notion": "mamelons",
+       "numeros": [
+        91,
+        101,
+        149
+       ],
+       "srotas": [
+        "Shukra",
+        "Artava",
+        "Stanya"
+       ],
+       "pont": "P05",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P06 soutien",
+       "genre": "pont entre srotas",
+       "notion": "soutien",
+       "numeros": [
+        47,
+        65,
+        109
+       ],
+       "srotas": [
+        "Mamsa",
+        "Asthi",
+        "Purisha"
+       ],
+       "pont": "P06",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P07 tube digestif",
+       "genre": "pont entre srotas",
+       "notion": "tube digestif",
+       "numeros": [
+        6,
+        18,
+        27
+       ],
+       "srotas": [
+        "Prāna",
+        "Ambu",
+        "Anna"
+       ],
+       "pont": "P07",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P08 équilibre électrolytique",
+       "genre": "pont entre srotas",
+       "notion": "équilibre électrolytique",
+       "numeros": [
+        13,
+        116,
+        126
+       ],
+       "srotas": [
+        "Ambu",
+        "Mutra",
+        "Sveda"
+       ],
+       "pont": "P08",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P09 absorption",
+       "genre": "pont entre srotas",
+       "notion": "absorption",
+       "numeros": [
+        24,
+        107
+       ],
+       "srotas": [
+        "Anna",
+        "Purisha"
+       ],
+       "pont": "P09",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P10 déchets",
+       "genre": "pont entre srotas",
+       "notion": "déchets",
+       "numeros": [
+        14,
+        124
+       ],
+       "srotas": [
+        "Ambu",
+        "Sveda"
+       ],
+       "pont": "P10",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P11 force",
+       "genre": "pont entre srotas",
+       "notion": "force",
+       "numeros": [
+        49,
+        108
+       ],
+       "srotas": [
+        "Mamsa",
+        "Purisha"
+       ],
+       "pont": "P11",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P12 jonction artério-veineuse",
+       "genre": "pont entre srotas",
+       "notion": "jonction artério-veineuse",
+       "numeros": [
+        37,
+        43
+       ],
+       "srotas": [
+        "Rasa",
+        "Rakta"
+       ],
+       "pont": "P12",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P13 libération émotionnelle",
+       "genre": "pont entre srotas",
+       "notion": "libération émotionnelle",
+       "numeros": [
+        89,
+        99
+       ],
+       "srotas": [
+        "Shukra",
+        "Artava"
+       ],
+       "pont": "P13",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P14 méat urétral",
+       "genre": "pont entre srotas",
+       "notion": "méat urétral",
+       "numeros": [
+        96,
+        123
+       ],
+       "srotas": [
+        "Shukra",
+        "Mutra"
+       ],
+       "pont": "P14",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P15 mémoire",
+       "genre": "pont entre srotas",
+       "notion": "mémoire",
+       "numeros": [
+        77,
+        139
+       ],
+       "srotas": [
+        "Majjā",
+        "Mano"
+       ],
+       "pont": "P15",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P16 ojas",
+       "genre": "pont entre srotas",
+       "notion": "ojas",
+       "numeros": [
+        88,
+        98
+       ],
+       "srotas": [
+        "Shukra",
+        "Artava"
+       ],
+       "pont": "P16",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P17 pensée",
+       "genre": "pont entre srotas",
+       "notion": "pensée",
+       "numeros": [
+        3,
+        133
+       ],
+       "srotas": [
+        "Prāna",
+        "Mano"
+       ],
+       "pont": "P17",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P18 pores",
+       "genre": "pont entre srotas",
+       "notion": "pores",
+       "numeros": [
+        55,
+        132
+       ],
+       "srotas": [
+        "Mamsa",
+        "Sveda"
+       ],
+       "pont": "P18",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P19 protection",
+       "genre": "pont entre srotas",
+       "notion": "protection",
+       "numeros": [
+        48,
+        67
+       ],
+       "srotas": [
+        "Mamsa",
+        "Asthi"
+       ],
+       "pont": "P19",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P20 reins",
+       "genre": "pont entre srotas",
+       "notion": "reins",
+       "numeros": [
+        19,
+        119
+       ],
+       "srotas": [
+        "Ambu",
+        "Mutra"
+       ],
+       "pont": "P20",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P21 reproduction",
+       "genre": "pont entre srotas",
+       "notion": "reproduction",
+       "numeros": [
+        87,
+        97
+       ],
+       "srotas": [
+        "Shukra",
+        "Artava"
+       ],
+       "pont": "P21",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P22 température du corps",
+       "genre": "pont entre srotas",
+       "notion": "température du corps",
+       "numeros": [
+        10,
+        127
+       ],
+       "srotas": [
+        "Ambu",
+        "Sveda"
+       ],
+       "pont": "P22",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      },
+      {
+       "cle": "P23 tension artérielle",
+       "genre": "pont entre srotas",
+       "notion": "tension artérielle",
+       "numeros": [
+        33,
+        118
+       ],
+       "srotas": [
+        "Rasa",
+        "Mutra"
+       ],
+       "pont": "P23",
+       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+      }
+     ]
+    },
+    {
+     "stade": 5,
+     "app": "Décodeur des srotas (cockpit /srotas)",
+     "nom": "Biblical Dark Entity — types",
+     "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
+     "commit": "7fc54da 2026-12-02",
+     "entrees": [
+      {
+       "cle": "Biblical Dark Entity",
+       "genre": "type de Gu (ST5+)",
+       "types": [
+        "Angel",
+        "Antichrist",
+        "Great Adversary"
+       ]
       }
      ]
     }

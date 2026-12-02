@@ -15,9 +15,9 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_sept_savoirs_sont_charges():
+def test_les_huit_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
-                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa"}
+                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (2, 3, 4, 5) for v in s["versions"])
 
@@ -182,3 +182,19 @@ def test_une_entree_deja_rendue_dans_la_reponse_est_nommee_pas_renvoyee():
     assert cles[0] not in [str(r["entree"]["cle"]) for r in deux["resultats"]]
     # Sans mémoire (un autre message), la même recherche rend l'entrée entière.
     assert cles[0] in [str(r["entree"]["cle"]) for r in json.loads(sv.chercher("dodecaedre_branches", "Face 8 — 未 Wèi", 9))["resultats"]]
+
+
+def test_les_srotas_par_numero_et_par_stade():
+    """02.12.2026 — Patrick : « si j'écris 01 Prana bloqué dans la relation par 31 immunity et 18 mucous membrane, il s'agit
+    du contenu du tableau » ; les srotas se lisent dès ST3, le type Biblical Dark Entity dès ST5 (seuil du décodeur)."""
+    assert _premier("srotas", "01 Prāna", 3)[1]["cle"] == "01 Prāna"
+    n31 = _premier("srotas", "31", 3)[1]
+    assert (n31["code"], n31["srotas"], n31["couche"], n31["texte_source"]) == ("04.1.3", "04 Rasa", "1 Fonctions", "Immunity")
+    n18 = _premier("srotas", "18 mucous membrane", 3)[1]
+    assert (n18["code"], n18["srotas"], n18["ponts"]) == ("02.3.1", "02 Ambu", ["P07 tube digestif"])
+    assert _premier("srotas", "P07", 3)[1]["numeros"] == [6, 18, 27]
+    numeros = [e["numero"] for e in sv.SAVOIRS["srotas"]["versions"][0]["entrees"] if e["genre"] == "donnée du tableau"]
+    assert numeros == list(range(1, 150))
+    assert "erreur" in json.loads(sv.chercher("srotas", "31", 2))
+    assert _premier("srotas", "Biblical Dark Entity", 4)[1]["cle"] != "Biblical Dark Entity"
+    assert _premier("srotas", "Biblical Dark Entity", 5)[1]["types"] == ["Angel", "Antichrist", "Great Adversary"]
