@@ -37,7 +37,7 @@ from routers.digisha_memoire import (RESUME_MODEL, RESUME_PAGE_MODEL, extrait_jo
                                      resumer_texte)
 from routers.digisha_apprendre import APPRENDRE_CADRE, extraire as extraire_a_apprendre, lexique as lexique_patrick, noter as noter_a_apprendre
 from routers.digisha_apprendre import apprendre_en_seance, extraire_appris, corriger_en_seance, extraire_corrige
-from routers.digisha_savoirs import SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
+from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -1742,6 +1742,16 @@ def build_system(base: str, parcours: str, etat: MemberState) -> list[dict]:
 def _envoi(valeur) -> str | None:
     """L'en-tête X-DiGiSha-Envoi, ou None (appel direct dans un test : la valeur par défaut est l'objet Header)."""
     return valeur if isinstance(valeur, str) else None
+
+
+@router.get("/savoirs")
+async def savoirs_de_digisha(authorization: str | None = Header(None)):
+    """Les savoirs des apps tels que DiGiSha les a EN CE MOMENT (data/savoirs_apps.json chargé au démarrage) — pour la page
+    cockpit /admin/digisha/savoirs, au propriétaire seul (04.12.2026, Patrick à la voix digisha : « j'ai besoin dans cockpit
+    d'une page qui me permette de revoir les savoirs de DiGiSha et travailler sur les savoir à construire »)."""
+    if await _rpc_personne(authorization, "is_owner_st6", {}) is not True:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="réservé au propriétaire")
+    return {"commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None, "savoirs": SAVOIRS_APPS}
 
 
 @router.post("/chat", response_model=ChatResponse)

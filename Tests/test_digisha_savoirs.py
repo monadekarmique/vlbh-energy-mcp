@@ -198,3 +198,24 @@ def test_les_srotas_par_numero_et_par_stade():
     assert "erreur" in json.loads(sv.chercher("srotas", "31", 2))
     assert _premier("srotas", "Biblical Dark Entity", 4)[1]["cle"] != "Biblical Dark Entity"
     assert _premier("srotas", "Biblical Dark Entity", 5)[1]["types"] == ["Angel", "Antichrist", "Great Adversary"]
+
+
+def test_la_route_des_savoirs_est_au_proprietaire_seul(monkeypatch):
+    """04.12.2026 — la page cockpit /admin/digisha/savoirs lit les savoirs tels que DiGiSha les a ; personne d'autre."""
+    from fastapi import HTTPException
+    from routers import digisha as dg
+    reponses = {"Bearer patrick": True, "Bearer anne": False}
+
+    async def faux_rpc(authorization, nom, corps, timeout=10):
+        assert nom == "is_owner_st6"
+        return reponses.get(authorization)
+    monkeypatch.setattr(dg, "_rpc_personne", faux_rpc)
+    r = asyncio.run(dg.savoirs_de_digisha("Bearer patrick"))
+    assert set(r["savoirs"]) == set(sv.SAVOIRS) and "srotas" in r["savoirs"]
+    for qui in ("Bearer anne", None):
+        try:
+            asyncio.run(dg.savoirs_de_digisha(qui))
+            raise AssertionError("une autre personne a lu les savoirs")
+        except HTTPException as e:
+            assert e.status_code == 403
+
