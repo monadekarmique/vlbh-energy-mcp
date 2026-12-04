@@ -15,11 +15,12 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_neuf_savoirs_sont_charges():
+def test_les_dix_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
-                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs"}
+                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
+                               "cent_dix_hz"}
     for s in sv.SAVOIRS.values():
-        assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (2, 3, 4, 5) for v in s["versions"])
+        assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -60,8 +61,9 @@ def test_le_stade_ferme_ce_qui_est_au_dessus():
     assert sv.versions_lisibles(sv.SAVOIRS["wu_shen_dynapathomu"], 4)[-1]["app"] == "SVLBH Pro Core"
 
 
-def test_pas_d_outil_en_st1_ni_sans_stade():
-    assert sv.outil(1) is None and sv.outil(0) is None
+def test_sans_stade_pas_d_outil_et_en_st1_les_pages_publiques_seules():
+    # 04.12.2026 : les pages 110 Hz de svlbh.com sont publiques → ST1 ; rien d'autre n'y descend
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz"]
     assert sv.stade_de("ST4") == 4 and sv.stade_de(None) == 0 and sv.stade_de("ST6") == 6
 
 
@@ -126,7 +128,7 @@ def test_sans_stade_aucun_outil_n_est_envoye():
         vus.append(p)
         return {"stop_reason": "end_turn", "usage": {}, "content": []}
 
-    asyncio.run(sv.appeler_avec_savoirs(poster, {"messages": []}, 1))
+    asyncio.run(sv.appeler_avec_savoirs(poster, {"messages": []}, 0))
     assert "tools" not in vus[0]
 
 
@@ -236,6 +238,21 @@ def test_l_onglet_meridiens_mtc_de_vifa_entier():
     assert _premier("meridiens_vifa", "11ᵉ côte", 3)[1]["cle"] == "11 incarnations → la 11ᵉ côte"
     assert not any("Thyro" in json.dumps(r["entree"], ensure_ascii=False)
                    for r in json.loads(sv.chercher("meridiens_vifa", "Abo 79 Protocole Thyroïde", 2))["resultats"])
+
+
+def test_les_pages_110_hz_de_svlbh_com():
+    """04.12.2026 — Patrick : « je veux que DiGiSha possède le savoir de svlbh.com/110hz et svlbh.com/110hz/duo ». Pages
+    publiques : dès ST1 — et rien d'autre ne s'ouvre à ST1."""
+    assert [k for k, s in sv.SAVOIRS.items() if sv.versions_lisibles(s, 1)] == ["cent_dix_hz"]
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz"]
+    cook = _premier("cent_dix_hz", "bascule des hémisphères Cook", 1)[1]
+    assert "Effet spécifique : 110 Hz uniquement" in cook["faits"]
+    assert _premier("cent_dix_hz", "Newgrange", 1)[1]["chambres"][0] == "Newgrange 110 Hz"
+    theta = _premier("cent_dix_hz", "thêta", 1)[1]
+    assert theta["cle"] == "Thêta 4 – 8 Hz" and "▶ Schumann · Δ 7,83 Hz" in theta["ecouter"]
+    duo = _premier("cent_dix_hz", "duo Féminin Masculin", 1)[1]
+    assert duo["generateurs"][0].startswith("Féminin : 110.00 Hz") and "|fF − fM|" in duo["battement"]
+    assert "sommeil profond sans rêve : le corps" in _premier("cent_dix_hz", "Delta", 1)[1]["texte"]
 
 
 def test_un_numero_pointe_reste_un_mot():

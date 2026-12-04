@@ -7626,7 +7626,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "5b6e0b6 2026-12-04",
+     "commit": "7bad1cc 2026-12-04",
      "entrees": [
       {
        "cle": "Décodeur des srotas — lecture",
@@ -10727,7 +10727,10 @@
        "srotas": "15 Mano",
        "couche": "4 Mukha (ouverture)",
        "texte_source": "Marmani (marma points)",
-       "notion": "marmas"
+       "notion": "marmas",
+       "programmes_negatifs": [
+        "5.2 Je fuis dès qu'une relation devient sérieuse"
+       ]
       },
       {
        "cle": "146 Lactation",
@@ -11142,7 +11145,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "5b6e0b6 2026-12-04",
+     "commit": "7bad1cc 2026-12-04",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -12238,6 +12241,154 @@
        "numero": "12.10",
        "programme": "Je pousse mon corps au-delà de ses limites",
        "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      }
+     ]
+    }
+   ]
+  },
+  "cent_dix_hz": {
+   "titre": "110 Hz — chambres résonantes, bascule des hémisphères, instrument duo (svlbh.com)",
+   "description": "Les deux pages publiques svlbh.com/110hz et /110hz/duo : les chambres mégalithiques qui résonnent à 95–120 Hz (Newgrange 110 Hz, Jahn 1996), la bascule des hémisphères à 110 Hz seulement (Cook 2008), les cinq ondes cérébrales et leurs battements binauraux (delta, thêta, alpha, bêta, gamma ; Schumann 7,83 Hz), ce que calcule l'instrument, et l'instrument duo Féminin / Masculin (une résonance ou deux : le battement |fF − fM|).",
+   "versions": [
+    {
+     "stade": 1,
+     "app": "svlbh.com/110hz (page publique)",
+     "nom": "2 pages · 5 ondes · 2 études",
+     "source": "svlbh-com/public/110hz/index.html",
+     "commit": "11ef77e 2026-07-23",
+     "entrees": [
+      {
+       "cle": "svlbh.com/110hz — la page",
+       "genre": "page publique",
+       "titre": "La fréquence des chambres qui chantent",
+       "rubrique": "Archéoacoustique · résonance & conscience",
+       "chapeau": "Les chambres mégalithiques de Grande-Bretagne et d'Irlande résonnent presque toutes entre 95 et 120 Hz — et beaucoup exactement à 110 Hz. Tournez le potentiomètre au centième de hertz à travers cette bande étroite, écoutez, et regardez l'activité cérébrale basculer de l'hémisphère du langage vers celui de l'intuition.",
+       "ondes_cerebrales": "Ton cerveau produit un champ électromagnétique — la somme de milliards de neurones qui déchargent ensemble. Ce champ oscille en plusieurs rythmes, mesurables à l'EEG : les ondes cérébrales. Déplie-les — et écoute chacune sur l'instrument.",
+       "voir_aussi": "Outil praticien : deux fréquences superposées → l'instrument duo (svlbh.com/110hz/duo)",
+       "pied": "Vitesse du son adoptée : 343 m·s⁻¹ (air, 20 °C) · Synthèse Web Audio · Aucune donnée n'est transmise"
+      },
+      {
+       "cle": "Delta 0,5 – 4 Hz",
+       "genre": "onde cérébrale (page 110 Hz)",
+       "etat": "sommeil profond",
+       "texte": "Les ondes les plus lentes et les plus amples. C'est le rythme du sommeil profond sans rêve : le corps répare, consolide, sécrète l'hormone de croissance. Dominantes chez le nourrisson.",
+       "ecouter": [
+        "▶ Écouter en binaural · Δ 2 Hz"
+       ]
+      },
+      {
+       "cle": "Thêta 4 – 8 Hz",
+       "genre": "onde cérébrale (page 110 Hz)",
+       "etat": "rêve · méditation",
+       "texte": "La frontière entre veille et sommeil : le rêve, l'hypnagogie, la méditation profonde, la mémoire. C'est la bande des états de conscience modifiés légers — celle où vit aussi la résonance de Schumann (7,83 Hz), le battement électromagnétique de la Terre elle-même.",
+       "ecouter": [
+        "▶ Écouter en binaural · Δ 6 Hz",
+        "▶ Schumann · Δ 7,83 Hz"
+       ]
+      },
+      {
+       "cle": "Alpha 8 – 12 Hz",
+       "genre": "onde cérébrale (page 110 Hz)",
+       "etat": "détente éveillée",
+       "texte": "Yeux fermés, esprit calme : le pont entre le repos et l'attention. Ce sont les premières ondes cérébrales jamais décrites (Hans Berger, 1929) — elles s'installent dès que le mental relâche.",
+       "ecouter": [
+        "▶ Écouter en binaural · Δ 10 Hz"
+       ]
+      },
+      {
+       "cle": "Bêta 12 – 40 Hz",
+       "genre": "onde cérébrale (page 110 Hz)",
+       "etat": "éveil actif",
+       "texte": "Le rythme de l'éveil ordinaire : concentration, langage, résolution de problèmes. Le haut de la bande accompagne le stress et l'hypervigilance — c'est l'onde qui a du mal à se taire le soir.",
+       "ecouter": [
+        "▶ Écouter en binaural · Δ 20 Hz"
+       ]
+      },
+      {
+       "cle": "Gamma 40 – 100 Hz",
+       "genre": "onde cérébrale (page 110 Hz)",
+       "etat": "intégration",
+       "texte": "Les plus rapides : elles lient les perceptions en une expérience unifiée, et s'observent renforcées chez les méditants expérimentés. Au-delà de ~40 Hz la fusion binaurale s'estompe — l'écoute devient exploratoire.",
+       "ecouter": [
+        "▶ Écouter en binaural · Δ 40 Hz"
+       ]
+      },
+      {
+       "cle": "L'instrument 110 Hz — ce qu'il calcule",
+       "genre": "instrument de la page",
+       "bourdon": "potentiomètre de 90 à 130 Hz, pas de 0,01 Hz, point de résonance 110 Hz ; volume",
+       "binaural": "Casque indispensable — chaque oreille reçoit sa propre fréquence : gauche à f, droite à f + Δ. Le cerveau fabrique lui-même le battement Δ. Au-delà de ~35–40 Hz, la fusion binaurale s'estompe selon la littérature — bêta haut et gamma sont proposés à titre exploratoire.",
+       "binaural_presets": [
+        "2 Hz · delta",
+        "6 Hz · thêta",
+        "7,83 · Schumann",
+        "10 Hz · alpha",
+        "20 Hz · bêta",
+        "40 Hz · gamma"
+       ],
+       "bandes": "delta 0,5–4 Hz · thêta 4–8 Hz · alpha 8–12 Hz · bêta 12–40 Hz · gamma ≥ 40 Hz",
+       "modele": "concordance de résonance = exp(−(f − 110)² / (2 × 5.5²)) — 100 % à 110 Hz ; hémisphère = 0.4 - 1.3 * concordance (> 0,12 : Gauche · < −0,12 : Droit · entre les deux : Équilibre) ; aire temporale gauche = -0.6 * concordance ; longueur d'onde λ = 343 ÷ f (onde stationnaire d'une chambre à couloir, « RÉSONANCE — ventres stables aux parois » au-dessus de 85 % de concordance)",
+       "nature": "modèle illustratif écrit dans la page (il met en scène les études, il ne mesure rien)"
+      },
+      {
+       "cle": "Les pierres accordées",
+       "genre": "étude publiée (page 110 Hz)",
+       "reference": "Jahn, R. G., Devereux, P. & Ibison, M. (1996) « Acoustical resonances of assorted ancient structures » J. Acoust. Soc. Am. 99(2), 649–658 · PEAR, Princeton",
+       "texte": [
+        "L'équipe de Robert Jahn (laboratoire PEAR de Princeton), avec l'archéologue Paul Devereux, a promené générateurs et sonomètres dans six chambres néolithiques. Chacune soutenait une résonance forte entre 95 et 120 Hz — la plupart à 110–112 Hz. La chambre centrale de Newgrange culmine pile à 110 Hz, avec de puissants ventres de pression contre les parois extérieures.",
+        "Ces fréquences tombent dans la tessiture de la voix masculine adulte : les auteurs supposent que des formes de chant rituel, amplifiées par la cavité, y étaient invoquées."
+       ],
+       "chambres": [
+        "Newgrange 110 Hz",
+        "Wayland's Smithy",
+        "Chun Quoit",
+        "Cairn Euny",
+        "Cairn L",
+        "Carbane West"
+       ]
+      },
+      {
+       "cle": "La bascule des hémisphères",
+       "genre": "étude publiée (page 110 Hz)",
+       "reference": "Cook, I. A., Pajot, S. K. & Leuchter, A. F. (2008) « Ancient Architectural Acoustic Resonance Patterns and Regional Brain Activity » Time and Mind 1(1), 95–104 · UCLA",
+       "texte": [
+        "Ian Cook (UCLA) a équipé 30 volontaires de casques EEG et leur a fait entendre des sons tenus à 90, 100, 110, 120 et 130 Hz. À 110 Hz — et à cette fréquence seulement — deux choses surviennent ensemble : l'activité de la région temporale gauche chute nettement, et l'asymétrie du cortex préfrontal bascule de la gauche vers la droite.",
+        "Autrement dit, le traitement du langage s'efface au profit du versant émotionnel, spatial, holistique et musical — un glissement vers l'intuitif que l'instrument ci-dessus met en scène."
+       ],
+       "faits": [
+        "Sujets EEG : 30",
+        "Fréquences testées : 90·100·110·120·130",
+        "Effet spécifique : 110 Hz uniquement"
+       ]
+      },
+      {
+       "cle": "À garder en tête — page 110 Hz",
+       "genre": "mise en garde de la page",
+       "texte": "L'étude Cook 2008 est un pilote : petit effectif, sans pré-enregistrement ni réplication à grande échelle à ce jour. Les mesures de Jahn restent « rudimentaires » de l'aveu même des auteurs. Cette page est un objet pédagogique et contemplatif : elle illustre des résultats publiés, elle ne constitue ni un protocole clinique ni un dispositif thérapeutique. Quant aux battements binauraux : le phénomène perceptif est bien établi, mais leur pouvoir d'« entraînement » des ondes cérébrales reste débattu dans la littérature. Baissez le volume ; un bourdon soutenu peut fatiguer l'oreille."
+      },
+      {
+       "cle": "Sources — page 110 Hz",
+       "genre": "sources",
+       "liste": [
+        "Jahn, Devereux & Ibison (1996) — Acoustical resonances of assorted ancient structures. Journal of the Acoustical Society of America, 99(2), 649–658. https://www.researchgate.net/publication/259060366_Acoustical_resonances_of_assorted_ancient_structures",
+        "Cook, Pajot & Leuchter (2008) — Ancient Architectural Acoustic Resonance Patterns and Regional Brain Activity. Time and Mind: The Journal of Archaeology, Consciousness and Culture, 1(1), 95–104. https://www.tandfonline.com/doi/abs/10.2752/175169608783489099",
+        "Cook et al. (2008) — version PDF (ResearchGate). https://www.researchgate.net/publication/233638157_Ancient_Architectural_Acoustic_Resonance_Patterns_and_Regional_Brain_Activity"
+       ]
+      },
+      {
+       "cle": "svlbh.com/110hz/duo — Une résonance ou deux ?",
+       "genre": "page publique (outil praticien)",
+       "titre": "Une résonance — ou deux ?",
+       "rubrique": "Archéoacoustique · outil praticien",
+       "chapeau": "Superpose deux bourdons — Féminin à gauche, Masculin à droite — et règle chaque aiguille sur ce que tu perçois. Puis rapproche-les : si le battement acoustique disparaît quand les aiguilles se rejoignent, il n'y avait qu'une seule fréquence ; s'il persiste, ou que deux points d'accroche distincts émergent, il y en a deux. La physique est honnête : le battement audible vaut exactement |fF − fM|.",
+       "generateurs": [
+        "Féminin : 110.00 Hz au départ, Δ binaural 7.83 Hz",
+        "Masculin : 113.50 Hz au départ, Δ binaural 7.83 Hz"
+       ],
+       "chaque_generateur": "le même instrument que la page mère : bourdon 90–130 Hz au pas de 0,01 Hz, volume, module binaural (Δ de 0,5 à 100 Hz ; préréglages 7,83 · Schumann, 10 · alpha, 40 · gamma)",
+       "battement": "Battement Féminin–Masculin = |fF − fM| ; écart < 0.05 Hz — unisson : le battement disparaît ; écart < 20 Hz — battement audible ; sinon — deux hauteurs distinctes",
+       "ecoute": "Casque ou enceintes à faible volume. Le battement Féminin–Masculin naît du mélange des deux bourdons ; les modules binauraux, eux, exigent un casque — chaque oreille reçoit alors sa propre fréquence.",
+       "a_garder_en_tete": "Cet instrument est un outil d'écoute et de discernement pour la pratique — ni un instrument de mesure certifié, ni un dispositif médical ou thérapeutique. Le battement audible est simplement la différence |fF − fM| entre les deux générateurs : c'est la physique qui tranche, pas la page. Volume bas ; deux bourdons soutenus peuvent fatiguer l'oreille plus vite qu'un seul."
       }
      ]
     }

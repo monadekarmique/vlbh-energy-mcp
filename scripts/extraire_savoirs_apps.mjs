@@ -50,6 +50,10 @@ const S = {
   meridiensCoeur: ['svlbh-core', 'Sources/SVLBHCore/Models/SVLBHMeridiens20.swift', 'SVLBH Priv 4 VIFA (table des méridiens, cœur)', 2],
   // 04.12.2026, Patrick : « je veux que DiGiSha connaisse les deux » — ce que l'onglet Méridiens MTC de VIFA montre en plus
   // de la table : les trois joyaux de Chong Mai (images) et le Protocole Thyroïde (panneau iPad, ST3+ dans l'app).
+  // 04.12.2026, Patrick : « je veux que DiGiSha possède le savoir de svlbh.com/110hz et svlbh.com/110hz/duo ». Deux pages
+  // PUBLIQUES (aucun seuil) : ST1, comme tout ce que la vitrine montre.
+  hz: ['svlbh-com', 'public/110hz/index.html', 'svlbh.com/110hz (page publique)', 1],
+  hzDuo: ['svlbh-com', 'public/110hz/duo/index.html', 'svlbh.com/110hz/duo (page publique, outil praticien)', 1],
   joyaux: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Assets.xcassets', 'SVLBH Priv 4 VIFA (onglet Méridiens MTC)', 2],
   thyro: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Views/ProtocoleThyroideView.swift',
     'SVLBH Priv 4 VIFA (onglet Méridiens MTC, panneau iPad)', 3],
@@ -536,6 +540,98 @@ function programmesNegatifs() {
   };
 }
 
+// ── svlbh.com/110hz et /110hz/duo : le texte des deux pages, bloc par bloc, et ce que leurs instruments calculent ─────
+function centDixHz() {
+  const corps = (k) => lire(k).split('<body')[1].replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
+  const js = (k) => [...lire(k).matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  // les balises de mise en forme disparaissent sans laisser d'espace ; les autres en laissent un — le texte reste mot pour mot
+  const txt = (h) => (h ?? '').replace(/<\/?(b|strong|em|i|a|span)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+  const un = (h, re) => { const m = h.match(re); if (!m) throw new Error(`110hz : bloc introuvable ${re}`); return m[1]; };
+  const num = (code, re) => Number(un(code, re));
+
+  const b = corps('hz');
+  const code = js('hz');
+  const page = {
+    cle: 'svlbh.com/110hz — la page', genre: 'page publique',
+    titre: txt(un(b, /<h1>([\s\S]*?)<\/h1>/)), rubrique: txt(un(b, /class="eyebrow">([\s\S]*?)<\/span>/)),
+    chapeau: txt(un(b, /<p class="lede">([\s\S]*?)<\/p>/)),
+    ondes_cerebrales: txt(un(b, /<p class="bi-lede">([\s\S]*?)<\/p>/)),
+    voir_aussi: txt(un(b, /<p class="duo-note">([\s\S]*?)<\/p>/)) + ' (svlbh.com/110hz/duo)',
+    pied: txt(un(b, /<p class="sig">([\s\S]*?)<\/p>/)),
+  };
+  const ondes = [...b.matchAll(/<details>([\s\S]*?)<\/details>/g)].map(([, d]) => ({
+    cle: `${txt(un(d, /class="w">([\s\S]*?)<\/span>/))} ${txt(un(d, /class="r">([\s\S]*?)<\/span>/))}`,
+    genre: 'onde cérébrale (page 110 Hz)', etat: txt(un(d, /class="s">([\s\S]*?)<\/span>/)),
+    texte: txt(un(d, /<p>([\s\S]*?)<\/p>/)),
+    ecouter: [...d.matchAll(/<button[^>]*>([\s\S]*?)<\/button>/g)].map((m) => txt(m[1])),
+  }));
+  const etudes = [...b.matchAll(/<article class="study">([\s\S]*?)<\/article>/g)].map(([, a]) => {
+    const h3 = txt(un(a, /<h3>([\s\S]*?)<\/h3>/));
+    const apres = a.split('</h3>')[1];
+    const liste = [...(apres.match(/<ul[\s\S]*?<\/ul>/)?.[0] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)]
+      .map((m) => m[1].split('</span>').map(txt).filter(Boolean).join(' : '));
+    const chips = [...apres.matchAll(/<span class="chip[^"]*">([\s\S]*?)<\/span>/g)].map((m) => txt(m[1]));
+    return {
+      cle: h3, genre: 'étude publiée (page 110 Hz)', reference: txt(a.split('<h3>')[0]),
+      texte: [...apres.replace(/<ul[\s\S]*?<\/ul>/g, '').matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => txt(m[1])),
+      ...(liste.length ? { faits: liste } : {}), ...(chips.length ? { chambres: chips } : {}),
+    };
+  });
+  const garde = { cle: 'À garder en tête — page 110 Hz', genre: 'mise en garde de la page',
+    texte: txt(un(b, /class="caveat">[\s\S]*?<p>([\s\S]*?)<\/p>/)) };
+  const sources = { cle: 'Sources — page 110 Hz', genre: 'sources',
+    liste: [...un(b, /<div class="src">([\s\S]*?)<\/div>/).matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+      .map((m) => `${txt(m[2])} ${m[1]}`) };
+  const PEAK = num(code, /var PEAK = ([\d.]+)/), SIGMA = num(code, /var SIGMA = ([\d.]+)/);
+  const hemi = un(code, /function hemisphere\(match\) \{ return ([^;]+);/);
+  const temporal = un(code, /function temporalDrop\(match\) \{ return ([^;]+);/);
+  const instrument = {
+    cle: "L'instrument 110 Hz — ce qu'il calcule", genre: 'instrument de la page',
+    bourdon: `potentiomètre de 90 à 130 Hz, pas de 0,01 Hz, point de résonance ${PEAK} Hz ; volume`,
+    binaural: txt(un(b, /class="bin-hint">([\s\S]*?)<\/p>/)),
+    binaural_presets: [...b.matchAll(/class="bin-preset"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => txt(m[1])),
+    bandes: (() => {
+      const seuils = [...un(code, /function bandName\(d\) \{ return ([^;]+);/).matchAll(/d < (\d+) \? '([^']+)'|: '([^']+)'$/g)];
+      let bas = 0.5;
+      return seuils.map((m) => { const t = m[1] ? `${m[2]} ${String(bas).replace('.', ',')}–${m[1]} Hz` : `${m[3]} ≥ ${bas} Hz`; bas = m[1] ? Number(m[1]) : bas; return t; }).join(' · ');
+    })(),
+    modele: `concordance de résonance = exp(−(f − ${PEAK})² / (2 × ${SIGMA}²)) — 100 % à ${PEAK} Hz ; hémisphère = ${hemi.replace('match', 'concordance')} `
+      + '(> 0,12 : Gauche · < −0,12 : Droit · entre les deux : Équilibre) ; aire temporale gauche = '
+      + `${temporal.replace('match', 'concordance')} ; longueur d'onde λ = 343 ÷ f (onde stationnaire d'une chambre à couloir, « RÉSONANCE — ventres `
+      + 'stables aux parois » au-dessus de 85 % de concordance)',
+    nature: "modèle illustratif écrit dans la page (il met en scène les études, il ne mesure rien)",
+  };
+
+  const d = corps('hzDuo');
+  const cd = js('hzDuo');
+  const gens = [...cd.matchAll(/makeInstrument\('gen\w', [^,]+, \{ name: '([^']+)', freq: ([\d.]+), delta: ([\d.]+) \}\)/g)]
+    .map((m) => `${m[1]} : ${m[2]} Hz au départ, Δ binaural ${m[3]} Hz`);
+  const presetsDuo = [...cd.matchAll(/class="bin-preset"[^>]*>([^<]*)<\/button>/g)].map((m) => txt(m[1]));
+  if (!presetsDuo.length) throw new Error('110hz/duo : préréglages binauraux introuvables');
+  const etats = [...un(cd, /beatState\.textContent = ([\s\S]*?);\n/).matchAll(/(d < [\d.]+)?\s*\?\s*'([^']+)'|:\s*'([^']+)'/g)]
+    .map((m) => (m[2] ? `${(m[1] ?? '').replace('d <', 'écart <')}${m[1] ? ' Hz' : ''} ${m[2]}` : `sinon ${m[3]}`).trim());
+  const duo = {
+    cle: 'svlbh.com/110hz/duo — Une résonance ou deux ?', genre: 'page publique (outil praticien)',
+    titre: txt(un(d, /<h1>([\s\S]*?)<\/h1>/)), rubrique: txt(un(d, /class="eyebrow">([\s\S]*?)<\/span>/)),
+    chapeau: txt(un(d, /<p class="lede">([\s\S]*?)<\/p>/)),
+    generateurs: gens, chaque_generateur: 'le même instrument que la page mère : bourdon 90–130 Hz au pas de 0,01 Hz, '
+      + `volume, module binaural (Δ de 0,5 à 100 Hz ; préréglages ${presetsDuo.join(', ')})`,
+    battement: `Battement Féminin–Masculin = |fF − fM| ; ${etats.join(' ; ')}`,
+    ecoute: txt(un(d, /<p class="beat-note">([\s\S]*?)<\/p>/)),
+    a_garder_en_tete: txt(un(d, /class="caveat">[\s\S]*?<p>([\s\S]*?)<\/p>/)),
+  };
+  return {
+    titre: '110 Hz — chambres résonantes, bascule des hémisphères, instrument duo (svlbh.com)',
+    description: 'Les deux pages publiques svlbh.com/110hz et /110hz/duo : les chambres mégalithiques qui résonnent à '
+      + '95–120 Hz (Newgrange 110 Hz, Jahn 1996), la bascule des hémisphères à 110 Hz seulement (Cook 2008), les cinq '
+      + 'ondes cérébrales et leurs battements binauraux (delta, thêta, alpha, bêta, gamma ; Schumann 7,83 Hz), ce que '
+      + "calcule l'instrument, et l'instrument duo Féminin / Masculin (une résonance ou deux : le battement |fF − fM|).",
+    versions: [version('hz', `2 pages · ${ondes.length} ondes · ${etudes.length} études`,
+      [page, ...ondes, instrument, ...etudes, garde, sources, duo])],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -546,6 +642,7 @@ const savoirs = {
   meridiens_vifa: await meridiens(),
   srotas: srotas(),
   programmes_negatifs: programmesNegatifs(),
+  cent_dix_hz: centDixHz(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

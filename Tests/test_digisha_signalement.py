@@ -165,7 +165,8 @@ def test_sans_savoir_le_signalement_reste_offert():
     async def executeur(entree):
         return "{}"
 
-    asyncio.run(sv.appeler_avec_savoirs(poster, {"messages": []}, 1, autres={sg.OUTIL_NOM: (sg.OUTIL, executeur)}))
+    # stade 0 : aucun savoir lisible (depuis le 04.12, ST1 lit les pages publiques 110 Hz)
+    asyncio.run(sv.appeler_avec_savoirs(poster, {"messages": []}, 0, autres={sg.OUTIL_NOM: (sg.OUTIL, executeur)}))
     assert [t["name"] for t in vus[0]["tools"]] == ["signaler_difficulte"]
 
 

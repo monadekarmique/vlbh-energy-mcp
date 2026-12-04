@@ -1931,7 +1931,8 @@ async def _digisha_chat(
         usage_extra += f" decodage={body.decodage_id[:8]} decodage_car={len(texte_dec)}"
     # Les savoirs des apps (06.11.2026) : DiGiSha va les chercher lui-même, à son stade (digisha_savoirs).
     stade = stade_de((ident or {}).get("stx"))
-    ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 2 else "")
+    # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
+    ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
     cible_imp = getattr(body, "proche_consultante_id", None) or (body.fil_consultante_id if body.mode == "fil" else None)
     proprio = await cadres_de_seance(payload, authorization, moi, cible_imp)
     model = passer_en_5_5(payload, moi)
@@ -2235,7 +2236,8 @@ async def _digisha_accompagnement(
         "messages": _cache_history(recents),
     }
     stade = stade_de((ident or {}).get("stx"))
-    ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 2 else "")
+    # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
+    ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
     proprio = await cadres_de_seance(payload, authorization, moi_acc, cible_acc)
     if proprio and not cible_acc:
         ajouter_du_tour(payload, SONDAGE_CADRE)
