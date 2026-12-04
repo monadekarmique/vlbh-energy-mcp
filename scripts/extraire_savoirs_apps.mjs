@@ -442,6 +442,7 @@ function srotas() {
   const d = JSON.parse(lire('srotas'));
   const n = d.numerotation;
   const freq = d.frequences_vibratoires ?? {};
+  const pnSur = d.programmes_negatifs?.sur ?? {};
   const bde = d.gu.biblical_dark_entity;
   const parSrotas = n.srotas.map((s) => {
     const donnees = n.donnees.filter((x) => x.srotas_no === s.no);
@@ -463,10 +464,17 @@ function srotas() {
     return { cle: `${x.numero} ${x.texte_source}`, genre: 'donnée du tableau', numero: x.numero, code: x.code,
       srotas: `${String(x.srotas_no).padStart(2, '0')} ${x.srotas}`, couche: `${x.couche_no} ${n.couches[x.couche_no] ?? x.couche}`,
       texte_source: x.texte_source, notion: x.notion, ...(ps.length ? { ponts: ps } : {}),
-      ...(freq[x.numero] ? { frequences_vibratoires: freq[x.numero] } : {}) };
+      ...(freq[x.numero] ? { frequences_vibratoires: freq[x.numero] } : {}),
+      // 04.12 : les PN que le décodeur propose sur cette donnée (bee srotas, 5b6e0b6) — détail dans le savoir programmes_negatifs
+      ...(pnSur[x.numero] ? { programmes_negatifs: pnSur[x.numero].map((p) => p.label) } : {}) };
   });
-  const ponts = n.ponts.map((p) => ({ cle: `${p.pont} ${p.notion}`, genre: 'pont entre srotas', ...p,
-    statut: n.ponts_statut }));
+  // 04.12.2026, Patrick : « la table des bee srotas a été validée par patrick hier » (03.12). Sa parole fait foi : tant que
+  // le spec garde « pas encore validés » (le décodeur est en cours de modification par sa voix), la validation est écrite ici.
+  const statutPonts = n.ponts_statut ?? '';
+  const etatPonts = /pas encore valid/i.test(statutPonts)
+    ? { validation: 'table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)' }
+    : /^valid/i.test(statutPonts) ? { validation: statutPonts } : statutPonts ? { statut: statutPonts } : {};
+  const ponts = n.ponts.map((p) => ({ cle: `${p.pont} ${p.notion}`, genre: 'pont entre srotas', ...p, ...etatPonts }));
   const { liste: _l, ...emotion } = d.emotion_code;
   const usage = [
     { cle: 'Décodeur des srotas — lecture', genre: 'mode d\'emploi', par: d.par, version: d.version, source: d.source,

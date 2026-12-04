@@ -149,7 +149,8 @@ def chercher(savoir_id: str, requete: str, stade: int, deja: set | None = None) 
         for m in mots:
             if m in communs and m != cle:
                 pass
-            elif m == cle or (len(m) >= 3 and cle.startswith(m + " ")):
+            # 04.12.2026 : un numéro court ouvre aussi sa clé (« 5 » → « 5 Left chamber of heart », pas « 142 5 bilateral… »)
+            elif m == cle or ((len(m) >= 3 or m[0].isdigit()) and cle.startswith(m + " ")):
                 note += 10
             elif _dans_cle(m, cle):
                 note += 6

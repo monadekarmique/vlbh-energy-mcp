@@ -193,6 +193,13 @@ def test_les_srotas_par_numero_et_par_stade():
     n18 = _premier("srotas", "18 mucous membrane", 3)[1]
     assert (n18["code"], n18["srotas"], n18["ponts"]) == ("02.3.1", "02 Ambu", ["P07 tube digestif"])
     assert _premier("srotas", "P07", 3)[1]["numeros"] == [6, 18, 27]
+    # 04.12 — les PN du décodeur sur 5 (Left chamber of the heart) et 141 (Heart, Mano)
+    for n in ("5", "141"):
+        pn = _premier("srotas", n, 3)[1]
+        assert pn["numero"] == int(n) and [x[:4] for x in pn["programmes_negatifs"]] == ["10.1", "10.9"], n
+    # 04.12 — Patrick : « la table des bee srotas a été validée par patrick hier » : plus aucun pont « à valider »
+    ponts = [e for e in sv.SAVOIRS["srotas"]["versions"][0]["entrees"] if e["genre"] == "pont entre srotas"]
+    assert len(ponts) == 23 and all("statut" not in p and "03.12.2026" in p["validation"] for p in ponts)
     numeros = [e["numero"] for e in sv.SAVOIRS["srotas"]["versions"][0]["entrees"] if e["genre"] == "donnée du tableau"]
     assert numeros == list(range(1, 150))
     assert "erreur" in json.loads(sv.chercher("srotas", "31", 2))

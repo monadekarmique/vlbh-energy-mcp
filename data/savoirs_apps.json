@@ -7626,7 +7626,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "ea5ba4d 2026-12-03",
+     "commit": "5b6e0b6 2026-12-04",
      "entrees": [
       {
        "cle": "Décodeur des srotas — lecture",
@@ -9160,6 +9160,10 @@
        "notion": "cœur",
        "ponts": [
         "P01 cœur"
+       ],
+       "programmes_negatifs": [
+        "10.1 Je m'accroche aux relations même toxiques",
+        "10.9 Je m'efforce d'être indispensable pour ne pas être quitté(e)"
        ]
       },
       {
@@ -10679,6 +10683,10 @@
        "notion": "cœur",
        "ponts": [
         "P01 cœur"
+       ],
+       "programmes_negatifs": [
+        "10.1 Je m'accroche aux relations même toxiques",
+        "10.9 Je m'efforce d'être indispensable pour ne pas être quitté(e)"
        ]
       },
       {
@@ -10781,7 +10789,7 @@
         "Mano"
        ],
        "pont": "P01",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P02 communication",
@@ -10798,7 +10806,7 @@
         "Mano"
        ],
        "pont": "P02",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P03 glandes sudoripares",
@@ -10815,7 +10823,7 @@
         "Sveda"
        ],
        "pont": "P03",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P04 lubrification",
@@ -10832,7 +10840,7 @@
         "Sveda"
        ],
        "pont": "P04",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P05 mamelons",
@@ -10849,7 +10857,7 @@
         "Stanya"
        ],
        "pont": "P05",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P06 soutien",
@@ -10866,7 +10874,7 @@
         "Purisha"
        ],
        "pont": "P06",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P07 tube digestif",
@@ -10883,7 +10891,7 @@
         "Anna"
        ],
        "pont": "P07",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P08 équilibre électrolytique",
@@ -10900,7 +10908,7 @@
         "Sveda"
        ],
        "pont": "P08",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P09 absorption",
@@ -10915,7 +10923,7 @@
         "Purisha"
        ],
        "pont": "P09",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P10 déchets",
@@ -10930,7 +10938,7 @@
         "Sveda"
        ],
        "pont": "P10",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P11 force",
@@ -10945,7 +10953,7 @@
         "Purisha"
        ],
        "pont": "P11",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P12 jonction artério-veineuse",
@@ -10960,7 +10968,7 @@
         "Rakta"
        ],
        "pont": "P12",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P13 libération émotionnelle",
@@ -10975,7 +10983,7 @@
         "Artava"
        ],
        "pont": "P13",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P14 méat urétral",
@@ -10990,7 +10998,7 @@
         "Mutra"
        ],
        "pont": "P14",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P15 mémoire",
@@ -11005,7 +11013,7 @@
         "Mano"
        ],
        "pont": "P15",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P16 ojas",
@@ -11020,7 +11028,7 @@
         "Artava"
        ],
        "pont": "P16",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P17 pensée",
@@ -11035,7 +11043,7 @@
         "Mano"
        ],
        "pont": "P17",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P18 pores",
@@ -11050,7 +11058,7 @@
         "Sveda"
        ],
        "pont": "P18",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P19 protection",
@@ -11065,7 +11073,7 @@
         "Asthi"
        ],
        "pont": "P19",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P20 reins",
@@ -11080,7 +11088,7 @@
         "Mutra"
        ],
        "pont": "P20",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P21 reproduction",
@@ -11095,7 +11103,7 @@
         "Artava"
        ],
        "pont": "P21",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P22 température du corps",
@@ -11110,7 +11118,7 @@
         "Sveda"
        ],
        "pont": "P22",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       },
       {
        "cle": "P23 tension artérielle",
@@ -11125,7 +11133,7 @@
         "Mutra"
        ],
        "pont": "P23",
-       "statut": "regroupements proposés par bee srotas, pas encore validés par Patrick"
+       "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
       }
      ]
     },
@@ -11134,7 +11142,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "ea5ba4d 2026-12-03",
+     "commit": "5b6e0b6 2026-12-04",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
