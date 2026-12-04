@@ -6838,7 +6838,7 @@
   },
   "meridiens_vifa": {
    "titre": "Table des méridiens de Priv 4 VIFA — 12 méridiens et 8 vaisseaux extraordinaires",
-   "description": "Les 20 méridiens MTC de la table VIFA (12 de jour : LU…LR ; 8 vaisseaux extraordinaires de nuit : Ren, Du, Chong Mai « Mer du Sang », Dai, Yin/Yang Wei, Yin/Yang Qiao) : élément, yin-yang, horaire, émotion, esprit Shen, points Yuan, Shu du dos, tonification, moxa, humidité, Luo et leurs actions, notes de protection, réchauffement et assèchement, risque Gu, fragment transgénérationnel, pierre associée.",
+   "description": "Les 20 méridiens MTC de la table VIFA (12 de jour : LU…LR ; 8 vaisseaux extraordinaires de nuit : Ren, Du, Chong Mai « Mer du Sang », Dai, Yin/Yang Wei, Yin/Yang Qiao) : élément, yin-yang, horaire, émotion, esprit Shen, points Yuan, Shu du dos, tonification, moxa, humidité, Luo et leurs actions, notes de protection, réchauffement et assèchement, risque Gu, fragment transgénérationnel, pierre associée. Et ce que l'onglet Méridiens MTC montre en plus : les trois joyaux de Chong Mai (Protéger, Assécher, Gui) et, dès ST3, le Protocole Thyroïde Abo 79 (Gros Intestin, Intestin Grêle, Dai Mai : le geste miroir → élément → enveloppe thymique → joyau, l'axe intestinal, les repères).",
    "versions": [
     {
      "stade": 2,
@@ -7325,7 +7325,12 @@
        "yinYang": "Mer du Sang",
        "yuanAction": "Point clé Chong Mai — régule utérus, règles, nausées",
        "yuanPoint": "SP4 Gongsun",
-       "zh": "衝脈"
+       "zh": "衝脈",
+       "joyaux_de_l_onglet": [
+        "Joyau Protéger",
+        "Joyau Assécher",
+        "Joyau Gui"
+       ]
       },
       {
        "cle": "Dai — Dai Mai 帶脈",
@@ -7486,6 +7491,127 @@
        "yuanAction": "Point clé Yang Qiao Mai — clarifie l'esprit, traite l'insomnie Yang, épilepsie",
        "yuanPoint": "BL62 Shenmai",
        "zh": "陽蹻脈"
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "SVLBH Priv 4 VIFA (onglet Méridiens MTC)",
+     "nom": "Les trois joyaux de Chong Mai",
+     "source": "SVLBH-VIFA-essentielles/SVLBH VIFA essentielles/Assets.xcassets",
+     "commit": "39c14a8 2026-11-29",
+     "entrees": [
+      {
+       "cle": "Joyau Protéger",
+       "genre": "joyau de Chong Mai (image)",
+       "meridien": "Chg — Chong Mai 衝脈",
+       "ou": "fiche de Chong Mai, sous le volet Protection (Yuan + Wei Qi)",
+       "couleur": "#E07B39 (orange)",
+       "ce_que_c_est": "joyau facetté orange (commit a72e0ba, 08.08 : « faceted orange on Proteger »)",
+       "forme": "un hexagone de six sommets ronds ; le sommet du bas est plein, les cinq autres sont vides ; deux lignes fines partent du sommet du bas vers les deux sommets hauts latéraux, et deux lignes horizontales relient les sommets latéraux entre eux (les facettes)",
+       "statut": "forme décrite d'après l'image par la voix digisha le 04.12.2026 — pas encore relue par Patrick"
+      },
+      {
+       "cle": "Joyau Assécher",
+       "genre": "joyau de Chong Mai (image)",
+       "meridien": "Chg — Chong Mai 衝脈",
+       "ou": "fiche de Chong Mai, sous le volet Assèchement (humidité)",
+       "couleur": "#8B3A62 (prune)",
+       "ce_que_c_est": "joyau prune (commit a72e0ba, 08.08 : « plum on Assecher »)",
+       "forme": "un hexagone de six sommets ronds ; le sommet du bas est plein, les cinq autres sont vides ; deux lignes fines partent du sommet du bas vers les deux sommets hauts latéraux",
+       "statut": "forme décrite d'après l'image par la voix digisha le 04.12.2026 — pas encore relue par Patrick"
+      },
+      {
+       "cle": "Joyau Gui",
+       "genre": "joyau de Chong Mai (image)",
+       "meridien": "Chg — Chong Mai 衝脈",
+       "ou": "fiche de Chong Mai, dans la section Gui 鬼",
+       "couleur": "#EA580C (orange vif)",
+       "ce_que_c_est": "le logo de l'app VIFA lui-même (commit 607a683, 08.08, Patrick : « celui de l'app VIFA »)",
+       "forme": "un hexagone de six sommets ronds ; le sommet du bas est plein, les cinq autres sont vides ; deux lignes fines partent du sommet du bas vers les deux sommets hauts latéraux",
+       "statut": "forme décrite d'après l'image par la voix digisha le 04.12.2026 — pas encore relue par Patrick"
+      }
+     ]
+    },
+    {
+     "stade": 3,
+     "app": "SVLBH Priv 4 VIFA (onglet Méridiens MTC, panneau iPad)",
+     "nom": "Protocole Thyroïde — Abo 79 (Support praticienne ST3+)",
+     "source": "SVLBH-VIFA-essentielles/SVLBH VIFA essentielles/Views/ProtocoleThyroideView.swift",
+     "commit": "b359bde 2026-11-07",
+     "entrees": [
+      {
+       "cle": "Abo 79 — Protocole Thyroïde",
+       "genre": "protocole",
+       "titre": "Abo 79 — Auto-libération du Couple des ondes possessives, de dettes hermétiques · excès diurne de Thyroxine",
+       "sous_titre": "Support praticienne ST3+ · Protocole Thyroïde · Méridien du Gros Intestin · Usage interne",
+       "ou": "onglet Méridiens MTC de VIFA, panneau à droite (iPad) quand on ouvre Gros Intestin (LI), Intestin Grêle (SI) ou Dai Mai",
+       "meridiens": [
+        "LI — Gros Intestin",
+        "SI — Intestin Grêle",
+        "Dai — Dai Mai 帶脈"
+       ],
+       "sections": [
+        "Le geste",
+        "L'axe intestinal — pourquoi le Gros Intestin",
+        "Repères du protocole"
+       ],
+       "conclusion": "Un seul protocole, une seule entrée : la grand-mère en fin de vie et la consultante Hashimoto sous Euthyrox sont le même axe — ce qui entre et n'est pas assimilé, ce qui doit descendre et ne descend pas. Le geste (miroir → élément → enveloppe thymique → joyau) vaut dans les deux situations.",
+       "pied": [
+        "Digital Shaman Lab - Patrick Bays - SVLBH",
+        "Document réservé aux praticiennes formées · Sécurité praticienne (3×100 %) avant tout test"
+       ]
+      },
+      {
+       "cle": "Le geste",
+       "genre": "section du Protocole Thyroïde",
+       "etapes": [
+        "Le miroir — la douleur ressentie par la soignante est du côté opposé chez la personne soignée. Point d'entrée de tout le reste.",
+        "L'élément — la Palette d'abord : mesurer les 5 éléments. La charge la plus basse dit l'élément touché. Exemple mesuré : Bois 106 · Eau 81 · Feu 140 · Terre 102 · Métal 129 — la douleur est de l'Eau : « quelque chose dans son corps qu'elle n'arrive pas à déposer dans la terre ».",
+        "Le test de l'enveloppe thymique — présente ou absente. Il tranche si la charge est intrinsèque à la personne ou posée sur elle. Le pendant du miroir : l'un dit chez qui, l'autre dit quoi. « La chose qui perturbe son papa n'est pas son papa directement, mais est SUR son papa. […] on a quelque chose sur le thymus, qui est tout près de la thyroïde. »",
+        "Le joyau — les 300 % — « qu'est-ce qui empêche d'être à 300 % ? », par le joyau et la tourmaline, dimension par dimension. Puis : quels méridiens sont bloqués, et les ramener au centre par les couleurs."
+       ],
+       "legende_du_joyau": [
+        "« Tu peux faire le tour du joyau en posant la question : quels sont les 5 éléments qui sont déséquilibrés ? »"
+       ]
+      },
+      {
+       "cle": "L'axe intestinal — pourquoi le Gros Intestin",
+       "genre": "section du Protocole Thyroïde",
+       "texte": [
+        "La lévothyroxine (Euthyrox) ne se joue pas à la thyroïde : elle se joue à l'intestin — biodisponibilité ~80 %, prise à jeun ≥ 30 min, et des interactions d'absorption intestinale que la notice patient omet : sertraline (Euthyrox + Zoloft, combinaison fréquente → hypothyroïdie insuffisamment traitée que ni la patiente ni le médecin n'attribuent à l'interaction), amiodarone (inhibe la conversion T4→T3), café, IPP, sels d'aluminium/fer/calcium, soja, colestyramine, orlistat.",
+        "Le trajet du méridien LI passe au cou — LI 17 Tiānding et LI 18 Fútū encadrent latéralement le cartilage thyroïde. Et l'excès de thyroxine se lit en AMONT : la selle turcique (hypophyse, TSH), puis l'axe redescend — ethmoïde → orbite → nuque."
+       ]
+      },
+      {
+       "cle": "Passage 8ᵉ → 9ᵉ monde",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "Le chemin « 17 fées » : 1+7 = 8, le 8 basculé = ∞, l'espace de résurrection"
+      },
+      {
+       "cle": "11 incarnations → la 11ᵉ côte",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "Abus dans la famille — pas forcément sexuel : « je t'ai empêché d'être qui tu voulais être »"
+      },
+      {
+       "cle": "Le report",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "Ce qui est nettoyé chez la grand-mère fait du bien à la mère"
+      },
+      {
+       "cle": "Manifester n'est pas vouloir",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "Une vibration au périnée, qui fait bâiller"
+      },
+      {
+       "cle": "Le morcellement à la fécondation",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "Non désiré à la fécondation → une seule part de l'âme incarnée → la réconciliation originelle n'a pas eu lieu"
+      },
+      {
+       "cle": "Pancréas → hara → intestin grêle",
+       "genre": "repère du Protocole Thyroïde",
+       "Ce qu'il ouvre": "L'axe descend au ventre — le score de l'âme se groupe au hara"
       }
      ]
     }

@@ -48,6 +48,11 @@ const S = {
   // les informations Chong Mai », puis « pourquoi la version android ce savoir devrait être un savoir core ? non ? » : la
   // table est montée au cœur le soir même (svlbh-core v0.198.0, SVLBHMeridiens20, TE et non TH) ; on lit le cœur.
   meridiensCoeur: ['svlbh-core', 'Sources/SVLBHCore/Models/SVLBHMeridiens20.swift', 'SVLBH Priv 4 VIFA (table des méridiens, cœur)', 2],
+  // 04.12.2026, Patrick : « je veux que DiGiSha connaisse les deux » — ce que l'onglet Méridiens MTC de VIFA montre en plus
+  // de la table : les trois joyaux de Chong Mai (images) et le Protocole Thyroïde (panneau iPad, ST3+ dans l'app).
+  joyaux: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Assets.xcassets', 'SVLBH Priv 4 VIFA (onglet Méridiens MTC)', 2],
+  thyro: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Views/ProtocoleThyroideView.swift',
+    'SVLBH Priv 4 VIFA (onglet Méridiens MTC, panneau iPad)', 3],
   // 02.12.2026 — Patrick, à la voix digisha : « bee srotas a créé un décodeur des srotas dont le savoir doit être incorporé à
   // DiGiSha de manière empirique - ce décodeur de srotas est une page sur cockpit.svlbh.com/srotas » ; puis, à la question du
   // stade : « ST3 et plus ». Le type Biblical Dark Entity garde le seuil que le décodeur lui donne (stade_min 5).
@@ -347,6 +352,69 @@ function swiftEnJSON(k, principal, nom) {
   return JSON.parse(execFileSync(bin, { encoding: 'utf8' }));
 }
 
+// ── Les trois joyaux de Chong Mai : des images sans texte. Leur description est écrite ici ; l'empreinte git de chaque
+// image la garde — une image changée arrête l'extraction jusqu'à ce que sa description soit relue.
+const JOYAUX = [
+  ['proteger', '7024f09b2f145357d353415eb99f2ec7b203067b', 'Protéger', 'sous le volet Protection (Yuan + Wei Qi)', '#E07B39 (orange)',
+    'joyau facetté orange (commit a72e0ba, 08.08 : « faceted orange on Proteger »)', true],
+  ['assecher', 'f6e74dbbf58757f1d92a20450112295f144085d1', 'Assécher', 'sous le volet Assèchement (humidité)', '#8B3A62 (prune)',
+    'joyau prune (commit a72e0ba, 08.08 : « plum on Assecher »)', false],
+  ['gui', '933a59a695c936e33c277ef33473592b2d2df86a', 'Gui', 'dans la section Gui 鬼', '#EA580C (orange vif)',
+    "le logo de l'app VIFA lui-même (commit 607a683, 08.08, Patrick : « celui de l'app VIFA »)", false],
+];
+function joyauxChong() {
+  return JOYAUX.map(([n, empreinte, nom, ou, couleur, source, facettes]) => {
+    const f = join(DEV, S.joyaux[0], S.joyaux[1], `joyau-chong-${n}.imageset`, `joyau-chong-${n}.png`);
+    const vue = execFileSync('git', ['hash-object', f], { encoding: 'utf8' }).trim();
+    if (vue !== empreinte) throw new Error(`joyau-chong-${n}.png a changé (${vue}) : relire l'image et réécrire sa description`);
+    return {
+      cle: `Joyau ${nom}`, genre: 'joyau de Chong Mai (image)', meridien: 'Chg — Chong Mai 衝脈',
+      ou: `fiche de Chong Mai, ${ou}`, couleur, ce_que_c_est: source,
+      forme: "un hexagone de six sommets ronds ; le sommet du bas est plein, les cinq autres sont vides ; deux lignes fines "
+        + "partent du sommet du bas vers les deux sommets hauts latéraux"
+        + (facettes ? ", et deux lignes horizontales relient les sommets latéraux entre eux (les facettes)" : ''),
+      statut: 'forme décrite d\'après l\'image par la voix digisha le 04.12.2026 — pas encore relue par Patrick',
+    };
+  });
+}
+
+// ── Le Protocole Thyroïde (Abo 79) : la page HTML écrite dans la vue, rendue en texte, section par section ─────────────
+function protocoleThyroide() {
+  const html = lire('thyro').split('private let thyroideHTML = )[1].split(')[0].split('<body>')[1];
+  const texte = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const tous = (h, tag) => [...h.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => texte(m[1]));
+  const [tete, ...sections] = html.split(/<h2[^>]*>/);
+  const titre = tous(tete, 'h1')[0];
+  const sous = texte(tete.match(/class="sous-titre">([\s\S]*?)<\/div>/)[1]);
+  const entrees = [];
+  let conclusion = '';
+  for (const sec of sections) {
+    const [h2, corps] = sec.split('</h2>');
+    const nom = texte(h2);
+    const lignes = [...corps.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => tous(m[1], 't[dh]'));
+    if (lignes.length > 1) {
+      const [entete, ...rangs] = lignes;
+      for (const r of rangs) entrees.push({ cle: r[0], genre: `repère du Protocole Thyroïde`, [entete[1]]: r[1] });
+    }
+    const sansListe = corps.replace(/<ol>[\s\S]*?<\/ol>/g, '').replace(/<table>[\s\S]*?<\/table>/g, '');
+    const paragraphes = tous(sansListe, 'p').filter(Boolean);
+    const etapes = [...(corps.match(/<ol>([\s\S]*?)<\/ol>/)?.[1] ?? '').matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => texte(m[1]));
+    const legende = tous(corps, 'div').filter((t) => t.startsWith('«'));
+    if (lignes.length > 1 && paragraphes.length) { conclusion = paragraphes.join(' '); continue; }
+    entrees.push({ cle: nom, genre: 'section du Protocole Thyroïde',
+      ...(etapes.length ? { etapes } : {}), ...(legende.length ? { legende_du_joyau: legende } : {}),
+      ...(paragraphes.length ? { texte: paragraphes } : {}) });
+  }
+  const pied = tous(html.split('<footer')[1] ? '<footer' + html.split('<footer')[1] : '', 'div');
+  return [{
+    cle: 'Abo 79 — Protocole Thyroïde', genre: 'protocole', titre, sous_titre: sous,
+    ou: "onglet Méridiens MTC de VIFA, panneau à droite (iPad) quand on ouvre Gros Intestin (LI), Intestin Grêle (SI) ou Dai Mai",
+    meridiens: ['LI — Gros Intestin', 'SI — Intestin Grêle', 'Dai — Dai Mai 帶脈'], sections: sections.map((sec) => texte(sec.split('</h2>')[0])),
+    conclusion, pied,
+  }, ...entrees];
+}
+
 async function meridiens() {
   const meridiensFull = swiftEnJSON('meridiensCoeur', GEN_MERIDIENS, 'meridiens');
   return {
@@ -354,10 +422,17 @@ async function meridiens() {
     description: 'Les 20 méridiens MTC de la table VIFA (12 de jour : LU…LR ; 8 vaisseaux extraordinaires de nuit : Ren, Du, '
       + 'Chong Mai « Mer du Sang », Dai, Yin/Yang Wei, Yin/Yang Qiao) : élément, yin-yang, horaire, émotion, esprit Shen, '
       + 'points Yuan, Shu du dos, tonification, moxa, humidité, Luo et leurs actions, notes de protection, réchauffement et '
-      + 'assèchement, risque Gu, fragment transgénérationnel, pierre associée.',
+      + 'assèchement, risque Gu, fragment transgénérationnel, pierre associée. Et ce que l\'onglet Méridiens MTC montre en '
+      + 'plus : les trois joyaux de Chong Mai (Protéger, Assécher, Gui) et, dès ST3, le Protocole Thyroïde Abo 79 (Gros '
+      + 'Intestin, Intestin Grêle, Dai Mai : le geste miroir → élément → enveloppe thymique → joyau, l\'axe intestinal, '
+      + 'les repères).',
     versions: [
       version('meridiensCoeur', `${meridiensFull.length} méridiens · ${meridiensFull.filter((m) => m.isNuit).length} vaisseaux extraordinaires`,
-        meridiensFull.map(({ color, ...m }) => ({ cle: `${m.abbr} — ${m.fr}`, genre: m.isNuit ? 'vaisseau extraordinaire' : 'méridien de jour', ...m }))),
+        meridiensFull.map(({ color, ...m }) => ({ cle: `${m.abbr} — ${m.fr}`, genre: m.isNuit ? 'vaisseau extraordinaire' : 'méridien de jour', ...m,
+          // les joyaux que sa fiche montre dans l'onglet : à chercher par leur clé
+          ...(m.id === 'Chg' ? { joyaux_de_l_onglet: JOYAUX.map((j) => `Joyau ${j[2]}`) } : {}) }))),
+      version('joyaux', 'Les trois joyaux de Chong Mai', joyauxChong()),
+      version('thyro', 'Protocole Thyroïde — Abo 79 (Support praticienne ST3+)', protocoleThyroide()),
     ],
   };
 }

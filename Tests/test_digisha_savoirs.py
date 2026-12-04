@@ -214,6 +214,23 @@ def test_les_programmes_negatifs_par_numero():
     assert "erreur" in json.loads(sv.chercher("programmes_negatifs", "3.4", 1))
 
 
+def test_l_onglet_meridiens_mtc_de_vifa_entier():
+    """04.12.2026 — Patrick : « je veux que DiGiSha connaisse les deux » : les trois joyaux de Chong Mai (dès ST2, comme la
+    table) et le Protocole Thyroïde Abo 79 (dès ST3, son seuil dans l'app)."""
+    chong = _premier("meridiens_vifa", "joyaux de Chong Mai", 2)[1]
+    assert chong["abbr"] == "Chg" and chong["joyaux_de_l_onglet"] == ["Joyau Protéger", "Joyau Assécher", "Joyau Gui"]
+    gui = _premier("meridiens_vifa", "joyau Gui", 2)[1]
+    assert gui["cle"] == "Joyau Gui" and "logo de l'app VIFA" in gui["ce_que_c_est"] and "statut" in gui
+    assert _premier("meridiens_vifa", "joyau Protéger", 2)[1]["couleur"].startswith("#E07B39")
+    abo = _premier("meridiens_vifa", "Abo 79 Protocole Thyroïde", 3)[1]
+    assert abo["sections"] == ["Le geste", "L'axe intestinal — pourquoi le Gros Intestin", "Repères du protocole"]
+    assert abo["conclusion"].startswith("Un seul protocole, une seule entrée")
+    assert len(_premier("meridiens_vifa", "Le geste", 3)[1]["etapes"]) == 4
+    assert _premier("meridiens_vifa", "11ᵉ côte", 3)[1]["cle"] == "11 incarnations → la 11ᵉ côte"
+    assert not any("Thyro" in json.dumps(r["entree"], ensure_ascii=False)
+                   for r in json.loads(sv.chercher("meridiens_vifa", "Abo 79 Protocole Thyroïde", 2))["resultats"])
+
+
 def test_un_numero_pointe_reste_un_mot():
     assert sv._mots("PN 3.4, 12.10 et 04.1.3 fin.") == ["pn", "3.4", "12.10", "04.1.3", "fin"]
 
