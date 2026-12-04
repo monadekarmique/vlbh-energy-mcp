@@ -49,7 +49,9 @@ def _plat(t: str) -> str:
 
 def _mots(requete: str) -> list[str]:
     vus, sortie = set(), []
-    for m in re.findall(r"[0-9a-z][0-9a-z\-]*", _plat(requete)):
+    # 04.12.2026 : un numéro pointé reste UN mot (« 3.4 », « 12.10 », « 04.1.3 ») — découpé en « 3 » et « 4 », le programme
+    # négatif 4.3 sortait autant que le 3.4. Un point suivi d'un chiffre seulement : « fin. » reste « fin ».
+    for m in re.findall(r"[0-9a-z](?:[0-9a-z\-]|\.(?=[0-9]))*", _plat(requete)):
         m = m.strip("-")
         # 14.11.2026 : un chiffre seul compte (« face 8 » rendait les faces 1 et 2 : le 8 était jeté, restait « face »).
         if (len(m) >= 2 or m.isdigit()) and m not in vus and m not in _VIDES:
@@ -94,7 +96,8 @@ SAVOIRS_CADRE = (
     "## Les savoirs des apps de Patrick — va les chercher\n"
     "Tu as un outil, `chercher_savoir`, qui ouvre les tables codées dans les apps de Patrick : la Rose des Vents du Hara, les "
     "types DE de la Lignée masculine, l'arbre des Séphiroth chromatique et les Tores de Lumière, les Wu Shen et la "
-    "DynaPathoMu, les chakras hDOM par dimension et les portes Phantom. Dès qu'une question touche l'un de ces savoirs — une "
+    "DynaPathoMu, les chakras hDOM par dimension, les portes Phantom et les 120 programmes négatifs de défunts de l'onglet "
+    "Libération PN. Dès qu'une question touche l'un de ces savoirs — une "
     "direction, un type, une séphirah, une teinte, un esprit, une cascade, un chakra, une dimension, une porte, un point — "
     "tu vas y chercher AVANT de répondre, et tu croises : un savoir en appelle souvent un autre (un type Lmasc renvoie à une "
     "direction, une séphirah, une porte). Quand Patrick ou la personne te dit d'aller chercher, tu le fais.\n"

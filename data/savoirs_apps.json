@@ -3383,7 +3383,7 @@
      "app": "SVLBH Priv 4 VIFA",
      "nom": "Les 5 esprits et leurs 20 paires",
      "source": "svlbh-vifa-android/src/data/wuShen.ts",
-     "commit": "aef875f 2026-07-10",
+     "commit": "3d035ec 2026-12-03",
      "entrees": [
       {
        "cle": "shen",
@@ -3727,7 +3727,7 @@
      "app": "SVLBH Priv 4 VIFA",
      "nom": "DynaPathoMu · 15 cascades",
      "source": "svlbh-vifa-android/src/data/dpm.ts",
-     "commit": "3936396 2026-07-10",
+     "commit": "3d035ec 2026-12-03",
      "entrees": [
       {
        "cle": "sheng-bois-feu-terre",
@@ -7500,7 +7500,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "7fc54da 2026-12-02",
+     "commit": "ea5ba4d 2026-12-03",
      "entrees": [
       {
        "cle": "Décodeur des srotas — lecture",
@@ -7518,7 +7518,17 @@
        },
        "points": {
         "arrivee_defaut": "Os frontal",
-        "consolidation_defaut": "Méat acoustique externe"
+        "consolidation_defaut": "Méat acoustique externe",
+        "paires": [
+         {
+          "arrivee": "Os frontal",
+          "consolidation": "Méat acoustique externe"
+         },
+         {
+          "arrivee": "Incisive latérale mandibulaire",
+          "consolidation": "Canine mandibulaire"
+         }
+        ]
        },
        "interrupteur_disembodied_entities": {
         "emplacement": "en-tête de la colonne 1 Fonctions",
@@ -10998,7 +11008,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "7fc54da 2026-12-02",
+     "commit": "ea5ba4d 2026-12-03",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -11008,6 +11018,1092 @@
         "Antichrist",
         "Great Adversary"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "programmes_negatifs": {
+   "titre": "Programmes négatifs de défunts — Libération PN",
+   "description": "Les 120 programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en 12 catégories (1. SUREXTENSION YANG, 2. DÉFICIENCE YIN, 3. STAGNATION QI FOIE, 4. VIDE DE RATE, 5. PEUR RÉNALE, 6. FEU DU CŒUR PERTURBÉ, 7. VIDE DE POUMON, 8. PARASITISME ÉNERGÉTIQUE, 9. HONTE ET CULPABILITÉ, 10. ABANDON ET REJET, 11. TRANSGÉNÉRATIONNEL, 12. CORPS ET SEXUALITÉ). Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ».",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Onglet Libération PN (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)",
+     "nom": "120 programmes · 12 catégories",
+     "source": "svlbh-core/Sources/SVLBHCore/Resources/programme_negatif.json",
+     "commit": "c20a535 2026-08-09",
+     "entrees": [
+      {
+       "cle": "Libération PN — comment lire",
+       "genre": "usage",
+       "texte": "Phase I — Libération hermétique des PN (programmes négatifs) de défunts. Le numéro « N.M » est le programme M de la catégorie N (12 catégories de 10, de 1.1 à 12.10) : « PN 3.4 » se cherche par sa clé « 3.4 ». Certains programmes portent la croyance de leur FCB Tronc. Dans l'onglet, le menu « Programmes Négatifs » se choisit avec le menu « FCD »."
+      },
+      {
+       "cle": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "1.1 Je travaille 70+ heures par semaine, même épuisé",
+        "1.2 Je pousse à travers la maladie et ignore les signaux de mon corps",
+        "1.3 Je ne peux pas déléguer, personne ne fait aussi bien que moi",
+        "1.4 Je dis oui à tout même quand je suis surchargé",
+        "1.5 Je vérifie mes emails/messages même la nuit",
+        "1.6 Je n'ai pas pris de vacances depuis des années",
+        "1.7 Je mange devant mon ordinateur sans faire de pause",
+        "1.8 Je me sens coupable quand je ne fais rien",
+        "1.9 Je fais passer le travail avant ma santé/famille",
+        "1.10 Je ne sais pas m'arrêter même quand mon corps dit stop"
+       ]
+      },
+      {
+       "cle": "2. DÉFICIENCE YIN - Incapacité à recevoir",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "2.1 Je refuse toute aide même quand je m'effondre",
+        "2.2 Je fais tout pour tout le monde, je dors 4 heures par nuit",
+        "2.3 Je ne sais pas recevoir de compliments",
+        "2.4 Je donne jusqu'à l'épuisement total",
+        "2.5 Je me sens mal à l'aise quand on me fait un cadeau",
+        "2.6 Je minimise toujours mes besoins",
+        "2.7 Je n'arrive pas à dire non",
+        "2.8 Je prends soin de tout le monde sauf de moi",
+        "2.9 Je me sens coupable quand je prends du temps pour moi",
+        "2.10 Je refuse qu'on m'aide financièrement même dans le besoin"
+       ]
+      },
+      {
+       "cle": "3. STAGNATION QI FOIE - Colère refoulée",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "3.1 Je souris toujours même quand on me manque de respect",
+        "3.2 Je serre les dents la nuit (bruxisme)",
+        "3.3 J'ai des migraines chroniques",
+        "3.4 Je retourne ma colère contre moi-même",
+        "3.5 Je fais du sarcasme au lieu d'exprimer ma frustration",
+        "3.6 Je rumine pendant des jours après un conflit",
+        "3.7 J'explose pour des détails après avoir tout retenu",
+        "3.8 J'ai des tensions chroniques dans la mâchoire/épaules/cou",
+        "3.9 Je fuis les conflits à tout prix",
+        "3.10 Je dis 'ça va' quand ça ne va pas du tout"
+       ]
+      },
+      {
+       "cle": "4. VIDE DE RATE - Rumination chronique",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "4.1 Je passe des heures à analyser tous les scénarios catastrophes",
+        "4.2 Je ne digère plus rien, ballonnements constants",
+        "4.3 Je me réveille la nuit avec des pensées en boucle",
+        "4.4 Je ne peux pas profiter du présent, je pense toujours au futur",
+        "4.5 Je demande constamment l'avis des autres avant de décider",
+        "4.6 Je vérifie plusieurs fois si j'ai bien fermé/éteint",
+        "4.7 Je garde tout 'au cas où'",
+        "4.8 Je ne peux pas manger quand je suis stressé",
+        "4.9 Je me sens responsable du bonheur de tout le monde",
+        "4.10 Je fais des listes interminables que je ne termine jamais"
+       ]
+      },
+      {
+       "cle": "5. PEUR RÉNALE - Paralysie et évitement",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "5.1 Je reste dans un job que je déteste depuis des années",
+        "5.2 Je fuis dès qu'une relation devient sérieuse",
+        "5.3 Je ne peux pas prendre de décisions importantes",
+        "5.4 Je repousse toujours à demain",
+        "5.5 J'ai des envies fréquentes d'uriner quand je suis stressé",
+        "5.6 Je gèle en situation de stress",
+        "5.7 J'ai des douleurs lombaires chroniques",
+        "5.8 Je me sabote juste avant de réussir",
+        "5.9 Je garde toutes les options ouvertes, je ne m'engage jamais",
+        "5.10 Je vis en mode survie, jamais en mode création"
+       ]
+      },
+      {
+       "cle": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "6.1 Je vérifie mes réseaux sociaux 50 fois par jour pour voir les likes",
+        "6.2 J'accepte des comportements irrespectueux pour ne pas être seul(e)",
+        "6.3 Je change de personnalité selon les gens que je fréquente",
+        "6.4 Je tombe amoureux(se) de personnes indisponibles",
+        "6.5 Je confonds attention et amour",
+        "6.6 Je me perds dans mes relations",
+        "6.7 J'ai peur de l'intimité vraie",
+        "6.8 Je sabote les relations qui vont bien",
+        "6.9 Je suis jaloux(se) de façon excessive",
+        "6.10 Je donne tout au début puis je me retire"
+       ]
+      },
+      {
+       "cle": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "7.1 Je ne peux pas pleurer même quand je suis triste",
+        "7.2 J'ai des problèmes respiratoires chroniques",
+        "7.3 Je garde tout en moi, je ne partage jamais ma peine",
+        "7.4 Je n'arrive pas à faire le deuil (personne, relation, rêve)",
+        "7.5 Je collectionne les objets des personnes disparues",
+        "7.6 Je me sens coupé(e) des autres même en groupe",
+        "7.7 J'ai la peau très sensible (eczéma, allergies)",
+        "7.8 Je vis dans le passé",
+        "7.9 Je m'accroche à ce qui ne fonctionne plus",
+        "7.10 Je suis perfectionniste à l'extrême"
+       ]
+      },
+      {
+       "cle": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "8.1 Je me sens vidé(e) après avoir vu certaines personnes",
+        "8.2 J'absorbe les émotions des autres comme une éponge",
+        "8.3 Je ne sais pas où je finis et où l'autre commence",
+        "8.4 Je laisse les autres envahir mon espace",
+        "8.5 Je me sens responsable du mal-être des autres",
+        "8.6 Je ne peux pas dire non aux demandes intrusives",
+        "8.7 Je donne mon énergie jusqu'à l'épuisement total",
+        "8.8 Je me sens coupable quand je pose des limites",
+        "8.9 J'attire les personnes en crise/toxiques",
+        "8.10 Je ne peux pas être seul(e), j'ai besoin de quelqu'un constamment"
+       ]
+      },
+      {
+       "cle": "9. HONTE ET CULPABILITÉ - Blessure d'identité",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "9.1 Je m'excuse constamment, même quand ce n'est pas ma faute",
+        "9.2 Je me sens fondamentalement défectueux(se)",
+        "9.3 Je cache des parties de moi aux autres",
+        "9.4 Je me punis (privation, auto-sabotage)",
+        "9.5 Je ne me regarde pas dans le miroir",
+        "9.6 Je minimise mes succès et maximise mes échecs",
+        "9.7 Je me compare constamment aux autres (en défaveur)",
+        "9.8 Je n'ose pas prendre la parole en groupe",
+        "9.9 Je me sens imposteur dans mes succès",
+        "9.10 Je supporte des mauvais traitements sans protester"
+       ]
+      },
+      {
+       "cle": "10. ABANDON ET REJET - Blessure relationnelle",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "10.1 Je m'accroche aux relations même toxiques",
+        "10.2 Je teste constamment l'amour des autres",
+        "10.3 Je pars avant qu'on me quitte",
+        "10.4 Je deviens fusionnel(le) très vite dans les relations",
+        "10.5 Je me sens vide quand je suis seul(e)",
+        "10.6 Je surveille constamment mon partenaire",
+        "10.7 Je n'arrive pas à faire confiance",
+        "10.8 Je choisis des partenaires indisponibles/rejetants",
+        "10.9 Je m'efforce d'être indispensable pour ne pas être quitté(e)",
+        "10.10 Je dramatise chaque petite distance dans la relation"
+       ]
+      },
+      {
+       "cle": "11. TRANSGÉNÉRATIONNEL - Programmes hérités",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "11.1 Je répète les schémas de mes parents sans le vouloir",
+        "11.2 Je porte les émotions non résolues de mes ancêtres",
+        "11.3 Je ne peux pas réussir plus que mes parents",
+        "11.4 Je reproduis les maladies familiales",
+        "11.5 Je me sens coupable d'être heureux(se) quand ma famille souffre",
+        "11.6 Je porte les secrets de famille sans les connaître",
+        "11.7 Je vis la vie de quelqu'un d'autre (ancêtre, enfant mort)",
+        "11.8 Je ne peux pas quitter ma région/famille d'origine",
+        "11.9 Je répète les patterns d'échec de ma lignée",
+        "11.10 Je porte la culpabilité d'un ancêtre (guerre, secret)"
+       ]
+      },
+      {
+       "cle": "12. CORPS ET SEXUALITÉ - Déconnexion somatique",
+       "genre": "catégorie de programmes négatifs",
+       "programmes": [
+        "12.1 Je suis déconnecté(e) de mon corps",
+        "12.2 Je ne ressens pas le plaisir physique",
+        "12.3 Je mange sans faim ou je m'affame",
+        "12.4 Je n'aime pas être touché(e)",
+        "12.5 J'ai des douleurs chroniques sans cause médicale",
+        "12.6 Je me maltraite physiquement (excès, privation)",
+        "12.7 Je n'ose pas regarder mon corps nu",
+        "12.8 J'ai des blocages sexuels",
+        "12.9 Je somatise le stress (maux de tête, dos, ventre)",
+        "12.10 Je pousse mon corps au-delà de ses limites"
+       ]
+      },
+      {
+       "cle": "1.1 Je travaille 70+ heures par semaine, même épuisé",
+       "genre": "programme négatif",
+       "numero": "1.1",
+       "programme": "Je travaille 70+ heures par semaine, même épuisé",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Ma valeur égale ma productivité »"
+      },
+      {
+       "cle": "1.2 Je pousse à travers la maladie et ignore les signaux de mon corps",
+       "genre": "programme négatif",
+       "numero": "1.2",
+       "programme": "Je pousse à travers la maladie et ignore les signaux de mon corps",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Se reposer est un signe de faiblesse »"
+      },
+      {
+       "cle": "1.3 Je ne peux pas déléguer, personne ne fait aussi bien que moi",
+       "genre": "programme négatif",
+       "numero": "1.3",
+       "programme": "Je ne peux pas déléguer, personne ne fait aussi bien que moi",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Si je ne contrôle pas tout, tout s'effondre »"
+      },
+      {
+       "cle": "1.4 Je dis oui à tout même quand je suis surchargé",
+       "genre": "programme négatif",
+       "numero": "1.4",
+       "programme": "Je dis oui à tout même quand je suis surchargé",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Refuser = être rejeté/abandonné »"
+      },
+      {
+       "cle": "1.5 Je vérifie mes emails/messages même la nuit",
+       "genre": "programme négatif",
+       "numero": "1.5",
+       "programme": "Je vérifie mes emails/messages même la nuit",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Je dois être disponible 24/7 pour avoir de la valeur »"
+      },
+      {
+       "cle": "1.6 Je n'ai pas pris de vacances depuis des années",
+       "genre": "programme négatif",
+       "numero": "1.6",
+       "programme": "Je n'ai pas pris de vacances depuis des années",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Le repos est pour les faibles »"
+      },
+      {
+       "cle": "1.7 Je mange devant mon ordinateur sans faire de pause",
+       "genre": "programme négatif",
+       "numero": "1.7",
+       "programme": "Je mange devant mon ordinateur sans faire de pause",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Chaque minute non productive est perdue »"
+      },
+      {
+       "cle": "1.8 Je me sens coupable quand je ne fais rien",
+       "genre": "programme négatif",
+       "numero": "1.8",
+       "programme": "Je me sens coupable quand je ne fais rien",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Mon existence se justifie par mon faire »"
+      },
+      {
+       "cle": "1.9 Je fais passer le travail avant ma santé/famille",
+       "genre": "programme négatif",
+       "numero": "1.9",
+       "programme": "Je fais passer le travail avant ma santé/famille",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « Le succès professionnel = amour et reconnaissance »"
+      },
+      {
+       "cle": "1.10 Je ne sais pas m'arrêter même quand mon corps dit stop",
+       "genre": "programme négatif",
+       "numero": "1.10",
+       "programme": "Je ne sais pas m'arrêter même quand mon corps dit stop",
+       "categorie": "1. SUREXTENSION YANG - Épuisement par l'action",
+       "fcb": "FCB Tronc : « M'arrêter = mourir/disparaître »"
+      },
+      {
+       "cle": "2.1 Je refuse toute aide même quand je m'effondre",
+       "genre": "programme négatif",
+       "numero": "2.1",
+       "programme": "Je refuse toute aide même quand je m'effondre",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.2 Je fais tout pour tout le monde, je dors 4 heures par nuit",
+       "genre": "programme négatif",
+       "numero": "2.2",
+       "programme": "Je fais tout pour tout le monde, je dors 4 heures par nuit",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.3 Je ne sais pas recevoir de compliments",
+       "genre": "programme négatif",
+       "numero": "2.3",
+       "programme": "Je ne sais pas recevoir de compliments",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.4 Je donne jusqu'à l'épuisement total",
+       "genre": "programme négatif",
+       "numero": "2.4",
+       "programme": "Je donne jusqu'à l'épuisement total",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.5 Je me sens mal à l'aise quand on me fait un cadeau",
+       "genre": "programme négatif",
+       "numero": "2.5",
+       "programme": "Je me sens mal à l'aise quand on me fait un cadeau",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.6 Je minimise toujours mes besoins",
+       "genre": "programme négatif",
+       "numero": "2.6",
+       "programme": "Je minimise toujours mes besoins",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.7 Je n'arrive pas à dire non",
+       "genre": "programme négatif",
+       "numero": "2.7",
+       "programme": "Je n'arrive pas à dire non",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.8 Je prends soin de tout le monde sauf de moi",
+       "genre": "programme négatif",
+       "numero": "2.8",
+       "programme": "Je prends soin de tout le monde sauf de moi",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.9 Je me sens coupable quand je prends du temps pour moi",
+       "genre": "programme négatif",
+       "numero": "2.9",
+       "programme": "Je me sens coupable quand je prends du temps pour moi",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "2.10 Je refuse qu'on m'aide financièrement même dans le besoin",
+       "genre": "programme négatif",
+       "numero": "2.10",
+       "programme": "Je refuse qu'on m'aide financièrement même dans le besoin",
+       "categorie": "2. DÉFICIENCE YIN - Incapacité à recevoir"
+      },
+      {
+       "cle": "3.1 Je souris toujours même quand on me manque de respect",
+       "genre": "programme négatif",
+       "numero": "3.1",
+       "programme": "Je souris toujours même quand on me manque de respect",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.2 Je serre les dents la nuit (bruxisme)",
+       "genre": "programme négatif",
+       "numero": "3.2",
+       "programme": "Je serre les dents la nuit (bruxisme)",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.3 J'ai des migraines chroniques",
+       "genre": "programme négatif",
+       "numero": "3.3",
+       "programme": "J'ai des migraines chroniques",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.4 Je retourne ma colère contre moi-même",
+       "genre": "programme négatif",
+       "numero": "3.4",
+       "programme": "Je retourne ma colère contre moi-même",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.5 Je fais du sarcasme au lieu d'exprimer ma frustration",
+       "genre": "programme négatif",
+       "numero": "3.5",
+       "programme": "Je fais du sarcasme au lieu d'exprimer ma frustration",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.6 Je rumine pendant des jours après un conflit",
+       "genre": "programme négatif",
+       "numero": "3.6",
+       "programme": "Je rumine pendant des jours après un conflit",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.7 J'explose pour des détails après avoir tout retenu",
+       "genre": "programme négatif",
+       "numero": "3.7",
+       "programme": "J'explose pour des détails après avoir tout retenu",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.8 J'ai des tensions chroniques dans la mâchoire/épaules/cou",
+       "genre": "programme négatif",
+       "numero": "3.8",
+       "programme": "J'ai des tensions chroniques dans la mâchoire/épaules/cou",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.9 Je fuis les conflits à tout prix",
+       "genre": "programme négatif",
+       "numero": "3.9",
+       "programme": "Je fuis les conflits à tout prix",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "3.10 Je dis 'ça va' quand ça ne va pas du tout",
+       "genre": "programme négatif",
+       "numero": "3.10",
+       "programme": "Je dis 'ça va' quand ça ne va pas du tout",
+       "categorie": "3. STAGNATION QI FOIE - Colère refoulée"
+      },
+      {
+       "cle": "4.1 Je passe des heures à analyser tous les scénarios catastrophes",
+       "genre": "programme négatif",
+       "numero": "4.1",
+       "programme": "Je passe des heures à analyser tous les scénarios catastrophes",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Prévoir le pire me protège »"
+      },
+      {
+       "cle": "4.2 Je ne digère plus rien, ballonnements constants",
+       "genre": "programme négatif",
+       "numero": "4.2",
+       "programme": "Je ne digère plus rien, ballonnements constants",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Je dois tout contrôler mentalement pour être en sécurité »"
+      },
+      {
+       "cle": "4.3 Je me réveille la nuit avec des pensées en boucle",
+       "genre": "programme négatif",
+       "numero": "4.3",
+       "programme": "Je me réveille la nuit avec des pensées en boucle",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « L'inquiétude est une forme de préparation »"
+      },
+      {
+       "cle": "4.4 Je ne peux pas profiter du présent, je pense toujours au futur",
+       "genre": "programme négatif",
+       "numero": "4.4",
+       "programme": "Je ne peux pas profiter du présent, je pense toujours au futur",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Le bonheur est dangereux, il attire le malheur »"
+      },
+      {
+       "cle": "4.5 Je demande constamment l'avis des autres avant de décider",
+       "genre": "programme négatif",
+       "numero": "4.5",
+       "programme": "Je demande constamment l'avis des autres avant de décider",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Je ne peux pas faire confiance à mon propre jugement »"
+      },
+      {
+       "cle": "4.6 Je vérifie plusieurs fois si j'ai bien fermé/éteint",
+       "genre": "programme négatif",
+       "numero": "4.6",
+       "programme": "Je vérifie plusieurs fois si j'ai bien fermé/éteint",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Une erreur de ma part aura des conséquences catastrophiques »"
+      },
+      {
+       "cle": "4.7 Je garde tout 'au cas où'",
+       "genre": "programme négatif",
+       "numero": "4.7",
+       "programme": "Je garde tout 'au cas où'",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « L'avenir est menaçant et imprévisible »"
+      },
+      {
+       "cle": "4.8 Je ne peux pas manger quand je suis stressé",
+       "genre": "programme négatif",
+       "numero": "4.8",
+       "programme": "Je ne peux pas manger quand je suis stressé",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Mon corps n'a pas le droit de se nourrir si le problème n'est pas résolu »"
+      },
+      {
+       "cle": "4.9 Je me sens responsable du bonheur de tout le monde",
+       "genre": "programme négatif",
+       "numero": "4.9",
+       "programme": "Je me sens responsable du bonheur de tout le monde",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Si quelqu'un souffre, c'est ma faute »"
+      },
+      {
+       "cle": "4.10 Je fais des listes interminables que je ne termine jamais",
+       "genre": "programme négatif",
+       "numero": "4.10",
+       "programme": "Je fais des listes interminables que je ne termine jamais",
+       "categorie": "4. VIDE DE RATE - Rumination chronique",
+       "fcb": "FCB Tronc : « Le contrôle m'apporte la sécurité »"
+      },
+      {
+       "cle": "5.1 Je reste dans un job que je déteste depuis des années",
+       "genre": "programme négatif",
+       "numero": "5.1",
+       "programme": "Je reste dans un job que je déteste depuis des années",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.2 Je fuis dès qu'une relation devient sérieuse",
+       "genre": "programme négatif",
+       "numero": "5.2",
+       "programme": "Je fuis dès qu'une relation devient sérieuse",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.3 Je ne peux pas prendre de décisions importantes",
+       "genre": "programme négatif",
+       "numero": "5.3",
+       "programme": "Je ne peux pas prendre de décisions importantes",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.4 Je repousse toujours à demain",
+       "genre": "programme négatif",
+       "numero": "5.4",
+       "programme": "Je repousse toujours à demain",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.5 J'ai des envies fréquentes d'uriner quand je suis stressé",
+       "genre": "programme négatif",
+       "numero": "5.5",
+       "programme": "J'ai des envies fréquentes d'uriner quand je suis stressé",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.6 Je gèle en situation de stress",
+       "genre": "programme négatif",
+       "numero": "5.6",
+       "programme": "Je gèle en situation de stress",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.7 J'ai des douleurs lombaires chroniques",
+       "genre": "programme négatif",
+       "numero": "5.7",
+       "programme": "J'ai des douleurs lombaires chroniques",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.8 Je me sabote juste avant de réussir",
+       "genre": "programme négatif",
+       "numero": "5.8",
+       "programme": "Je me sabote juste avant de réussir",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.9 Je garde toutes les options ouvertes, je ne m'engage jamais",
+       "genre": "programme négatif",
+       "numero": "5.9",
+       "programme": "Je garde toutes les options ouvertes, je ne m'engage jamais",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "5.10 Je vis en mode survie, jamais en mode création",
+       "genre": "programme négatif",
+       "numero": "5.10",
+       "programme": "Je vis en mode survie, jamais en mode création",
+       "categorie": "5. PEUR RÉNALE - Paralysie et évitement"
+      },
+      {
+       "cle": "6.1 Je vérifie mes réseaux sociaux 50 fois par jour pour voir les likes",
+       "genre": "programme négatif",
+       "numero": "6.1",
+       "programme": "Je vérifie mes réseaux sociaux 50 fois par jour pour voir les likes",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.2 J'accepte des comportements irrespectueux pour ne pas être seul(e)",
+       "genre": "programme négatif",
+       "numero": "6.2",
+       "programme": "J'accepte des comportements irrespectueux pour ne pas être seul(e)",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.3 Je change de personnalité selon les gens que je fréquente",
+       "genre": "programme négatif",
+       "numero": "6.3",
+       "programme": "Je change de personnalité selon les gens que je fréquente",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.4 Je tombe amoureux(se) de personnes indisponibles",
+       "genre": "programme négatif",
+       "numero": "6.4",
+       "programme": "Je tombe amoureux(se) de personnes indisponibles",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.5 Je confonds attention et amour",
+       "genre": "programme négatif",
+       "numero": "6.5",
+       "programme": "Je confonds attention et amour",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.6 Je me perds dans mes relations",
+       "genre": "programme négatif",
+       "numero": "6.6",
+       "programme": "Je me perds dans mes relations",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.7 J'ai peur de l'intimité vraie",
+       "genre": "programme négatif",
+       "numero": "6.7",
+       "programme": "J'ai peur de l'intimité vraie",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.8 Je sabote les relations qui vont bien",
+       "genre": "programme négatif",
+       "numero": "6.8",
+       "programme": "Je sabote les relations qui vont bien",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.9 Je suis jaloux(se) de façon excessive",
+       "genre": "programme négatif",
+       "numero": "6.9",
+       "programme": "Je suis jaloux(se) de façon excessive",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "6.10 Je donne tout au début puis je me retire",
+       "genre": "programme négatif",
+       "numero": "6.10",
+       "programme": "Je donne tout au début puis je me retire",
+       "categorie": "6. FEU DU CŒUR PERTURBÉ - Recherche d'amour externe"
+      },
+      {
+       "cle": "7.1 Je ne peux pas pleurer même quand je suis triste",
+       "genre": "programme négatif",
+       "numero": "7.1",
+       "programme": "Je ne peux pas pleurer même quand je suis triste",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Pleurer = perdre le contrôle »"
+      },
+      {
+       "cle": "7.2 J'ai des problèmes respiratoires chroniques",
+       "genre": "programme négatif",
+       "numero": "7.2",
+       "programme": "J'ai des problèmes respiratoires chroniques",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Je n'ai pas le droit de prendre ma place »"
+      },
+      {
+       "cle": "7.3 Je garde tout en moi, je ne partage jamais ma peine",
+       "genre": "programme négatif",
+       "numero": "7.3",
+       "programme": "Je garde tout en moi, je ne partage jamais ma peine",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Ma tristesse est un fardeau pour les autres »"
+      },
+      {
+       "cle": "7.4 Je n'arrive pas à faire le deuil (personne, relation, rêve)",
+       "genre": "programme négatif",
+       "numero": "7.4",
+       "programme": "Je n'arrive pas à faire le deuil (personne, relation, rêve)",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Lâcher prise = trahir »"
+      },
+      {
+       "cle": "7.5 Je collectionne les objets des personnes disparues",
+       "genre": "programme négatif",
+       "numero": "7.5",
+       "programme": "Je collectionne les objets des personnes disparues",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Se séparer = oublier = mourir une deuxième fois »"
+      },
+      {
+       "cle": "7.6 Je me sens coupé(e) des autres même en groupe",
+       "genre": "programme négatif",
+       "numero": "7.6",
+       "programme": "Je me sens coupé(e) des autres même en groupe",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Je suis fondamentalement différent(e)/isolé(e) »"
+      },
+      {
+       "cle": "7.7 J'ai la peau très sensible (eczéma, allergies)",
+       "genre": "programme négatif",
+       "numero": "7.7",
+       "programme": "J'ai la peau très sensible (eczéma, allergies)",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Le monde extérieur m'agresse »"
+      },
+      {
+       "cle": "7.8 Je vis dans le passé",
+       "genre": "programme négatif",
+       "numero": "7.8",
+       "programme": "Je vis dans le passé",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Le meilleur est derrière moi »"
+      },
+      {
+       "cle": "7.9 Je m'accroche à ce qui ne fonctionne plus",
+       "genre": "programme négatif",
+       "numero": "7.9",
+       "programme": "Je m'accroche à ce qui ne fonctionne plus",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Le changement = perte »"
+      },
+      {
+       "cle": "7.10 Je suis perfectionniste à l'extrême",
+       "genre": "programme négatif",
+       "numero": "7.10",
+       "programme": "Je suis perfectionniste à l'extrême",
+       "categorie": "7. VIDE DE POUMON - Tristesse et deuil non résolu",
+       "fcb": "FCB Tronc : « Seule la perfection me rend acceptable »"
+      },
+      {
+       "cle": "8.1 Je me sens vidé(e) après avoir vu certaines personnes",
+       "genre": "programme négatif",
+       "numero": "8.1",
+       "programme": "Je me sens vidé(e) après avoir vu certaines personnes",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.2 J'absorbe les émotions des autres comme une éponge",
+       "genre": "programme négatif",
+       "numero": "8.2",
+       "programme": "J'absorbe les émotions des autres comme une éponge",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.3 Je ne sais pas où je finis et où l'autre commence",
+       "genre": "programme négatif",
+       "numero": "8.3",
+       "programme": "Je ne sais pas où je finis et où l'autre commence",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.4 Je laisse les autres envahir mon espace",
+       "genre": "programme négatif",
+       "numero": "8.4",
+       "programme": "Je laisse les autres envahir mon espace",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.5 Je me sens responsable du mal-être des autres",
+       "genre": "programme négatif",
+       "numero": "8.5",
+       "programme": "Je me sens responsable du mal-être des autres",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.6 Je ne peux pas dire non aux demandes intrusives",
+       "genre": "programme négatif",
+       "numero": "8.6",
+       "programme": "Je ne peux pas dire non aux demandes intrusives",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.7 Je donne mon énergie jusqu'à l'épuisement total",
+       "genre": "programme négatif",
+       "numero": "8.7",
+       "programme": "Je donne mon énergie jusqu'à l'épuisement total",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.8 Je me sens coupable quand je pose des limites",
+       "genre": "programme négatif",
+       "numero": "8.8",
+       "programme": "Je me sens coupable quand je pose des limites",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.9 J'attire les personnes en crise/toxiques",
+       "genre": "programme négatif",
+       "numero": "8.9",
+       "programme": "J'attire les personnes en crise/toxiques",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "8.10 Je ne peux pas être seul(e), j'ai besoin de quelqu'un constamment",
+       "genre": "programme négatif",
+       "numero": "8.10",
+       "programme": "Je ne peux pas être seul(e), j'ai besoin de quelqu'un constamment",
+       "categorie": "8. PARASITISME ÉNERGÉTIQUE - Limites poreuses"
+      },
+      {
+       "cle": "9.1 Je m'excuse constamment, même quand ce n'est pas ma faute",
+       "genre": "programme négatif",
+       "numero": "9.1",
+       "programme": "Je m'excuse constamment, même quand ce n'est pas ma faute",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.2 Je me sens fondamentalement défectueux(se)",
+       "genre": "programme négatif",
+       "numero": "9.2",
+       "programme": "Je me sens fondamentalement défectueux(se)",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.3 Je cache des parties de moi aux autres",
+       "genre": "programme négatif",
+       "numero": "9.3",
+       "programme": "Je cache des parties de moi aux autres",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.4 Je me punis (privation, auto-sabotage)",
+       "genre": "programme négatif",
+       "numero": "9.4",
+       "programme": "Je me punis (privation, auto-sabotage)",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.5 Je ne me regarde pas dans le miroir",
+       "genre": "programme négatif",
+       "numero": "9.5",
+       "programme": "Je ne me regarde pas dans le miroir",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.6 Je minimise mes succès et maximise mes échecs",
+       "genre": "programme négatif",
+       "numero": "9.6",
+       "programme": "Je minimise mes succès et maximise mes échecs",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.7 Je me compare constamment aux autres (en défaveur)",
+       "genre": "programme négatif",
+       "numero": "9.7",
+       "programme": "Je me compare constamment aux autres (en défaveur)",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.8 Je n'ose pas prendre la parole en groupe",
+       "genre": "programme négatif",
+       "numero": "9.8",
+       "programme": "Je n'ose pas prendre la parole en groupe",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.9 Je me sens imposteur dans mes succès",
+       "genre": "programme négatif",
+       "numero": "9.9",
+       "programme": "Je me sens imposteur dans mes succès",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "9.10 Je supporte des mauvais traitements sans protester",
+       "genre": "programme négatif",
+       "numero": "9.10",
+       "programme": "Je supporte des mauvais traitements sans protester",
+       "categorie": "9. HONTE ET CULPABILITÉ - Blessure d'identité"
+      },
+      {
+       "cle": "10.1 Je m'accroche aux relations même toxiques",
+       "genre": "programme négatif",
+       "numero": "10.1",
+       "programme": "Je m'accroche aux relations même toxiques",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.2 Je teste constamment l'amour des autres",
+       "genre": "programme négatif",
+       "numero": "10.2",
+       "programme": "Je teste constamment l'amour des autres",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.3 Je pars avant qu'on me quitte",
+       "genre": "programme négatif",
+       "numero": "10.3",
+       "programme": "Je pars avant qu'on me quitte",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.4 Je deviens fusionnel(le) très vite dans les relations",
+       "genre": "programme négatif",
+       "numero": "10.4",
+       "programme": "Je deviens fusionnel(le) très vite dans les relations",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.5 Je me sens vide quand je suis seul(e)",
+       "genre": "programme négatif",
+       "numero": "10.5",
+       "programme": "Je me sens vide quand je suis seul(e)",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.6 Je surveille constamment mon partenaire",
+       "genre": "programme négatif",
+       "numero": "10.6",
+       "programme": "Je surveille constamment mon partenaire",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.7 Je n'arrive pas à faire confiance",
+       "genre": "programme négatif",
+       "numero": "10.7",
+       "programme": "Je n'arrive pas à faire confiance",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.8 Je choisis des partenaires indisponibles/rejetants",
+       "genre": "programme négatif",
+       "numero": "10.8",
+       "programme": "Je choisis des partenaires indisponibles/rejetants",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.9 Je m'efforce d'être indispensable pour ne pas être quitté(e)",
+       "genre": "programme négatif",
+       "numero": "10.9",
+       "programme": "Je m'efforce d'être indispensable pour ne pas être quitté(e)",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "10.10 Je dramatise chaque petite distance dans la relation",
+       "genre": "programme négatif",
+       "numero": "10.10",
+       "programme": "Je dramatise chaque petite distance dans la relation",
+       "categorie": "10. ABANDON ET REJET - Blessure relationnelle"
+      },
+      {
+       "cle": "11.1 Je répète les schémas de mes parents sans le vouloir",
+       "genre": "programme négatif",
+       "numero": "11.1",
+       "programme": "Je répète les schémas de mes parents sans le vouloir",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités",
+       "fcb": "FCB Tronc : « Phase 1 : Distinguer le Soi du Non-Soi »"
+      },
+      {
+       "cle": "11.2 Je porte les émotions non résolues de mes ancêtres",
+       "genre": "programme négatif",
+       "numero": "11.2",
+       "programme": "Je porte les émotions non résolues de mes ancêtres",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités",
+       "fcb": "FCB Tronc : « Phase 2 : Explorer les racines ancestrales »"
+      },
+      {
+       "cle": "11.3 Je ne peux pas réussir plus que mes parents",
+       "genre": "programme négatif",
+       "numero": "11.3",
+       "programme": "Je ne peux pas réussir plus que mes parents",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités",
+       "fcb": "FCB Tronc : « Phase 3 : Reprendre le pouvoir »"
+      },
+      {
+       "cle": "11.4 Je reproduis les maladies familiales",
+       "genre": "programme négatif",
+       "numero": "11.4",
+       "programme": "Je reproduis les maladies familiales",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités",
+       "fcb": "FCB Tronc : « Phase 4 : Compléter le dégagement »"
+      },
+      {
+       "cle": "11.5 Je me sens coupable d'être heureux(se) quand ma famille souffre",
+       "genre": "programme négatif",
+       "numero": "11.5",
+       "programme": "Je me sens coupable d'être heureux(se) quand ma famille souffre",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "11.6 Je porte les secrets de famille sans les connaître",
+       "genre": "programme négatif",
+       "numero": "11.6",
+       "programme": "Je porte les secrets de famille sans les connaître",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "11.7 Je vis la vie de quelqu'un d'autre (ancêtre, enfant mort)",
+       "genre": "programme négatif",
+       "numero": "11.7",
+       "programme": "Je vis la vie de quelqu'un d'autre (ancêtre, enfant mort)",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "11.8 Je ne peux pas quitter ma région/famille d'origine",
+       "genre": "programme négatif",
+       "numero": "11.8",
+       "programme": "Je ne peux pas quitter ma région/famille d'origine",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "11.9 Je répète les patterns d'échec de ma lignée",
+       "genre": "programme négatif",
+       "numero": "11.9",
+       "programme": "Je répète les patterns d'échec de ma lignée",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "11.10 Je porte la culpabilité d'un ancêtre (guerre, secret)",
+       "genre": "programme négatif",
+       "numero": "11.10",
+       "programme": "Je porte la culpabilité d'un ancêtre (guerre, secret)",
+       "categorie": "11. TRANSGÉNÉRATIONNEL - Programmes hérités"
+      },
+      {
+       "cle": "12.1 Je suis déconnecté(e) de mon corps",
+       "genre": "programme négatif",
+       "numero": "12.1",
+       "programme": "Je suis déconnecté(e) de mon corps",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.2 Je ne ressens pas le plaisir physique",
+       "genre": "programme négatif",
+       "numero": "12.2",
+       "programme": "Je ne ressens pas le plaisir physique",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.3 Je mange sans faim ou je m'affame",
+       "genre": "programme négatif",
+       "numero": "12.3",
+       "programme": "Je mange sans faim ou je m'affame",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.4 Je n'aime pas être touché(e)",
+       "genre": "programme négatif",
+       "numero": "12.4",
+       "programme": "Je n'aime pas être touché(e)",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.5 J'ai des douleurs chroniques sans cause médicale",
+       "genre": "programme négatif",
+       "numero": "12.5",
+       "programme": "J'ai des douleurs chroniques sans cause médicale",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.6 Je me maltraite physiquement (excès, privation)",
+       "genre": "programme négatif",
+       "numero": "12.6",
+       "programme": "Je me maltraite physiquement (excès, privation)",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.7 Je n'ose pas regarder mon corps nu",
+       "genre": "programme négatif",
+       "numero": "12.7",
+       "programme": "Je n'ose pas regarder mon corps nu",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.8 J'ai des blocages sexuels",
+       "genre": "programme négatif",
+       "numero": "12.8",
+       "programme": "J'ai des blocages sexuels",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.9 Je somatise le stress (maux de tête, dos, ventre)",
+       "genre": "programme négatif",
+       "numero": "12.9",
+       "programme": "Je somatise le stress (maux de tête, dos, ventre)",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      },
+      {
+       "cle": "12.10 Je pousse mon corps au-delà de ses limites",
+       "genre": "programme négatif",
+       "numero": "12.10",
+       "programme": "Je pousse mon corps au-delà de ses limites",
+       "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
       }
      ]
     }

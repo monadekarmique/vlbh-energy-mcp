@@ -52,6 +52,12 @@ const S = {
   // DiGiSha de manière empirique - ce décodeur de srotas est une page sur cockpit.svlbh.com/srotas » ; puis, à la question du
   // stade : « ST3 et plus ». Le type Biblical Dark Entity garde le seuil que le décodeur lui donne (stade_min 5).
   srotas: ['svlbh-cockpit-web', 'src/lib/srotas/decodeur-srotas-spec.json', 'Décodeur des srotas (cockpit /srotas)', 3],
+  // 04.12.2026, Patrick : « j'ai besoin d'ajouter au savoir les 120 programmes négatifs de défunts dans les app disposant de
+  // l'onglet Libération PN (PN = Programme Négatif) ». Le menu de l'onglet lit ce fichier du cœur (SVLBHPhaseIDatasets) ;
+  // Android en embarque une copie identique (mesuré le 04.12). Apps : Priv-1, Priv 2 de-CH, Priv 1 Mac (onglet pour toutes,
+  // DEC 04.11), ChronoFu (app Priv 5 Clélect ouverte) — des apps Priv, canal z2 → ST2.
+  pn: ['svlbh-core', 'Sources/SVLBHCore/Resources/programme_negatif.json',
+    'Onglet Libération PN (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -416,6 +422,37 @@ function srotas() {
   };
 }
 
+// ── Libération PN : les 120 programmes négatifs de défunts, 12 catégories de 10 ─────────────────────────────────────
+function programmesNegatifs() {
+  const d = JSON.parse(lire('pn'));
+  const sans = (label, value) => label.replace(new RegExp(`^${value.replace('.', '\\.')}\\s+`), '');
+  const fcb = (t) => (t ? t.replace(/^🌳\s*/, '') : undefined);
+  const categories = [...new Map(d.map((p) => [p.categoryNum, p.category])).entries()];
+  const usage = [{
+    cle: 'Libération PN — comment lire', genre: 'usage',
+    texte: 'Phase I — Libération hermétique des PN (programmes négatifs) de défunts. Le numéro « N.M » est le programme M '
+      + 'de la catégorie N (12 catégories de 10, de 1.1 à 12.10) : « PN 3.4 » se cherche par sa clé « 3.4 ». Certains '
+      + 'programmes portent la croyance de leur FCB Tronc. Dans l\'onglet, le menu « Programmes Négatifs » se choisit avec '
+      + 'le menu « FCD ».',
+  }];
+  const parCategorie = categories.map(([n, c]) => ({
+    cle: c, genre: 'catégorie de programmes négatifs',
+    programmes: d.filter((p) => p.categoryNum === n).map((p) => p.label),
+  }));
+  const programmes = d.map((p) => ({
+    cle: p.label, genre: 'programme négatif', numero: p.value, programme: sans(p.label, p.value), categorie: p.category,
+    ...(p.relatedText ? { fcb: fcb(p.relatedText) } : {}),
+  }));
+  return {
+    titre: 'Programmes négatifs de défunts — Libération PN',
+    description: `Les ${d.length} programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en `
+      + `${categories.length} catégories (${categories.map(([, c]) => c.replace(/ - .*/, '')).join(', ')}). `
+      + 'Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ».',
+    versions: [version('pn', `${d.length} programmes · ${categories.length} catégories`,
+      [...usage, ...parCategorie, ...programmes])],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -425,6 +462,7 @@ const savoirs = {
   dodecaedre_branches: await dodecaedre(),
   meridiens_vifa: await meridiens(),
   srotas: srotas(),
+  programmes_negatifs: programmesNegatifs(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

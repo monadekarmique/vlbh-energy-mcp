@@ -15,9 +15,9 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_huit_savoirs_sont_charges():
+def test_les_neuf_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
-                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas"}
+                               "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (2, 3, 4, 5) for v in s["versions"])
 
@@ -198,6 +198,24 @@ def test_les_srotas_par_numero_et_par_stade():
     assert "erreur" in json.loads(sv.chercher("srotas", "31", 2))
     assert _premier("srotas", "Biblical Dark Entity", 4)[1]["cle"] != "Biblical Dark Entity"
     assert _premier("srotas", "Biblical Dark Entity", 5)[1]["types"] == ["Angel", "Antichrist", "Great Adversary"]
+
+
+def test_les_programmes_negatifs_par_numero():
+    """04.12.2026 — Patrick : « ajouter au savoir les 120 programmes négatifs de défunts dans les app disposant de l'onglet
+    Libération PN ». Un numéro pointé se cherche entier : « 3.4 » n'est pas « 4.3 », « 12.10 » n'est pas « 12.1 »."""
+    entrees = sv.SAVOIRS["programmes_negatifs"]["versions"][0]["entrees"]
+    pn = [e for e in entrees if e["genre"] == "programme négatif"]
+    assert len(pn) == 120 and len({e["numero"] for e in pn}) == 120
+    assert len([e for e in entrees if e["genre"] == "catégorie de programmes négatifs"]) == 12
+    for requete, numero in [("3.4", "3.4"), ("PN 4.3", "4.3"), ("12.10", "12.10"), ("programme 12.1", "12.1"), ("1.1", "1.1")]:
+        assert _premier("programmes_negatifs", requete, 2)[1]["numero"] == numero, requete
+    assert _premier("programmes_negatifs", "1.1", 2)[1]["fcb"] == "FCB Tronc : « Ma valeur égale ma productivité »"
+    assert _premier("programmes_negatifs", "STAGNATION QI FOIE", 2)[1]["cle"].startswith("3. STAGNATION QI FOIE")
+    assert "erreur" in json.loads(sv.chercher("programmes_negatifs", "3.4", 1))
+
+
+def test_un_numero_pointe_reste_un_mot():
+    assert sv._mots("PN 3.4, 12.10 et 04.1.3 fin.") == ["pn", "3.4", "12.10", "04.1.3", "fin"]
 
 
 def test_la_route_des_savoirs_est_au_proprietaire_seul(monkeypatch):
