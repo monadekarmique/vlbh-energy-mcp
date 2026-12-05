@@ -278,3 +278,16 @@ def test_la_route_des_savoirs_est_au_proprietaire_seul(monkeypatch):
         except HTTPException as e:
             assert e.status_code == 403
 
+
+
+def test_le_decodeur_des_srotas_porte_ses_ajouts_du_05_12():
+    # Patrick, 05.12.2026 : « les méridiens impliqués et les ajouts sur les srotas » + « une explication brève de ce que
+    # sont les srotas ».
+    j = json.loads(sv.chercher("srotas", "qu'est-ce que les srotas", 3))
+    definition = j["resultats"][0]["entree"]
+    assert definition["genre"] == "définition"
+    assert "ni à la génération" in definition["mots_de_patrick"]
+    j = json.loads(sv.chercher("srotas", "LR Foie", 3))
+    assert "LR (Foie)" in j["resultats"][0]["entree"]["cle"]
+    assert json.loads(sv.chercher("srotas", "83", 3))["resultats"][0]["entree"]["reactivations"]
+    assert json.loads(sv.chercher("srotas", "Tourmaline noire", 3))["resultats"][0]["entree"]["cle"] == "Pierre — Tourmaline noire"

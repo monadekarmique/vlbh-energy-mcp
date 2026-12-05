@@ -7619,15 +7619,22 @@
   },
   "srotas": {
    "titre": "Décodeur des srotas — 16 srotas × 4 couches, ponts, Gu",
-   "description": "Le décodeur des srotas de bee srotas (prototype-2026-12-02) : les 16 srotas (Prāna, Ambu, Anna…), chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — 149 données numérotées (code SS.C.I) ; les 23 ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »).",
+   "description": "Le décodeur des srotas de bee srotas (prototype-2026-12-02) : les 16 srotas (Prāna, Ambu, Anna…), chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — 149 données numérotées (code SS.C.I) ; les 23 ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »). Contient aussi la définition des srotas (« qu'est-ce que les srotas »), les lectures ouvertes sur un numéro (102 : fibromes utérins et les méridiens MTC impliqués — SP, LR, CV15/Vaisseau Conception, KI —, totems, portails, alphabet sacré, Wu Shen ; 37 : l'allèle ApoE et la libération lymphatique ; 12 : le Livre d'Enoch), les réactivations de fréquences bloquées (83), les listes à cocher (AOC, Auto-Soin, Abondance Phase VIII) et les 8 pierres de l'App Ancrage.",
    "versions": [
     {
      "stade": 3,
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "7bad1cc 2026-12-04",
+     "commit": "f1407d3 2026-12-05",
      "entrees": [
+      {
+       "cle": "Srotas — qu'est-ce que les srotas ? (définition)",
+       "genre": "définition",
+       "texte": "Les srotas (sanskrit, « canaux » ; pluriel srotāṃsi) sont, en Ayurvéda, les canaux du corps : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Le décodeur en lit 16 (Prāna, Ambu, Anna, Rasa, Rakta, Mamsa, Meda, Asthi, Majjā, Shukra, Artava, Purisha, Mutra, Sveda, Mano, Stanya), chacun en 4 couches : ses fonctions, sa racine (Mūla), son chemin (Marga) et son ouverture (Mukha). Pour SVLBH, certains canaux ne s'arrêtent ni à la peau ni à la génération : les charges des lignées y descendent comme dans des « tuyaux ancestraux ». Lire un srotas, c'est nommer la donnée du tableau (son numéro) où le canal est bloqué dans la relation.",
+       "mots_de_patrick": "La seconde idée : les srotas — les canaux. Le corps est un réseau de circulations : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Quand ce livre parle des « tuyaux ancestraux » dans lesquels descendent les charges des lignées, il parle en héritier direct de cette vision : j'ai simplement constaté que certains canaux ne s'arrêtent pas à la peau — ni à la génération.",
+       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (be06c33 2026-11-27)"
+      },
       {
        "cle": "Décodeur des srotas — lecture",
        "genre": "mode d'emploi",
@@ -9187,7 +9194,10 @@
        "srotas": "01 Prāna",
        "couche": "3 Marga (chemin)",
        "texte_source": "Respiratory tract",
-       "notion": "voies respiratoires"
+       "notion": "voies respiratoires",
+       "listes": [
+        "Vibrations par Aspects de Consciences (AOC) — impermanents"
+       ]
       },
       {
        "cle": "8 bronchial tree",
@@ -9207,7 +9217,10 @@
        "srotas": "01 Prāna",
        "couche": "4 Mukha (ouverture)",
        "texte_source": "Nose (nasa)",
-       "notion": "nez"
+       "notion": "nez",
+       "listes": [
+        "Auto-Soin"
+       ]
       },
       {
        "cle": "10 Body temperature",
@@ -9246,7 +9259,10 @@
        "srotas": "02 Ambu",
        "couche": "1 Fonctions",
        "texte_source": "Energy",
-       "notion": "énergie"
+       "notion": "énergie",
+       "lectures": [
+        "The Book of Enoch"
+       ]
       },
       {
        "cle": "13 Electrolyte balance",
@@ -9292,7 +9308,10 @@
        "srotas": "02 Ambu",
        "couche": "2 Mūla (racine)",
        "texte_source": "Soft palate (talu)",
-       "notion": "voile du palais"
+       "notion": "voile du palais",
+       "listes": [
+        "Blocage d'Abondance sur les Foramina (Phase VIII)"
+       ]
       },
       {
        "cle": "17 Choroid plexus",
@@ -9404,7 +9423,10 @@
        "srotas": "03 Anna",
        "couche": "2 Mūla (racine)",
        "texte_source": "Stomach-fundus",
-       "notion": "estomac"
+       "notion": "estomac",
+       "listes": [
+        "Vibrations par Aspects de Consciences (AOC) — impermanents"
+       ]
       },
       {
        "cle": "27 GI tract, lips through to ileocecal",
@@ -9493,6 +9515,9 @@
        "notion": "cœur",
        "ponts": [
         "P01 cœur"
+       ],
+       "listes": [
+        "Vibrations par Aspects de Consciences (AOC) — impermanents"
        ]
       },
       {
@@ -9526,6 +9551,9 @@
        "notion": "jonction artério-veineuse",
        "ponts": [
         "P12 jonction artério-veineuse"
+       ],
+       "lectures": [
+        "L'allèle ApoE"
        ]
       },
       {
@@ -10022,7 +10050,10 @@
        "srotas": "09 Majjā",
        "couche": "3 Marga (chemin)",
        "texte_source": "Sympathetic nervous system",
-       "notion": "système nerveux"
+       "notion": "système nerveux",
+       "reactivations": [
+        "Réactivation des fréquences bloquées"
+       ]
       },
       {
        "cle": "84 Parasympathetic nervous system",
@@ -10239,7 +10270,10 @@
        "srotas": "11 Artava",
        "couche": "3 Marga (chemin)",
        "texte_source": "Fallopian tubes",
-       "notion": "trompes"
+       "notion": "trompes",
+       "lectures": [
+        "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées"
+       ]
       },
       {
        "cle": "103 Uterus",
@@ -11137,6 +11171,768 @@
        ],
        "pont": "P23",
        "validation": "table validée par Patrick le 03.12.2026 (« la table des bee srotas a été validée par patrick hier », 04.12)"
+      },
+      {
+       "cle": "The Book of Enoch",
+       "genre": "lecture du décodeur (livre)",
+       "sur": "12 Energy",
+       "intro": "Translated from Ethiopic by Richard Laurence, London, 1883.",
+       "source": "Texte entier : src/lib/srotas/livres/enoch-laurence-1883.json (107 chapitres, 1 173 versets), chargé à l'ouverture.",
+       "dans_le_savoir": "le livre entier s'ouvre dans le décodeur ; son texte n'est pas recopié ici"
+      },
+      {
+       "cle": "L'allèle ApoE",
+       "genre": "lecture du décodeur",
+       "sur": "37 Arteriole/Venous junction",
+       "intro": "Je pense que vous vouliez parler de l'allèle ApoE (le gène de l'apolipoprotéine E). C'est un élément clé, car il s'agit du principal facteur de risque génétique connu pour la maladie d'Alzheimer et il conditionne l'utilisation du lécanémab.",
+       "source": "Réponse de DeepSeek à la question de Patrick « Qu'est ce que l'allèges ApoE », partagée le 05.12.2026 (chat.deepseek.com/share/d36b7fr3k9n5ycysag) ; texte de la réponse recopié mot pour mot, sans le raisonnement ni les renvois aux 16 pages web. Contenu généré par IA, à titre de référence selon DeepSeek.",
+       "sections": [
+        "🧬 Qu'est-ce que l'ApoE et ses différents allèles ?",
+        "🔗 Pourquoi est-ce important pour le lécanémab ?"
+       ],
+       "termes": [
+        "Allèle ApoE de la personne"
+       ]
+      },
+      {
+       "cle": "L'allèle ApoE — 🧬 Qu'est-ce que l'ApoE et ses différents allèles ?",
+       "genre": "lecture du décodeur",
+       "sur": "37 Arteriole/Venous junction",
+       "texte": [
+        "L'ApoE est une protéine majeure qui transporte le cholestérol et les lipides dans le cerveau, et qui participe à la réparation des neurones. Il existe trois principaux allèles (versions) de ce gène, qui influencent différemment le risque de développer la maladie d'Alzheimer :",
+        "• L'allèle ε4 (le facteur de risque) : C'est le principal facteur de risque génétique de la forme sporadique (non héréditaire) de la maladie. Les porteurs de cet allèle ont un risque accru et une apparition plus précoce des symptômes. Il favorise l'accumulation de la protéine amyloïde β et aggrave l'inflammation cérébrale.",
+        "• L'allèle ε3 (le plus courant) : C'est l'allèle le plus fréquent dans la population mondiale. Il est considéré comme la version de référence, avec un risque de base.",
+        "• L'allèle ε2 (protecteur) : Cet allèle est associé à un risque réduit de développer la maladie d'Alzheimer. Il semble favoriser une meilleure élimination de la protéine amyloïde."
+       ]
+      },
+      {
+       "cle": "L'allèle ApoE — 🔗 Pourquoi est-ce important pour le lécanémab ?",
+       "genre": "lecture du décodeur",
+       "sur": "37 Arteriole/Venous junction",
+       "texte": [
+        "Le statut ApoE du patient est crucial avant de débuter un traitement par lécanémab, car il détermine le rapport bénéfice/risque :",
+        "• Risque d'effets indésirables (ARIA) : Les porteurs de l'allèle ε4, en particulier les homozygotes (porteurs de deux copies de l'allèle), présentent un risque plus élevé de développer des Anomalies d'Imagerie liées à l'Amyloïde (ARIA). Il s'agit d'effets indésirables potentiellement graves, comme un œdème cérébral (ARIA-E) ou des micro-hémorragies (ARIA-H).",
+        "[Libération lymphatique des gradients OKHSL — gradients linéaires à complémentarité] Teinte de départ : une clé chromatique du soin matinal (cles_chromatiques_soin_matinal, choix de Patrick 05.12.2026). Gradient linéaire OKHSL : la teinte avance de 0 à +180° vers sa complémentaire, saturation et luminosité de la clé gardées.",
+        "• Restriction de l'indication : En raison de ce risque, l'utilisation du lécanémab est limitée aux patients non porteurs ou hétérozygotes (porteurs d'une seule copie) pour l'allèle ApoE ε4. Les patients homozygotes ε4 ne sont généralement pas éligibles à ce traitement.",
+        "En résumé, l'allèle ApoE est un marqueur génétique essentiel qui permet de personnaliser la prise en charge de la maladie d'Alzheimer, notamment en orientant le choix thérapeutique vers des options comme le lécanémab en fonction du profil de risque individuel."
+       ]
+      },
+      {
+       "cle": "Allèle ApoE de la personne",
+       "genre": "menu d'une lecture du décodeur",
+       "lecture": "L'allèle ApoE",
+       "sur": "37 Arteriole/Venous junction",
+       "terme_cliquable": "trois principaux allèles",
+       "choix": "unique",
+       "source": "Les trois allèles nommés dans la lecture (ε2, ε3, ε4) ; un seul choix (Patrick 05.12.2026)",
+       "groupes": [
+        {
+         "titre": "Allèle",
+         "items": [
+          "ε2 (protecteur)",
+          "ε3 (le plus courant)",
+          "ε4 (le facteur de risque)"
+         ]
+        }
+       ]
+      },
+      {
+       "cle": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "genre": "lecture du décodeur",
+       "sur": "102 Fallopian tubes",
+       "intro": "Lecture pour comprendre et accompagner la libération quand la médecine ne trouve pas la cause : pourquoi mon / son corps a-t-il créé cette accumulation tissulaire ? C'est une question qui appartient à un autre registre que les analyses sanguines : celui des mémoires électromagnétiques inscrites sur les corps énergétiques. L'approche VLBH (Vibrational Light Body Healing) pour les Âmes incarnées, développée au Digital Shaman Lab par Patrick Bays et co-créée avec les premières apprenantes du cercle de lumière Suisse à Avenches, celles qui savent lire les origines des énergies bloquées sur un fibrome utérin.",
+       "source": "Introduction : Patrick, 05.12.2026. Regards et lecture MTC recopiés mot pour mot du Guide de la Clé électro, « Cas · Fibromes » (svlbh-cleelectro-ios, Guide/Donnees/guide_pages.json, blocs 249-258 et 263-285, phase FIB). Lecture Wu Shen : les Cinq Esprits de la section Wu Shen du Décodage (« Décoder l'arbre de transformation », Palette de Lumière, Ancrage Conscience) — svlbh-socle, Sources/SVLBHSocle/Models/SVLBHWuShen.swift (c06a083, 20.11.2026), recopiés mot pour mot ; arborescence réordonnable et dynamique Wu Xing comme WuShenSection.swift du Cercle (ordre par défaut po, hun, shen, zhi, yi).",
+       "sections": [
+        "Le regard symbolique",
+        "Le regard pragmatique",
+        "Lecture MTC des fibromes — les méridiens impliqués"
+       ],
+       "termes": [
+        "Animaux totems — Roue de médecine (Roue des Cherokees)",
+        "Énergies parasitaires — ouvertures permanentes (Ancrage Conscience)",
+        "Alphabet sacré (Ancrage Conscience, Décodage / Séance du matin)"
+       ]
+      },
+      {
+       "cle": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées — Le regard symbolique",
+       "genre": "lecture du décodeur",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "Fréquences vibratoires. Portails énergétiques. Mémoires de lignée inscrites dans le corps. Cartographie sur 9 dimensions et 33 centres énergétiques. Chromothérapie par couches, du rouge profond jusqu'à la lumière blanche.",
+        "Ce niveau de lecture parle à celles qui perçoivent leur corps comme un champ d'information vivant. Celles qui sentent intuitivement que leur accumulation tissulaire porte un message — un message qui dépasse leur histoire personnelle et plonge dans celle de leur lignée.",
+        "Ce n'est pas du \"woo-woo\". C'est un cadre structuré. Le framework des 13 Ghost Points s'appuie sur plus de 1300 ans de pratique clinique documentée en MTC. L'arbre hDOM croise 9 dimensions d'existence avec 33 chakras pour une cartographie d'une précision remarquable. Le scoring SLA/SLSA/SLPMO quantifie chaque étape du processus de libération.",
+        "Il y a de la rigueur derrière le symbole."
+       ]
+      },
+      {
+       "cle": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées — Le regard pragmatique",
+       "genre": "lecture du décodeur",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "Acupression sur des points référencés par l'Organisation Mondiale de la Santé (OMS). Restructuration cognitive des croyances limitantes. Imagerie mentale guidée. Cohérence cardiaque. Respiration consciente.",
+        "Ce niveau de lecture parle à celles qui veulent comprendre ce qui se passe dans leur corps en termes concrets. Les points d'acupression SP-6, LR-3, CV-4 ne sont pas des inventions — ce sont des points anatomiques précis, documentés par des millénaires de pratique clinique et reconnus par l'OMS.",
+        "La restructuration cognitive est une méthode éprouvée en accompagnement comportemental. La cohérence cardiaque est mesurable par variabilité de la fréquence cardiaque.",
+        "Rien de mystique ici. De la méthode."
+       ]
+      },
+      {
+       "cle": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées — Lecture MTC des fibromes — les méridiens impliqués",
+       "genre": "lecture du décodeur",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "La médecine traditionnelle chinoise ne considère jamais une accumulation tissulaire comme une erreur du corps. Le corps ne dysfonctionne pas — il s'adapte. Un fibrome est une réponse à un ensemble de stagnations qui n'ont pas trouvé d'autre voie de résolution. Quatre systèmes méridiens jouent un rôle central."
+       ],
+       "parties": [
+        "SP (Rate) — accumulation, humidité stagnante",
+        "LR (Foie) — stagnation du Qi, frustration refoulée, créativité bloquée",
+        "CV15 Jiuwei et le Vaisseau Conception — axe utérin",
+        "KI (Rein) — héritage ancestral, peur profonde, vitalité reproductive"
+       ]
+      },
+      {
+       "cle": "Lecture MTC des fibromes — les méridiens impliqués — SP (Rate) — accumulation, humidité stagnante",
+       "genre": "lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "SP est le méridien de la transformation. Son rôle premier : transformer ce que le corps reçoit — aliments, liquides, informations — en énergie utilisable. Quand SP ne transforme plus, les résidus s'accumulent.",
+        "Dans le contexte des fibromes, cette accumulation prend la forme de ce que la MTC appelle l'Humidité interne. L'Humidité se condense. Elle se densifie. Elle finit par créer de la masse. Le fibrome comme accumulation non transformée — c'est la lecture SP.",
+        "SP joue aussi un rôle crucial dans la contention du Sang dans les vaisseaux. Quand cette fonction décline, les saignements deviennent abondants — ce que vivent la plupart des femmes avec des fibromes.",
+        "• En lecture symbolique : SP porte la rumination — ce dialogue intérieur où la femme pèse sans fin sa légitimité, ses besoins, sa place. L'humidité stagnante est l'image de pensées qui tournent en boucle sans trouver de résolution.",
+        "• En lecture pragmatique : les points SP-6 (Sanyinjiao) et SP-10 (Xuehai, \"Mer du Sang\") sont des points d'acupression validés pour la circulation sanguine pelvienne. La stimulation de ces points agit directement sur le retour veineux et la qualité de la circulation locale."
+       ]
+      },
+      {
+       "cle": "Lecture MTC des fibromes — les méridiens impliqués — LR (Foie) — stagnation du Qi, frustration refoulée, créativité bloquée",
+       "genre": "lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "LR est le méridien le plus directement impliqué. Sa fonction première : assurer la libre circulation du Qi dans tout le corps. Quand le Qi de LR stagne, tout stagne.",
+        "En MTC, on dit que \"le Foie stocke le Sang\" et régule sa libération selon les besoins — notamment pendant les règles. Quand le Qi de LR est bloqué, le Sang stagne aussi. Les conditions sont réunies pour la formation de masses.",
+        "Pourquoi LR stagne-t-il ? Les causes sont souvent émotionnelles :",
+        "• Frustration chronique : un désir profond non réalisé, une créativité qui ne trouve pas de canal d'expression",
+        "• Colère non exprimée : des émotions contenues qui compriment le Qi au lieu de le laisser circuler",
+        "• Décisions non prises : LR gouverne la capacité de décision — l'indécision prolongée crée une stagnation caractéristique",
+        "• Pression externe : contraintes professionnelles, familiales, relationnelles qui empêchent l'expression libre de soi",
+        "Le point LR-3 (Taichong), \"la Grande Poussée\", est le premier choix pour restaurer la libre circulation du Qi. En lecture pragmatique, c'est un point d'acupression que chaque femme peut stimuler chez elle, entre les séances. En savoir plus sur le méridien du Foie (LR) en médecine chinoise ."
+       ]
+      },
+      {
+       "cle": "Lecture MTC des fibromes — les méridiens impliqués — CV15 Jiuwei et le Vaisseau Conception — axe utérin",
+       "genre": "lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "CV — Ren Mai en chinois — est le méridien extraordinaire qui gouverne tous les méridiens Yin et l'ensemble de la sphère reproductive féminine. Il parcourt la ligne médiane du corps, traversant directement la zone utérine.",
+        "CV15 (Jiuwei) est un point spécifique qui, dans le cadre hDOM, est surnommé la \"Porte de la Mère Universelle\". Quand CV15 est verrouillé, l'énergie de l'axe utérin ne circule plus. La communication entre le haut et le bas du corps est interrompue. Le Sang stagne dans la zone pelvienne.",
+        "• En lecture symbolique : CV15 verrouillé signifie que la femme est coupée de sa dimension maternelle universelle — pas seulement la maternité biologique, mais la capacité de créer, de nourrir, de mettre au monde (un projet, une oeuvre, une vie).",
+        "• En lecture pragmatique : CV15 est un point d'acupression situé sous le processus xiphoïde du sternum. Sa stimulation douce favorise la descente de l'énergie vers le bassin et la détente du diaphragme — un muscle souvent contracté chez les femmes qui \"retiennent\" leurs émotions.",
+        "Le Vaisseau Conception forme un couple fonctionnel avec le Chong Mai (Vaisseau Pénétrant, la \"Mer du Sang\"). Ensemble, ils régulent le volume, le rythme et la qualité du Sang utérin. Un déséquilibre de cet axe est quasi systématiquement présent dans les cas de fibromes. Lire aussi : règles et énergie bloquée — accompagnement du cycle ."
+       ]
+      },
+      {
+       "cle": "Lecture MTC des fibromes — les méridiens impliqués — KI (Rein) — héritage ancestral, peur profonde, vitalité reproductive",
+       "genre": "lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "texte": [
+        "KI est la racine de toute l'énergie vitale. En MTC, les Reins sont les \"gardiens du Jing\" — l'Essence qui détermine la constitution, la fertilité et le rythme de la vie reproductive.",
+        "Le Jing est hérité. Il vient des parents, des grands-parents, des ancêtres. Il porte en lui les mémoires de la lignée — pas comme une métaphore, mais comme une programmation qui influence la vitalité reproductive de chaque femme.",
+        "• KI-Yin : nourrit l'utérus, maintient l'hydratation des tissus. Un vide de KI-Yin favorise la sécheresse et la chaleur locale — terrain propice à la formation de masses.",
+        "• KI-Yang : réchauffe l'utérus, soutient le métabolisme local. Un vide de KI-Yang ralentit la transformation, favorisant l'accumulation.",
+        "• L'émotion de KI : la peur. Les peurs ancestrales liées à la maternité, à la féminité ou à la survie se logent dans KI et influencent directement la sphère reproductive.",
+        "• En lecture symbolique : KI stocke le Jing ancestral — les mémoires de la lignée s'inscrivent ici. Le fibrome peut être la manifestation d'un Jing \"chargé\" par les expériences non résolues des femmes qui nous ont précédées.",
+        "• En lecture pragmatique : le point KI-3 (Taixi) est le point source du méridien, utilisé en acupression pour soutenir l'énergie globale et la vitalité. KI-6 (Zhaohai) est relié à la qualité du sommeil et à la sphère utérine — deux domaines souvent perturbés chez les femmes avec des fibromes.",
+        "[arbre des Cinq Esprits — Wu Shen, ci-dessous]"
+       ]
+      },
+      {
+       "cle": "Animaux totems — Roue de médecine (Roue des Cherokees)",
+       "genre": "menu d'une lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "terme_cliquable": "Fréquences vibratoires",
+       "choix": "multiple",
+       "source": "Les 36 totems de la Roue des Cherokees, dans l'ordre de la planche : svlbh-core, Sources/SVLBHCore/UI/ChronoFu/SVLBHRoueCherokee.swift (686ab22, 21.11.2026), noms anglais et traductions DEC Patrick 12.08",
+       "groupes": [
+        {
+         "titre": "Anneau extérieur (sens horaire depuis le Nord)",
+         "items": [
+          "White Buffalo (Bison blanc)",
+          "Snow Goose (Oie des neiges)",
+          "Otter (Loutre)",
+          "Cougar (Couguar)",
+          "Golden Eagle (Aigle royal)",
+          "Red Hawk (Buse à queue rouge)",
+          "Beaver (Castor)",
+          "Deer (Cerf)",
+          "Coyote (Coyote)",
+          "Woodpecker (Pic)",
+          "Sturgeon (Esturgeon)",
+          "Brown Bear (Ours brun)",
+          "Grizzly Bear (Ours grizzli)",
+          "Raven (Grand corbeau)",
+          "Snake (Serpent)",
+          "Elk (Wapiti)"
+         ]
+        },
+        {
+         "titre": "Les quatre rayons (N, E, S, O — du centre vers le bord)",
+         "items": [
+          "Dolphin (Dauphin)",
+          "Earthworm (Ver de terre)",
+          "Racoon (Raton laveur)",
+          "Firefly (Luciole)",
+          "Owl (Hibou)",
+          "Hummingbird (Colibri)",
+          "Wolf (Loup)",
+          "Salmon (Saumon)",
+          "Rabbit (Lapin)",
+          "Ant (Fourmi)",
+          "Mouse (Souris)",
+          "Whale (Baleine)"
+         ]
+        },
+        {
+         "titre": "Anneau intérieur",
+         "items": [
+          "Thunderbird (Oiseau-tonnerre)",
+          "Butterfly (Papillon)",
+          "Tortoise (Tortue terrestre)",
+          "Lizard (Lézard)",
+          "Loon (Plongeon huard)",
+          "Turtle (Tortue)",
+          "Frog (Grenouille)"
+         ]
+        },
+        {
+         "titre": "Centre",
+         "items": [
+          "Creator (Créateur)"
+         ]
+        }
+       ]
+      },
+      {
+       "cle": "Énergies parasitaires — ouvertures permanentes (Ancrage Conscience)",
+       "genre": "menu d'une lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "terme_cliquable": "Portails énergétiques",
+       "choix": "unique",
+       "source": "Portes permanentes : svlbh-socle, Sources/SVLBHSocle/Models/SVLBHPorteEnergetique.swift (c35b6e9, 03.12.2026), PorteEnergetiqueData.permanentes, recopiées mot pour mot",
+       "groupes": [
+        {
+         "titre": "Ouvertures permanentes",
+         "items": [
+          "1. Porte du Sacrum (GV4) — Épuisement du Jing, abus ancestraux — Permanent si non traité (transmission transgénérationnelle)",
+          "2. Porte du Sommet (GV20) — Pratiques non protégées, substances — Permanent si connexion établie avec D10-D11",
+          "3. Multiples portes — Trauma majeur, possession — Permanent si système de portes compromis"
+         ]
+        }
+       ]
+      },
+      {
+       "cle": "Alphabet sacré (Ancrage Conscience, Décodage / Séance du matin)",
+       "genre": "menu d'une lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "terme_cliquable": "Mémoires de lignée",
+       "choix": "multiple",
+       "source": "Les 5 alphabets sacrés de la carte « 📜 Alphabet sacré » de la Séance du matin : svlbh-socle, Sources/SVLBHSocle/Resources/sacred-scripts.json (c06a083, 20.11.2026), glyphe, translittération, gématrie et explication recopiés mot pour mot",
+       "groupes": [
+        {
+         "titre": "א Hébreu — féminin, Famille d'Âmes · 25",
+         "items": [
+          "א Aleph · 1 — Bœuf — souffle premier, unité indivise.",
+          "ב Beth · 2 — Maison — réceptacle, ancrage racine.",
+          "ג Gimel · 3 — Chameau — la traversée, la lignée portée.",
+          "ד Daleth · 4 — Porte — seuil, passage dimensionnel.",
+          "ה He · 5 — Fenêtre — souffle d'incarnation, respiration.",
+          "ו Vav · 6 — Crochet — lien ciel-terre, axe vertical.",
+          "ז Zayin · 7 — Épée — discernement, ce qui tranche.",
+          "ח Chet · 8 — Enclos — la barrière, ce qui contient.",
+          "ט Tet · 9 — Panier — la matrice, le bien enfoui.",
+          "י Yod · 10 — Main — le point d'origine, la semence.",
+          "כ Kaph · 20 — Paume ouverte — la puissance qui reçoit.",
+          "ל Lamed · 30 — Aiguillon — l'enseignement, l'élévation.",
+          "מ Mem · 40 — Eau — les profondeurs, la mémoire des lignées.",
+          "נ Nun · 50 — Poisson — la vie dans le mouvement, la descendance.",
+          "ס Samekh · 60 — Appui — le soutien, le cercle qui protège.",
+          "ע Ayin · 70 — Œil — la vision, la source.",
+          "פ Pe · 80 — Bouche — le Verbe, ce qui est prononcé.",
+          "צ Tsadi · 90 — Hameçon — le juste, ce qui pêche l'âme.",
+          "ק Qoph · 100 — Nuque — l'arrière-tête, le passage de l'ombre.",
+          "ר Resh · 200 — Tête — le commencement, la direction.",
+          "ש Shin · 300 — Dent — le feu transformateur, les trois piliers.",
+          "ת Tav · 400 — Signe — la marque, l'achèvement du cycle."
+         ]
+        },
+        {
+         "titre": "Ω Grec — masculin, Famille d'Âmes · 25",
+         "items": [
+          "Α Alpha · 1 — Commencement absolu — souffle premier, ouverture de la Monade dans l'incarnation.",
+          "Β Bêta · 2 — Maison-corps — réceptacle de la Lumière descendante, ancrage racine.",
+          "Γ Gamma · 3 — Triade créatrice — articulation Père-Mère-Enfant dans la lignée.",
+          "Δ Delta · 4 — Porte triangulaire — passage S0 → S1, seuil tétraédrique du Feu.",
+          "Ε Epsilon · 5 — Souffle d'incarnation — descente du pneuma dans la chair, écho hébreu He.",
+          "Ζ Zêta · 7 — Kundalini lovée — éclair vertical du serpent au long de Sushumna.",
+          "Η Êta · 8 — Limite gardienne — clôture du champ aurique, décordage thérapeute-patient.",
+          "Θ Thêta · 9 — Œil cosmique — vision intérieure radiesthésique, regard du praticien éveillé.",
+          "Ι Iota · 10 — Plus petit trait — graine yodh, point d'origine indivisible de l'âme.",
+          "Κ Kappa · 20 — Paume offrante — geste d'accueil du Johrei, transmission de la Lumière.",
+          "Λ Lambda · 30 — Mont sacré — montée du Pont Cœur Supérieur (C9), élévation guidée.",
+          "Μ Mu · 40 — Eaux maternelles — icosaèdre, mémoire liquide transgénérationnelle.",
+          "Ν Nu · 50 — Âme plongée — Nefesh dans le sel des larmes, deuil ancestral.",
+          "Ξ Xi · 60 — Tissage sacré — entrelacs des trois fils d'âme (Hun-Shen-Po).",
+          "Ο Omicron · 70 — Cercle petit — œil de la conscience locale, point focal du soin.",
+          "Π Pi · 80 — Portique double — passage entre deux mondes, double colonne sephirotique.",
+          "Ρ Rho · 100 — Tête principielle — router galactique (C12), retour au plan source.",
+          "Σ Sigma · 200 — Somme intégrative — assemblage des phases en un scellement cohérent.",
+          "Τ Tau · 300 — Croix scellante — signature finale, SLA = 100%, Om Nama Shivaya.",
+          "Υ Upsilon · 400 — Coupe ouverte — calice du Cœur (C5/CV17), réception du Shen pur.",
+          "Φ Phi · 500 — Nombre d'or — proportion divine, harmonie restituée à Tiphareth.",
+          "Χ Khi · 600 — Croisement Yin-Yang — Phase 2bis, mariage des polarités opposées.",
+          "Ψ Psi · 700 — Trident psychique — triple fourche de l'âme entre Esprit-Mental-Vital.",
+          "Ω Oméga · 800 — Achèvement final — fermeture cyclique, retour à l'Ain Soph (C15)."
+         ]
+        },
+        {
+         "titre": "ܐ Syriaque — féminin, Monade · 625",
+         "items": [
+          "ܐ Olaph · 1 — Souffle premier — silence avant le Verbe, amorce de la Monade.",
+          "ܒ Beth · 2 — Maison-corps — réceptacle de la Lumière, ancrage racine.",
+          "ܓ Gamal · 3 — Chameau du désert — traversée patiente, lignée portée.",
+          "ܕ Dalath · 4 — Porte ouverte — passage S0 → S1, seuil dimensionnel.",
+          "ܗ He · 5 — Souffle d'incarnation — descente du pneuma dans la chair.",
+          "ܘ Waw · 6 — Crochet ciel-terre — fil du Pont Cœur Supérieur (C9).",
+          "ܙ Zayn · 7 — Arme de lumière — discernement, coupe du lien karmique.",
+          "ܚ Heth · 8 — Clôture sacrée — décordage thérapeute-patient, limite.",
+          "ܛ Teth · 9 — Serpent lové — kundalini enroulée à la base.",
+          "ܝ Yodh · 10 — Main divine — graine de lumière, plus petit trait initiateur.",
+          "ܟ Kaph · 20 — Paume offrante — geste d'accueil du Johrei.",
+          "ܠ Lamadh · 30 — Aiguillon enseignant — correction guidée de la lignée.",
+          "ܡ Mim · 40 — Eaux primordiales — icosaèdre, mémoire transgénérationnelle.",
+          "ܢ Nun · 50 — Poisson dans l'onde — Nefesh dans la matière.",
+          "ܣ Semkath · 60 — Support sephirotique — soutien de l'Arbre de Vie.",
+          "ܥ ʿE · 70 — Œil intérieur — vision radiesthésique du praticien.",
+          "ܦ Pe · 80 — Bouche-Verbe — formule du mythe réécrit (C15).",
+          "ܨ Sadhe · 90 — Justice redressée — restitution karmique.",
+          "ܩ Qoph · 100 — Nuque axe — alignement Sushumna, conscience verticale.",
+          "ܪ Resh · 200 — Tête principielle — router galactique (C12), retour source.",
+          "ܫ Shin · 300 — Feu transformateur — tétraèdre, impulsion initiale.",
+          "ܬ Taw · 400 — Croix scellante — signature finale, SLA = 100%."
+         ]
+        },
+        {
+         "titre": "𐤀 Phénicien — masculin, Monade · 625",
+         "items": [
+          "𐤀 Aleph · 1 — Tête de bœuf — force originelle, premier souffle d'incarnation.",
+          "𐤁 Beth · 2 — Tente-maison — réceptacle du sacré, ancrage racine.",
+          "𐤂 Gimel · 3 — Chameau du voyage — endurance de la lignée à travers les mondes.",
+          "𐤃 Daleth · 4 — Porte triangulaire — seuil S0 → S1, passage dimensionnel.",
+          "𐤄 He · 5 — Souffle joyeux — descente du pneuma, He hébreu primitif.",
+          "𐤅 Waw · 6 — Crochet-clou — lien ciel-terre, axe du Pont Cœur Supérieur.",
+          "𐤆 Zayin · 7 — Épée tranchante — discernement, coupe nette du lien karmique.",
+          "𐤇 Heth · 8 — Mur d'enclos — clôture du champ aurique, décordage.",
+          "𐤈 Teth · 9 — Roue lovée — kundalini, potentiel enroulé à la base.",
+          "𐤉 Yodh · 10 — Bras au travail — main créatrice, graine de lumière.",
+          "𐤊 Kaph · 20 — Paume du donneur — geste du Johrei, transmission de la Lumière.",
+          "𐤋 Lamedh · 30 — Aiguillon-enseignement — guidage corrige la lignée.",
+          "𐤌 Mem · 40 — Vagues d'eau — icosaèdre, mémoire liquide ancestrale.",
+          "𐤍 Nun · 50 — Serpent ondulant — âme plongée dans la matière.",
+          "𐤎 Samekh · 60 — Pilier de soutien — Arbre de Vie, ossature sephirotique.",
+          "𐤏 Ayin · 70 — Œil ouvert — regard intérieur, vision radiesthésique.",
+          "𐤐 Pe · 80 — Bouche parlante — Verbe créateur, formule du mythe (C15).",
+          "𐤑 Sadek · 90 — Hameçon de justice — restitution, redressement karmique.",
+          "𐤒 Qoph · 100 — Nuque-axe — alignement vertical Sushumna, conscience cervicale.",
+          "𐤓 Resh · 200 — Tête principielle — router galactique (C12), retour source.",
+          "𐤔 Shin · 300 — Dent de feu — tétraèdre, impulsion transformatrice initiale.",
+          "𐤕 Taw · 400 — Croix-marque — scellement final, signature SLA = 100%."
+         ]
+        },
+        {
+         "titre": "𐡀 Araméen — masculin, Supra-conscient collectif · 3125",
+         "items": [
+          "𐡀 Aleph · 1 — Souffle originel, silence avant le Verbe — premier battement de la Monade.",
+          "𐡁 Beth · 2 — Maison, réceptacle du sacré — marque l'incarnation au chakra racine.",
+          "𐡂 Gimel · 3 — Chameau de la traversée — la lignée portée d'une rive à l'autre, triade Père-Mère-Enfant en marche.",
+          "𐡃 Daleth · 4 — Porte, passage dimensionnel — ouvre la traversée S0 → S1.",
+          "𐡄 He · 5 — Souffle d'incarnation — descente de l'Esprit dans la chair.",
+          "𐡅 Waw · 6 — Crochet, lien ciel-terre — fil du Pont Cœur Supérieur (C9).",
+          "𐡆 Zayin · 7 — Épée de lumière — le discernement qui tranche, coupe nette du lien karmique.",
+          "𐡇 Heth · 8 — Clôture, limites sacrées — sert au décordage thérapeute-patient.",
+          "𐡈 Teth · 9 — Serpent lové, kundalini — potentiel enroulé à la base.",
+          "𐡉 Yodh · 10 — Main, action divine — plus petit trait, graine de lumière.",
+          "𐡊 Kaph · 20 — Paume creuse, offrande — posture d'accueil du Johrei.",
+          "𐡋 Lamedh · 30 — Aiguillon, enseignement — correction guidée de la lignée.",
+          "𐡌 Mem · 40 — Eaux primordiales — icosaèdre, élément liquide transgénérationnel.",
+          "𐡍 Nun · 50 — Poisson, âme plongée — Nefesh dans la matière.",
+          "𐡎 Samekh · 60 — Support, Arbre de Vie — soutien sephirotique.",
+          "𐡏 Ayin · 70 — Œil, regard intérieur — vision radiesthésique du praticien.",
+          "𐡐 Pe · 80 — Bouche, Verbe — formule du mythe réécrit (C15).",
+          "𐡑 Sadhe · 90 — Justice, redressement — restitution karmique.",
+          "𐡒 Qoph · 100 — Nuque-axe — passage de l'ombre, alignement vertical de la Sushumna.",
+          "𐡓 Resh · 200 — Tête, principe — retour au router galactique (C12).",
+          "𐡔 Shin · 300 — Feu, transformation — tétraèdre, impulsion initiale.",
+          "𐡕 Taw · 400 — Croix, scellement final — signature de clôture SLA = 100%."
+         ]
+        }
+       ]
+      },
+      {
+       "cle": "Wu Shen — 五 神 Les Cinq Esprits",
+       "genre": "lecture du décodeur",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "sous_titre": "Chaque organe abrite un esprit. Chaque esprit porte une mémoire.",
+       "ordre": [
+        "po",
+        "hun",
+        "shen",
+        "zhi",
+        "yi"
+       ],
+       "sheng": {
+        "Bois": "Feu",
+        "Feu": "Terre",
+        "Terre": "Métal",
+        "Métal": "Eau",
+        "Eau": "Bois"
+       },
+       "ke": {
+        "Bois": "Terre",
+        "Terre": "Eau",
+        "Eau": "Feu",
+        "Feu": "Métal",
+        "Métal": "Bois"
+       },
+       "legende": "生 = génération (nourrit) · 剋 = contrôle (tempère). Un esprit en excès ou en vide propage le déséquilibre le long de ces relations.",
+       "esprits": [
+        "Po 魄 (Poumon)",
+        "Hun 魂 (Foie)",
+        "Shen 神 (Cœur)",
+        "Zhi 志 (Reins)",
+        "Yi 意 (Rate)"
+       ]
+      },
+      {
+       "cle": "Wu Shen — Po 魄 (Poumon)",
+       "genre": "esprit Wu Shen",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "name": "Po",
+       "zh": "魄",
+       "organ": "Poumon",
+       "element": "Métal",
+       "emotion": "Tristesse",
+       "virtue": "Droiture · Yi 義 (justice, rectitude)",
+       "sense": "Nez · odorat",
+       "tissue": "Peau · poils",
+       "season": "Automne",
+       "sound": "Pleurs",
+       "psyche": "Âme corporelle — sensations physiques, instincts, réflexes, proprioception. Ancrée dans le corps, retourne à la terre à la mort. Gardien du souffle.",
+       "pathologie": "Deuil bloqué · détachement du corps · perte de limites · In Limbo transgénérationnel",
+       "guAssoc": "In Limbo · Anchors/Chains · Stain",
+       "fragmentRisk": "Le Po porte les deuils non faits de la lignée. Chaque mort non pleurée laisse un fragment de Po en dimension D5 — Apache Tears en remède pierre.",
+       "niveau": 1
+      },
+      {
+       "cle": "Wu Shen — Hun 魂 (Foie)",
+       "genre": "esprit Wu Shen",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "name": "Hun",
+       "zh": "魂",
+       "organ": "Foie",
+       "element": "Bois",
+       "emotion": "Colère",
+       "virtue": "Bienveillance · Ren 仁 (humanité)",
+       "sense": "Yeux · vision",
+       "tissue": "Tendons · ligaments",
+       "season": "Printemps",
+       "sound": "Cri",
+       "psyche": "Âme éthérique — imagination, rêves, vision, planification, créativité. Voyage pendant le sommeil. Enracinée par le Sang du Foie.",
+       "pathologie": "Cauchemars · dépression · perte de direction · colère refoulée des générations",
+       "guAssoc": "Energetic Rope · Sabotage Energy · Impersonation Energy",
+       "fragmentRisk": "Le Hun se fragmente par la colère non exprimée transmise sur les lignées. Fragment typique : la grand-mère qui n'a jamais pu crier.",
+       "niveau": 2
+      },
+      {
+       "cle": "Wu Shen — Shen 神 (Cœur)",
+       "genre": "esprit Wu Shen",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "name": "Shen",
+       "zh": "神",
+       "organ": "Cœur",
+       "element": "Feu",
+       "emotion": "Joie",
+       "virtue": "Propriété · Li 禮 (rituel, convenance)",
+       "sense": "Langue · parole",
+       "tissue": "Vaisseaux sanguins",
+       "season": "Été",
+       "sound": "Rire",
+       "psyche": "Conscience, cognition, mémoire émotionnelle, sommeil. Réside dans le sang du Cœur ; quand le sang est insuffisant, le Shen erre.",
+       "pathologie": "Insomnie · anxiété · confusion · perte de la connexion à soi",
+       "guAssoc": "Entity on Heart · Biblical Dark Entity",
+       "fragmentRisk": "Fragmentation maximale lors de trahison intime ou abus sexuel — le Shen quitte le Cœur, laissant une porte ouverte en CV17.",
+       "niveau": 3
+      },
+      {
+       "cle": "Wu Shen — Zhi 志 (Reins)",
+       "genre": "esprit Wu Shen",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "name": "Zhi",
+       "zh": "志",
+       "organ": "Reins",
+       "element": "Eau",
+       "emotion": "Peur",
+       "virtue": "Sagesse · Zhi 智 (sapience, discernement)",
+       "sense": "Oreilles · audition",
+       "tissue": "Os · moelle · dents",
+       "season": "Hiver",
+       "sound": "Gémissement",
+       "psyche": "Volonté, détermination, mémoire ancestrale, Jing. Ancrage de la volonté dans la matière. Réservoir du Jing prénatal hérité des ancêtres.",
+       "pathologie": "Peur sans cause · épuisement du Jing · stérilité énergétique · tuyau Jing pollué",
+       "guAssoc": "Core Wound · Black Magick · Archon/Reptilian",
+       "fragmentRisk": "Le Zhi porte le Jing pré-biologique (3.5 Ga). La Nuummite est la seule pierre qui atteint cette profondeur. Fragment : le guerrier galactique figé en KI1.",
+       "niveau": 4
+      },
+      {
+       "cle": "Wu Shen — Yi 意 (Rate)",
+       "genre": "esprit Wu Shen",
+       "lecture": "Approche symbolique pour Fibromes utérins et énergies femmasc bloquées",
+       "sur": "102 Fallopian tubes",
+       "name": "Yi",
+       "zh": "意",
+       "organ": "Rate",
+       "element": "Terre",
+       "emotion": "Souci",
+       "virtue": "Fidélité · Xin 信 (confiance, loyauté)",
+       "sense": "Bouche · goût",
+       "tissue": "Chair · muscles",
+       "season": "Intersaison (5e saison)",
+       "sound": "Chant",
+       "psyche": "Intellect, réflexion, mémorisation, pensée analytique. Digère les idées comme la Rate digère la nourriture ; si faible, tourne en boucle.",
+       "pathologie": "Rumination · fatigue mentale · indécision · pensée obsessionnelle transgénérationnelle",
+       "guAssoc": "Spell · Bitch Energy · Sabotage Energy",
+       "fragmentRisk": "Le Yi se sature quand les décisions impossibles s'accumulent sur les lignées. Fragment typique : l'ancêtre qui a dû choisir entre deux enfants.",
+       "niveau": 5
+      },
+      {
+       "cle": "Réactivation des fréquences bloquées",
+       "genre": "menu du décodeur",
+       "sur": [
+        "83 Sympathetic nervous system"
+       ],
+       "source": "onglet « Ma voie » de Désancrage de consciences duales (voie électromagnétique de la réactivation des fréquences bloquées de l'Âme)",
+       "demande": "Patrick 04.12.2026 : « SUr 83 Sympathic Nervous System , je veux ajouter les réactivations de fréquences bloquées de l'Âme, de la Sur-Âme, de la Monade - onglet Ma voie dans désancrage de consciences duales » ; puis 04.12 : « il manque le niveau suivant : sous Âme je peux choisir les réactivations individuelles, sous Sur-Âme les réactivations pour la Sur-Âme et identique pour la monade » ; choix « Composer les croisements »",
+       "regle": "Âme = une réactivation (stage). Sur-Âme = un croisement A × B de deux réactivations (Ma voie : Famille d'Âmes, n²). Monade = un croisement de deux croisements (A × B) × (C × D) (Ma voie : n⁴). Paires ordonnées, la diagonale (A × A) en fait partie.",
+       "stages_lus": "table vibration_stage_resonance, triée par sort_order, lue le 04.12.2026 — libellé selon SVLBHMaVoieCroisements.libelle (code, ou « code · STn » si le code est partagé)",
+       "stages": [
+        "ST17 · ST17-1618 · ST17 — Perdre la tête : décapitation / basculer dans la folie — 963 Hz",
+        "ST23 · ST17-1618 · ST23 — Perdre la tête : basculer dans l'alzheimer lunaire — 963 Hz",
+        "ST26 · ST17-1618 · ST26 — Zona : décapitations karmiques — 963 Hz",
+        "ST18 · CV22-522 · ST18 — Décapitation — réactive la fréquence 522 Hz (point CV22, gorge) — 522 Hz",
+        "ST24 · CV22-522 · ST24 — Parkinson — réactive la fréquence 728 Hz (point CV22, gorge) — 728 Hz",
+        "ST25 · CV22-522 · ST25 — Gliome — réactive la fréquence 1549 Hz (point CV22, gorge) — 1549 Hz",
+        "ST29 · CV22-522 · ST29 — Alzheimer — réactive la fréquence 1133 Hz sur la séquence d'acupoints des familles d'Âmes qui souffrent de cette hyperchromie (point CV22, gorge) — 1133 Hz",
+        "ST19 · KI18 · ST19 — Pollution de l'ancêtre racine — null Hz",
+        "ST22 · KI18 · ST22 — Pollution de l'être lunaire — 595 Hz",
+        "ST20 · LI6 — LI6 Piānlì — point Luo du Gros Intestin : la dérivation se referme quand l'axe est rendu — 425 Hz",
+        "ST21 · HT7 — HT7 Shénmén — la Porte du Shen : la conscience rentre chez elle — null Hz",
+        "ST27 · ST9-10-11 — Pancréatite aiguë — null Hz",
+        "ST28 · ST5 — Vous pourriez commencer à vous aimer — 235 Hz"
+       ]
+      },
+      {
+       "cle": "Vibrations par Aspects de Consciences (AOC) — impermanents — 7 Respiratory tract",
+       "genre": "liste à cocher du décodeur",
+       "sur": "7 Respiratory tract",
+       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026",
+       "items": [
+        "Abuse Consciousness — An impermanent consciousness that has experienced abuse or has been abused by other's symbolic behaviours",
+        "Binge Eating Consciousness — An impermanent aspect of one's consciousness that has experienced proved binge eating consciousness"
+       ]
+      },
+      {
+       "cle": "Auto-Soin — 9 Nose (nasa)",
+       "genre": "liste à cocher du décodeur",
+       "sur": "9 Nose (nasa)",
+       "source": "Patrick 05.12.2026 (aucune source écrite trouvée)",
+       "items": [
+        "Libération des mémoires auditives et visuelles sur la suture coronale et l'os tympanal droit"
+       ]
+      },
+      {
+       "cle": "Blocage d'Abondance sur les Foramina (Phase VIII) — 16 Soft palate (talu)",
+       "genre": "liste à cocher du décodeur",
+       "sur": "16 Soft palate (talu)",
+       "source": "Guide Abundance Sephiroth (Découverte, Cadrage du jour et Formation intensive Abondance), Phase VIII, tableau « Liens Séphirothiques / Blocage Abondance » : Guide-Abundance-Sephiroth-Mobile_44.html du 28.01.2026",
+       "items": [
+        "M. 1 · Ne mérite pas l'abondance — « Je n'ai pas le droit de prospérer »",
+        "M. 2 · Difficulté à générer — « Le masculin ne me soutient pas »",
+        "M. 3 · Difficulté à recevoir — « Le féminin ne me nourrit pas »",
+        "M. 4 · Peur de se manifester — « Je ne peux pas naître à ma réussite »",
+        "M. 5 · Corps sabote la réussite — « Mon corps refuse l'abondance »",
+        "M. 6 · Dettes récurrentes — « Je dois payer pour mes ancêtres »",
+        "M. 7 · Méfiance, secrets — « On me cache la vérité sur l'argent »",
+        "M. 8 · Incertitude légitimité — « Je ne suis pas le vrai héritier »",
+        "M. 9 · Confusion frontières — « L'argent est sale/dangereux »",
+        "M. 10 · Peur de « tuer » pour réussir — « Réussir = détruire quelqu'un »"
+       ]
+      },
+      {
+       "cle": "Vibrations par Aspects de Consciences (AOC) — impermanents — 26 Stomach-fundus",
+       "genre": "liste à cocher du décodeur",
+       "sur": "26 Stomach-fundus",
+       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026",
+       "items": [
+        "Abuse Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
+       ]
+      },
+      {
+       "cle": "Vibrations par Aspects de Consciences (AOC) — impermanents — 34 Right chamber of heart",
+       "genre": "liste à cocher du décodeur",
+       "sur": "34 Right chamber of heart",
+       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026",
+       "items": [
+        "Abuse Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
+       ]
+      },
+      {
+       "cle": "Pierres de l'App Ancrage (décodeur des srotas)",
+       "genre": "menu du décodeur",
+       "source": "Les 8 pierres de référence de l'App Ancrage (Décodage G., feuille « Pierres ») : svlbh-socle, Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift, pierresReference + ChargeAudit (a0b8d07, 02.12.2026), recopiés mot pour mot",
+       "demande": "Patrick 05.12.2026 : « au dessus de ce qui bloque dans l'ordre je veux les Pierres de l'App Ancrage » (capture iPad 05h43 rangée dans la fiche 86b69d94)",
+       "charge": {
+        "regle": "Comme l'app : compte de ce qui n'est pas libéré — ici les numéros qui bloquent sans être libérés. Modérée · sévère à 6 · critique à 10.",
+        "niveaux": [
+         "dès 10 : ⚠️ Charge critique — protection maximale",
+         "dès 6 : ⚡️ Charge sévère — sélectionner 3+ pierres",
+         "dès 0 : Charge modérée"
+        ]
+       },
+       "pierres": [
+        "Tourmaline noire",
+        "Obsidienne noire",
+        "Nuummite (3.5 Ga)",
+        "Shungite élite I",
+        "Aegyrine",
+        "Apache Tears",
+        "Labradorite",
+        "Kyanite noire"
+       ]
+      },
+      {
+       "cle": "Pierre — Tourmaline noire",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Tourmaline noire",
+       "latin": "Schorl",
+       "role": "Bouclier n°1 · Gui 鬼 et Abuse Energy · 15 générations.",
+       "placement": "Périmètre cabinet + sous la table",
+       "purification": "Eau salée 12 h · Soleil 4 h",
+       "tags": [
+        "ent",
+        "abus",
+        "cord"
+       ]
+      },
+      {
+       "cle": "Pierre — Obsidienne noire",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Obsidienne noire",
+       "latin": "SiO₂",
+       "role": "Cordages Abuseur→Consultant.e · Black Magick.",
+       "placement": "Mains du consultant.e ou CV1",
+       "purification": "Eau froide 1 h · Pleine lune",
+       "tags": [
+        "cord",
+        "abus",
+        "anc"
+       ]
+      },
+      {
+       "cle": "Pierre — Nuummite (3.5 Ga)",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Nuummite (3.5 Ga)",
+       "latin": "Amphibolite",
+       "role": "Fork guerres galactiques C12 · Jing pré-biologique.",
+       "placement": "GV4 Mingmen ou KI1",
+       "purification": "Pleine lune uniquement. Pas d'eau.",
+       "tags": [
+        "anc",
+        "jing",
+        "cord"
+       ]
+      },
+      {
+       "cle": "Pierre — Shungite élite I",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Shungite élite I",
+       "latin": "C>98%",
+       "role": "Incubus/Succubus G-1 · Spell G-8 · Protection praticien.",
+       "placement": "Poche praticien + coins cabinet",
+       "purification": "Eau froide 30 min hebdo",
+       "tags": [
+        "ent",
+        "prat"
+       ]
+      },
+      {
+       "cle": "Pierre — Aegyrine",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Aegyrine",
+       "latin": "NaFe³⁺Si₂O₆",
+       "role": "Archon/Reptilian G-10 · CUBE non-hermétique.",
+       "placement": "Grille 4 pointes autour de la table",
+       "purification": "Salvia 10 min · Pleine lune. Fragile.",
+       "tags": [
+        "ent",
+        "abus"
+       ]
+      },
+      {
+       "cle": "Pierre — Apache Tears",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Apache Tears",
+       "latin": "Perlite volcanique",
+       "role": "In Limbo ×3 · Psychopompe · Deuil femmes victimes.",
+       "placement": "Cercle autour du consultant.e",
+       "purification": "Enterrer 48 h dans la terre après usage",
+       "tags": [
+        "anc",
+        "cord"
+       ]
+      },
+      {
+       "cle": "Pierre — Labradorite",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Labradorite",
+       "latin": "(Ca,Na)(Si,Al)₄O₈",
+       "role": "Aura praticien · Stern-Tetraeder · Pemphigus 15 G.",
+       "placement": "Portée praticien (cou ou poche)",
+       "purification": "Pleine lune mensuelle · Eau froide brève",
+       "tags": [
+        "prat",
+        "ent"
+       ]
+      },
+      {
+       "cle": "Pierre — Kyanite noire",
+       "genre": "pierre de l'App Ancrage",
+       "nom": "Kyanite noire",
+       "latin": "Al₂SiO₅",
+       "role": "Tuyau masculin Adam→Consultant.e · Zéro rétention.",
+       "placement": "Tuyau Jing GV4↔KI3",
+       "purification": "Aucune purification nécessaire.",
+       "tags": [
+        "cord",
+        "jing"
+       ]
       }
      ]
     },
@@ -11145,7 +11941,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "7bad1cc 2026-12-04",
+     "commit": "f1407d3 2026-12-05",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",

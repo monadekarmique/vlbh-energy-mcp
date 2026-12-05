@@ -67,6 +67,9 @@ const S = {
   // DEC 04.11), ChronoFu (app Priv 5 Clélect ouverte) — des apps Priv, canal z2 → ST2.
   pn: ['svlbh-core', 'Sources/SVLBHCore/Resources/programme_negatif.json',
     'Onglet Libération PN (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
+  // 05.12.2026 : la définition des srotas, mot pour mot, telle que Patrick l'a écrite dans le livre (T1, « Interlude — Les six
+  // racines de la méthode », troisième racine : l'Ayurvéda).
+  livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -441,6 +444,71 @@ async function meridiens() {
   };
 }
 
+// ── Décodeur des srotas, 05.12.2026 : ce que bee srotas y a ajouté (lectures, réactivations, listes, pierres) ───────
+// Patrick, 05.12 : « je veux intégrer dans le savoir diGisha le nouveau savoir de cockpit.svlbh.com/srotas les méridiens
+// impliqués et les ajouts sur les srotas - je veux aussi ajouter une explication brève de ce que sont les srotas ».
+const blocsTexte = (blocs) => blocs.flatMap((b) =>
+  b.type === 'p' ? [b.text] : b.type === 'h4' ? [`— ${b.text}`] : b.type === 'ul' ? b.items.map((i) => `• ${i}`)
+    : b.type === 'gradient' ? [`[${b.titre}] ${b.source}`] : b.type === 'wushen' ? ['[arbre des Cinq Esprits — Wu Shen, ci-dessous]'] : []);
+const itemsTexte = (items) => items.map((i) => (i.description ? `${i.label} — ${i.description}` : i.label));
+function srotasAjouts(d, n) {
+  const libelle = (num) => { const x = n.donnees.find((y) => y.numero === Number(num)); return x ? `${num} ${x.texte_source}` : String(num); };
+  const parNumero = {};
+  const note = (num, champ, val) => { ((parNumero[num] ??= {})[champ] ??= []).push(val); };
+  const entrees = [];
+  for (const [num, lectures] of Object.entries(d.lectures?.sur ?? {})) {
+    for (const l of lectures) {
+      note(num, 'lectures', l.titre);
+      const sur = libelle(num);
+      if (l.livre) {
+        entrees.push({ cle: l.titre, genre: 'lecture du décodeur (livre)', sur, intro: l.intro, source: l.source,
+          dans_le_savoir: 'le livre entier s\'ouvre dans le décodeur ; son texte n\'est pas recopié ici' });
+        continue;
+      }
+      entrees.push({ cle: l.titre, genre: 'lecture du décodeur', sur, intro: l.intro, source: l.source,
+        sections: l.sections.map((s) => s.titre), ...(l.termes?.length ? { termes: l.termes.map((t) => t.titre) } : {}) });
+      for (const s of l.sections) {
+        const iH4 = s.blocs.map((b, i) => (b.type === 'h4' ? i : -1)).filter((i) => i >= 0);
+        const tete = iH4.length >= 2 ? s.blocs.slice(0, iH4[0]) : s.blocs;
+        entrees.push({ cle: `${l.titre} — ${s.titre}`, genre: 'lecture du décodeur', sur, texte: blocsTexte(tete),
+          ...(iH4.length >= 2 ? { parties: iH4.map((i) => s.blocs[i].text) } : {}) });
+        if (iH4.length >= 2) iH4.forEach((i, k) => entrees.push({ cle: `${s.titre} — ${s.blocs[i].text}`,
+          genre: 'lecture du décodeur', lecture: l.titre, sur, texte: blocsTexte(s.blocs.slice(i + 1, iH4[k + 1] ?? s.blocs.length)) }));
+      }
+      for (const t of l.termes ?? []) entrees.push({ cle: t.titre, genre: 'menu d\'une lecture du décodeur', lecture: l.titre, sur,
+        terme_cliquable: t.terme, choix: t.multiple ? 'multiple' : 'unique', source: t.source,
+        groupes: t.groupes.map((g) => ({ titre: g.titre, items: itemsTexte(g.items) })) });
+      if (l.wushen) {
+        const w = l.wushen;
+        entrees.push({ cle: `Wu Shen — ${w.titre}`, genre: 'lecture du décodeur', lecture: l.titre, sur, sous_titre: w.sous,
+          ordre: w.ordre_defaut, sheng: w.sheng, ke: w.ke, legende: w.legende, esprits: w.esprits.map((e) => `${e.name} ${e.zh} (${e.organ})`) });
+        for (const { color: _c, id: _i, ...e } of w.esprits) entrees.push({ cle: `Wu Shen — ${e.name} ${e.zh} (${e.organ})`,
+          genre: 'esprit Wu Shen', lecture: l.titre, sur, ...e });
+      }
+    }
+  }
+  const r = d.reactivations;
+  if (r) {
+    for (const num of r.sur) note(num, 'reactivations', r.titre);
+    entrees.push({ cle: r.titre, genre: 'menu du décodeur', sur: r.sur.map(libelle), source: r.source, demande: r.demande,
+      regle: r.regle, stages_lus: r.stages_lus,
+      stages: r.stages.map((s) => `ST${s.st} · ${s.libelle} — ${s.signature} — ${s.frequence_hz} Hz`) });
+  }
+  for (const [num, ls] of Object.entries(d.listes?.sur ?? {})) for (const l of ls) {
+    note(num, 'listes', l.titre);
+    entrees.push({ cle: `${l.titre} — ${libelle(num)}`, genre: 'liste à cocher du décodeur', sur: libelle(num), source: l.source,
+      items: itemsTexte(l.items) });
+  }
+  const pi = d.pierres;
+  if (pi) {
+    entrees.push({ cle: 'Pierres de l\'App Ancrage (décodeur des srotas)', genre: 'menu du décodeur', source: pi.source,
+      demande: pi.demande, charge: { regle: pi.charge.regle, niveaux: pi.charge.niveaux.map((x) => `dès ${x.des} : ${x.texte}`) },
+      pierres: pi.liste.map((x) => x.nom) });
+    for (const { id: _i, ...x } of pi.liste) entrees.push({ cle: `Pierre — ${x.nom}`, genre: 'pierre de l\'App Ancrage', ...x });
+  }
+  return { entrees, parNumero };
+}
+
 // ── Le décodeur des srotas (bee srotas, 02.12.2026) ───────────────────────────────────────────────────────────────
 function srotas() {
   const d = JSON.parse(lire('srotas'));
@@ -448,6 +516,10 @@ function srotas() {
   const freq = d.frequences_vibratoires ?? {};
   const pnSur = d.programmes_negatifs?.sur ?? {};
   const bde = d.gu.biblical_dark_entity;
+  const ajouts = srotasAjouts(d, n);
+  const livre = lire('livreSrotas').replace(/<[^>]+>/g, '');
+  const motsDuLivre = livre.match(/La seconde idée : les srotas[^]*?ni à la génération\./)?.[0];
+  if (!motsDuLivre) throw new Error('livre T1 : la définition des srotas est introuvable');
   const parSrotas = n.srotas.map((s) => {
     const donnees = n.donnees.filter((x) => x.srotas_no === s.no);
     const couches = {};
@@ -470,7 +542,9 @@ function srotas() {
       texte_source: x.texte_source, notion: x.notion, ...(ps.length ? { ponts: ps } : {}),
       ...(freq[x.numero] ? { frequences_vibratoires: freq[x.numero] } : {}),
       // 04.12 : les PN que le décodeur propose sur cette donnée (bee srotas, 5b6e0b6) — détail dans le savoir programmes_negatifs
-      ...(pnSur[x.numero] ? { programmes_negatifs: pnSur[x.numero].map((p) => p.label) } : {}) };
+      ...(pnSur[x.numero] ? { programmes_negatifs: pnSur[x.numero].map((p) => p.label) } : {}),
+      // 05.12 : lectures, réactivations et listes que le décodeur ouvre sur ce numéro — chacune a son entrée
+      ...(ajouts.parNumero[x.numero] ?? {}) };
   });
   // 04.12.2026, Patrick : « la table des bee srotas a été validée par patrick hier » (03.12). Sa parole fait foi : tant que
   // le spec garde « pas encore validés » (le décodeur est en cours de modification par sa voix), la validation est écrite ici.
@@ -481,6 +555,14 @@ function srotas() {
   const ponts = n.ponts.map((p) => ({ cle: `${p.pont} ${p.notion}`, genre: 'pont entre srotas', ...p, ...etatPonts }));
   const { liste: _l, ...emotion } = d.emotion_code;
   const usage = [
+    { cle: 'Srotas — qu\'est-ce que les srotas ? (définition)', genre: 'définition',
+      texte: 'Les srotas (sanskrit, « canaux » ; pluriel srotāṃsi) sont, en Ayurvéda, les canaux du corps : ce qui nourrit, ce qui '
+        + 'respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Le décodeur en lit '
+        + `${n.srotas.length} (${n.srotas.map((s) => s.nom).join(', ')}), chacun en 4 couches : ses fonctions, sa racine (Mūla), `
+        + 'son chemin (Marga) et son ouverture (Mukha). Pour SVLBH, certains canaux ne s\'arrêtent ni à la peau ni à la '
+        + 'génération : les charges des lignées y descendent comme dans des « tuyaux ancestraux ». Lire un srotas, c\'est '
+        + 'nommer la donnée du tableau (son numéro) où le canal est bloqué dans la relation.',
+      mots_de_patrick: motsDuLivre, source_des_mots: `${S.livreSrotas[2]} — ${S.livreSrotas[0]}/${S.livreSrotas[1]} (${commit('livreSrotas')})` },
     { cle: 'Décodeur des srotas — lecture', genre: 'mode d\'emploi', par: d.par, version: d.version, source: d.source,
       nomenclature: '« 01 Prāna ⟵ 31 · 18 » = le srotas 01 Prāna bloqué dans la relation par les données n° 31 et n° 18 du tableau '
         + '(numéro global 1..N, unique) ; « 01 » seul = un srotas, « P07 » = un pont.',
@@ -499,10 +581,14 @@ function srotas() {
       + `(code SS.C.I) ; les ${n.ponts.length} ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et `
       + 'de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System '
       + 'affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données '
-      + 'n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »).',
+      + 'n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »). Contient aussi la '
+      + 'définition des srotas (« qu\'est-ce que les srotas »), les lectures ouvertes sur un numéro (102 : fibromes utérins et '
+      + 'les méridiens MTC impliqués — SP, LR, CV15/Vaisseau Conception, KI —, totems, portails, alphabet sacré, Wu Shen ; '
+      + '37 : l\'allèle ApoE et la libération lymphatique ; 12 : le Livre d\'Enoch), les réactivations de fréquences bloquées '
+      + '(83), les listes à cocher (AOC, Auto-Soin, Abondance Phase VIII) et les 8 pierres de l\'App Ancrage.',
     versions: [
       version('srotas', `${n.srotas.length} srotas · ${n.donnees.length} données · ${n.ponts.length} ponts`,
-        [...usage, ...parSrotas, ...parNumero, ...ponts]),
+        [...usage, ...parSrotas, ...parNumero, ...ponts, ...ajouts.entrees]),
       { ...version('srotas', 'Biblical Dark Entity — types', [
         { cle: 'Biblical Dark Entity', genre: 'type de Gu (ST5+)', types: bde.types }]), stade: bde.stade_min },
     ],
