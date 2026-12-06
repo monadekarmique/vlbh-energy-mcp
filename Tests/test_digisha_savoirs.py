@@ -15,10 +15,10 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_dix_savoirs_sont_charges():
+def test_les_onze_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
-                               "cent_dix_hz"}
+                               "cent_dix_hz", "energies_parasitaires"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -291,3 +291,14 @@ def test_le_decodeur_des_srotas_porte_ses_ajouts_du_05_12():
     assert "LR (Foie)" in j["resultats"][0]["entree"]["cle"]
     assert json.loads(sv.chercher("srotas", "83", 3))["resultats"][0]["entree"]["reactivations"]
     assert json.loads(sv.chercher("srotas", "Tourmaline noire", 3))["resultats"][0]["entree"]["cle"] == "Pierre — Tourmaline noire"
+
+
+def test_les_energies_parasitaires_du_socle():
+    # Patrick, 06.12.2026 : « je veux ajouter le savoir de énergies parasitaires à DiGiSha ».
+    v = sv.SAVOIRS["energies_parasitaires"]["versions"][0]
+    assert v["stade"] == 2
+    assert sum(e.get("famille") == "permanente" for e in v["entrees"]) == 48
+    assert sum(e.get("famille") == "temporaire" for e in v["entrees"]) == 19
+    evil = json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 2))["resultats"][0]["entree"]
+    assert evil["numero"] == 14 and evil["niveau"] == "D6-D4" and "VB37" in evil["liberation"]
+    assert "erreur" in json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 1))

@@ -69,6 +69,12 @@ const S = {
     'Onglet Libération PN (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
   // 05.12.2026 : la définition des srotas, mot pour mot, telle que Patrick l'a écrite dans le livre (T1, « Interlude — Les six
   // racines de la méthode », troisième racine : l'Ayurvéda).
+  // 06.12.2026, Patrick : « je veux ajouter le savoir de énergies parasitaires à DiGiSha ». La classification vit dans le
+  // socle partagé (Provocation v4.8.0, recopiée verbatim du Cercle le 07.08) ; Priv-1 l'affiche dans l'onglet Épuisement
+  // sans garde de stade (la garde de l'onglet ne porte que sur les Gu), comme ChronoFu, Clé électro et Pro 1 — app Priv,
+  // canal z2 → ST2.
+  parasites: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHParasiteEnergies.swift',
+    'Énergies parasitaires (onglet Épuisement : Priv-1, ChronoFu, Clé électro, Pro 1)', 2],
   livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
 };
 
@@ -595,6 +601,39 @@ function srotas() {
   };
 }
 
+// ── Énergies parasitaires : 48 permanentes, 19 temporaires (socle, Provocation v4.8.0) ───────────────────────────────
+function energiesParasitaires() {
+  const sw = lire('parasites');
+  const famille = (nom, type, libelle) => {
+    const l = tableauSwift(sw, nom, 'ParasiteEnergy');
+    if (!l.length) throw new Error(`énergies parasitaires : tableau ${nom} illisible`);
+    return l.map((e) => ({ cle: `${e.nom} (${libelle} ${e.numero})`, genre: `énergie parasitaire ${libelle}`, numero: e.numero,
+      nom: e.nom, description: e.description, niveau: e.niveau, liberation: e.liberation, famille: libelle }));
+  };
+  const perm = famille('permanentes', 'permanent', 'permanente');
+  const temp = famille('temporaires', 'temporary', 'temporaire');
+  const tete = sw.split('\n').filter((l) => l.startsWith('//')).slice(0, 3).map((l) => l.replace(/^\/\/\s?/, '')).join(' ');
+  const usage = [
+    { cle: 'Énergies parasitaires — comment lire', genre: 'usage', classification: tete,
+      familles: {
+        [`permanentes (${perm.length})`]: 'l\'héritage lignager — niveaux D7-D11 pour l\'essentiel ; couleur #8B5CF6',
+        [`temporaires (${temp.length})`]: 'le situationnel — niveaux D1-D6 ; couleur #10B981' },
+      champs: 'numéro dans sa famille, nom, description, niveau (dimensions hDOM), libération',
+      dans_l_app: 'onglet Épuisement : deux colonnes PERMANENTES et TEMPORAIRES, une énergie choisie par case' },
+    { cle: `Énergies parasitaires permanentes (${perm.length})`, genre: 'liste', items: perm.map((e) => `${e.numero}. ${e.nom}`) },
+    { cle: `Énergies parasitaires temporaires (${temp.length})`, genre: 'liste', items: temp.map((e) => `${e.numero}. ${e.nom}`) },
+  ];
+  return {
+    titre: `Énergies parasitaires — ${perm.length} permanentes, ${temp.length} temporaires`,
+    description: `La classification des énergies parasitaires du socle des apps (onglet Épuisement) : ${perm.length} permanentes `
+      + `(l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et `
+      + `${temp.length} temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). `
+      + 'Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par '
+      + 'famille et numéro (« permanente 14 »).',
+    versions: [version('parasites', `${perm.length} permanentes · ${temp.length} temporaires`, [...usage, ...perm, ...temp])],
+  };
+}
+
 // ── Libération PN : les 120 programmes négatifs de défunts, 12 catégories de 10 ─────────────────────────────────────
 function programmesNegatifs() {
   const d = JSON.parse(lire('pn'));
@@ -729,6 +768,7 @@ const savoirs = {
   srotas: srotas(),
   programmes_negatifs: programmesNegatifs(),
   cent_dix_hz: centDixHz(),
+  energies_parasitaires: energiesParasitaires(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

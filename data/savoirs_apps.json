@@ -202,7 +202,7 @@
      "app": "Ancrage Conscience Classique · Chroma 5 (page « Et après »)",
      "nom": "12 directions · élément, saison, organe, thème",
      "source": "svlbh-cercle-lumiere-mac/Sources/SVLBHCercleLumiere/Panel/Views/EtApresTab.swift",
-     "commit": "9353222 2026-05-07",
+     "commit": "1ac4109 2026-12-05",
      "entrees": [
       {
        "cle": "N",
@@ -7633,7 +7633,7 @@
        "genre": "définition",
        "texte": "Les srotas (sanskrit, « canaux » ; pluriel srotāṃsi) sont, en Ayurvéda, les canaux du corps : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Le décodeur en lit 16 (Prāna, Ambu, Anna, Rasa, Rakta, Mamsa, Meda, Asthi, Majjā, Shukra, Artava, Purisha, Mutra, Sveda, Mano, Stanya), chacun en 4 couches : ses fonctions, sa racine (Mūla), son chemin (Marga) et son ouverture (Mukha). Pour SVLBH, certains canaux ne s'arrêtent ni à la peau ni à la génération : les charges des lignées y descendent comme dans des « tuyaux ancestraux ». Lire un srotas, c'est nommer la donnée du tableau (son numéro) où le canal est bloqué dans la relation.",
        "mots_de_patrick": "La seconde idée : les srotas — les canaux. Le corps est un réseau de circulations : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Quand ce livre parle des « tuyaux ancestraux » dans lesquels descendent les charges des lignées, il parle en héritier direct de cette vision : j'ai simplement constaté que certains canaux ne s'arrêtent pas à la peau — ni à la génération.",
-       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (be06c33 2026-11-27)"
+       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (77442cc 2026-12-05)"
       },
       {
        "cle": "Décodeur des srotas — lecture",
@@ -13185,6 +13185,781 @@
        "battement": "Battement Féminin–Masculin = |fF − fM| ; écart < 0.05 Hz — unisson : le battement disparaît ; écart < 20 Hz — battement audible ; sinon — deux hauteurs distinctes",
        "ecoute": "Casque ou enceintes à faible volume. Le battement Féminin–Masculin naît du mélange des deux bourdons ; les modules binauraux, eux, exigent un casque — chaque oreille reçoit alors sa propre fréquence.",
        "a_garder_en_tete": "Cet instrument est un outil d'écoute et de discernement pour la pratique — ni un instrument de mesure certifié, ni un dispositif médical ou thérapeutique. Le battement audible est simplement la différence |fF − fM| entre les deux générateurs : c'est la physique qui tranche, pas la page. Volume bas ; deux bourdons soutenus peuvent fatiguer l'oreille plus vite qu'un seul."
+      }
+     ]
+    }
+   ]
+  },
+  "energies_parasitaires": {
+   "titre": "Énergies parasitaires — 48 permanentes, 19 temporaires",
+   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 48 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 19 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par famille et numéro (« permanente 14 »).",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Énergies parasitaires (onglet Épuisement : Priv-1, ChronoFu, Clé électro, Pro 1)",
+     "nom": "48 permanentes · 19 temporaires",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHParasiteEnergies.swift",
+     "commit": "c06a083 2026-11-20",
+     "entrees": [
+      {
+       "cle": "Énergies parasitaires — comment lire",
+       "genre": "usage",
+       "classification": "SVLBHParasiteEnergies.swift — Classification des énergies parasitaires (Provocation, v4.8.0) : 48 PERMANENTES (D7-D11 pour l'essentiel, l'héritage lignager) et 19 TEMPORAIRES (D1-D6, le situationnel). Doctrine partagée.",
+       "familles": {
+        "permanentes (48)": "l'héritage lignager — niveaux D7-D11 pour l'essentiel ; couleur #8B5CF6",
+        "temporaires (19)": "le situationnel — niveaux D1-D6 ; couleur #10B981"
+       },
+       "champs": "numéro dans sa famille, nom, description, niveau (dimensions hDOM), libération",
+       "dans_l_app": "onglet Épuisement : deux colonnes PERMANENTES et TEMPORAIRES, une énergie choisie par case"
+      },
+      {
+       "cle": "Énergies parasitaires permanentes (48)",
+       "genre": "liste",
+       "items": [
+        "1. Anchors, Chains, and Hooks",
+        "2. Black Magick",
+        "3. Blackmail",
+        "4. Core Wound",
+        "5. Dark Energy",
+        "6. Dark Force Energy",
+        "7. Dark Magician Energy",
+        "8. Dark Overlord Energy",
+        "9. Death Wish",
+        "10. Demon Consciousness",
+        "11. Demonic Energy",
+        "12. Desperation Energy",
+        "13. Domination Energy",
+        "14. Evil Eye",
+        "15. Healer's Curse",
+        "16. Hex",
+        "17. Impersonation Energy",
+        "18. Infinity Curse",
+        "19. Insanity Energy",
+        "20. Mark",
+        "21. Mind Control Energy",
+        "22. Mutation Curse",
+        "23. Narcissism Energy",
+        "24. Occult",
+        "25. Satanic Energy",
+        "26. Seed",
+        "27. Self-Abuse Energy",
+        "28. Self-Cord",
+        "29. Self-Criticism Energy",
+        "30. Self-Deception Energy",
+        "31. Self-Destruct Switch",
+        "32. Self-Harm",
+        "33. Self-Hatred",
+        "34. Self-Punishment",
+        "35. Self-Recrimination",
+        "36. Self-Sabotage Energy",
+        "37. Sorcery",
+        "38. Spell",
+        "39. Spitting Curse",
+        "40. Stain",
+        "41. Stamp",
+        "42. Subliminal Entity",
+        "43. Voodoo",
+        "44. Warlock Energy",
+        "45. Witch Energy",
+        "46. Witchcraft",
+        "47. Wizard Energy",
+        "48. Written Curse"
+       ]
+      },
+      {
+       "cle": "Énergies parasitaires temporaires (19)",
+       "genre": "liste",
+       "items": [
+        "1. Addiction Energy",
+        "2. Baiting Energy",
+        "3. Brainwashing Energy",
+        "4. Distortion Energy",
+        "5. Emotional Starvation",
+        "6. Eye-Rolling Energy",
+        "7. Gaslighting Energy",
+        "8. Jinx",
+        "9. Negative Self-Talk",
+        "10. Negative Thought Form",
+        "11. Passive-Aggressive Energy",
+        "12. Poison",
+        "13. Psychic Attack",
+        "14. Sarcasm Energy",
+        "15. Self-Doubt",
+        "16. Suppression Energy",
+        "17. Vampire Energy",
+        "18. Vex Energy",
+        "19. Verbal Curse"
+       ]
+      },
+      {
+       "cle": "Anchors, Chains, and Hooks (permanente 1)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 1,
+       "nom": "Anchors, Chains, and Hooks",
+       "description": "Liens karmiques ou ancestraux profonds",
+       "niveau": "D7-D11",
+       "liberation": "Travail transgénérationnel, libération des vœux ancestraux",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Black Magick (permanente 2)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 2,
+       "nom": "Black Magick",
+       "description": "Travail magique intentionnel ancré",
+       "niveau": "D7-D11",
+       "liberation": "Dégagement profond, praticien qualifié",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Blackmail (permanente 3)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 3,
+       "nom": "Blackmail",
+       "description": "Emprise par la peur ou la honte ancestrale",
+       "niveau": "D7-D11",
+       "liberation": "Libération des secrets de famille, pardon transgénérationnel",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Core Wound (permanente 4)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 4,
+       "nom": "Core Wound",
+       "description": "Blessure fondamentale de l'âme/incarnation",
+       "niveau": "D7-D11",
+       "liberation": "Travail T3 profond, réconciliation avec l'origine",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Dark Energy (permanente 5)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 5,
+       "nom": "Dark Energy",
+       "description": "Énergie sombre ancrée dans l'aura",
+       "niveau": "D7-D11",
+       "liberation": "Nettoyage profond de l'arbre hermétique",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Dark Force Energy (permanente 6)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 6,
+       "nom": "Dark Force Energy",
+       "description": "Connexion à des forces obscures transgénérationnelles",
+       "niveau": "D7-D11",
+       "liberation": "Fermeture des portes dimensionnelles, rupture des pactes",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Dark Magician Energy (permanente 7)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 7,
+       "nom": "Dark Magician Energy",
+       "description": "Héritage de pratiques magiques dans la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Renonciation aux pactes ancestraux",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Dark Overlord Energy (permanente 8)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 8,
+       "nom": "Dark Overlord Energy",
+       "description": "Domination par entité de haut niveau (D10-D11)",
+       "niveau": "D10-D11",
+       "liberation": "Dégagement expert, fermeture de GV20",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Death Wish (permanente 9)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 9,
+       "nom": "Death Wish",
+       "description": "Programmation de mort héritée ou auto-créée",
+       "niveau": "D7-D11",
+       "liberation": "Reprogrammation cellulaire, choix conscient de vie",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Demon Consciousness (permanente 10)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 10,
+       "nom": "Demon Consciousness",
+       "description": "Fragment de conscience démoniaque hérité",
+       "niveau": "D7-D11",
+       "liberation": "Exorcisme énergétique, fermeture des portes",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Demonic Energy (permanente 11)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 11,
+       "nom": "Demonic Energy",
+       "description": "Énergie démoniaque transgénérationnelle",
+       "niveau": "D3-D4",
+       "liberation": "Travail D3-D4, expulsion",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Desperation Energy (permanente 12)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 12,
+       "nom": "Desperation Energy",
+       "description": "Désespoir profond hérité des ancêtres",
+       "niveau": "D7-D11",
+       "liberation": "Guérison de la lignée, restauration de l'espoir",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Domination Energy (permanente 13)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 13,
+       "nom": "Domination Energy",
+       "description": "Pattern domination/soumission transgénérationnel",
+       "niveau": "D7-D11",
+       "liberation": "Libération des rôles familiaux, reprise du pouvoir",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Evil Eye (permanente 14)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 14,
+       "nom": "Evil Eye",
+       "description": "Mauvais œil profondément ancré",
+       "niveau": "D6-D4",
+       "liberation": "Protocole VB37 + F3 + Yintang, miroir permanent",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Healer's Curse (permanente 15)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 15,
+       "nom": "Healer's Curse",
+       "description": "Malédiction liée à un don de guérison",
+       "niveau": "D7-D11",
+       "liberation": "Réconciliation du don, purification de l'héritage",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Hex (permanente 16)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 16,
+       "nom": "Hex",
+       "description": "Malédiction rituelle ancienne",
+       "niveau": "D7-D11",
+       "liberation": "Identification de l'origine, annulation par praticien",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Impersonation Energy (permanente 17)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 17,
+       "nom": "Impersonation Energy",
+       "description": "Entité usurpant l'identité (possession partielle)",
+       "niveau": "D7-D11",
+       "liberation": "Affirmation d'identité, expulsion de l'intrus",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Infinity Curse (permanente 18)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 18,
+       "nom": "Infinity Curse",
+       "description": "Malédiction à répétition infinie dans la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Rupture du cycle, travail sur la source originelle",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Insanity Energy (permanente 19)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 19,
+       "nom": "Insanity Energy",
+       "description": "Folie héritée transgénérationnellement",
+       "niveau": "D7-D11",
+       "liberation": "Ancrage de la raison, différenciation d'avec les ancêtres",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Mark (permanente 20)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 20,
+       "nom": "Mark",
+       "description": "Marque énergétique permanente (sceau, tatouage astral)",
+       "niveau": "D7-D11",
+       "liberation": "Effacement du sceau, travail sur l'arbre hermétique",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Mind Control Energy (permanente 21)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 21,
+       "nom": "Mind Control Energy",
+       "description": "Contrôle mental profond (MK, programmation)",
+       "niveau": "D7-D11",
+       "liberation": "Déprogrammation profonde, reconstruction de l'identité",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Mutation Curse (permanente 22)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 22,
+       "nom": "Mutation Curse",
+       "description": "Malédiction affectant le code génétique/énergétique",
+       "niveau": "D7-D11",
+       "liberation": "Guérison du code, restoration de la matrice originelle",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Narcissism Energy (permanente 23)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 23,
+       "nom": "Narcissism Energy",
+       "description": "Pattern narcissique hérité de la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Travail sur l'inversion de l'amour, retour à l'unité",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Occult (permanente 24)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 24,
+       "nom": "Occult",
+       "description": "Liens occultes transgénérationnels",
+       "niveau": "D7-D11",
+       "liberation": "Renonciation aux pactes, fermeture des portes",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Satanic Energy (permanente 25)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 25,
+       "nom": "Satanic Energy",
+       "description": "Énergie satanique ancrée dans la lignée",
+       "niveau": "D10-D11",
+       "liberation": "Travail expert, fermeture des portes D10-D11",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Seed (permanente 26)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 26,
+       "nom": "Seed",
+       "description": "Graine de programme destructeur dans l'inconscient",
+       "niveau": "D7-D11",
+       "liberation": "Extraction de la graine, guérison du terrain",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Abuse Energy (permanente 27)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 27,
+       "nom": "Self-Abuse Energy",
+       "description": "Pattern d'auto-abus transgénérationnel",
+       "niveau": "D7-D11",
+       "liberation": "Libération de la culpabilité héritée, auto-amour",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Cord (permanente 28)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 28,
+       "nom": "Self-Cord",
+       "description": "Cordon avec une partie dissociée de soi",
+       "niveau": "D7-D11",
+       "liberation": "Réintégration du fragment, guérison du trauma",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Criticism Energy (permanente 29)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 29,
+       "nom": "Self-Criticism Energy",
+       "description": "Auto-critique profonde héritée",
+       "niveau": "D7-D11",
+       "liberation": "Travail sur le juge intérieur ancestral",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Deception Energy (permanente 30)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 30,
+       "nom": "Self-Deception Energy",
+       "description": "Auto-illusion structurelle",
+       "niveau": "D7-D11",
+       "liberation": "Confrontation avec la vérité, acceptation du réel",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Destruct Switch (permanente 31)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 31,
+       "nom": "Self-Destruct Switch",
+       "description": "Programmation d'auto-destruction",
+       "niveau": "D7-D11",
+       "liberation": "Désactivation du programme, choix de vie",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Harm (permanente 32)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 32,
+       "nom": "Self-Harm",
+       "description": "Pattern d'auto-mutilation transgénérationnel",
+       "niveau": "D7-D11",
+       "liberation": "Travail sur la culpabilité ancestrale",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Hatred (permanente 33)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 33,
+       "nom": "Self-Hatred",
+       "description": "Haine de soi profonde héritée",
+       "niveau": "D7-D11",
+       "liberation": "Réconciliation avec la lignée, auto-acceptation",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Punishment (permanente 34)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 34,
+       "nom": "Self-Punishment",
+       "description": "Auto-punition structurelle héritée",
+       "niveau": "D7-D11",
+       "liberation": "Libération de la dette karmique perçue",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Recrimination (permanente 35)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 35,
+       "nom": "Self-Recrimination",
+       "description": "Auto-accusation permanente",
+       "niveau": "D7-D11",
+       "liberation": "Pardon de soi, libération de la culpabilité",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Self-Sabotage Energy (permanente 36)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 36,
+       "nom": "Self-Sabotage Energy",
+       "description": "Pattern de sabotage transgénérationnel",
+       "niveau": "D7-D11",
+       "liberation": "Identification des loyautés invisibles, libération",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Sorcery (permanente 37)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 37,
+       "nom": "Sorcery",
+       "description": "Sorcellerie ancestrale active",
+       "niveau": "D7-D11",
+       "liberation": "Rupture des liens, fermeture des portes",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Spell (permanente 38)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 38,
+       "nom": "Spell",
+       "description": "Sort ancien actif dans la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Annulation du sort, travail sur l'origine",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Spitting Curse (permanente 39)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 39,
+       "nom": "Spitting Curse",
+       "description": "Malédiction transmise par crachat (ancestral)",
+       "niveau": "D7-D11",
+       "liberation": "Purification de la bouche ancestrale",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Stain (permanente 40)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 40,
+       "nom": "Stain",
+       "description": "Tache énergétique permanente (honte, déshonneur)",
+       "niveau": "D7-D11",
+       "liberation": "Purification de la mémoire familiale",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Stamp (permanente 41)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 41,
+       "nom": "Stamp",
+       "description": "Tampon karmique de la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Effacement du sceau karmique",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Subliminal Entity (permanente 42)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 42,
+       "nom": "Subliminal Entity",
+       "description": "Entité subliminale installée",
+       "niveau": "D6-D4",
+       "liberation": "Identification et expulsion",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Voodoo (permanente 43)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 43,
+       "nom": "Voodoo",
+       "description": "Travail vaudou ancestral ou actif",
+       "niveau": "D7-D11",
+       "liberation": "Dégagement par praticien qualifié",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Warlock Energy (permanente 44)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 44,
+       "nom": "Warlock Energy",
+       "description": "Énergie de sorcier masculin dans la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Renonciation aux pactes, libération du masculin",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Witch Energy (permanente 45)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 45,
+       "nom": "Witch Energy",
+       "description": "Énergie de sorcière dans la lignée féminine",
+       "niveau": "D7-D11",
+       "liberation": "Réconciliation du féminin sacré",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Witchcraft (permanente 46)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 46,
+       "nom": "Witchcraft",
+       "description": "Sorcellerie héritée ou active",
+       "niveau": "D7-D11",
+       "liberation": "Travail sur l'arbre hermétique, fermeture des portes",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Wizard Energy (permanente 47)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 47,
+       "nom": "Wizard Energy",
+       "description": "Énergie de magicien dans la lignée",
+       "niveau": "D7-D11",
+       "liberation": "Transformation de l'héritage en sagesse",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Written Curse (permanente 48)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 48,
+       "nom": "Written Curse",
+       "description": "Malédiction écrite (testament, contrat)",
+       "niveau": "D7-D11",
+       "liberation": "Annulation par l'écrit, contre-déclaration",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Addiction Energy (temporaire 1)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 1,
+       "nom": "Addiction Energy",
+       "description": "Attachement temporaire à des substances ou comportements",
+       "niveau": "D1-D6",
+       "liberation": "Identification du besoin non satisfait, substitution consciente",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Baiting Energy (temporaire 2)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 2,
+       "nom": "Baiting Energy",
+       "description": "Provocation ponctuelle pour déclencher une réaction",
+       "niveau": "D1-D6",
+       "liberation": "Non-réaction, retrait émotionnel conscient",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Brainwashing Energy (temporaire 3)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 3,
+       "nom": "Brainwashing Energy",
+       "description": "Conditionnement mental récent",
+       "niveau": "D1-D6",
+       "liberation": "Déprogrammation par la conscience, reconditionnement positif",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Distortion Energy (temporaire 4)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 4,
+       "nom": "Distortion Energy",
+       "description": "Perception déformée temporaire de la réalité",
+       "niveau": "D1-D6",
+       "liberation": "Ancrage, retour au corps physique",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Emotional Starvation (temporaire 5)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 5,
+       "nom": "Emotional Starvation",
+       "description": "Manque émotionnel situationnel",
+       "niveau": "D1-D6",
+       "liberation": "Reconnexion aux sources d'amour, auto-nourriture",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Eye-Rolling Energy (temporaire 6)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 6,
+       "nom": "Eye-Rolling Energy",
+       "description": "Mépris ou dédain reçu récemment",
+       "niveau": "D1-D6",
+       "liberation": "Bouclier énergétique, non-attachement",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Gaslighting Energy (temporaire 7)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 7,
+       "nom": "Gaslighting Energy",
+       "description": "Manipulation cognitive récente",
+       "niveau": "D1-D6",
+       "liberation": "Validation de sa propre réalité, ancrage dans les faits",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Jinx (temporaire 8)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 8,
+       "nom": "Jinx",
+       "description": "Malchance temporaire, mauvais sort léger",
+       "niveau": "D1-D6",
+       "liberation": "Purification par le sel, rupture de la chaîne",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Negative Self-Talk (temporaire 9)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 9,
+       "nom": "Negative Self-Talk",
+       "description": "Dialogue intérieur négatif actif",
+       "niveau": "D1-D6",
+       "liberation": "Remplacement conscient, affirmations positives",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Negative Thought Form (temporaire 10)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 10,
+       "nom": "Negative Thought Form",
+       "description": "Forme-pensée négative récemment créée",
+       "niveau": "D6-D4",
+       "liberation": "Dissolution par la lumière, transformation alchimique",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Passive-Aggressive Energy (temporaire 11)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 11,
+       "nom": "Passive-Aggressive Energy",
+       "description": "Réception d'agressivité passive récente",
+       "niveau": "D1-D6",
+       "liberation": "Communication directe, clarification des intentions",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Poison (temporaire 12)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 12,
+       "nom": "Poison",
+       "description": "Contamination énergétique aiguë",
+       "niveau": "D1-D6",
+       "liberation": "Purification immédiate, drainage énergétique",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Psychic Attack (temporaire 13)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 13,
+       "nom": "Psychic Attack",
+       "description": "Attaque psychique ponctuelle",
+       "niveau": "D1-D6",
+       "liberation": "Bouclier, renvoi à l'expéditeur, coupure des liens",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Sarcasm Energy (temporaire 14)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 14,
+       "nom": "Sarcasm Energy",
+       "description": "Énergie de sarcasme reçue",
+       "niveau": "D1-D6",
+       "liberation": "Non-absorption, miroir protecteur",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Self-Doubt (temporaire 15)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 15,
+       "nom": "Self-Doubt",
+       "description": "Doute de soi situationnel",
+       "niveau": "D1-D6",
+       "liberation": "Reconnexion à ses succès, validation externe/interne",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Suppression Energy (temporaire 16)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 16,
+       "nom": "Suppression Energy",
+       "description": "Énergie de suppression active",
+       "niveau": "D1-D6",
+       "liberation": "Expression authentique, libération de la voix",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Vampire Energy (temporaire 17)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 17,
+       "nom": "Vampire Energy",
+       "description": "Vampirisme énergétique relationnel actif",
+       "niveau": "D1-D6",
+       "liberation": "Coupure des cordons, scellement des fuites",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Vex Energy (temporaire 18)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 18,
+       "nom": "Vex Energy",
+       "description": "Irritation ou contrariété reçue",
+       "niveau": "D1-D6",
+       "liberation": "Centrage, retour au calme intérieur",
+       "famille": "temporaire"
+      },
+      {
+       "cle": "Verbal Curse (temporaire 19)",
+       "genre": "énergie parasitaire temporaire",
+       "numero": 19,
+       "nom": "Verbal Curse",
+       "description": "Malédiction verbale récente",
+       "niveau": "D1-D6",
+       "liberation": "Annulation par la parole, contre-déclaration",
+       "famille": "temporaire"
       }
      ]
     }
