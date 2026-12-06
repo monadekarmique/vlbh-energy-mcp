@@ -826,6 +826,47 @@ function centDixHz() {
   };
 }
 
+// ── Intégration des héritages transgénérationnels : « Comment savoir si vous avez une entité en vous » ──────────────
+// 06.12.2026, Patrick : « je veux ajouter le savoir intégration des héritages transgénérationnels - symptômes localisé dans
+// DiGiSha - Comment savoir si vous avez une entité en vous ». Ce savoir ne vit dans aucun dépôt : c'est le modèle
+// d'auto-soin de la base (auto_soin_template, slug integration-heritages-transgenerationnels), lu tel quel par l'API REST
+// avec la clé de service du poste (~/.claude/vlbh-credentials.md). Stade 3 : DiGiSha ne s'ouvre qu'à ST3 (Patrick, 06.12).
+const BASE = 'https://qodnztqsawsofimbsfhb.supabase.co/rest/v1/';
+async function lireBase(table, filtre) {
+  const cle = readFileSync(join(homedir(), '.claude', 'vlbh-credentials.md'), 'utf8').match(/eyJ[A-Za-z0-9_.-]+/)?.[0];
+  if (!cle) throw new Error('clé de la base introuvable dans ~/.claude/vlbh-credentials.md');
+  const r = await fetch(`${BASE}${table}?${filtre}`, { headers: { apikey: cle, Authorization: `Bearer ${cle}` } });
+  if (!r.ok) throw new Error(`${table} : HTTP ${r.status}`);
+  return r.json();
+}
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+async function heritages() {
+  const slug = 'integration-heritages-transgenerationnels';
+  const [tpl] = await lireBase('auto_soin_template', `slug=eq.${slug}&select=slug,label,audience_target,raw_text,video_storage_path,video_clips,source_doc,updated_at`);
+  if (!tpl?.raw_text || !tpl.video_clips?.length) throw new Error(`auto_soin_template ${slug} illisible`);
+  const extraits = tpl.video_clips.map((c) => ({ cle: c.label, genre: 'extrait de la vidéo',
+    vidéo: tpl.source_doc, passage: `${mmss(c.start_sec)}–${mmss(c.end_sec)}`, verbatim: c.verbatim }));
+  const fin = Math.max(...tpl.video_clips.map((c) => c.end_sec));
+  return {
+    titre: `${tpl.label} — ${tpl.source_doc.replace(/\s*\([^)]*\)$/, '')}`,
+    description: `Le modèle d'auto-soin « ${tpl.label} » (${tpl.audience_target}) : la vidéo « ${tpl.source_doc} », mot pour mot `
+      + `— ce qu'est une entité, les 3 catégories (parasites, petites entités, grosses entités), « nous en avons toutes », et les `
+      + 'symptômes localisés (elles se nourrissent de la souffrance et aggravent les symptômes là où elles se posent : muscle, '
+      + `vésicule, utérus, vessie). Le texte transcrit s'arrête à ${mmss(fin)} : la suite de la vidéo n'est pas dans la base.`,
+    versions: [{
+      stade: 3, app: `Auto-soin — modèle « ${tpl.label} »`, nom: `${tpl.video_clips.length} extraits · ${tpl.source_doc}`,
+      source: `base qodnztqsawsofimbsfhb · auto_soin_template · ${slug}`, commit: `maj ${tpl.updated_at.slice(0, 10)}`,
+      entrees: [
+        { cle: `${tpl.label} — Comment savoir si vous avez une entité en vous`, genre: 'modèle d\'auto-soin', slug,
+          public: tpl.audience_target, video: tpl.source_doc, fichier_video: tpl.video_storage_path,
+          extraits: tpl.video_clips.map((c) => `${c.label} (${mmss(c.start_sec)}–${mmss(c.end_sec)})`),
+          transcrit_jusqu_a: mmss(fin), texte: tpl.raw_text },
+        ...extraits,
+      ],
+    }],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -838,6 +879,7 @@ const savoirs = {
   programmes_negatifs: programmesNegatifs(),
   cent_dix_hz: centDixHz(),
   energies_parasitaires: energiesParasitaires(),
+  heritages_transgenerationnels: await heritages(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

@@ -14226,6 +14226,65 @@
      ]
     }
    ]
+  },
+  "heritages_transgenerationnels": {
+   "titre": "Intégration des héritages transgénérationnels — Comment savoir si vous avez une entité en vous",
+   "description": "Le modèle d'auto-soin « Intégration des héritages transgénérationnels » (T2 Palette de Lumière — endo) : la vidéo « Comment savoir si vous avez une entité en vous (9:27) », mot pour mot — ce qu'est une entité, les 3 catégories (parasites, petites entités, grosses entités), « nous en avons toutes », et les symptômes localisés (elles se nourrissent de la souffrance et aggravent les symptômes là où elles se posent : muscle, vésicule, utérus, vessie). Le texte transcrit s'arrête à 3:49 : la suite de la vidéo n'est pas dans la base.",
+   "versions": [
+    {
+     "stade": 3,
+     "app": "Auto-soin — modèle « Intégration des héritages transgénérationnels »",
+     "nom": "4 extraits · Comment savoir si vous avez une entité en vous (9:27)",
+     "source": "base qodnztqsawsofimbsfhb · auto_soin_template · integration-heritages-transgenerationnels",
+     "commit": "maj 2026-05-09",
+     "entrees": [
+      {
+       "cle": "Intégration des héritages transgénérationnels — Comment savoir si vous avez une entité en vous",
+       "genre": "modèle d'auto-soin",
+       "slug": "integration-heritages-transgenerationnels",
+       "public": "T2 Palette de Lumière — endo",
+       "video": "Comment savoir si vous avez une entité en vous (9:27)",
+       "fichier_video": "integration-heritages-transgenerationnels/source.mp4",
+       "extraits": [
+        "A — Définition (0:00–0:30)",
+        "B — Taxonomie 3 niveaux (0:46–1:16)",
+        "C — Universalité (2:17–2:32)",
+        "D — Symptômes localisés (3:19–3:49)"
+       ],
+       "transcrit_jusqu_a": "3:49",
+       "texte": "Donc, il y a 3 moyens de le savoir, mais avant d'en parler, je voudrais déjà vous dire qu'est-ce qu'une entité ? Une entité, dans le dictionnaire, c'est l'essence d'un être. Une entité, pour ce qui nous intéresse là, aujourd'hui, c'est tout simplement une conscience non incarnée dans un corps matériel, une conscience immatérielle, une énergie subtile qui peut donc facilement s'incorporer dans notre corps physique ou dans nos enveloppes subtiles.\n\nJ'ai divisé ces entités en 3 catégories : les parasites, les petites entités et les grosses entités. Cette division est en fonction de leur niveau de conscience. Les parasites, petit niveau de conscience. Moyennes entités, conscience déjà plus certaine. Et grosses entités, une conscience au moins comparable à la nôtre.\n\nLes parasites et les petites entités, nous en avons toutes. Ce n'est même pas la peine de chercher, nous en avons toutes qui viennent sans arrêt nous incorporer parce que ça passe d'un individu à l'autre.\n\nElles vont se nourrir de la souffrance. Elles viennent se localiser sur les zones en souffrance, les zones en douleur, les zones irritées, les zones inflammatoires. Elles viennent aggraver les symptômes. Donc elles peuvent provoquer des spasmes, des contractures, des irritations, des brûlures. Sur un muscle → contractures, douleurs. Sur la vésicule → spasmes. Sur l'utérus → règles douloureuses. Sur la vessie → envies fréquentes d'uriner."
+      },
+      {
+       "cle": "A — Définition",
+       "genre": "extrait de la vidéo",
+       "vidéo": "Comment savoir si vous avez une entité en vous (9:27)",
+       "passage": "0:00–0:30",
+       "verbatim": "Donc, il y a 3 moyens de le savoir, mais avant d'en parler, je voudrais déjà vous dire qu'est-ce qu'une entité ? Une entité, dans le dictionnaire, c'est l'essence d'un être. Une entité, pour ce qui nous intéresse là, aujourd'hui, c'est tout simplement une conscience non incarnée dans un corps matériel, une conscience immatérielle, une énergie subtile qui peut donc facilement s'incorporer dans notre corps physique ou dans nos enveloppes subtiles."
+      },
+      {
+       "cle": "B — Taxonomie 3 niveaux",
+       "genre": "extrait de la vidéo",
+       "vidéo": "Comment savoir si vous avez une entité en vous (9:27)",
+       "passage": "0:46–1:16",
+       "verbatim": "J'ai divisé ces entités en 3 catégories : les parasites, les petites entités et les grosses entités. Cette division est en fonction de leur niveau de conscience. Les parasites, petit niveau de conscience. Moyennes entités, conscience déjà plus certaine. Et grosses entités, une conscience au moins comparable à la nôtre."
+      },
+      {
+       "cle": "C — Universalité",
+       "genre": "extrait de la vidéo",
+       "vidéo": "Comment savoir si vous avez une entité en vous (9:27)",
+       "passage": "2:17–2:32",
+       "verbatim": "Les parasites et les petites entités, nous en avons toutes. Ce n'est même pas la peine de chercher, nous en avons toutes qui viennent sans arrêt nous incorporer parce que ça passe d'un individu à l'autre."
+      },
+      {
+       "cle": "D — Symptômes localisés",
+       "genre": "extrait de la vidéo",
+       "vidéo": "Comment savoir si vous avez une entité en vous (9:27)",
+       "passage": "3:19–3:49",
+       "verbatim": "Elles vont se nourrir de la souffrance. Elles viennent se localiser sur les zones en souffrance, les zones en douleur, les zones irritées, les zones inflammatoires. Elles viennent aggraver les symptômes. Donc elles peuvent provoquer des spasmes, des contractures, des irritations, des brûlures. Sur un muscle → contractures, douleurs. Sur la vésicule → spasmes. Sur l'utérus → règles douloureuses. Sur la vessie → envies fréquentes d'uriner."
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -15,10 +15,10 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_onze_savoirs_sont_charges():
+def test_les_douze_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
-                               "cent_dix_hz", "energies_parasitaires"}
+                               "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -322,3 +322,11 @@ def test_les_fcd_a_cote_des_programmes_negatifs():
     assert fcd["numero"] == 3 and fcd["croyance"] == "« L'amour mène toujours à la douleur »"
     liste = json.loads(sv.chercher("programmes_negatifs", "fausses croyances directrices", 2))["resultats"][0]["entree"]
     assert len(liste["items"]) == 7
+
+
+def test_comment_savoir_si_vous_avez_une_entite_en_vous():
+    # Patrick, 06.12.2026 : « le savoir intégration des héritages transgénérationnels - symptômes localisé dans DiGiSha -
+    # Comment savoir si vous avez une entité en vous ». Lu dans la base (auto_soin_template), ST3.
+    d = json.loads(sv.chercher("heritages_transgenerationnels", "symptômes localisés", 3))["resultats"][0]["entree"]
+    assert d["cle"] == "D — Symptômes localisés" and "Sur l'utérus → règles douloureuses" in d["verbatim"]
+    assert "erreur" in json.loads(sv.chercher("heritages_transgenerationnels", "entité", 2))
