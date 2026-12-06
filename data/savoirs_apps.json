@@ -13192,7 +13192,7 @@
   },
   "energies_parasitaires": {
    "titre": "Énergies parasitaires — 48 permanentes, 19 temporaires",
-   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 48 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 19 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par famille et numéro (« permanente 14 »).",
+   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 48 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 19 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par famille et numéro (« permanente 14 »). Dès ST3, la fiche d'une génération de l'onglet : Phases (Survie, Pouvoir, Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime.",
    "versions": [
     {
      "stade": 2,
@@ -13960,6 +13960,195 @@
        "niveau": "D1-D6",
        "liberation": "Annulation par la parole, contre-déclaration",
        "famille": "temporaire"
+      }
+     ]
+    },
+    {
+     "stade": 3,
+     "app": "Onglet Épuisement — fiche d'une génération (Priv-1, ChronoFu, Clé électro, Pro 1)",
+     "nom": "Fiche d'une génération : Phases, Statut, ouvertures, Gu, méridiens, Abuseur / Victime",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHEpuisementSeance.swift",
+     "commit": "c06a083 2026-11-20",
+     "entrees": [
+      {
+       "cle": "Épuisement — la fiche d'une génération",
+       "genre": "usage",
+       "texte": "Dans l'onglet Épuisement, chaque génération (G1, G2…) a sa fiche : Abuseur et Victime (un besoin de la roue des besoins pour chacun), les ouvertures temporaires et permanentes, les Phases, les Gu, les méridiens observés et le Statut ; « Validée ✓ » la compte dans « validées ». Les énergies parasitaires (permanentes, temporaires) se posent à part, pour la séance.",
+       "champs": [
+        "Abuseur",
+        "Victime",
+        "Ouvertures Temporaires",
+        "Ouvertures Permanentes",
+        "Phases",
+        "Gu (bloc titré « Gui 鬼 » dans l'onglet)",
+        "Méridiens",
+        "Statut"
+       ]
+      },
+      {
+       "cle": "Épuisement — Phases",
+       "genre": "menu de la fiche de génération",
+       "choix": "plusieurs",
+       "phases": [
+        "Survie (#185FA5)",
+        "Pouvoir (#BA7517)",
+        "Expression (#D4537E)",
+        "Déconnexion (#5F5E5A)"
+       ]
+      },
+      {
+       "cle": "Épuisement — Statut de la génération",
+       "genre": "menu de la fiche de génération",
+       "choix": "un",
+       "statuts": [
+        "O = Origine",
+        "A = Accumulation",
+        "R = Réduction",
+        "T = Transmission"
+       ]
+      },
+      {
+       "cle": "Épuisement — Ouvertures temporaires et permanentes",
+       "genre": "menu de la fiche de génération",
+       "choix": "une ouverture temporaire et une permanente",
+       "ouvertures": [
+        "temporaire 1. Porte du Plexus (CV12) — Émotions fortes, empathie excessive — Temporaire si refermée rapidement",
+        "temporaire 2. Porte du Cœur (CV17) — Chagrin, trahison récente — Temporaire si travaillée",
+        "temporaire 3. Porte de la Nuque (GV16) — Froid, peur soudaine — Temporaire si scellée",
+        "permanente 1. Porte du Sacrum (GV4) — Épuisement du Jing, abus ancestraux — Permanent si non traité (transmission transgénérationnelle)",
+        "permanente 2. Porte du Sommet (GV20) — Pratiques non protégées, substances — Permanent si connexion établie avec D10-D11",
+        "permanente 3. Multiples portes — Trauma majeur, possession — Permanent si système de portes compromis"
+       ],
+       "voir_aussi": "savoir hdom_phantom (portes énergétiques d'entrée, même source)"
+      },
+      {
+       "cle": "Épuisement — Gu de la génération",
+       "genre": "menu de la fiche de génération",
+       "choix": "plusieurs",
+       "titre_dans_l_onglet": "Gui 鬼",
+       "registre": [
+        "Black Magick",
+        "Spell",
+        "Biblical Dark Entity",
+        "Impersonation Energy",
+        "Spiritual Bypassing",
+        "Stain",
+        "Anchors/Chains/Hooks",
+        "Energetic Rope",
+        "Abuse Energy",
+        "Archon/Reptilian",
+        "Sabotage Energy",
+        "In Limbo",
+        "Incubus/Succubus",
+        "Entity on Heart",
+        "Bitch Energy",
+        "Core Wound",
+        "Secondary Gain"
+       ],
+       "seuil": "15 types dès ST2 ; 17 à partir de ST5 (Spiritual Bypassing, Secondary Gain) — DEC Patrick 12.08 : « la liste des Gu est différente selon que l'on soit ST2+ ou ST5+ — il faut deux listes »"
+      },
+      {
+       "cle": "Épuisement — Méridiens observés",
+       "genre": "menu de la fiche de génération",
+       "choix": "plusieurs",
+       "meridiens": [
+        "SP",
+        "KI",
+        "LR",
+        "HT",
+        "PC",
+        "LU",
+        "GB"
+       ]
+      },
+      {
+       "cle": "Épuisement — Abuseur et Victime (roue des besoins)",
+       "genre": "menu de la fiche de génération",
+       "choix": "un besoin pour l'Abuseur, un pour la Victime",
+       "roue": [
+        {
+         "categorie": "Sécurité / Paix",
+         "besoins": [
+          "Câlins",
+          "Calme",
+          "Amour",
+          "Soutien",
+          "Intimité",
+          "Empathie",
+          "Écoute",
+          "Sécurité",
+          "Paix intérieure"
+         ]
+        },
+        {
+         "categorie": "Autonomie",
+         "besoins": [
+          "Choix de mes rêves",
+          "Choix de mes actions",
+          "Temps libre",
+          "Faire moi-même",
+          "Apprendre",
+          "Découvrir",
+          "Comprendre",
+          "Besoin de clarté",
+          "Besoin de justice"
+         ]
+        },
+        {
+         "categorie": "Expression",
+         "besoins": [
+          "Dire ce que je pense",
+          "Exprimer mes émotions",
+          "Créativité",
+          "Être entendu(e)",
+          "Authenticité"
+         ]
+        },
+        {
+         "categorie": "Respect",
+         "besoins": [
+          "Respect pour mon corps",
+          "Respect pour mes idées",
+          "Respect pour mes efforts",
+          "Dignité"
+         ]
+        },
+        {
+         "categorie": "Acceptation / Groupe",
+         "besoins": [
+          "Acceptation tel que je suis",
+          "Appartenance",
+          "Amitié",
+          "Partage",
+          "Aide et aider",
+          "Honnêteté",
+          "Fêter / célébrer",
+          "Attention"
+         ]
+        },
+        {
+         "categorie": "Jeu / Créa",
+         "besoins": [
+          "Amuser",
+          "Créer quelque chose",
+          "Rire",
+          "Me détendre",
+          "Jouer",
+          "Légèreté"
+         ]
+        },
+        {
+         "categorie": "Corps",
+         "besoins": [
+          "Manger",
+          "Dormir",
+          "Respirer",
+          "Bouger",
+          "Boire",
+          "Toucher sain"
+         ]
+        }
+       ]
       }
      ]
     }

@@ -302,3 +302,15 @@ def test_les_energies_parasitaires_du_socle():
     evil = json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 2))["resultats"][0]["entree"]
     assert evil["numero"] == 14 and evil["niveau"] == "D6-D4" and "VB37" in evil["liberation"]
     assert "erreur" in json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 1))
+
+
+def test_la_fiche_de_generation_epuisement_en_st3():
+    # Patrick, 06.12.2026 : Gu, Phases, ouvertures temporaires ou permanentes — « ce sera lu au stade ST3 parce que DiGiSha
+    # n'est pas dispo avant ST3 » ; « et oui ajoute le stp ».
+    phases = json.loads(sv.chercher("energies_parasitaires", "Phases", 3))["resultats"][0]["entree"]
+    assert [p.split(" (")[0] for p in phases["phases"]] == ["Survie", "Pouvoir", "Expression", "Déconnexion"]
+    gu = json.loads(sv.chercher("energies_parasitaires", "Gu de la génération", 3))["resultats"][0]["entree"]
+    assert len(gu["registre"]) == 17 and gu["seuil"].startswith("15 types dès ST2")
+    ouv = json.loads(sv.chercher("energies_parasitaires", "ouvertures temporaires", 3))["resultats"][0]["entree"]
+    assert len(ouv["ouvertures"]) == 6
+    assert json.loads(sv.chercher("energies_parasitaires", "Phases", 2))["trouves"] == 0

@@ -75,6 +75,11 @@ const S = {
   // canal z2 → ST2.
   parasites: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHParasiteEnergies.swift',
     'Énergies parasitaires (onglet Épuisement : Priv-1, ChronoFu, Clé électro, Pro 1)', 2],
+  // 06.12.2026 : la fiche d'une génération de l'onglet Épuisement (Phases, Statut, Abuseur / Victime, ouvertures, Gu,
+  // méridiens). Patrick : « ce sera lu au stade ST3 parce que DiGiSha n'est pas dispo avant ST3 ».
+  epuisement: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHEpuisementSeance.swift',
+    'Onglet Épuisement — fiche d\'une génération (Priv-1, ChronoFu, Clé électro, Pro 1)', 3],
+  guRegistre: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift', 'Registre des Gu (socle)', 3],
   livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
 };
 
@@ -629,9 +634,58 @@ function energiesParasitaires() {
       + `(l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et `
       + `${temp.length} temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). `
       + 'Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par '
-      + 'famille et numéro (« permanente 14 »).',
-    versions: [version('parasites', `${perm.length} permanentes · ${temp.length} temporaires`, [...usage, ...perm, ...temp])],
+      + 'famille et numéro (« permanente 14 »). Dès ST3, la fiche d\'une génération de l\'onglet : Phases (Survie, Pouvoir, '
+      + 'Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime.',
+    versions: [version('parasites', `${perm.length} permanentes · ${temp.length} temporaires`, [...usage, ...perm, ...temp]),
+      version('epuisement', 'Fiche d\'une génération : Phases, Statut, ouvertures, Gu, méridiens, Abuseur / Victime',
+        ficheGenerationEpuisement())],
   };
+}
+
+// La fiche d'une génération, dans l'onglet Épuisement : ce qu'on y pose à côté des énergies parasitaires.
+function ficheGenerationEpuisement() {
+  const sw = lire('epuisement'), reg = lire('guRegistre'), portes = lire('portes');
+  const tableauTexte = (re, src) => { const m = src.match(re); if (!m) throw new Error(`Épuisement : ${re} introuvable`);
+    return [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => chaineSwift(x[1])); };
+  const enumBloc = (nom) => { const m = sw.match(new RegExp(`enum ${nom}\\b[^{]*\\{([^]*?)\\n\\}`)); if (!m) throw new Error(`enum ${nom}`); return m[1]; };
+  const phase = enumBloc('Phase');
+  const phases = tableauTexte(/var label: String \{ \[([^\]]+)\]/, phase);
+  const couleursPh = tableauTexte(/var color: String \{ \[([^\]]+)\]/, phase);
+  const statut = enumBloc('Statut');
+  const codes = statut.match(/case ([A-Z, ]+)\n/)[1].split(',').map((x) => x.trim());
+  const libelles = tableauTexte(/var label: String \{ \[([^\]]+)\]/, statut);
+  const observes = sw.match(/observed: \[Meridian\] = \[([^\]]+)\]/)[1].split(',').map((x) => x.trim().replace(/^\./, ''));
+  const roue = [...sw.matchAll(/RoueCategory\(id: "(\w+)", label: "([^"]+)", items: \[([^\]]+)\]\)/g)]
+    .map((m) => ({ categorie: m[2], besoins: [...m[3].matchAll(/"([^"]+)"/g)].map((x) => x[1]) }));
+  const gu = tableauTexte(/public let GU_TYPES = \[([^\]]+)\]/, reg);
+  const seuils = Object.fromEntries([...(reg.match(/GU_TYPES_SEUILS: \[String: Int\] = \[([^\]]+)\]/)?.[1] ?? '')
+    .matchAll(/"([^"]+)":\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]));
+  if (phases.length !== 4 || codes.length !== libelles.length || !roue.length || gu.length < 15 || !observes.length)
+    throw new Error('Épuisement : fiche de génération illisible');
+  const ouvertures = appelsSwift(portes, 'PorteEnergetique').filter((p) => p.nom)
+    .map((p) => `${p.isPermanent ? 'permanente' : 'temporaire'} ${p.numero}. ${p.nom}${p.point ? ` (${p.point})` : ''} — ${p.condition} — ${p.statut}`);
+  const guSt2 = gu.filter((g) => (seuils[g] ?? 2) <= 2), guSt5 = gu.filter((g) => (seuils[g] ?? 2) >= 5);
+  return [
+    { cle: 'Épuisement — la fiche d\'une génération', genre: 'usage',
+      texte: 'Dans l\'onglet Épuisement, chaque génération (G1, G2…) a sa fiche : Abuseur et Victime (un besoin de la roue '
+        + 'des besoins pour chacun), les ouvertures temporaires et permanentes, les Phases, les Gu, les méridiens observés et '
+        + 'le Statut ; « Validée ✓ » la compte dans « validées ». Les énergies parasitaires (permanentes, temporaires) se '
+        + 'posent à part, pour la séance.',
+      champs: ['Abuseur', 'Victime', 'Ouvertures Temporaires', 'Ouvertures Permanentes', 'Phases', 'Gu (bloc titré « Gui 鬼 » dans l\'onglet)', 'Méridiens', 'Statut'] },
+    { cle: 'Épuisement — Phases', genre: 'menu de la fiche de génération', choix: 'plusieurs',
+      phases: phases.map((p, i) => `${p} (${couleursPh[i]})`) },
+    { cle: 'Épuisement — Statut de la génération', genre: 'menu de la fiche de génération', choix: 'un',
+      statuts: codes.map((c, i) => `${c} = ${libelles[i]}`) },
+    { cle: 'Épuisement — Ouvertures temporaires et permanentes', genre: 'menu de la fiche de génération',
+      choix: 'une ouverture temporaire et une permanente', ouvertures,
+      voir_aussi: 'savoir hdom_phantom (portes énergétiques d\'entrée, même source)' },
+    { cle: 'Épuisement — Gu de la génération', genre: 'menu de la fiche de génération', choix: 'plusieurs',
+      titre_dans_l_onglet: 'Gui 鬼', registre: gu,
+      seuil: `${guSt2.length} types dès ST2 ; ${gu.length} à partir de ST5 (${guSt5.join(', ')}) — DEC Patrick 12.08 : « la liste des Gu est différente selon que l'on soit ST2+ ou ST5+ — il faut deux listes »` },
+    { cle: 'Épuisement — Méridiens observés', genre: 'menu de la fiche de génération', choix: 'plusieurs', meridiens: observes },
+    { cle: 'Épuisement — Abuseur et Victime (roue des besoins)', genre: 'menu de la fiche de génération',
+      choix: 'un besoin pour l\'Abuseur, un pour la Victime', roue },
+  ];
 }
 
 // ── Libération PN : les 120 programmes négatifs de défunts, 12 catégories de 10 ─────────────────────────────────────
