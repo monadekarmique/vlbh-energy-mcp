@@ -80,6 +80,10 @@ const S = {
   epuisement: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHEpuisementSeance.swift',
     'Onglet Épuisement — fiche d\'une génération (Priv-1, ChronoFu, Clé électro, Pro 1)', 3],
   guRegistre: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift', 'Registre des Gu (socle)', 3],
+  // 06.12.2026, Patrick : « je veux que le savoir FCD - le menu adjacent des programmes négatifs soit ajouté à DiGiSha ».
+  // Le menu « FCD » de l'onglet Libération PN, à côté de « Programmes Négatifs », lit ce fichier du cœur (fcdSelect).
+  fcd: ['svlbh-core', 'Sources/SVLBHCore/Resources/fcd_select.json',
+    'Onglet Libération PN, menu FCD (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
   livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
 };
 
@@ -709,13 +713,24 @@ function programmesNegatifs() {
     cle: p.label, genre: 'programme négatif', numero: p.value, programme: sans(p.label, p.value), categorie: p.category,
     ...(p.relatedText ? { fcb: fcb(p.relatedText) } : {}),
   }));
+  const fcd = JSON.parse(lire('fcd')).map((f) => ({ value: f.value, numero: Number(f.value.replace('fcd-', '')), croyance: f.label }));
+  if (!fcd.length || fcd.some((f) => !f.numero)) throw new Error('FCD illisible');
   return {
     titre: 'Programmes négatifs de défunts — Libération PN',
     description: `Les ${d.length} programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en `
       + `${categories.length} catégories (${categories.map(([, c]) => c.replace(/ - .*/, '')).join(', ')}). `
-      + 'Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ».',
+      + 'Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». À côté, le menu FCD : les '
+      + `${fcd.length} fausses croyances directrices (« L'amour n'est pas sûr »…) — cherche « FCD 3 ».`,
     versions: [version('pn', `${d.length} programmes · ${categories.length} catégories`,
-      [...usage, ...parCategorie, ...programmes])],
+      [...usage, ...parCategorie, ...programmes]),
+      version('fcd', `FCD — ${fcd.length} fausses croyances directrices`, [
+        { cle: `FCD — les ${fcd.length} fausses croyances directrices`, genre: 'menu de l\'onglet Libération PN',
+          sens: 'FCD = fausses croyances directrices (svlbh-core, SVLBHPhaseIDatasets : « FCD — 7 fausses croyances directrices »)',
+          dans_l_app: 'onglet Libération PN : le menu « FCD », à côté du menu « Programmes Négatifs » ; un choix gardé par personne',
+          items: fcd.map((f) => `${f.numero}. ${f.croyance}`) },
+        ...fcd.map((f) => ({ cle: `FCD ${f.numero} ${f.croyance}`, genre: 'fausse croyance directrice', numero: f.numero,
+          croyance: f.croyance, valeur: f.value })),
+      ])],
   };
 }
 

@@ -314,3 +314,11 @@ def test_la_fiche_de_generation_epuisement_en_st3():
     ouv = json.loads(sv.chercher("energies_parasitaires", "ouvertures temporaires", 3))["resultats"][0]["entree"]
     assert len(ouv["ouvertures"]) == 6
     assert json.loads(sv.chercher("energies_parasitaires", "Phases", 2))["trouves"] == 0
+
+
+def test_les_fcd_a_cote_des_programmes_negatifs():
+    # Patrick, 06.12.2026 : « je veux que le savoir FCD - le menu adjacent des programmes négatifs soit ajouté à DiGiSha ».
+    fcd = json.loads(sv.chercher("programmes_negatifs", "FCD 3", 2))["resultats"][0]["entree"]
+    assert fcd["numero"] == 3 and fcd["croyance"] == "« L'amour mène toujours à la douleur »"
+    liste = json.loads(sv.chercher("programmes_negatifs", "fausses croyances directrices", 2))["resultats"][0]["entree"]
+    assert len(liste["items"]) == 7

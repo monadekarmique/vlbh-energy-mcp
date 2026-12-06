@@ -11958,7 +11958,7 @@
   },
   "programmes_negatifs": {
    "titre": "Programmes négatifs de défunts — Libération PN",
-   "description": "Les 120 programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en 12 catégories (1. SUREXTENSION YANG, 2. DÉFICIENCE YIN, 3. STAGNATION QI FOIE, 4. VIDE DE RATE, 5. PEUR RÉNALE, 6. FEU DU CŒUR PERTURBÉ, 7. VIDE DE POUMON, 8. PARASITISME ÉNERGÉTIQUE, 9. HONTE ET CULPABILITÉ, 10. ABANDON ET REJET, 11. TRANSGÉNÉRATIONNEL, 12. CORPS ET SEXUALITÉ). Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ».",
+   "description": "Les 120 programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en 12 catégories (1. SUREXTENSION YANG, 2. DÉFICIENCE YIN, 3. STAGNATION QI FOIE, 4. VIDE DE RATE, 5. PEUR RÉNALE, 6. FEU DU CŒUR PERTURBÉ, 7. VIDE DE POUMON, 8. PARASITISME ÉNERGÉTIQUE, 9. HONTE ET CULPABILITÉ, 10. ABANDON ET REJET, 11. TRANSGÉNÉRATIONNEL, 12. CORPS ET SEXUALITÉ). Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». À côté, le menu FCD : les 7 fausses croyances directrices (« L'amour n'est pas sûr »…) — cherche « FCD 3 ».",
    "versions": [
     {
      "stade": 2,
@@ -13037,6 +13037,79 @@
        "numero": "12.10",
        "programme": "Je pousse mon corps au-delà de ses limites",
        "categorie": "12. CORPS ET SEXUALITÉ - Déconnexion somatique"
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "Onglet Libération PN, menu FCD (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)",
+     "nom": "FCD — 7 fausses croyances directrices",
+     "source": "svlbh-core/Sources/SVLBHCore/Resources/fcd_select.json",
+     "commit": "c20a535 2026-08-09",
+     "entrees": [
+      {
+       "cle": "FCD — les 7 fausses croyances directrices",
+       "genre": "menu de l'onglet Libération PN",
+       "sens": "FCD = fausses croyances directrices (svlbh-core, SVLBHPhaseIDatasets : « FCD — 7 fausses croyances directrices »)",
+       "dans_l_app": "onglet Libération PN : le menu « FCD », à côté du menu « Programmes Négatifs » ; un choix gardé par personne",
+       "items": [
+        "1. « L'amour n'est pas sûr »",
+        "2. « Je ne suis pas digne d'amour »",
+        "3. « L'amour mène toujours à la douleur »",
+        "4. « Je serai abandonné si je permets à quelqu'un d'entrer »",
+        "5. « Je dois être parfait pour être aimé »",
+        "6. « Les gens que j'aime me quitteront toujours »",
+        "7. « Si je montre qui je suis vraiment, je serai rejeté »"
+       ]
+      },
+      {
+       "cle": "FCD 1 « L'amour n'est pas sûr »",
+       "genre": "fausse croyance directrice",
+       "numero": 1,
+       "croyance": "« L'amour n'est pas sûr »",
+       "valeur": "fcd-1"
+      },
+      {
+       "cle": "FCD 2 « Je ne suis pas digne d'amour »",
+       "genre": "fausse croyance directrice",
+       "numero": 2,
+       "croyance": "« Je ne suis pas digne d'amour »",
+       "valeur": "fcd-2"
+      },
+      {
+       "cle": "FCD 3 « L'amour mène toujours à la douleur »",
+       "genre": "fausse croyance directrice",
+       "numero": 3,
+       "croyance": "« L'amour mène toujours à la douleur »",
+       "valeur": "fcd-3"
+      },
+      {
+       "cle": "FCD 4 « Je serai abandonné si je permets à quelqu'un d'entrer »",
+       "genre": "fausse croyance directrice",
+       "numero": 4,
+       "croyance": "« Je serai abandonné si je permets à quelqu'un d'entrer »",
+       "valeur": "fcd-4"
+      },
+      {
+       "cle": "FCD 5 « Je dois être parfait pour être aimé »",
+       "genre": "fausse croyance directrice",
+       "numero": 5,
+       "croyance": "« Je dois être parfait pour être aimé »",
+       "valeur": "fcd-5"
+      },
+      {
+       "cle": "FCD 6 « Les gens que j'aime me quitteront toujours »",
+       "genre": "fausse croyance directrice",
+       "numero": 6,
+       "croyance": "« Les gens que j'aime me quitteront toujours »",
+       "valeur": "fcd-6"
+      },
+      {
+       "cle": "FCD 7 « Si je montre qui je suis vraiment, je serai rejeté »",
+       "genre": "fausse croyance directrice",
+       "numero": 7,
+       "croyance": "« Si je montre qui je suis vraiment, je serai rejeté »",
+       "valeur": "fcd-7"
       }
      ]
     }
