@@ -1,0 +1,62 @@
+{
+ "a_propos": "Source du savoir DiGiSha « Les montagnes château d'eau ». Les mots de Patrick sont copiés mot pour mot, sans correction. Les valeurs viennent d'une recherche web faite le 07.12.2026 par la voix digisha, à la demande de Patrick (« fais moi une recherche sur ces valeurs »). Chaque valeur porte sa source et ce qu'elle mesure. Les sources ne mesurent pas la même chose (population en aval, part du débit, part de l'eau d'une ville) : ne pas les additionner.",
+ "maj": "2026-12-07",
+ "mots_de_patrick": [
+  {"quand": "07.12.2026", "texte": "Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité"},
+  {"quand": "07.12.2026", "texte": "avec l'himalaya, Yangtsé et Mékong ce sont 50% de l'humaité que ces montagnes abreuvent"}
+ ],
+ "massifs": [
+  {
+   "cle": "Kailash et Himalaya — le château d'eau de l'Asie",
+   "continent": "Asie",
+   "fleuves": ["Indus", "Sutlej", "Brahmapoutre (Yarlung Tsangpo)", "Karnali (affluent du Gange)", "et, depuis l'Himalaya et le plateau tibétain : Gange, Yangtsé, Mékong, fleuve Jaune, Salouen, Irrawaddy…"],
+   "sacre": "Le Kailash est la montagne sacrée de quatre religions (hindouisme, bouddhisme, jaïnisme, bön). Ses quatre fleuves partent vers les quatre directions.",
+   "valeurs": [
+    {"valeur": "environ 1,9 milliard de personnes en aval, environ un quart de l'humanité", "mesure": "population des bassins de l'Hindu Kush Himalaya", "source": "ICIMOD", "url": "https://www.icimod.org/programme/river-basins-and-cryosphere/"},
+    {"valeur": "plus de 1,35 milliard de personnes, un cinquième de l'humanité", "mesure": "population des bassins des dix grands fleuves du plateau tibétain", "source": "Council on Foreign Relations", "url": "https://www.cfr.org/backgrounder/water-clouds-tibetan-plateau"},
+    {"valeur": "près de 2 milliards de personnes", "mesure": "population en aval du château d'eau de l'Asie", "source": "Yao et al., Nature Reviews Earth & Environment ; Penn State 2022", "url": "https://psu.edu/news/earth-and-mineral-sciences/story/irreversible-declines-freshwater-storage-projected-parts-asia-2060"},
+    {"valeur": "environ 40 % de l'humanité", "mesure": "vies influencées par les fleuves de ces montagnes (source secondaire)", "source": "Long Now Foundation", "url": "https://discipline.longnow.org/DISCIPLINE_footnotes/Tibet_Plateau.html"},
+    {"valeur": "les quatre sources à une centaine de kilomètres les unes des autres ; les quatre fleuves drainent environ deux tiers du Grand Himalaya", "mesure": "géographie des quatre fleuves du Kailash", "source": "Himal Southasian", "url": "https://www.himalmag.com/quest-for-the-four-fountains-of-tibet/"}
+   ],
+   "a_savoir": "Aucune source lue ne donne « 50 % » pour ces fleuves ; plus de la moitié de l'humanité vit en Asie, ce qui explique peut-être ce chiffre. Un article de l'Université de Tübingen soutient que trois fleuves seulement naissent vraiment près du Kailash."
+  },
+  {
+   "cle": "Gothard et Alpes — le château d'eau de l'Europe",
+   "continent": "Europe",
+   "fleuves": ["Rhin (mer du Nord)", "Rhône (Méditerranée)", "Tessin (Pô, Adriatique)", "Reuss (Rhin)", "et, depuis les Alpes : Pô, affluents du Danube (Inn)"],
+   "sacre": "Le Gothard est appelé « château d'eau de l'Europe » ; la Suisse, « château d'eau » depuis le XIXe siècle.",
+   "valeurs": [
+    {"valeur": "la Reuss, le Rhin et le Tessin naissent dans le massif ; le Rhône juste à côté, sous la Furka (les sites touristiques comptent les quatre au Gothard, « Vier-Quellen-Weg »)", "mesure": "sources des fleuves", "source": "Wikipedia, Saint-Gotthard Massif ; Andermatt-Sedrun-Disentis", "url": "https://en.wikipedia.org/wiki/Saint-Gotthard_Massif"},
+    {"valeur": "environ 50 % de l'eau du Rhin, du Rhône, du Pô et du Danube vient de l'arc alpin", "mesure": "part de l'eau des quatre fleuves", "source": "Umweltbundesamt (Allemagne)", "url": "https://www.umweltbundesamt.de/en/node/4653"},
+    {"valeur": "34 % du débit annuel du Rhin vient de 15 % de son bassin, la partie alpine", "mesure": "part du débit du Rhin", "source": "Agence européenne pour l'environnement, cité par une source secondaire", "url": "https://www.eea.europa.eu/publications/alps-climate-change-and-adaptation-2009"},
+    {"valeur": "plus de 150 millions de personnes vivent dans ces bassins (source faible)", "mesure": "population des bassins alpins", "source": "source suisse secondaire", "url": ""},
+    {"valeur": "la Suisse détient environ 6 % de l'eau douce d'Europe (7 % selon MySwitzerland, pour le Gothard)", "mesure": "réserve d'eau douce", "source": "swissinfo ; MySwitzerland", "url": "https://www.swissinfo.ch/eng/swiss-oddities/switzerland-the-country-of-four-oceans/90949741"}
+   ],
+   "a_savoir": "Le Piz Lunghin (Engadine), qui partage ses eaux entre la mer Noire, l'Adriatique et la mer du Nord, n'a pas été vérifié."
+  },
+  {
+   "cle": "Andes — le château d'eau de l'Amérique latine",
+   "continent": "Amérique latine",
+   "fleuves": ["Amazone (source au Pérou)", "fleuves de la côte pacifique", "eau de Lima, La Paz, Quito, Huaraz"],
+   "sacre": "Les montagnes y sont des Apus, des montagnes sacrées, comme l'Ausangate au-dessus de Cusco.",
+   "valeurs": [
+    {"valeur": "77 à 90 millions de personnes dont l'eau est menacée par la fonte des glaciers tropicaux", "mesure": "population exposée", "source": "Yale e360 ; Université de Sheffield", "url": "https://sheffield.ac.uk/news/shrinking-andean-glaciers-threaten-water-supply-90-million-people-global-policy-makers-warned"},
+    {"valeur": "La Paz 61 % (85 % en année sèche), Huaraz 67 %, Quito 5 % (15 % en année sèche)", "mesure": "part glaciaire de l'eau annuelle des villes", "source": "Atlas des glaciers et de l'eau des Andes, Down to Earth", "url": "https://www.downtoearth.org.in/news/climate-change/andean-glacier-and-water-atlas-warns-of-significant-reduction-in-glacier-mass-62380"},
+    {"valeur": "la source de l'Amazone est placée sur le Nevado Mismi (expédition de 2000) ; une étude de 2014 la place plus loin, dans le bassin du Mantaro", "mesure": "source de l'Amazone", "source": "Science News ; NASA Earth Observatory", "url": "https://www.sciencenews.org/article/explorers-pinpoint-source-amazon"}
+   ],
+   "a_savoir": "Beaucoup de glaciers tropicaux ont passé leur pic d'eau dans les années 1980 : ils en donnent moins depuis."
+  },
+  {
+   "cle": "Rocheuses — le château d'eau de l'Amérique du Nord",
+   "continent": "Amérique du Nord",
+   "fleuves": ["Columbia (Pacifique)", "Missouri et Mississippi (golfe du Mexique, Atlantique)", "Saskatchewan (baie d'Hudson)", "Athabasca (Arctique)", "Colorado (sud-ouest des États-Unis)"],
+   "sacre": "Les Rocheuses portent la ligne de partage des eaux du continent.",
+   "valeurs": [
+    {"valeur": "la fonte des neiges fournit 60 à 80 % de l'eau annuelle de plus de 70 millions de personnes dans l'ouest des États-Unis", "mesure": "part de l'eau et population", "source": "USGS", "url": "https://www.usgs.gov/news/featured-story/april-showers-may-bring-may-flowers-winter-snow-water-bank"},
+    {"valeur": "le Colorado abreuve environ 40 millions de personnes ; 60 à 85 % de son eau vient de la neige du Colorado, de l'Utah et du Wyoming", "mesure": "population du bassin et part de la neige", "source": "Colorado Sun ; KUNC", "url": "https://coloradosun.com/?p=367917"},
+    {"valeur": "deux sommets se disputent le titre de « sommet hydrologique » du continent : le Snow Dome (champ de glace Columbia, Canada ; Pacifique, Arctique, Atlantique) et le Triple Divide Peak (Montana ; Pacifique, golfe du Mexique, baie d'Hudson). Tout dépend de la baie d'Hudson, rattachée à l'Atlantique ou à l'Arctique", "mesure": "point d'où les eaux partent vers trois océans", "source": "Parcs Canada ; Wikipedia", "url": "https://www.parks.canada.ca/pn-np/ab/jasper/nature/environment/ecosys/glaciers"}
+   ],
+   "a_savoir": "La neige des Rocheuses recule depuis 1980."
+  }
+ ]
+}

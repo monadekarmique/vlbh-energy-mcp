@@ -867,6 +867,51 @@ async function heritages() {
   };
 }
 
+// ── Les montagnes château d'eau : le Kailash et ses pareils sur les autres continents ────────────────────────────────
+// 07.12.2026, Patrick : « Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité », puis
+// « avec l'himalaya, Yangtsé et Mékong ce sont 50% de l'humaité que ces montagnes abreuvent » ; « oui je le veux sous forme
+// de savoir », et la recherche des valeurs (« fais moi une recherche sur ces valeurs »). Ce savoir ne vit dans aucune app :
+// sa source est data/sources/montagnes_chateaux_d_eau.json — ses mots tels quels, et chaque valeur avec sa source web.
+function montagnes() {
+  const chemin = 'data/sources/montagnes_chateaux_d_eau.json';
+  const d = JSON.parse(readFileSync(join(dirname(SORTIE), '..', chemin), 'utf8'));
+  if (!d.mots_de_patrick?.length || !d.massifs?.length) throw new Error(`${chemin} illisible`);
+  const mots = d.mots_de_patrick.map((m) => `« ${m.texte} » (Patrick, ${m.quand})`);
+  const asie = d.massifs.find((m) => m.continent === 'Asie');
+  const page = {
+    cle: 'Les montagnes château d\'eau — le Kailash et ses pareils (ce que c\'est)', genre: 'définition',
+    mots_de_patrick: mots,
+    texte: 'Une montagne château d\'eau est un massif d\'où partent des fleuves vers plusieurs mers : sa neige et ses glaciers '
+      + 'abreuvent les peuples en aval. Le Kailash, montagne sacrée, envoie ses quatre fleuves vers les quatre directions ; avec '
+      + 'l\'Himalaya, le Yangtsé et le Mékong, Patrick dit que ces montagnes abreuvent 50 % de l\'humanité. Leurs pareils : le '
+      + 'Gothard et les Alpes en Europe, les Andes en Amérique latine, les Rocheuses en Amérique du Nord.',
+    massifs: d.massifs.map((m) => m.cle), a_propos_des_valeurs: d.a_propos,
+  };
+  const chiffre = {
+    cle: 'Le chiffre de 50 % — les mots de Patrick et les valeurs publiées', genre: 'mise au point',
+    mots_de_patrick: mots,
+    valeurs_publiees: asie.valeurs.slice(0, 4).map((v) => `${v.valeur} — ${v.mesure} (${v.source}, ${v.url})`),
+    a_savoir: asie.a_savoir, lu_le: d.maj,
+  };
+  const massifs = d.massifs.map((m) => ({
+    cle: m.cle, genre: 'massif château d\'eau', continent: m.continent, fleuves: m.fleuves, sacre: m.sacre,
+    valeurs: m.valeurs.map((v) => `${v.valeur} — ${v.mesure} (${v.source}${v.url ? ', ' + v.url : ''})`),
+    a_savoir: m.a_savoir, lu_le: d.maj,
+  }));
+  return {
+    titre: 'Les montagnes château d\'eau — le Kailash, l\'Himalaya, le Gothard, les Andes, les Rocheuses',
+    description: 'Le Kailash, montagne sacrée dont les quatre fleuves (Indus, Sutlej, Brahmapoutre, Karnali) partent vers les '
+      + 'quatre directions, et, avec l\'Himalaya, le Yangtsé et le Mékong, les montagnes qui abreuvent 50 % de l\'humanité '
+      + '(mots de Patrick, 07.12.2026) ; leurs pareils sur les autres continents : le Gothard et les Alpes (château d\'eau de '
+      + 'l\'Europe), les Andes, les Rocheuses. Chaque valeur publiée porte sa source et ce qu\'elle mesure (recherche du 07.12).',
+    versions: [{
+      stade: 3, app: 'Savoir de Patrick (aucune app)', nom: `${d.massifs.length} massifs · ${d.massifs.reduce((n, m) => n + m.valeurs.length, 0)} valeurs sourcées`,
+      source: `vlbh-energy-mcp · ${chemin}`, commit: `maj ${d.maj}`,
+      entrees: [page, chiffre, ...massifs],
+    }],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -880,6 +925,7 @@ const savoirs = {
   cent_dix_hz: centDixHz(),
   energies_parasitaires: energiesParasitaires(),
   heritages_transgenerationnels: await heritages(),
+  montagnes_chateaux_d_eau: montagnes(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

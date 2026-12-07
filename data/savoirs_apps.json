@@ -7626,7 +7626,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "f1407d3 2026-12-05",
+     "commit": "8d33141 2026-12-06",
      "entrees": [
       {
        "cle": "Srotas — qu'est-ce que les srotas ? (définition)",
@@ -7676,6 +7676,10 @@
        ],
        "max": 9,
        "ou_exclusif": "Clé chromatique",
+       "forteresses": {
+        "bouton": "Émotions forteresses",
+        "demande": "Patrick 06.12.2026 : « dans 2 émotions je veux un bouton actif qui me permet de symboliquement activer qu'il s'agit d'émotions forteresses »"
+       },
        "lien_palette": "https://priv.svlbh.com/palette",
        "charte": [
         {
@@ -7847,12 +7851,21 @@
         "Spiritual Body": [
          "Hidden",
          "Secret",
-         "UNexpressed",
+         "Unexpressed",
          "Buried",
          "Cannot be released in this life time",
          "Will never be released in any lifetime",
          "Intent to dsicriminate"
         ]
+       },
+       "sous_sous_choix": {
+        "Hidden": {
+         "titre": "Underlying cause",
+         "options": [
+          "Limiting Belief",
+          "Unprocessed Memories"
+         ]
+        }
        }
       },
       {
@@ -11941,7 +11954,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "f1407d3 2026-12-05",
+     "commit": "8d33141 2026-12-06",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -13124,7 +13137,7 @@
      "app": "svlbh.com/110hz (page publique)",
      "nom": "2 pages · 5 ondes · 2 études",
      "source": "svlbh-com/public/110hz/index.html",
-     "commit": "11ef77e 2026-07-23",
+     "commit": "072e49b 2026-12-07",
      "entrees": [
       {
        "cle": "svlbh.com/110hz — la page",
@@ -13233,7 +13246,7 @@
       {
        "cle": "À garder en tête — page 110 Hz",
        "genre": "mise en garde de la page",
-       "texte": "L'étude Cook 2008 est un pilote : petit effectif, sans pré-enregistrement ni réplication à grande échelle à ce jour. Les mesures de Jahn restent « rudimentaires » de l'aveu même des auteurs. Cette page est un objet pédagogique et contemplatif : elle illustre des résultats publiés, elle ne constitue ni un protocole clinique ni un dispositif thérapeutique. Quant aux battements binauraux : le phénomène perceptif est bien établi, mais leur pouvoir d'« entraînement » des ondes cérébrales reste débattu dans la littérature. Baissez le volume ; un bourdon soutenu peut fatiguer l'oreille."
+       "texte": "L'étude Cook 2008 est un pilote : petit effectif, sans pré-enregistrement ni réplication à grande échelle à ce jour. Les mesures de Jahn restent « rudimentaires » de l'aveu même des auteurs. Cette page est un objet pédagogique et contemplatif : elle illustre des résultats publiés. Quant aux battements binauraux : le phénomène perceptif est bien établi, mais leur pouvoir d'« entraînement » des ondes cérébrales reste débattu dans la littérature. Baissez le volume ; un bourdon soutenu peut fatiguer l'oreille."
       },
       {
        "cle": "Sources — page 110 Hz",
@@ -13257,7 +13270,7 @@
        "chaque_generateur": "le même instrument que la page mère : bourdon 90–130 Hz au pas de 0,01 Hz, volume, module binaural (Δ de 0,5 à 100 Hz ; préréglages 7,83 · Schumann, 10 · alpha, 40 · gamma)",
        "battement": "Battement Féminin–Masculin = |fF − fM| ; écart < 0.05 Hz — unisson : le battement disparaît ; écart < 20 Hz — battement audible ; sinon — deux hauteurs distinctes",
        "ecoute": "Casque ou enceintes à faible volume. Le battement Féminin–Masculin naît du mélange des deux bourdons ; les modules binauraux, eux, exigent un casque — chaque oreille reçoit alors sa propre fréquence.",
-       "a_garder_en_tete": "Cet instrument est un outil d'écoute et de discernement pour la pratique — ni un instrument de mesure certifié, ni un dispositif médical ou thérapeutique. Le battement audible est simplement la différence |fF − fM| entre les deux générateurs : c'est la physique qui tranche, pas la page. Volume bas ; deux bourdons soutenus peuvent fatiguer l'oreille plus vite qu'un seul."
+       "a_garder_en_tete": "Cet instrument est un outil d'écoute et de discernement pour la pratique. Le battement audible est simplement la différence |fF − fM| entre les deux générateurs : c'est la physique qui tranche, pas la page. Volume bas ; deux bourdons soutenus peuvent fatiguer l'oreille plus vite qu'un seul."
       }
      ]
     }
@@ -14281,6 +14294,135 @@
        "vidéo": "Comment savoir si vous avez une entité en vous (9:27)",
        "passage": "3:19–3:49",
        "verbatim": "Elles vont se nourrir de la souffrance. Elles viennent se localiser sur les zones en souffrance, les zones en douleur, les zones irritées, les zones inflammatoires. Elles viennent aggraver les symptômes. Donc elles peuvent provoquer des spasmes, des contractures, des irritations, des brûlures. Sur un muscle → contractures, douleurs. Sur la vésicule → spasmes. Sur l'utérus → règles douloureuses. Sur la vessie → envies fréquentes d'uriner."
+      }
+     ]
+    }
+   ]
+  },
+  "montagnes_chateaux_d_eau": {
+   "titre": "Les montagnes château d'eau — le Kailash, l'Himalaya, le Gothard, les Andes, les Rocheuses",
+   "description": "Le Kailash, montagne sacrée dont les quatre fleuves (Indus, Sutlej, Brahmapoutre, Karnali) partent vers les quatre directions, et, avec l'Himalaya, le Yangtsé et le Mékong, les montagnes qui abreuvent 50 % de l'humanité (mots de Patrick, 07.12.2026) ; leurs pareils sur les autres continents : le Gothard et les Alpes (château d'eau de l'Europe), les Andes, les Rocheuses. Chaque valeur publiée porte sa source et ce qu'elle mesure (recherche du 07.12).",
+   "versions": [
+    {
+     "stade": 3,
+     "app": "Savoir de Patrick (aucune app)",
+     "nom": "4 massifs · 16 valeurs sourcées",
+     "source": "vlbh-energy-mcp · data/sources/montagnes_chateaux_d_eau.json",
+     "commit": "maj 2026-12-07",
+     "entrees": [
+      {
+       "cle": "Les montagnes château d'eau — le Kailash et ses pareils (ce que c'est)",
+       "genre": "définition",
+       "mots_de_patrick": [
+        "« Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité » (Patrick, 07.12.2026)",
+        "« avec l'himalaya, Yangtsé et Mékong ce sont 50% de l'humaité que ces montagnes abreuvent » (Patrick, 07.12.2026)"
+       ],
+       "texte": "Une montagne château d'eau est un massif d'où partent des fleuves vers plusieurs mers : sa neige et ses glaciers abreuvent les peuples en aval. Le Kailash, montagne sacrée, envoie ses quatre fleuves vers les quatre directions ; avec l'Himalaya, le Yangtsé et le Mékong, Patrick dit que ces montagnes abreuvent 50 % de l'humanité. Leurs pareils : le Gothard et les Alpes en Europe, les Andes en Amérique latine, les Rocheuses en Amérique du Nord.",
+       "massifs": [
+        "Kailash et Himalaya — le château d'eau de l'Asie",
+        "Gothard et Alpes — le château d'eau de l'Europe",
+        "Andes — le château d'eau de l'Amérique latine",
+        "Rocheuses — le château d'eau de l'Amérique du Nord"
+       ],
+       "a_propos_des_valeurs": "Source du savoir DiGiSha « Les montagnes château d'eau ». Les mots de Patrick sont copiés mot pour mot, sans correction. Les valeurs viennent d'une recherche web faite le 07.12.2026 par la voix digisha, à la demande de Patrick (« fais moi une recherche sur ces valeurs »). Chaque valeur porte sa source et ce qu'elle mesure. Les sources ne mesurent pas la même chose (population en aval, part du débit, part de l'eau d'une ville) : ne pas les additionner."
+      },
+      {
+       "cle": "Le chiffre de 50 % — les mots de Patrick et les valeurs publiées",
+       "genre": "mise au point",
+       "mots_de_patrick": [
+        "« Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité » (Patrick, 07.12.2026)",
+        "« avec l'himalaya, Yangtsé et Mékong ce sont 50% de l'humaité que ces montagnes abreuvent » (Patrick, 07.12.2026)"
+       ],
+       "valeurs_publiees": [
+        "environ 1,9 milliard de personnes en aval, environ un quart de l'humanité — population des bassins de l'Hindu Kush Himalaya (ICIMOD, https://www.icimod.org/programme/river-basins-and-cryosphere/)",
+        "plus de 1,35 milliard de personnes, un cinquième de l'humanité — population des bassins des dix grands fleuves du plateau tibétain (Council on Foreign Relations, https://www.cfr.org/backgrounder/water-clouds-tibetan-plateau)",
+        "près de 2 milliards de personnes — population en aval du château d'eau de l'Asie (Yao et al., Nature Reviews Earth & Environment ; Penn State 2022, https://psu.edu/news/earth-and-mineral-sciences/story/irreversible-declines-freshwater-storage-projected-parts-asia-2060)",
+        "environ 40 % de l'humanité — vies influencées par les fleuves de ces montagnes (source secondaire) (Long Now Foundation, https://discipline.longnow.org/DISCIPLINE_footnotes/Tibet_Plateau.html)"
+       ],
+       "a_savoir": "Aucune source lue ne donne « 50 % » pour ces fleuves ; plus de la moitié de l'humanité vit en Asie, ce qui explique peut-être ce chiffre. Un article de l'Université de Tübingen soutient que trois fleuves seulement naissent vraiment près du Kailash.",
+       "lu_le": "2026-12-07"
+      },
+      {
+       "cle": "Kailash et Himalaya — le château d'eau de l'Asie",
+       "genre": "massif château d'eau",
+       "continent": "Asie",
+       "fleuves": [
+        "Indus",
+        "Sutlej",
+        "Brahmapoutre (Yarlung Tsangpo)",
+        "Karnali (affluent du Gange)",
+        "et, depuis l'Himalaya et le plateau tibétain : Gange, Yangtsé, Mékong, fleuve Jaune, Salouen, Irrawaddy…"
+       ],
+       "sacre": "Le Kailash est la montagne sacrée de quatre religions (hindouisme, bouddhisme, jaïnisme, bön). Ses quatre fleuves partent vers les quatre directions.",
+       "valeurs": [
+        "environ 1,9 milliard de personnes en aval, environ un quart de l'humanité — population des bassins de l'Hindu Kush Himalaya (ICIMOD, https://www.icimod.org/programme/river-basins-and-cryosphere/)",
+        "plus de 1,35 milliard de personnes, un cinquième de l'humanité — population des bassins des dix grands fleuves du plateau tibétain (Council on Foreign Relations, https://www.cfr.org/backgrounder/water-clouds-tibetan-plateau)",
+        "près de 2 milliards de personnes — population en aval du château d'eau de l'Asie (Yao et al., Nature Reviews Earth & Environment ; Penn State 2022, https://psu.edu/news/earth-and-mineral-sciences/story/irreversible-declines-freshwater-storage-projected-parts-asia-2060)",
+        "environ 40 % de l'humanité — vies influencées par les fleuves de ces montagnes (source secondaire) (Long Now Foundation, https://discipline.longnow.org/DISCIPLINE_footnotes/Tibet_Plateau.html)",
+        "les quatre sources à une centaine de kilomètres les unes des autres ; les quatre fleuves drainent environ deux tiers du Grand Himalaya — géographie des quatre fleuves du Kailash (Himal Southasian, https://www.himalmag.com/quest-for-the-four-fountains-of-tibet/)"
+       ],
+       "a_savoir": "Aucune source lue ne donne « 50 % » pour ces fleuves ; plus de la moitié de l'humanité vit en Asie, ce qui explique peut-être ce chiffre. Un article de l'Université de Tübingen soutient que trois fleuves seulement naissent vraiment près du Kailash.",
+       "lu_le": "2026-12-07"
+      },
+      {
+       "cle": "Gothard et Alpes — le château d'eau de l'Europe",
+       "genre": "massif château d'eau",
+       "continent": "Europe",
+       "fleuves": [
+        "Rhin (mer du Nord)",
+        "Rhône (Méditerranée)",
+        "Tessin (Pô, Adriatique)",
+        "Reuss (Rhin)",
+        "et, depuis les Alpes : Pô, affluents du Danube (Inn)"
+       ],
+       "sacre": "Le Gothard est appelé « château d'eau de l'Europe » ; la Suisse, « château d'eau » depuis le XIXe siècle.",
+       "valeurs": [
+        "la Reuss, le Rhin et le Tessin naissent dans le massif ; le Rhône juste à côté, sous la Furka (les sites touristiques comptent les quatre au Gothard, « Vier-Quellen-Weg ») — sources des fleuves (Wikipedia, Saint-Gotthard Massif ; Andermatt-Sedrun-Disentis, https://en.wikipedia.org/wiki/Saint-Gotthard_Massif)",
+        "environ 50 % de l'eau du Rhin, du Rhône, du Pô et du Danube vient de l'arc alpin — part de l'eau des quatre fleuves (Umweltbundesamt (Allemagne), https://www.umweltbundesamt.de/en/node/4653)",
+        "34 % du débit annuel du Rhin vient de 15 % de son bassin, la partie alpine — part du débit du Rhin (Agence européenne pour l'environnement, cité par une source secondaire, https://www.eea.europa.eu/publications/alps-climate-change-and-adaptation-2009)",
+        "plus de 150 millions de personnes vivent dans ces bassins (source faible) — population des bassins alpins (source suisse secondaire)",
+        "la Suisse détient environ 6 % de l'eau douce d'Europe (7 % selon MySwitzerland, pour le Gothard) — réserve d'eau douce (swissinfo ; MySwitzerland, https://www.swissinfo.ch/eng/swiss-oddities/switzerland-the-country-of-four-oceans/90949741)"
+       ],
+       "a_savoir": "Le Piz Lunghin (Engadine), qui partage ses eaux entre la mer Noire, l'Adriatique et la mer du Nord, n'a pas été vérifié.",
+       "lu_le": "2026-12-07"
+      },
+      {
+       "cle": "Andes — le château d'eau de l'Amérique latine",
+       "genre": "massif château d'eau",
+       "continent": "Amérique latine",
+       "fleuves": [
+        "Amazone (source au Pérou)",
+        "fleuves de la côte pacifique",
+        "eau de Lima, La Paz, Quito, Huaraz"
+       ],
+       "sacre": "Les montagnes y sont des Apus, des montagnes sacrées, comme l'Ausangate au-dessus de Cusco.",
+       "valeurs": [
+        "77 à 90 millions de personnes dont l'eau est menacée par la fonte des glaciers tropicaux — population exposée (Yale e360 ; Université de Sheffield, https://sheffield.ac.uk/news/shrinking-andean-glaciers-threaten-water-supply-90-million-people-global-policy-makers-warned)",
+        "La Paz 61 % (85 % en année sèche), Huaraz 67 %, Quito 5 % (15 % en année sèche) — part glaciaire de l'eau annuelle des villes (Atlas des glaciers et de l'eau des Andes, Down to Earth, https://www.downtoearth.org.in/news/climate-change/andean-glacier-and-water-atlas-warns-of-significant-reduction-in-glacier-mass-62380)",
+        "la source de l'Amazone est placée sur le Nevado Mismi (expédition de 2000) ; une étude de 2014 la place plus loin, dans le bassin du Mantaro — source de l'Amazone (Science News ; NASA Earth Observatory, https://www.sciencenews.org/article/explorers-pinpoint-source-amazon)"
+       ],
+       "a_savoir": "Beaucoup de glaciers tropicaux ont passé leur pic d'eau dans les années 1980 : ils en donnent moins depuis.",
+       "lu_le": "2026-12-07"
+      },
+      {
+       "cle": "Rocheuses — le château d'eau de l'Amérique du Nord",
+       "genre": "massif château d'eau",
+       "continent": "Amérique du Nord",
+       "fleuves": [
+        "Columbia (Pacifique)",
+        "Missouri et Mississippi (golfe du Mexique, Atlantique)",
+        "Saskatchewan (baie d'Hudson)",
+        "Athabasca (Arctique)",
+        "Colorado (sud-ouest des États-Unis)"
+       ],
+       "sacre": "Les Rocheuses portent la ligne de partage des eaux du continent.",
+       "valeurs": [
+        "la fonte des neiges fournit 60 à 80 % de l'eau annuelle de plus de 70 millions de personnes dans l'ouest des États-Unis — part de l'eau et population (USGS, https://www.usgs.gov/news/featured-story/april-showers-may-bring-may-flowers-winter-snow-water-bank)",
+        "le Colorado abreuve environ 40 millions de personnes ; 60 à 85 % de son eau vient de la neige du Colorado, de l'Utah et du Wyoming — population du bassin et part de la neige (Colorado Sun ; KUNC, https://coloradosun.com/?p=367917)",
+        "deux sommets se disputent le titre de « sommet hydrologique » du continent : le Snow Dome (champ de glace Columbia, Canada ; Pacifique, Arctique, Atlantique) et le Triple Divide Peak (Montana ; Pacifique, golfe du Mexique, baie d'Hudson). Tout dépend de la baie d'Hudson, rattachée à l'Atlantique ou à l'Arctique — point d'où les eaux partent vers trois océans (Parcs Canada ; Wikipedia, https://www.parks.canada.ca/pn-np/ab/jasper/nature/environment/ecosys/glaciers)"
+       ],
+       "a_savoir": "La neige des Rocheuses recule depuis 1980.",
+       "lu_le": "2026-12-07"
       }
      ]
     }

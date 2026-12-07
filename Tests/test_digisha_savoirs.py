@@ -15,10 +15,11 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_douze_savoirs_sont_charges():
+def test_les_treize_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
-                               "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels"}
+                               "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
+                               "montagnes_chateaux_d_eau"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -330,3 +331,17 @@ def test_comment_savoir_si_vous_avez_une_entite_en_vous():
     d = json.loads(sv.chercher("heritages_transgenerationnels", "symptômes localisés", 3))["resultats"][0]["entree"]
     assert d["cle"] == "D — Symptômes localisés" and "Sur l'utérus → règles douloureuses" in d["verbatim"]
     assert "erreur" in json.loads(sv.chercher("heritages_transgenerationnels", "entité", 2))
+
+
+def test_les_montagnes_chateau_d_eau():
+    # Patrick, 07.12.2026 : « Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité », puis
+    # « oui je le veux sous forme de savoir ». Ses mots tels quels, chaque valeur avec sa source ; ST3.
+    r = json.loads(sv.chercher("montagnes_chateaux_d_eau", "Kailash 50 %", 3))["resultats"]
+    cles = [x["entree"]["cle"] for x in r]
+    assert "Le chiffre de 50 % — les mots de Patrick et les valeurs publiées" in cles
+    chiffre = next(x["entree"] for x in r if x["entree"]["cle"].startswith("Le chiffre"))
+    assert "« Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité » (Patrick, 07.12.2026)" in chiffre["mots_de_patrick"]
+    assert any("icimod.org" in v for v in chiffre["valeurs_publiees"])
+    g = json.loads(sv.chercher("montagnes_chateaux_d_eau", "Gothard", 3))["resultats"][0]["entree"]
+    assert g["continent"] == "Europe" and all("(" in v for v in g["valeurs"])
+    assert "erreur" in json.loads(sv.chercher("montagnes_chateaux_d_eau", "Kailash", 2))
