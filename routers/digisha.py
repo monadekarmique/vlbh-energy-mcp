@@ -32,6 +32,7 @@ from fastapi import APIRouter, Header, HTTPException, Request, status
 from pydantic import BaseModel, Field, field_validator
 
 from routers import digisha_non_garde, digisha_semantique, digisha_signalement
+from routers import digisha_voir_comme as voir_comme
 from routers.digisha_formation_m1 import m1_system_block, decodage_system_block
 from routers.digisha_memoire import (RESUME_MODEL, RESUME_PAGE_MODEL, extrait_journal, journaliser_usage, preparer_historique,
                                      resumer_texte)
@@ -450,6 +451,55 @@ async def _lignes_profil(client, url: str, params: dict, headers: dict, etape: s
 
 
 async def gate_subscription(authorization: str | None) -> dict | None:
+    """L'identité du tour : celle du compte connecté (_gate_connectee) ou, en « voir comme » (carte 5142f03a, décision b.
+    de Patrick du 05.12.2026), celle de la personne observée — son stade, sa profondeur, son svlbh_id, donc ses règles,
+    son fil et son coût. Sans en-tête de surface envoyé par l'app, rien ne change (routers/digisha_voir_comme.py)."""
+    ident = await _gate_connectee(authorization)
+    return await voir_comme.resoudre(ident, lambda nom, corps: _rpc_personne(authorization, nom, corps), _profil_observe)
+
+
+PROFIL_SELECT = "svlbh_id,pro_status,stx,digisha_profondeur,digisha_profondeur_trial_until"
+
+
+def _profondeur(row: dict) -> bool:
+    """COMPRENDRE effectif = ST5+ (exempté — Membres du Cercle) OU option payée (ST2-ST4, +59 CHF) OU essai 5 jours en
+    cours (DEC Patrick 2026-07-06)."""
+    profondeur = bool(row.get("digisha_profondeur"))
+    stx = str(row.get("stx") or "")
+    if not profondeur and stx.upper().startswith("ST"):
+        try:
+            profondeur = int(stx[2:3]) >= 5
+        except ValueError:
+            pass
+    trial = row.get("digisha_profondeur_trial_until")
+    if not profondeur and trial:
+        from datetime import datetime, timezone
+        try:
+            t = datetime.fromisoformat(str(trial).replace("Z", "+00:00"))
+            profondeur = t > datetime.now(timezone.utc)
+        except Exception:
+            pass
+    return profondeur
+
+
+async def _profil_observe(svlbh_id: str) -> dict | None:
+    """Le profil de la personne observée en « voir comme », lu par la clé de service comme celui du compte connecté.
+    Un compte désactivé reçoit le même 402 que s'il écrivait lui-même ; pas de profil → None ; panne → 503."""
+    supa_url = os.environ.get("DIGISHA_SUPABASE_URL", "")
+    supa_key = os.environ.get("DIGISHA_SUPABASE_SERVICE_KEY", "")
+    if not supa_url or not supa_key:
+        return None
+    rows = await _lignes_profil(_http(), f"{supa_url}/rest/v1/praticienne_profile",
+                                {"svlbh_id": f"eq.{svlbh_id}", "select": PROFIL_SELECT, "limit": 1},
+                                {"apikey": supa_key, "Authorization": f"Bearer {supa_key}"}, "profil_observe")
+    if not rows:
+        return None
+    if rows[0].get("pro_status") in ("SUSPENDED", "REVOKED"):
+        raise HTTPException(status_code=status.HTTP_402_PAYMENT_REQUIRED, detail="Abonnement requis")
+    return {"svlbh_id": rows[0].get("svlbh_id"), "profondeur": _profondeur(rows[0]), "stx": str(rows[0].get("stx") or "")}
+
+
+async def _gate_connectee(authorization: str | None) -> dict | None:
     """Gate abonnement Phase 1 (DEC Patrick 2026-06-16).
 
     Si un Bearer JWT Supabase est fourni (app Priv-1, désormais sur le projet
@@ -494,7 +544,7 @@ async def gate_subscription(authorization: str | None) -> dict | None:
     if not uid:
         raise _stade_illisible("auth", "réponse inexploitable")
     service = {"apikey": supa_key, "Authorization": f"Bearer {supa_key}"}
-    profile_select = "svlbh_id,pro_status,stx,digisha_profondeur,digisha_profondeur_trial_until"
+    profile_select = PROFIL_SELECT
     rows = await _lignes_profil(client, f"{supa_url}/rest/v1/praticienne_profile",
                                 {"supabase_user_id": f"eq.{uid}", "select": profile_select, "limit": 1},
                                 service, "profil")
@@ -518,24 +568,8 @@ async def gate_subscription(authorization: str | None) -> dict | None:
         )
     if not rows:
         return {"uid": uid, "svlbh_id": None, "profondeur": False}
-    # COMPRENDRE effectif = ST5+ (exempté — Membres du Cercle) OU option payée
-    # (ST2-ST4, +59 CHF) OU essai 5 jours en cours (DEC Patrick 2026-07-06).
-    profondeur = bool(rows[0].get("digisha_profondeur"))
-    stx = str(rows[0].get("stx") or "")
-    if not profondeur and stx.upper().startswith("ST"):
-        try:
-            profondeur = int(stx[2:3]) >= 5
-        except ValueError:
-            pass
-    trial = rows[0].get("digisha_profondeur_trial_until")
-    if not profondeur and trial:
-        from datetime import datetime, timezone
-        try:
-            t = datetime.fromisoformat(str(trial).replace("Z", "+00:00"))
-            profondeur = t > datetime.now(timezone.utc)
-        except Exception:
-            pass
-    return {"uid": uid, "svlbh_id": rows[0].get("svlbh_id"), "profondeur": profondeur, "stx": stx}
+    return {"uid": uid, "svlbh_id": rows[0].get("svlbh_id"), "profondeur": _profondeur(rows[0]),
+            "stx": str(rows[0].get("stx") or "")}
 
 
 # ── Option « DiGiSha Profondeur » +59 CHF (DEC Patrick 2026-07-06) ────────────
@@ -844,6 +878,9 @@ class ChatResponse(BaseModel):
     # des consignes ne sont pas dans ses pages ; `non_garde_motif` = la phrase à afficher sous la réponse (null sinon).
     non_garde: bool = False
     non_garde_motif: str | None = None
+    # 08.12.2026 (carte 5142f03a) : en « voir comme », le svlbh_id de la personne observée — l'écran dit « tu parles à
+    # DiGiSha comme <elle> : ce tour va dans son fil ». null hors « voir comme ».
+    voir_comme: str | None = None
 
 
 async def fetch_proche_parcours(consultante_id: str, authorization: str | None) -> str:
@@ -869,7 +906,7 @@ async def fetch_proche_parcours(consultante_id: str, authorization: str | None) 
     r = await client.get(
         f"{supa_url}/rest/v1/consultante_record",
         params={"consultante_id": f"eq.{consultante_id.lower()}", "select": "parcours,self_praticienne_svlbh_id"},
-        headers={"apikey": supa_key, "Authorization": f"Bearer {token}"},
+        headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete()},
         timeout=10,
     )
     rows = r.json() if r.status_code == 200 else []
@@ -901,7 +938,7 @@ async def fetch_proche_fiche(consultante_id: str, authorization: str | None) -> 
     r = await _http().get(
         f"{supa_url}/rest/v1/consultante_record",
         params={"consultante_id": f"eq.{consultante_id.lower()}", "select": "parcours,self_praticienne_svlbh_id"},
-        headers={"apikey": supa_key, "Authorization": f"Bearer {token}"},
+        headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete()},
         timeout=10,
     )
     rows = r.json() if r.status_code == 200 else []
@@ -928,7 +965,7 @@ async def digisha_a_soi_actif(authorization: str | None) -> bool:
         r = await _http().post(
             f"{supa_url}/rest/v1/rpc/digisha_a_soi_actif",
             json={},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}",
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
                      "Content-Type": "application/json"},
             timeout=10,
         )
@@ -958,7 +995,8 @@ async def _rpc_personne(authorization: str | None, nom: str, corps: dict, timeou
     try:
         r = await _http().post(
             f"{supa_url}/rest/v1/rpc/{nom}", json=corps,
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
+                     "Content-Type": "application/json"},
             timeout=timeout,
         )
         if r.status_code != 200:
@@ -1011,7 +1049,7 @@ async def est_proxy(authorization: str | None) -> bool | None:
         r = await _http().get(
             f"{supa_url}/rest/v1/fiche_role",
             params={"svlbh_id": f"eq.{identite.lower()}", "select": "role", "limit": 1},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}"},
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete()},
             timeout=10,
         )
         if r.status_code != 200:
@@ -1087,7 +1125,7 @@ async def fetch_decodage(authorization: str | None, decodage_id: str | None) -> 
         r = await _http().get(
             f"{supa_url}/rest/v1/decodages_v0",
             params={"id": f"eq.{did}", "select": "id,menu,provenance,consultante_label,is_self_care,created_at,payload"},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}"},
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete()},
             timeout=10,
         )
         rows = r.json() if r.status_code == 200 else None
@@ -1530,7 +1568,7 @@ async def est_abonnee_myshamanfamily(authorization: str | None) -> bool:
         r = await _http().post(
             f"{supa_url}/rest/v1/rpc/programmes_myshaman_accessibles",
             json={},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}",
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
                      "Content-Type": "application/json"},
             timeout=10,
         )
@@ -1567,7 +1605,7 @@ async def fetch_passages_du_fil(
         json={"p_consultante": consultante_id.lower(),
               "p_question": question,
               "p_limite": limite},
-        headers={"apikey": supa_key, "Authorization": f"Bearer {token}",
+        headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
                  "Content-Type": "application/json"},
         timeout=15,
     )
@@ -1600,7 +1638,7 @@ async def fetch_passages_semantiques(
         r = await _http().post(
             f"{supa_url}/rest/v1/rpc/chercher_dans_le_fil_semantique",
             json={"p_consultante": consultante_id.lower(), "p_vecteur": vecteur, "p_limite": limite},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}",
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
                      "Content-Type": "application/json"},
             timeout=15,
         )
@@ -1774,6 +1812,7 @@ async def _digisha_chat(
     authorization: str | None,
 ) -> ChatResponse:
     suivi = digisha_non_garde.ouvrir()      # ce que ce tour ne pourra pas garder, dit dans la réponse (carte ac79ce6b)
+    voir_comme.poser_surface(request.headers.get(voir_comme.ENTETE) if request is not None else None)  # carte 5142f03a
     caller_uid = await authorize_caller(request, x_digisha_token, authorization)
     # Le stade AVANT tout le reste (21.10.2026, « ST1 a) ») : une ST1, un compte désactivé ou un stade illisible (503) ne
     # déclenchent ni lecture de prompt ni résumé d'historique par le modèle — même ordre que /accompagnement.
@@ -2011,7 +2050,8 @@ async def _digisha_chat(
             supabase_user_id=caller_uid,
         )
     return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=illus or None,
-                        heure=heure_zurich(), **suivi.champs())
+                        heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
+                        **suivi.champs())
 
 
 class AccompagnementRequest(BaseModel):
@@ -2067,7 +2107,7 @@ async def fetch_banque_qr(question: str, authorization: str | None, limite: int 
         r = await _http().post(
             f"{supa_url}/rest/v1/rpc/qa_chercher",
             json={"p_question": question, "p_limite": limite},
-            headers={"apikey": supa_key, "Authorization": f"Bearer {token}",
+            headers={"apikey": supa_key, "Authorization": f"Bearer {token}", **voir_comme.entete(),
                      "Content-Type": "application/json"},
             timeout=10,
         )
@@ -2112,6 +2152,7 @@ async def _digisha_accompagnement(
     authorization: str | None,
 ) -> ChatResponse:
     suivi = digisha_non_garde.ouvrir()      # ce que ce tour ne pourra pas garder, dit dans la réponse (carte ac79ce6b)
+    voir_comme.poser_surface(request.headers.get(voir_comme.ENTETE) if request is not None else None)  # carte 5142f03a
     await authorize_caller(request, x_digisha_token, authorization)
     ident = await gate_subscription(authorization)
     refuser_st1(ident)
@@ -2344,4 +2385,5 @@ async def _digisha_accompagnement(
             supabase_user_id=(str(ident["uid"]) if ident and ident.get("uid") else None),
         )
     return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=illus or None,
-                        heure=heure_zurich(), **suivi.champs())
+                        heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
+                        **suivi.champs())

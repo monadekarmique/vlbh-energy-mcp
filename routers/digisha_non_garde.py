@@ -22,10 +22,10 @@ Ce qui se dit :
 Ce qui ne se dit pas : le message d'ouverture écrit par l'app (« 🎓 … »), que la base ne garde jamais ; un compte de
 revue (réponse fixe, sans page) ; digisha_chat_log et le journal des coûts, qui sont des compteurs et non la séance.
 
-« Voir comme » ne se dit PAS ici, et ce n'est pas un oubli (contre-épreuve du 15.11.2026) : ce serveur appelle la base
-sans l'en-tête de surface de l'app, donc coach_view_target() y est toujours nul — la base ne le voit jamais « en vue »,
-et la garde « on regarde, on n'écrit pas » de digisha_fil_deposer (17.10) ne joue pas pour un tour passé par ici. Une
-branche qui ne peut pas se produire ne s'écrit pas ; le sujet a sa propre carte.
+« Voir comme » (08.12.2026, carte 5142f03a) : quand l'app envoie son en-tête de surface, le serveur le remet sur ses
+appels à la base (routers/digisha_voir_comme.py) et le tour est celui de la personne observée. Tant que digisha_fil_deposer
+garde « on regarde, on n'écrit pas » (17.10), il rend NULL sans lever : la réponse dit alors que le tour n'est pas gardé
+en « voir comme », plutôt qu'un refus sans raison.
 
 Le motif ne recopie JAMAIS le message de la base : il peut porter un identifiant, ou la ligne d'une autre personne. Le
 message est reconnu parmi ceux que les fonctions de dépôt lèvent (relus dans pg_proc le 15.11.2026) et rendu par une
@@ -59,6 +59,9 @@ MOTIFS_TOUR = {
     "refus": _TOUR + "l'enregistrement a été refusé.",
     # « probablement » : sur un délai dépassé, le serveur ne sait pas si la base a fini d'écrire après lui.
     "panne": f"Ce tour n'a probablement pas été gardé{_I}: la base de données n'a pas répondu.",
+    # 08.12.2026 (carte 5142f03a) : en « voir comme », digisha_fil_deposer rend NULL sans lever (« on regarde, on n'écrit
+    # pas », 17.10) tant que la pose de la décision b. n'est pas faite.
+    "voir_comme": _TOUR + "en «\N{NO-BREAK SPACE}voir comme\N{NO-BREAK SPACE}», la base ne l'écrit pas encore dans son fil.",
 }
 MOTIF_CONSIGNES = "Les consignes de ce tour n'ont pas été enregistrées."
 MOTIF_ILLUSTRATIONS = "Les images montrées avec cette réponse n'ont pas été rattachées à la page."
@@ -186,6 +189,10 @@ def tour_non_depose(nom: str, question=None) -> None:
     if est_artefact_app(question):
         # Rien à l'écran, mais une trace : c'est la base qui décide de ne pas garder ce message.
         log.info("digisha — depot_sans_seance=%s : message d'ouverture de l'app, que la base ne garde pas", nom)
+        return
+    from routers.digisha_voir_comme import cible as cible_voir_comme
+    if cible_voir_comme():
+        suivi.noter("tour", MOTIFS_TOUR["voir_comme"], "voir_comme")
         return
     # Ni refus, ni panne, ni artefact : si la base gagne un jour une autre façon de ne rien écrire, elle ne restera pas muette.
     suivi.noter("tour", MOTIFS_TOUR["refus"], "sans_seance")

@@ -230,7 +230,7 @@ def test_genre_du_refus(code, corps, genre):
 def test_aucun_motif_ne_porte_une_donnee():
     """Les phrases sont fixes : ni chiffre (identifiant, code), ni mot venu de la base."""
     phrases = list(ng.MOTIFS_TOUR.values()) + [ng.MOTIF_CONSIGNES, ng.MOTIF_ILLUSTRATIONS, ng.motif_pieces(1, 1)]
-    assert set(ng.MOTIFS_TOUR) == {"droit", "fiche_soi", "fiche_introuvable", "canal", "session", "refus", "panne"}
+    assert set(ng.MOTIFS_TOUR) == {"droit", "fiche_soi", "fiche_introuvable", "canal", "session", "refus", "panne", "voir_comme"}
     for p in phrases:
         assert p.endswith(".") and len(p) < 140 and not any(c.isdigit() for c in p), p
     assert ng.Suivi().champs() == {}                                     # rien à dire : la réponse garde non_garde faux
