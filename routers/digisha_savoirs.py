@@ -24,6 +24,14 @@ try:
 except (OSError, ValueError, KeyError) as exc:          # jamais bloquant : DiGiSha répond sans l'outil
     log.error("digisha — savoirs des apps illisibles (%s) : l'outil chercher_savoir est retiré", exc)
     SAVOIRS = {}
+# Savoirs d'enseignement posés à côté (data/savoir_*.json, même forme) : ils ne viennent pas des apps, l'extracteur ne les
+# réécrit donc jamais. Premier : la Semaine d'accélération du 05–10.10.2026 en 36 modules (Patrick, 21.11.2026 ; validés
+# à 300 % le 08.12.2026 : « les 36 Modules sont ok pour DiGiSha 300% »).
+for _f in sorted(_FICHIER.parent.glob("savoir_*.json")):
+    try:
+        SAVOIRS.update(json.loads(_f.read_text(encoding="utf-8"))["savoirs"])
+    except (OSError, ValueError, KeyError) as exc:      # jamais bloquant
+        log.error("digisha — savoir %s illisible (%s) : ignoré", _f.name, exc)
 
 MAX_TOURS_OUTIL = 2            # deux recherches au plus par réponse : la latence et le coût restent bornés
 MAX_CAR_RESULTAT = 7000        # ce que rend une recherche, au plus
@@ -100,7 +108,8 @@ SAVOIRS_CADRE = (
     "Libération PN et les 7 FCD (fausses croyances directrices) de son menu voisin, les pages 110 Hz de svlbh.com (chambres résonantes, ondes cérébrales, instrument duo), et les "
     "67 énergies parasitaires de l'onglet Épuisement (48 permanentes, 19 temporaires), et l'auto-soin Intégration des "
     "héritages transgénérationnels (Comment savoir si vous avez une entité en vous, symptômes localisés), et les montagnes "
-    "château d'eau (le Kailash et ses quatre fleuves, l'Himalaya, le Gothard, les Andes, les Rocheuses), et les Phases I et II de la Clé électro (priv.svlbh.com/cle-electro : Scores de Lumière du Corps Astral, SLCorA, Ratio de Traumatisme Cosmique) et sa Phase IV (Libération des Musculus Deltoidus transgénérationnels hérités : CBS transgénérationnel hérité, lignée, générations, énergies temporaires et permanentes). Dès qu'une question touche l'un de ces savoirs — une "
+    "château d'eau (le Kailash et ses quatre fleuves, l'Himalaya, le Gothard, les Andes, les Rocheuses), et les Phases I et II de la Clé électro (priv.svlbh.com/cle-electro : Scores de Lumière du Corps Astral, SLCorA, Ratio de Traumatisme Cosmique) et sa Phase IV (Libération des Musculus Deltoidus transgénérationnels hérités : CBS transgénérationnel hérité, lignée, générations, énergies temporaires et permanentes), et ce que Patrick a enseigné pendant la Semaine "
+    "d'accélération (36 modules, M01–M36, avec le jour et l'heure dans le fil). Dès qu'une question touche l'un de ces savoirs — une "
     "direction, un type, une séphirah, une teinte, un esprit, une cascade, un chakra, une dimension, une porte, un point — "
     "tu vas y chercher AVANT de répondre, et tu croises : un savoir en appelle souvent un autre (un type Lmasc renvoie à une "
     "direction, une séphirah, une porte). Quand Patrick ou la personne te dit d'aller chercher, tu le fais.\n"

@@ -1,0 +1,766 @@
+{
+ "genere_par": "svlbh-exports/semaine-acceleration/2026-10-05/modules_v085.py",
+ "savoirs": {
+  "semaine_acceleration": {
+   "titre": "Semaine d'accélération du 5 au 10 octobre 2026",
+   "description": "Ce que Patrick a enseigné pendant la semaine d'accélération, en 36 modules (M01–M36) : Z1–Z4, nid d'abeille, générations, Gu et Gui, cordes et cohortes, entités, lignées féminines et masculines, phrase énergétique, symboles, rose des vents, pentagramme, kaléidoscope, scores de lumière, corps et lignées, sommeil, déroulé d'un soin, gratitude ; chaque module donne le jour et l'heure dans le fil, le geste, les programmes.",
+   "versions": [
+    {
+     "stade": 1,
+     "app": "Semaine d'accélération",
+     "nom": "36 modules, tous ouverts (auto-test radiesthésique)",
+     "source": "svlbh-exports/semaine-acceleration/2026-10-05/livre.md",
+     "commit": "v0.86 2026-11-21",
+     "entrees": [
+      {
+       "cle": "M01",
+       "titre": "Le canal, le groupe et l'effet multiplicateur",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "Le canal de théorie est conservé et relu dans Priv-1 et Chroma 5 ; le canal « Tester » s'efface. Dans un groupe, chacune voit ce que l'autre ne voit pas : on accélère deux à quinze fois. Les niveaux visiteuse, apprenante (59 / 79 / 179), MyShamanFamily Pro.",
+       "geste": "Déposer un premier symbole, même un seul, dans le canal d'exercice.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 06h35 · mer 07.10 11h31, 13h24",
+       "apps": [
+        "SVLBH Priv-1",
+        "VLBH Chroma 5 Abondance"
+       ],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 4 — La caisse de résonance, l'effet tam-tam"
+       ],
+       "tutoriels": [
+        "st1-1-ta-lumiere"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M02",
+       "titre": "Les quatre niveaux Z1, Z2, Z3, Z4",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "Z1 mon âme ; Z2 ma famille d'âme (je me retiens) ; Z3 ma monade (« ce n'est pas moi, c'est sur moi ») ; Z4 les monades parasites (tout ce qui est plus haut). On lâche le système ego en Z3 et Z4.",
+       "geste": "Écrire la même question depuis Z1 puis depuis Z3 et comparer ce qui sort.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mar 06.10 13h22, 13h25",
+       "apps": [
+        "SVLBH Priv-1"
+       ],
+       "programmes": [
+        "Libérer les canaux de communication extrasensoriels (ST2+) — Bloc 2 — Le crescendo des 5 Priv",
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 4 — La fleur de lotus"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M03",
+       "titre": "Pourquoi travailler dans les canaux",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "On vient pour quelqu'un d'autre mais on n'est pas encore prête. Chaque canal a ses symboles codés et calibrés ; il est aménagé et protégé par la superviseure ; sous 300 % on risque les guides faustiens.",
+       "geste": "Tester : suis-je à 300 % avant de travailler pour une proche ?",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 10.10 09h09",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 2 — L'intuition, puis le flux ; Bloc 3 — Le prix du don",
+        "La voix qui signe à ta place (Cercle) — le soin juste"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M04",
+       "titre": "Où regarder : le nord, les trois plans, les quatre quadrants",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "Plan sagittal (gauche / droite), coronal (avant / arrière), transverse (haut / bas) et les quadrants : situer où ça fait mal avant de chercher ce que le nœud porte.",
+       "geste": "Situer une douleur du jour sur les trois plans.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 07h56, 08h28, 09h27, 10h54",
+       "apps": [
+        "SVLBH Priv-1 · Ma Voie",
+        "SVLBH Priv-2 · Ma Voie"
+       ],
+       "programmes": [
+        "Pathologies ligamentaires réactionnelles (ST2+) — Jour Ligaments 1 · Bloc 1 — Le plan transverse qui vit dans un autre plan",
+        "Présentation Passeur d'Âmes (ST4+) — 1. Cartographie Rose des Vents du Hara"
+       ],
+       "tutoriels": [
+        "endo-2"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M05",
+       "titre": "Le nid d'abeille et le retour au blanc",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "L'hexagone des couleurs : bleus = gisants, jaune = bourreau, rose = ego, verts = consciences bloquées. La lumière de l'ange = toutes les couleurs à parts égales. L'image est gratuite : on ne facture pas la lumière.",
+       "geste": "Garder le nid d'abeille dans ses photos et le regarder au premier malaise.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12",
+       "apps": [
+        "SVLBH Priv-1"
+       ],
+       "programmes": [
+        "L'Initiation — les quatre passages (ST2+) — Jour 1 · Bloc 1 — Ta lumière a des couleurs",
+        "Libérer les canaux de communication extrasensoriels (ST2+) — Bloc 6 — Relier les gradients : la clé qui ramène au blanc",
+        "Présentation Passeur d'Âmes (ST4+) — 3. Score SOFA Sur-Âme"
+       ],
+       "tutoriels": [
+        "st1-1-ta-lumiere",
+        "st1-2-la-couleur-qui-manque",
+        "st1-3-les-couleurs-pour-d-autres"
+       ],
+       "livres": [
+        "T1 Interlude II · La langue des couleurs (rédigé)",
+        "T1 Glossaire · Le nid d'abeilles (rédigé)"
+       ]
+      },
+      {
+       "cle": "M06",
+       "titre": "Les générations et le test des doigts",
+       "parcours": "A · Entrer dans le canal",
+       "enseigne": "G0 moi, G−1 parents, G−2 grands-parents, G+1 enfants. Questions fermées, oui / non, côté paternel ou maternel, puis les couleurs du nid d'abeille : la douleur part quand on nomme le bon ancêtre.",
+       "geste": "Retrouver par le test l'ancêtre d'une douleur et sa couleur.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12",
+       "apps": [],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 3 — L'outil fille — mère — grand-mère"
+       ],
+       "tutoriels": [
+        "mois-3-la-lignee",
+        "cas-1-son-pere-86-ans",
+        "cas-2-son-grand-pere-maternel"
+       ],
+       "livres": [
+        "T1 Épilogue · la carte de tes lignées (rédigé)"
+       ]
+      },
+      {
+       "cle": "M07",
+       "titre": "Le Gu et le Gui",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "Un nœud dans la lignée. Le Gu 蠱 est un implant venu du dehors, il se retire ; le Gui 鬼 est un gisant de la lignée, on l'honore et il part. Reconnaître lequel avant d'y toucher. Sources : Yi Jing, Zuo Zhuan, Chao Yuanfang, Sun Simiao, Fruehauf.",
+       "geste": "Devant un nœud, nommer Gu ou Gui avant tout geste.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 05h59, 06h02, 06h04 · jeu 08.10 06h47",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 5 · Bloc 3 — 鬼 Les huit Guis",
+        "Wu Shen — 5 Esprits (Cercle) — Associations Gu de chaque esprit",
+        "La Porte des Âmes (ST4+) — Bloc 1 et Bloc 10 — le protocole en 4 étapes",
+        "Mémoires de Fœtus en colère (ST4+) — 1. PILIER · Syndrome du Gisant"
+       ],
+       "tutoriels": [
+        "endo-4"
+       ],
+       "livres": [
+        "T1 Interlude · Les six racines (les Gu, Sun Simiao) (rédigé)"
+       ]
+      },
+      {
+       "cle": "M08",
+       "titre": "Ce qui doit mettre la puce à l'oreille",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "Rêves sexuels, cauchemars, rêves où l'on mange ou boit, rêves oubliés : quand ils reviennent, regarder ce que le nœud porte.",
+       "geste": "Noter ses rêves trois matins de suite.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 06h16",
+       "apps": [
+        "VLBH Chroma 5 · Vaisseaux de la nuit"
+       ],
+       "programmes": [
+        "Wu Shen — 5 Esprits (Cercle) — Bloc 3 — N2 · Hun (cauchemars)",
+        "La Porte des Âmes (ST4+) — Bloc 8 — Les fenêtres de vulnérabilité (Zi Wu Liu Zhu)"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M09",
+       "titre": "Cinq apps pour traiter le Gu et le Gui",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "Ancrage Conscience (Décodage, Wu Shen), Priv-1 (Épuisement, les Gui génération par génération), Priv 4 VIFA (Épuisement, Wu Shen, Wu Xing, Méridiens), Chroma 5 (Énergies parasitaires, Vaisseaux de la nuit), Chroma 1 (tourmaline noire).",
+       "geste": "Ouvrir l'écran Épuisement de Priv-1 et lire une génération.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 06h23",
+       "apps": [
+        "Ancrage Conscience",
+        "SVLBH Priv-1",
+        "SVLBH Priv 4 VIFA",
+        "VLBH Chroma 5"
+       ],
+       "programmes": [
+        "Libérer les canaux de communication extrasensoriels (ST2+) — Bloc 2 — Le crescendo des 5 Priv : où est le blocage",
+        "Wu Shen — 5 Esprits (Cercle) — Bloc 7 — La dynamique Wu Xing"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 III.1 · La Tourmaline noire (rédigé)"
+       ]
+      },
+      {
+       "cle": "M10",
+       "titre": "Les cordes et les cohortes énergétiques",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "Corde verticale (ma lignée), diagonale (oncles et tantes), horizontale (collègues, copines, même maternité, même nasse). Une corde = des âmes qui partagent la même fréquence ; elles repolluent les chroniques.",
+       "geste": "Dessiner ses trois cordes et la couleur de chacune.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 10h47, 23h12 · jeu 08.10 07h53, 07h58",
+       "apps": [],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 4 — La caisse de résonance",
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 6 — La verticale, les familles alliées"
+       ],
+       "tutoriels": [
+        "egregore-coex-collectif"
+       ],
+       "livres": [
+        "T1 Glossaire · La cohorte, La nappe diagonale (rédigé)",
+        "T1 La séance des quatorze oncles (rédigé)"
+       ]
+      },
+      {
+       "cle": "M11",
+       "titre": "Les entités et l'audit des entités",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "Une entité = un morcellement d'âme, d'ego ou d'esprit, associé pour peser. Le logo de Priv-2 : moi au centre, ma monade rose à gauche, la monade parasite bleue à droite. SVLBH = défunts (85 % des déséquilibres), VLBH Chroma = vivants.",
+       "geste": "Poser trois membres de la famille dans l'audit des entités.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 10h39 · mar 06.10 10h20 · mer 07.10 14h33 · ven 10.10 11h16",
+       "apps": [
+        "SVLBH Priv-2 · Audit entités",
+        "Ancrage Conscience"
+       ],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 3 — Le millefeuille des couples ; Jour 5 · Bloc 1 — ce qu'est une entité familiale",
+        "La Porte des Âmes (ST4+) — Bloc 3 — Ce que le VLBH ajoute à la tradition"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M12",
+       "titre": "Le cube d'ego, les lignes du temps, l'égrégore",
+       "parcours": "B · Reconnaître ce que le nœud porte",
+       "enseigne": "L'énergie qu'on n'arrive pas à expulser, sur plusieurs incarnations et plusieurs générations ; le métamorphe ou égrégore, système ego hors des formes connues.",
+       "geste": "Placer un même symptôme sur deux lignes du temps.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mar 06.10 13h21",
+       "apps": [],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 1 · Bloc 3 — Quinze générations, vingt-cinq nettoyées",
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 5 · Bloc 3 — Les huit Guis"
+       ],
+       "tutoriels": [
+        "egregore-coex-collectif",
+        "grof"
+       ],
+       "livres": [
+        "T1 Glossaire · La ligne de temps (rédigé)"
+       ]
+      },
+      {
+       "cle": "M13",
+       "titre": "La famille d'âme, la monade, passeur de croyances",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "La famille d'âme choisie à travers les incarnations ; la monade ; le gisant, le purgatoire, le Bardo Thödol. L'âme n'est pas méchante : elle a besoin d'un coup de main pour monter d'un niveau.",
+       "geste": "Demander gentiment à une âme de la lignée si elle accepte d'être aidée.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12",
+       "apps": [],
+       "programmes": [
+        "La Bête de Belsen — le surnom qui remonte (Cercle) — Bloc 2 — La monade : proximité n'est pas identité ; Bloc 3 — ma 5ᵉ famille d'âmes",
+        "La Porte des Âmes (ST4+) — Bloc 2 — Un archétype universel"
+       ],
+       "tutoriels": [
+        "newton-weiss"
+       ],
+       "livres": [
+        "T1 Glossaire · La monade, Le gisant (rédigé)"
+       ]
+      },
+      {
+       "cle": "M14",
+       "titre": "Les remontées de dettes des lignées féminines",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "Les travaux de la semaine font remonter des dettes des lignées féminines : fœtus, fausses couches, avortements, viols, ménopause, ablation de la matrice, d'un ovaire, de l'utérus. Pour chacune, des fréquences — des mots, des résonances — qu'on retrouve sur cinq voies : en Z1 sur soi ; en Z2 sur les oncles et tantes ; en Z3 dans la monade, sur plusieurs incarnations ; en Z4 dans les monades parasites (belles-familles, monde médical, allopathique ou alternatif) ; et la cinquième, ouverte dans le groupe « Tester » : des âmes restées dans le bas du purgatoire, qu'un groupe supervisé fait remonter. Ces fréquences, on les mange : des aliments, des boissons, des phrases (« t'as quand même un gros ventre »), des pensées qu'on finit par faire siennes pour protéger sa frustration. Des paroles qui frappent : dessiner « père divin » et le poser au-dessus de l'oreille. En Z5, des âmes bloquées dans le cycle n'atteignent pas leur miroir 22h22 (accomplissement, réussite, harmonie) : elles sont dans la colère, dans le dégradé des gris, qu'on ramène au centre avec la palette chromatique.",
+       "geste": "Nommer une remontée de ta lignée féminine, trouver sur quelle voie elle se trouve (Z1 à Z5), puis ramener son dégradé de gris au centre sur la palette chromatique.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "pas encore 300 % (Patrick, 21.11) — réécrit, à retester",
+       "dans_le_fil": "mer 07.10 11h24, 11h42 (témoignages de Flavia), 12h06, 12h08, 14h28",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 3 — les deux causes",
+        "La Bête de Belsen — le surnom qui remonte (Cercle) — Bloc 5 — Mon père, le fœtus de 1948",
+        "Mémoires de Fœtus en colère (ST4+) — 1. PILIER · Syndrome du Gisant"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Cas 3 · Jade, ou les quatre femmes (rédigé)"
+       ]
+      },
+      {
+       "cle": "M15",
+       "titre": "Pièce rapportée : belle-mère, belle-fille, mère-fille",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "Deux personnes touchées par « belle-mère, belle-fille, mère-fille » entrent dans le canal : la combinaison des deux, dans des systèmes comme l'icosaèdre et le décaèdre, accélère le groupe. Les ressentis qui arrivent prouvent que le système du groupe travaille la zone de confort : le seuil d'inconfort monte légèrement, et l'on peut enfin refuser de souffrir ce qu'on avait accepté par peur. La pièce rapportée est une structure énergétique qui ne correspond pas à celle où elle arrive, femme ou homme. Sur la rose des vents, le haut est l'extérieur : la pièce rapportée y reste toujours, elle ne bascule jamais ; en bas, la famille, ceux qui partagent le sang. Trois dimensions à séparer : ceux qu'on croit de sa famille biologique ; ceux qui en sont symboliquement, parce qu'on ne nous a pas tout raconté ; ceux qui s'invitent de force ou qu'on a tirés de force dans la famille — le niveau mental, où je me projette sur quelqu'un.",
+       "geste": "Placer sur la rose des vents chaque membre de ta belle-famille dans l'une des trois dimensions, puis noter les ressentis qui arrivent dans les heures qui suivent.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "pas encore 300 % (Patrick, 21.11) — réécrit, à retester",
+       "dans_le_fil": "mar 06.10 11h59 (vocal et images), 12h00, 12h01",
+       "apps": [
+        "SVLBH Priv 4 VIFA · Rose des Vents"
+       ],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 6 — La verticale, les familles alliées"
+       ],
+       "tutoriels": [
+        "hellinger",
+        "psychogenealogie"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M16",
+       "titre": "La fonction maternelle toxique ; mères et pères divins",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "Avant de blâmer la mère, voir le gradient de couleur ancré sur son âme : la répétition sur plusieurs incarnations. Deux mères divines, deux pères divins (Sur-Âmes différentes). La puissance d'un cercle de femmes.",
+       "geste": "Regarder la teinte de l'âme d'une mère avant de la juger.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "jeu 08.10 06h20, 06h25, 06h32, 08h20, 08h26, 08h29",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 6 — la Mère divine, la même chose au masculin",
+        "Cas pédagogique : possession paternelle ou maternelle sur sa fille (ST4+) — Script de séance (texte absent en base)"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Interlude II · Les gradients ancestraux (rédigé)"
+       ]
+      },
+      {
+       "cle": "M17",
+       "titre": "Énergie féminine, énergie masculine : le couple et la dette du neuvième monde",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "Travailler à deux pour sentir les deux énergies. L'entité dans la relation ; la dette du sixième et du neuvième monde (l'inceste), l'escargot hermaphrodite.",
+       "geste": "Tester dans une relation quelle énergie porte qui.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 14h15 · jeu 08.10 08h59",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 3 — Le millefeuille des couples",
+        "La bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 2 — Douze étages de couples"
+       ],
+       "tutoriels": [
+        "kabbale"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M18",
+       "titre": "Remettre ses lignées sur une seule ligne",
+       "parcours": "C · Les lignées féminines et masculines",
+       "enseigne": "Féminines dans le dos, masculines devant : alignées, elles tirent et poussent dans la même direction. Toujours partir de la monade, sinon elle met des bâtons dans les roues.",
+       "geste": "Demander à la monade la direction du jour avant l'exercice.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 09.10 12h40",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 2 et Bloc 6"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M19",
+       "titre": "La phrase énergétique",
+       "parcours": "D · Les outils",
+       "enseigne": "« Énergie féminine = Énergie masculine » : si j'avais cette égalité en permanence, je n'aurais aucune douleur — je serais en amour avec moi-même, sans vide à combler ; si l'autre me manque de respect, c'est chez lui que quelque chose domine. Le comprendre ne suffit pas, il faut le mesurer : c'est pour cela qu'on écrit des symboles. Le mot « énergie féminine », le mot « énergie masculine » et la phrase sont trois symboles. On met le symptôme entre les deux : « Énergie féminine ( Les inflammations affectent l'organisme dans son ensemble ) Énergie masculine ». Écrite en colonne, le regard dit l'opérateur déséquilibré : s'il va vers « énergie féminine », c'est elle ; vers « énergie masculine », c'est lui (le groupe a voté). Deux écritures : la rapide (premier symbole à gauche, deuxième en haut à droite, troisième en bas à droite) ou la colonne (féminin, le symptôme au milieu, masculin). Chacun des trois symboles doit valoir 300 % — ils ne le valent pas d'emblée. La phrase de trois s'individualise pour les âmes qu'on aide : pour certaines tout est dans le monde symbolique, pour d'autres aussi dans le monde logoïque.",
+       "geste": "Écrire ta phrase de trois en colonne avec ton symptôme au milieu, tester chacun des trois symboles, et modifier les photos-symboles jusqu'à ce que chacun vaille 300 % pour toi.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "pas encore 300 % (Patrick, 21.11) — réécrit, à retester",
+       "dans_le_fil": "ven 10.10 09h28, 09h29, 09h31, 09h32, 09h33 (sondage), 09h34, 09h35, 09h36, 09h37",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 2 — Membre de gauche, membre de droite",
+        "La voix qui signe à ta place (Cercle) — Bloc 3 — Atelier Gématrie myShaman",
+        "Grammaire MyShamanFamily des équations énergétiques (ST4+) — Bloc 4 — La syntaxe : féminin = masculin"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M20",
+       "titre": "Les symboles",
+       "parcours": "D · Les outils",
+       "enseigne": "Un outil qu'on se transmet ; il porte des instructions et une protection, voyage dans le temps. On s'approprie ceux des autres puis on trouve son joker ; il se modifie jusqu'à 300 %, sinon un résidu revient.",
+       "geste": "Modifier un symbole reçu jusqu'à ce qu'il vaille 300 % pour soi.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 10.10 09h19, 09h20",
+       "apps": [],
+       "programmes": [
+        "Pathologies ligamentaires réactionnelles (ST2+) — Jour Ligaments 2 · Bloc 1 — Le symbole qui réveille la lignée",
+        "Grammaire MyShamanFamily des équations énergétiques (ST4+) — Bloc 3 — Le lexique des symboles"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M21",
+       "titre": "La rose des vents, les azimuts et la résultante",
+       "parcours": "D · Les outils",
+       "enseigne": "Deux flèches dans la même direction font un grand vecteur ; à 120°, un petit. Ce que je pense être et ce que j'aimerais être : l'écart se comble par la répétition (alcool, cannabis, sport). Ici et maintenant, une seule direction suffit.",
+       "geste": "Dessiner ses deux flèches sur une photo de la rose des vents.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 14h15 · ven 10.10 09h46",
+       "apps": [
+        "SVLBH Priv 4 VIFA · Rose des Vents"
+       ],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 1 · Bloc 2 — Trois mondes parallèles",
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 5 — Le hara, les couleurs, et le pivot"
+       ],
+       "tutoriels": [
+        "endo-2"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M22",
+       "titre": "Le pentagramme des cinq éléments",
+       "parcours": "D · Les outils",
+       "enseigne": "Chaque élément porte ses méridiens et leur couleur. La face avant (Conception, jaune) et la face arrière (verte, la conscience : on parle dans mon dos). Vérifier grand-mère, mère, petite-fille, et l'ensemble.",
+       "geste": "Trouver la suite de couleurs qui recentre sa face arrière.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 16h01, 16h02",
+       "apps": [
+        "SVLBH Priv 4 VIFA · Wu Xing, Méridiens"
+       ],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 7 — l'élément Bois et le méridien du Foie",
+        "Visualisation radiesthésique des pensées obsessionnelles sur ton endomètre (Cercle) — Bloc 4 — Les trois mondes",
+        "Wu Shen — 5 Esprits (Cercle) — Bloc 7 — La dynamique Wu Xing",
+        "Grammaire MyShamanFamily des équations énergétiques (ST4+) — Bloc 4 — Central à l'avant, Gouverneur à l'arrière"
+       ],
+       "tutoriels": [
+        "mtc"
+       ],
+       "livres": [
+        "T1 Interlude · Les six racines (le pentagramme) (rédigé)",
+        "T1 Cas 3 · Jade (l'élément Feu) (rédigé)"
+       ]
+      },
+      {
+       "cle": "M23",
+       "titre": "Le kaléidoscope et les images qui libèrent",
+       "parcours": "D · Les outils",
+       "enseigne": "Les petits films (celui d'Anne) ouvrent un chemin au moi supérieur. Trois transformations d'une même photo : laquelle libère ? Son propre kaléidoscope, en boucle au réveil, 17 secondes.",
+       "geste": "Choisir sa transformation et la regarder chaque matin pendant une semaine.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 11h31, 14h15 · jeu 08.10 10h42",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 2 · Bloc 1 — D'abord une vidéo : elle crée l'histoire",
+        "La bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 2 — Les outils du matin",
+        "Grammaire MyShamanFamily des équations énergétiques (ST4+) — Bloc 3 — le Kaléidoscope, opérateur"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Interlude II · Les instruments de la langue (kaléidoscope) (rédigé)"
+       ]
+      },
+      {
+       "cle": "M24",
+       "titre": "Les scores de lumière et le référentiel de la monade",
+       "parcours": "D · Les outils",
+       "enseigne": "SLA 183 %, SLSA 125 %, SLM 309 % sur 11 012 % : à 300 % pour soi, on reste une goutte si deux monades sont posées sur la sienne. Le travail se fait alors depuis Z4.",
+       "geste": "Mesurer ses trois scores et le référentiel du jour.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 10.10 09h07",
+       "apps": [
+        "SVLBH Priv-1"
+       ],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 7 — 300 % lumière, sinon rien",
+        "La Bête de Belsen — le surnom qui remonte (Cercle) — Bloc 3 — La mesure : ma 5ᵉ famille d'âmes",
+        "Programme découverte — Colère des lignées (ST4+) — Bloc 3 — Ton score de lumière"
+       ],
+       "tutoriels": [
+        "endo-3",
+        "m1-metrologie"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M25",
+       "titre": "85 % des problèmes ne viennent pas du monde visible",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "Le monde de la pensée : la projection sur le patron, le conjoint, la belle-mère crée une possession. Les deuils symboliques. Pieds = ego, membres supérieurs = morcellements d'esprit ; le logo du cabinet de Cornelia.",
+       "geste": "Repérer une pensée qui n'est pas la sienne et sa couleur.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12",
+       "apps": [],
+       "programmes": [
+        "La voix qui signe à ta place (Cercle) — Bloc 1 — AVANT : les deux voix",
+        "Comment libérer un système confabulatoire (Cercle) — Bloc 2 — La lecture SVLBH : le récit qui comble",
+        "Visualisation radiesthésique des pensées obsessionnelles sur ton endomètre (Cercle) — Bloc 4 — Les trois mondes",
+        "Apprendre à réhabiter ton corps à 300 % (Cercle) — Bloc 3 — les systèmes confabulatoires hérités"
+       ],
+       "tutoriels": [
+        "medical-medium"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M26",
+       "titre": "Les lignées dans le corps",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "Libérer les hiatus œsophagiens des lignées ; la relation vertèbre-souffrance de chaque ancêtre ; l'avatar du sacrum ; z5, une dimension plus haute, ceux qui ont trouvé le bonheur ailleurs.",
+       "geste": "Trouver quelle vertèbre et quelle souffrance on partage avec quel ancêtre.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 13h48, 13h52, 15h54",
+       "apps": [],
+       "programmes": [
+        "Pathologies ligamentaires réactionnelles (ST2+) — Jour Ligaments 2 · Bloc 2 — La réaction dans le corps",
+        "La voix qui signe à ta place (Cercle) — Bloc 6 — KI18 Shíguān, la Passe de Pierre",
+        "Mémoires de Fœtus en colère (ST4+) — 1. PILIER · Syndrome du Gisant (GV4)"
+       ],
+       "tutoriels": [
+        "osteopathie"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M27",
+       "titre": "Les os, les tissus, les grosseurs",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "Les résonances se logent dans les parties dures (os, dents, articulations), puis les tissus mous, les ligaments ; le ligament du foie. À un certain niveau, les palettes intègrent les grosseurs. Une inflammation commence sur un groupe de nerfs aux teintes de la corde parasite.",
+       "geste": "Poser la palette de Priv-1 sur un os et son nerf.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 09.10 12h40 · ven 10.10 08h25, 08h26",
+       "apps": [
+        "SVLBH Priv-1 · palette"
+       ],
+       "programmes": [
+        "Pathologies ligamentaires réactionnelles (ST2+) — les ligaments, partie dure et tissus",
+        "Libérer les canaux de communication extrasensoriels (ST2+) — Bloc 2 — Les ligaments écrivent la posture ; Bloc 7",
+        "La bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 1 — Les six étapes de l'accumulation"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Ouverture · Le stade où personne ne regarde (rédigé)"
+       ]
+      },
+      {
+       "cle": "M28",
+       "titre": "La thyroïde et la bague atlante",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "Doute et mauvaise estime de soi remontent par le portail de la thyroïde. La bague atlante atténue troubles thyroïdiens, ménopause, poids, bouffées de chaleur.",
+       "geste": "Tester le portail de la thyroïde au réveil.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "jeu 08.10 11h08",
+       "apps": [],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 3 — La thyroïde alternée",
+        "Apprendre à réhabiter ton corps à 300 % (Cercle) — Bloc 3 — la thyroïde qui laissait passer les pensées"
+       ],
+       "tutoriels": [],
+       "livres": []
+      },
+      {
+       "cle": "M29",
+       "titre": "Le sommeil d'abord, le soin du soir, le passage de saison",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "Toute pathologie part d'un mauvais sommeil ; les vaisseaux de la nuit. Le soin du soir : « suis-je à 300 % ? » avant de m'endormir, sinon les autres incarnations passent 24 à 48 h avec moi. Le Yoga Nidra d'automne (le cygne) et la lune noire.",
+       "geste": "Se poser la question des 300 % chaque soir pendant cinq jours.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mar 06.10 10h20 · ven 09.10 00h52, 08h58 · ven 10.10 09h28",
+       "apps": [
+        "VLBH Chroma 5 · Vaisseaux de la nuit"
+       ],
+       "programmes": [
+        "La bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 2 — Les outils du matin (Yoga Nidra)"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Mission 4 · l'heure qui réveille (rédigé)"
+       ]
+      },
+      {
+       "cle": "M30",
+       "titre": "Manger pour d'autres : le sucre, le frigo, la glycémie",
+       "parcours": "E · Le corps porte les lignées",
+       "enseigne": "On mange des fréquences, des phrases, des pensées pour protéger sa frustration ; les âmes bloquées avant leur miroir 22h22. Le frigo dit quand une envie n'est pas la sienne (un rosé à 9h48).",
+       "geste": "Devant une envie inhabituelle, tester si elle est la sienne.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "mer 07.10 14h28 · ven 09.10 11h23 · ven 10.10 09h47",
+       "apps": [],
+       "programmes": [
+        "La voix qui signe à ta place (Cercle) — Bloc 4 — SP14 Fùjié, le nœud du ventre",
+        "Glycémie (ST4+) — Cas clinique · Philippe, 15 ans (une ligne)",
+        "Labradorite Spectrolite : blocage de la fonction estomac (ST4+) — Cas clinique · Philippe, 15 ans (une ligne)"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Cas 9 · Anne, ou le poids qui ne m'appartient pas (rédigé)"
+       ]
+      },
+      {
+       "cle": "M31",
+       "titre": "Rester dans le blanc ; choisir chez qui l'on se fait traiter",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Le couple de soignants doit rester proche du blanc ; un thérapeute qui n'est pas dans la lumière infecte ses patients. Se remettre au blanc entre deux patients. Choisir un soignant dont l'énergie est compatible ; sacro-crânien et approche VLBH.",
+       "geste": "Se tester au blanc avant et après chaque soin.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12 · ven 09.10 12h55 · ven 10.10 07h31",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 5 — Régler sa propre problématique d'abord",
+        "Athanor spécial du pli HT7 · PC7 · LU9 (Cercle) — Jour 2 · Bloc 2 — PC8 Láogōng",
+        "Quand un proche pense à partir (Cercle) — Jour 5 · Bloc 2 — Tes gestes d'accompagnante",
+        "La Porte des Âmes (ST4+) — Bloc 3 — sacro-crânien et VLBH"
+       ],
+       "tutoriels": [
+        "m4-epistemologie-ethique"
+       ],
+       "livres": [
+        "T1 III.0 La posture, III.4 Shungite, III.7 Labradorite (rédigé)",
+        "T1 Interlude II · La chambre de lumière (rédigé)"
+       ]
+      },
+      {
+       "cle": "M32",
+       "titre": "Libérer le canal ; tester pour son corps",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Ce qu'on dépose dans un canal doit être libéré, sinon il devient lourd ; l'audit des entités de Priv-2 dans « Ma Voie ». Aucun programme du lundi au dimanche ne tient : d'abord « est-ce juste pour mon corps ? ».",
+       "geste": "Faire l'audit de ce qu'on a déposé dans le canal.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 09.10 11h23",
+       "apps": [
+        "SVLBH Priv-2 · Ma Voie"
+       ],
+       "programmes": [
+        "Pathologies ligamentaires réactionnelles (ST2+) — Jour Ligaments 3 · Bloc 1 — L'affirmation ressentie dans le canal",
+        "La Bête de Belsen — le surnom qui remonte (Cercle) — Bloc 6 — Le protocole de libération (Ma voie)"
+       ],
+       "tutoriels": [
+        "mois-8-prendre-soin-de-soi"
+       ],
+       "livres": [
+        "T1 Mission 5 · à qui c'est ? (rédigé)",
+        "T1 Annexe · La Carte d'écoute (rédigé)"
+       ]
+      },
+      {
+       "cle": "M33",
+       "titre": "Le déroulé d'un soin",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Invoquer le cercle de lumière ; voir dans quelles incarnations les consciences duales s'empilent ; avec la clé chromatique, combien de fois chaque teinte, intégrée par le moudra ; la rose des vents ; les glandes cérébrales à 300 % le lendemain.",
+       "geste": "Faire un soin complet en suivant les cinq temps.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 10.10 09h42, 09h43, 09h44, 09h45, 09h46, 09h47",
+       "apps": [],
+       "programmes": [
+        "Libérer les canaux de communication extrasensoriels (ST2+) — Bloc 7 — Le soin : remonter jusqu'à 125 niveaux",
+        "La Porte des Âmes (ST4+) — Bloc 10 — Le protocole en 4 étapes",
+        "Système confabulatoire — protocole de soin (praticiennes) (ST4+) — Bloc 2 — Le protocole, pas à pas"
+       ],
+       "tutoriels": [
+        "protocole-s7"
+       ],
+       "livres": [
+        "T1 Annexe · Ta première séance (rédigé)"
+       ]
+      },
+      {
+       "cle": "M34",
+       "titre": "« Pas trop vite » : combien d'âmes aujourd'hui",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Demander combien d'âmes on peut aider aujourd'hui (45, et le corps dit halte à 18). Le quota mesuré au réveil ; tester qu'on reste à 300 % plus de six minutes, la monade reprend contact toutes les six minutes.",
+       "geste": "Demander son quota d'âmes au réveil et s'y tenir.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "jeu 08.10 06h55, 07h50, 07h54 · ven 10.10 08h01, 08h15, 09h47, 09h51",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 3 · Bloc 6 — Le rythme : la satiété",
+        "La voix qui signe à ta place (Cercle) — Bloc 2 — s'arrêter est un soin",
+        "Quand un proche pense à partir (Cercle) — Jour 2 · Bloc 2 — Accompagner sans retenir"
+       ],
+       "tutoriels": [
+        "mois-6-les-limites"
+       ],
+       "livres": []
+      },
+      {
+       "cle": "M35",
+       "titre": "Travail de groupe : les maladies inflammatoires, la maladie de Crohn",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Ce que dit la médecine (sanitas.com), ce que le groupe a voté (écrans, flore et Gu, adolescence, charge mentale), où se logent les résonances (articulations, nerfs, Z4 sur Z2), Crohn et colite ulcéreuse.",
+       "geste": "Individualiser la phrase de trois pour sa cohorte d'âmes.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "ven 10.10 08h01–09h41",
+       "apps": [],
+       "programmes": [
+        "Après avoir libéré la bipolarité transgénérationnelle (ST2+) — Jour 4 · Bloc 5 — Pourquoi les tests ne le trouvent pas (aucun programme ne parle de Crohn)"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Ouverture · articulations et terrain (rédigé)"
+       ]
+      },
+      {
+       "cle": "M36",
+       "titre": "Gratitude et réciprocité : de MyShaman à MyShamanFamily Pro",
+       "parcours": "F · Soigner, en cercle",
+       "enseigne": "Le prix juste et l'énergie rendue ; la gratitude envers celle qui a accompagné (Anne). MyShaman (son âme), puis la monade, puis les cinq dettes de la famille d'âme ; praticienne de sa famille d'abord ; le cercle et la certification SVLBH.",
+       "geste": "Marquer sa gratitude à qui l'a aidée cette semaine.",
+       "choix": "Elle peut aller sur tous les modules : elle choisit celui du jour par un auto-test radiesthésique.",
+       "mesure": "",
+       "dans_le_fil": "lun 05.10 23h12 · ven 09.10 11h23, 11h48, 12h40 · ven 10.10 11h21",
+       "apps": [],
+       "programmes": [
+        "L'Initiation — les quatre passages (ST2+) — Jour 4 · Bloc 1 — la formation myShaman t'attend",
+        "La Bête de Belsen — le surnom qui remonte (Cercle) — Bloc 3 — cinq familles d'âmes, la dette pas à zéro"
+       ],
+       "tutoriels": [],
+       "livres": [
+        "T1 Annexe · Remerciements & sources de formation (rédigé)"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

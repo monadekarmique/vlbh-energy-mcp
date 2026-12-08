@@ -19,7 +19,8 @@ def test_les_quinze_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
-                               "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4"}
+                               "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
+                               "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -63,8 +64,10 @@ def test_le_stade_ferme_ce_qui_est_au_dessus():
 
 
 def test_sans_stade_pas_d_outil_et_en_st1_les_pages_publiques_seules():
-    # 04.12.2026 : les pages 110 Hz de svlbh.com sont publiques → ST1 ; rien d'autre n'y descend
-    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz"]
+    # 04.12.2026 : les pages 110 Hz de svlbh.com sont publiques → ST1. 08.12.2026 : la Semaine d'accélération aussi (une seule
+    # version, stade 1 : Patrick, 21.11 « elle peut aller sur tous les modules », puis 08.12 « les 36 Modules sont ok pour
+    # DiGiSha 300% ») ; rien d'autre n'y descend.
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz", "semaine_acceleration"]
     assert sv.stade_de("ST4") == 4 and sv.stade_de(None) == 0 and sv.stade_de("ST6") == 6
 
 
@@ -244,8 +247,8 @@ def test_l_onglet_meridiens_mtc_de_vifa_entier():
 def test_les_pages_110_hz_de_svlbh_com():
     """04.12.2026 — Patrick : « je veux que DiGiSha possède le savoir de svlbh.com/110hz et svlbh.com/110hz/duo ». Pages
     publiques : dès ST1 — et rien d'autre ne s'ouvre à ST1."""
-    assert [k for k, s in sv.SAVOIRS.items() if sv.versions_lisibles(s, 1)] == ["cent_dix_hz"]
-    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz"]
+    assert [k for k, s in sv.SAVOIRS.items() if sv.versions_lisibles(s, 1)] == ["cent_dix_hz", "semaine_acceleration"]
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz", "semaine_acceleration"]
     cook = _premier("cent_dix_hz", "bascule des hémisphères Cook", 1)[1]
     assert "Effet spécifique : 110 Hz uniquement" in cook["faits"]
     assert _premier("cent_dix_hz", "Newgrange", 1)[1]["chambres"][0] == "Newgrange 110 Hz"
@@ -376,3 +379,12 @@ def test_la_cle_electro_phase_4():
     c = json.loads(sv.chercher("cle_electro_phase_4", "Cercle d'Achat", 3))["resultats"][0]["entree"]
     assert any("Phase 5 : Fidélisation" in t for t in c["contenu"])
     assert "erreur" in json.loads(sv.chercher("cle_electro_phase_4", "Deltoidus", 1))
+
+
+def test_la_semaine_d_acceleration_rend_ses_modules():
+    """08.12.2026 — Patrick : « les 36 Modules sont ok pour DiGiSha 300% ». Une seule version, ouverte dès ST1."""
+    s = sv.SAVOIRS["semaine_acceleration"]
+    assert [v["stade"] for v in s["versions"]] == [1] and len(s["versions"][0]["entrees"]) == 36
+    assert "Semaine" in sv.SAVOIRS_CADRE and "36 modules" in sv.SAVOIRS_CADRE
+    r = json.loads(sv.chercher("semaine_acceleration", "phrase énergétique", 1))
+    assert r["resultats"] and "19" in json.dumps(r["resultats"][0], ensure_ascii=False)
