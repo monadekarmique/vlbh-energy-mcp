@@ -14657,6 +14657,55 @@
      ]
     }
    ]
+  },
+  "cle_electro_phase_4": {
+   "titre": "Clé électro — Phase IV · Libération des Musculus Deltoidus transgénérationnels hérités",
+   "description": "Le texte de la Phase IV de priv.svlbh.com/cle-electro (titre de la page : « Libération du CBS Transgénérationnel Hérité »), section par section, avec les choix de ses menus (Lignée, Générations, État Émotionnel, Cercle d'Achat) : énergies temporaires et permanentes, croyances transmises par les ancêtres, check-up du processus de libération. Cherche « Phase IV », « Deltoidus », « CBS transgénérationnel », « lignée », « générations ».",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Clé électro (priv.svlbh.com/cle-electro)",
+     "nom": "Phase IV — 2 sections",
+     "source": "svlbh-priv-web/src/data/cle-electro/guide_pages.json",
+     "commit": "048481f 2026-11-24",
+     "entrees": [
+      {
+       "cle": "Musculus Deltoidus transgénérationnels hérités — Clé électro Phase IV (comment lire)",
+       "genre": "usage",
+       "texte": "Dans la Clé électro (priv.svlbh.com/cle-electro, onglets par phase), l'onglet « Phase IV » s'intitule « Libération des Musculus Deltoidus transgénérationnels hérités » ; sa page porte le titre « Libération du CBS Transgénérationnel Hérité ». Les sections sont rendues dans l'ordre de la page ; un menu est rendu avec ses choix, ou renvoie au savoir qui le contient.",
+       "sections": [
+        "Phase IV — Libération des Musculus Deltoidus transgénérationnels hérités",
+        "Phase IV · 🎯 Check-up du processus de libération de mémoires d'addictions extrasensorielles d'hypoglycémies hermétiques"
+       ]
+      },
+      {
+       "cle": "Phase IV — Libération des Musculus Deltoidus transgénérationnels hérités",
+       "genre": "section de la page",
+       "phase": "Phase IV — Libération des Musculus Deltoidus transgénérationnels hérités",
+       "titre_de_la_page": "Libération du CBS Transgénérationnel Hérité",
+       "contenu": [
+        "La distinction entre énergies temporaires et permanentes est fondamentale pour adapter le protocole de libération. Les énergies temporaires peuvent être libérées en une ou quelques séances, tandis que les énergies permanentes nécessitent un travail transgénérationnel approfondi sur l'arbre hermétique.",
+        "Identifier et libérer les croyances transmises par les ancêtres",
+        "[menu « Lignée » : Lignée Maternelle · Lignée Paternelle · Les deux lignées]",
+        "[menu « Générations » : 1 génération · 2 générations · 3 générations · 4 générations · 5+ générations · 10+ générations · 25+ générations]",
+        "• Installation récente • Libération possible en 1-2 séances • Souvent lié à un évènement transgénérationnel identifiable • Niveaux D2-D4 principalement",
+        "[menu « État Émotionnel » : Phase 1 : Inconscience · Phase 2 : Prise de conscience · RACINES - Besoin d'intégration d'êtres hématopoïétiques et lymphoïdes]",
+        "• Installation ancienne/transgénérationnelle • Travail profond sur plusieurs séances • Origine souvent ancestrale • Niveaux D2-D11 impliqués",
+        "[menu « ⚡ Énergies Parasitaires » — les 67 énergies parasitaires (19 temporaires, 48 permanentes) : savoir « energies_parasitaires »]"
+       ]
+      },
+      {
+       "cle": "Phase IV · 🎯 Check-up du processus de libération de mémoires d'addictions extrasensorielles d'hypoglycémies hermétiques",
+       "genre": "section de la page",
+       "phase": "Phase IV — Libération des Musculus Deltoidus transgénérationnels hérités",
+       "contenu": [
+        "💬 Message clé : Patrick Bays — 5 ans de recherche appliquée en sciences psycho-bio-énergétiques",
+        "[menu « Cercle d'Achat » : Phase 1 : Inconscience · Phase 2 : Prise de conscience · Phase 3 : Considération · Phase 4 : Décision · Phase 5 : Fidélisation]"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

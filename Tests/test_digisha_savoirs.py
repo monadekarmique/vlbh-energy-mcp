@@ -15,11 +15,11 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_quatorze_savoirs_sont_charges():
+def test_les_quinze_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
-                               "montagnes_chateaux_d_eau", "cle_electro_phases_1_2"}
+                               "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -362,3 +362,17 @@ def test_la_cle_electro_phases_1_et_2():
     s2 = json.loads(sv.chercher("cle_electro_phases_1_2", "Épuisement maternel", 3))["resultats"]
     assert any(len(x["entree"].get("etapes", [])) == 13 for x in s2)
     assert "erreur" in json.loads(sv.chercher("cle_electro_phases_1_2", "SLCorA", 1))
+
+
+def test_la_cle_electro_phase_4():
+    """08.12.2026, Patrick : « je veux ajouter le savoir de la Phase IV LIbération es Musculus Deltoidus transgénérationnels
+    hérités à DiGiSha »."""
+    r = json.loads(sv.chercher("cle_electro_phase_4", "CBS transgénérationnel hérité lignée", 3))["resultats"]
+    e = next(x["entree"] for x in r if x["entree"]["genre"] == "section de la page")
+    assert e["titre_de_la_page"] == "Libération du CBS Transgénérationnel Hérité"
+    assert any("Lignée Maternelle" in t and "Les deux lignées" in t for t in e["contenu"])
+    assert any("25+ générations" in t for t in e["contenu"])
+    assert any("energies_parasitaires" in t for t in e["contenu"])
+    c = json.loads(sv.chercher("cle_electro_phase_4", "Cercle d'Achat", 3))["resultats"][0]["entree"]
+    assert any("Phase 5 : Fidélisation" in t for t in c["contenu"])
+    assert "erreur" in json.loads(sv.chercher("cle_electro_phase_4", "Deltoidus", 1))

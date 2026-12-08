@@ -922,6 +922,40 @@ function montagnes() {
 }
 
 // ── priv.svlbh.com/cle-electro : Phase I et Phase II (Scores de Lumière du Corps Astral), bloc par bloc ──────────────
+// Une phase de la page, section par section (h2/h3/h4 → une entrée). `menus[id]` : le nom du menu (texte), ou
+// { nom, choix } pour un petit menu dont les choix sont rendus avec la section, ou { nom, renvoi } vers un autre savoir.
+function sectionsCleElectro(blocs, n, titre, court, menus) {
+  const out = [];
+  let partie, cur;
+  for (const b of blocs.filter((x) => x.phase === n)) {
+    if (b.type === 'h2' || b.type === 'h3' || b.type === 'h4') {
+      if (b.type === 'h3') partie = b.text;
+      // la page met 2.2, 2.3 et le workflow APRÈS le §3 : un sous-titre n'est rattaché à son § que si les numéros concordent
+      const num = b.type === 'h4' && partie && (b.text.match(/^(\d+)\./) || [])[1];
+      const dans = num && partie.startsWith(`§${num} `) ? partie : undefined;
+      cur = { cle: b.type === 'h2' ? titre : `${court} · ${dans ? `${dans.replace(/^§\d+ — /, '')} · ` : ''}${b.text}`,
+        genre: 'section de la page', phase: titre, ...(dans ? { partie: dans } : {}),
+        ...(b.type === 'h2' && !titre.includes(b.text) ? { titre_de_la_page: b.text } : {}), contenu: [] };
+      out.push(cur);
+      continue;
+    }
+    if (!cur) throw new Error(`Clé électro ${court} : bloc avant tout titre`);
+    if (b.type === 'p') cur.contenu.push(b.text);
+    else if (b.type === 'ul') cur.contenu.push(...b.items.map((t) => `• ${t}`));
+    else if (b.type === 'ol') cur.contenu.push(...b.items.map((t, i) => `${i + 1}. ${t}`));
+    else if (b.type === 'select') {
+      const m = menus[b.id];
+      if (!m) throw new Error(`Clé électro : menu inconnu ${b.id}`);
+      if (typeof m === 'string') cur.contenu.push(`[menu « ${m} »]`);
+      else if (m.choix) cur.contenu.push(`[menu « ${m.nom} » : ${m.choix.join(' · ')}]`);
+      else cur.contenu.push(`[menu « ${m.nom} » — ${m.renvoi}]`);
+    } else if (b.type === 'widget') cur.contenu.push(`[instrument « ${b.id} » — dans l'app, pas rendu sur la page web]`);
+    else if (b.type === 'image') cur.contenu.push(`[image : ${b.text}]`);
+    else throw new Error(`Clé électro : bloc ${b.type} non lu`);
+  }
+  return out.filter((e) => e.contenu.length);
+}
+
 function cleElectroPhases() {
   const blocs = JSON.parse(lire('cleElectro'));
   const PHASES = {
@@ -932,34 +966,7 @@ function cleElectroPhases() {
     'programme-negatif': 'Programmes Négatifs', 'fcd-select': 'FCD',
     'session-phase2-select': 'Session Phase 2 — Étapes', 'session-reference-phase2': 'Session Phase 2 — Référence',
   };
-  const sections = (n) => {
-    const court = n === '1' ? 'Phase I' : 'Phase II';
-    const out = [];
-    let partie, cur;
-    for (const b of blocs.filter((x) => x.phase === n)) {
-      if (b.type === 'h2' || b.type === 'h3' || b.type === 'h4') {
-        if (b.type === 'h3') partie = b.text;
-        // la page met 2.2, 2.3 et le workflow APRÈS le §3 : un sous-titre n'est rattaché à son § que si les numéros concordent
-        const num = b.type === 'h4' && partie && (b.text.match(/^(\d+)\./) || [])[1];
-        const dans = num && partie.startsWith(`§${num} `) ? partie : undefined;
-        cur = { cle: b.type === 'h2' ? PHASES[n] : `${court} · ${dans ? `${dans.replace(/^§\d+ — /, '')} · ` : ''}${b.text}`,
-          genre: 'section de la page', phase: PHASES[n], ...(dans ? { partie: dans } : {}), contenu: [] };
-        out.push(cur);
-        continue;
-      }
-      if (!cur) throw new Error(`Clé électro ${court} : bloc avant tout titre`);
-      if (b.type === 'p') cur.contenu.push(b.text);
-      else if (b.type === 'ul') cur.contenu.push(...b.items.map((t) => `• ${t}`));
-      else if (b.type === 'ol') cur.contenu.push(...b.items.map((t, i) => `${i + 1}. ${t}`));
-      else if (b.type === 'select') {
-        if (!MENUS[b.id]) throw new Error(`Clé électro : menu inconnu ${b.id}`);
-        cur.contenu.push(`[menu « ${MENUS[b.id]} »]`);
-      } else if (b.type === 'widget') cur.contenu.push(`[instrument « ${b.id} » — dans l'app, pas rendu sur la page web]`);
-      else if (b.type === 'image') cur.contenu.push(`[image : ${b.text}]`);
-      else throw new Error(`Clé électro : bloc ${b.type} non lu`);
-    }
-    return out.filter((e) => e.contenu.length);
-  };
+  const sections = (n) => sectionsCleElectro(blocs, n, PHASES[n], n === '1' ? 'Phase I' : 'Phase II', MENUS);
   const p1 = sections('1');
   const p2 = sections('2');
   if (!p1.length || p2.length < 8 || !p2.some((e) => /SLCorA/.test(e.cle))) throw new Error('Clé électro illisible');
@@ -997,6 +1004,45 @@ function cleElectroPhases() {
   };
 }
 
+// 08.12.2026, Patrick : « je veux ajouter le savoir de la Phase IV LIbération es Musculus Deltoidus transgénérationnels
+// hérités à DiGiSha ». Même page (guide_pages.json, phase « 4 ») ; ses petits menus sont rendus avec leurs choix, celui des
+// 67 énergies parasitaires renvoie au savoir « energies_parasitaires » (même liste, 19 temporaires et 48 permanentes).
+function cleElectroPhase4() {
+  const blocs = JSON.parse(lire('cleElectro'));
+  const jeu = (nom) => JSON.parse(readFileSync(join(dirname(chemin('cleElectro')), 'datasets', `${nom}.json`), 'utf8'));
+  const choix = (nom) => jeu(nom).map((x) => x.label);
+  const parasites = jeu('energies_parasitaires_select');
+  if (parasites.length !== 67) throw new Error(`Clé électro Phase IV : ${parasites.length} énergies parasitaires, 67 attendues`);
+  const ONGLET = 'Phase IV — Libération des Musculus Deltoidus transgénérationnels hérités';
+  const MENUS = {
+    'lignee-select': { nom: 'Lignée', choix: choix('lignee_select') },
+    'generations-select': { nom: 'Générations', choix: choix('generations_select') },
+    'etat-emotionnel-select': { nom: 'État Émotionnel', choix: choix('etat_emotionnel_select') },
+    'cercle-achat-select': { nom: 'Cercle d\'Achat', choix: choix('cercle_achat_select') },
+    'energies-parasitaires-select': { nom: '⚡ Énergies Parasitaires',
+      renvoi: 'les 67 énergies parasitaires (19 temporaires, 48 permanentes) : savoir « energies_parasitaires »' },
+  };
+  const s4 = sectionsCleElectro(blocs, '4', ONGLET, 'Phase IV', MENUS);
+  const titrePage = blocs.find((x) => x.phase === '4' && x.type === 'h2')?.text;
+  if (s4.length < 2 || !titrePage) throw new Error('Clé électro Phase IV illisible');
+  return {
+    titre: 'Clé électro — Phase IV · Libération des Musculus Deltoidus transgénérationnels hérités',
+    description: `Le texte de la Phase IV de priv.svlbh.com/cle-electro (titre de la page : « ${titrePage} »), section par `
+      + 'section, avec les choix de ses menus (Lignée, Générations, État Émotionnel, Cercle d\'Achat) : énergies temporaires '
+      + 'et permanentes, croyances transmises par les ancêtres, check-up du processus de libération. Cherche « Phase IV », '
+      + '« Deltoidus », « CBS transgénérationnel », « lignée », « générations ».',
+    versions: [version('cleElectro', `Phase IV — ${s4.length} sections`, [
+      { cle: 'Musculus Deltoidus transgénérationnels hérités — Clé électro Phase IV (comment lire)', genre: 'usage',
+        texte: `Dans la Clé électro (priv.svlbh.com/cle-electro, onglets par phase), l'onglet « Phase IV » s'intitule `
+          + `« Libération des Musculus Deltoidus transgénérationnels hérités » ; sa page porte le titre « ${titrePage} ». `
+          + 'Les sections sont rendues dans l\'ordre de la page ; un menu est rendu avec ses choix, ou renvoie au savoir '
+          + 'qui le contient.',
+        sections: s4.map((e) => e.cle) },
+      ...s4,
+    ])],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -1012,6 +1058,7 @@ const savoirs = {
   heritages_transgenerationnels: await heritages(),
   montagnes_chateaux_d_eau: montagnes(),
   cle_electro_phases_1_2: cleElectroPhases(),
+  cle_electro_phase_4: cleElectroPhase4(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {
