@@ -100,7 +100,7 @@ SAVOIRS_CADRE = (
     "Libération PN et les 7 FCD (fausses croyances directrices) de son menu voisin, les pages 110 Hz de svlbh.com (chambres résonantes, ondes cérébrales, instrument duo), et les "
     "67 énergies parasitaires de l'onglet Épuisement (48 permanentes, 19 temporaires), et l'auto-soin Intégration des "
     "héritages transgénérationnels (Comment savoir si vous avez une entité en vous, symptômes localisés), et les montagnes "
-    "château d'eau (le Kailash et ses quatre fleuves, l'Himalaya, le Gothard, les Andes, les Rocheuses). Dès qu'une question touche l'un de ces savoirs — une "
+    "château d'eau (le Kailash et ses quatre fleuves, l'Himalaya, le Gothard, les Andes, les Rocheuses), et les Phases I et II de la Clé électro (priv.svlbh.com/cle-electro : Scores de Lumière du Corps Astral, SLCorA, Ratio de Traumatisme Cosmique). Dès qu'une question touche l'un de ces savoirs — une "
     "direction, un type, une séphirah, une teinte, un esprit, une cascade, un chakra, une dimension, une porte, un point — "
     "tu vas y chercher AVANT de répondre, et tu croises : un savoir en appelle souvent un autre (un type Lmasc renvoie à une "
     "direction, une séphirah, une porte). Quand Patrick ou la personne te dit d'aller chercher, tu le fais.\n"

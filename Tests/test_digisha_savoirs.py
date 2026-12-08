@@ -15,11 +15,11 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_treize_savoirs_sont_charges():
+def test_les_quatorze_savoirs_sont_charges():
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
-                               "montagnes_chateaux_d_eau"}
+                               "montagnes_chateaux_d_eau", "cle_electro_phases_1_2"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
 
@@ -345,3 +345,20 @@ def test_les_montagnes_chateau_d_eau():
     g = json.loads(sv.chercher("montagnes_chateaux_d_eau", "Gothard", 3))["resultats"][0]["entree"]
     assert g["continent"] == "Europe" and all("(" in v for v in g["valeurs"])
     assert "erreur" in json.loads(sv.chercher("montagnes_chateaux_d_eau", "Kailash", 2))
+
+
+def test_la_cle_electro_phases_1_et_2():
+    """08.12.2026, Patrick : « je veux ajouter à DigoSha le Savoir priv.svlbh.com/cle-electro Phase I et phase II - Scores de
+    lumière du Corps Astral »."""
+    r = json.loads(sv.chercher("cle_electro_phases_1_2", "SLCorA Score de Lumière du Corps Astral", 3))["resultats"]
+    assert "2.1 SLCorA" in r[0]["entree"]["cle"]
+    assert any("1455 AD" in t for t in r[0]["entree"]["contenu"])
+    mars = json.loads(sv.chercher("cle_electro_phases_1_2", "Mars éclipse", 3))["resultats"][0]["entree"]
+    assert mars["partie"] == "§3 — Ratio de Traumatisme Cosmique" and any("496,28%" in t for t in mars["contenu"])
+    op = json.loads(sv.chercher("cle_electro_phases_1_2", "2.3 opérateurs", 3))["resultats"][0]["entree"]
+    assert "partie" not in op  # 2.3 suit le §3 dans la page, il n'y appartient pas
+    pn = json.loads(sv.chercher("cle_electro_phases_1_2", "Principe fondateur", 3))["resultats"][0]["entree"]
+    assert "programmes_negatifs" in pn["renvoi"]
+    s2 = json.loads(sv.chercher("cle_electro_phases_1_2", "Épuisement maternel", 3))["resultats"]
+    assert any(len(x["entree"].get("etapes", [])) == 13 for x in s2)
+    assert "erreur" in json.loads(sv.chercher("cle_electro_phases_1_2", "SLCorA", 1))

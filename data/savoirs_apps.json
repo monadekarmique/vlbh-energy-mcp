@@ -14427,6 +14427,236 @@
      ]
     }
    ]
+  },
+  "cle_electro_phases_1_2": {
+   "titre": "Clé électro — Phase I et Phase II · Scores de Lumière du Corps Astral (SLCorA)",
+   "description": "Le texte des Phases I et II de priv.svlbh.com/cle-electro, section par section. Phase II : SLCorA (Score de Lumière du Corps Astral), SLSA_T→P (baseline 1455 AD), SLCorA_combiné et ses opérateurs d'influence, Ratio de Traumatisme Cosmique et ses seuils, exemple validé de Mars, workflow de l'Écran du Jour ; les sessions de référence de ses menus. Cherche « SLCorA », « Ratio », « Mars », « opérateur ».",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Clé électro (priv.svlbh.com/cle-electro)",
+     "nom": "Phases I et II — 10 sections",
+     "source": "svlbh-priv-web/src/data/cle-electro/guide_pages.json",
+     "commit": "048481f 2026-11-24",
+     "entrees": [
+      {
+       "cle": "Scores de Lumière du Corps Astral — Clé électro Phase II (comment lire)",
+       "genre": "usage",
+       "texte": "Dans la Clé électro (priv.svlbh.com/cle-electro, onglets par phase), la Phase II « Identification du Faulty Core Belief System » porte les Scores de Lumière du Corps Astral : le SLCorA (2.1), sa formule combinée et ses opérateurs (2.2, 2.3), le Ratio de Traumatisme Cosmique (§3) et le workflow de l'Écran du Jour. La Phase I « Libération hermétiques des PN » tient en deux menus, Programmes Négatifs et FCD, dont le contenu est le savoir « programmes_negatifs ». Les sections sont rendues dans l'ordre de la page.",
+       "sections": [
+        "Phase I · 🔄 Principe fondateur",
+        "Phase II — Identification du Faulty Core Belief System",
+        "Phase II · Variables de l'Écran · 2.1 SLCorA — Score de Lumière du Corps Astral",
+        "Phase II · Ratio de Traumatisme Cosmique · 3.1 Définition",
+        "Phase II · Ratio de Traumatisme Cosmique · 3.2 Mesures Radiesthésiques Requises",
+        "Phase II · Ratio de Traumatisme Cosmique · 3.3 Lecture Clinique du Ratio",
+        "Phase II · Ratio de Traumatisme Cosmique · 3.4 Exemple Validé — Mars / Éclipse Karmique 2024 (opérateur puissance)",
+        "Phase II · Workflow Écran du Jour",
+        "Phase II · 2.2 Formule de Calcul SLCorA_combiné — Opérateur variable",
+        "Phase II · 2.3 Opérateurs d'Influence Planétaire"
+       ]
+      },
+      {
+       "cle": "Phase I · 🔄 Principe fondateur",
+       "genre": "section de la page",
+       "phase": "Phase I — Libération hermétiques des PN (Programmes négatifs) de défunts",
+       "contenu": [
+        "[menu « Programmes Négatifs »]",
+        "[menu « FCD »]"
+       ],
+       "renvoi": "les 120 programmes négatifs et les 7 FCD de ces deux menus : savoir « programmes_negatifs »"
+      },
+      {
+       "cle": "Phase II — Identification du Faulty Core Belief System",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "contenu": [
+        "Cartographie de l'arbre des Sephiroths",
+        "[image : Feng Shui Elephant — symbole de stabilité et protection énergétique]"
+       ]
+      },
+      {
+       "cle": "Phase II · Variables de l'Écran · 2.1 SLCorA — Score de Lumière du Corps Astral",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "partie": "§2 — Variables de l'Écran",
+       "contenu": [
+        "Le SLCorA mesure la cohérence énergétique du corps astral du consultant en lien avec sa lignée cosmique d'origine (planète, astéroïde, point karmique ou Lilith natal dominant).",
+        "• SLCorA · Score de Lumière du Corps Astral — mesure directe du consultant sur le corps céleste d'origine lignagère cosmique",
+        "• SLSA_T→P · Score SLSA que la Terre exprime envers la résonance planétaire/astéroïdale P (baseline 1455 AD)",
+        "• SLCorA_combiné · Score résultant de la combinaison SLCorA × SLSA_T→P",
+        "• profil · Cockpit actif : 'praticienne' (13 corps) | 'superviseur' (23 corps)",
+        "[menu « Session Phase 2 — Étapes »]",
+        "Thérapie T3 - Croyances & Mémoires Cellulaires",
+        "[instrument « ratio_cosmique » — dans l'app, pas rendu sur la page web]"
+       ]
+      },
+      {
+       "cle": "Phase II · Ratio de Traumatisme Cosmique · 3.1 Définition",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "partie": "§3 — Ratio de Traumatisme Cosmique",
+       "contenu": [
+        "Le Ratio de Traumatisme Cosmique exprime la capacité d'absorption que le cercle de lumière du consultant devra générer pour intégrer la charge énergétique d'une époque cosmique identifiée radiesthésiquement pendant la nuit (cycle saturnien, précession équinoxes, alignement majeur, éclipse karmique, etc.).",
+        "Ratio = SLSA_T→P (époque cosmique) ÷ SLSA_T→P (1455 AD)"
+       ]
+      },
+      {
+       "cle": "Phase II · Ratio de Traumatisme Cosmique · 3.2 Mesures Radiesthésiques Requises",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "partie": "§3 — Ratio de Traumatisme Cosmique",
+       "contenu": [
+        "1. Identifier la planète ou l'astéroïde dominant de la nuit (lecture au réveil).",
+        "2. Identifier l'époque cosmique active (cycle, alignement, éclipse).",
+        "3. Mesurer le SLSA_T→P à cette époque cosmique.",
+        "4. Calculer le Ratio par division arithmétique (automatisé dans l'écran)."
+       ]
+      },
+      {
+       "cle": "Phase II · Ratio de Traumatisme Cosmique · 3.3 Lecture Clinique du Ratio",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "partie": "§3 — Ratio de Traumatisme Cosmique",
+       "contenu": [
+        "• Ratio < 3× · Charge modérée — Absorption accessible. Cercle peu sollicité, journée fluide.",
+        "• Ratio 3× — 10× · Charge significative — Génération d'énergie nécessaire, protocole matinal requis.",
+        "• Ratio 10× — 30× · Charge extrême — Cercle massivement sollicité, séquencer le soin sur la journée.",
+        "• Ratio > 30× · Charge critique — Voyage astral à risque, bascule en cockpit Superviseur, alerte praticien."
+       ]
+      },
+      {
+       "cle": "Phase II · Ratio de Traumatisme Cosmique · 3.4 Exemple Validé — Mars / Éclipse Karmique 2024 (opérateur puissance)",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "partie": "§3 — Ratio de Traumatisme Cosmique",
+       "contenu": [
+        "Mars utilise l'opérateur « puissance » : SLCorA_combiné = SLCorA ^ SLSA_T→P (notation radiesthésique). Les valeurs sont exprimées en décimales (9% = 0,09). Le ratio compare les deux combinés, pas les SLSA bruts.",
+        "• Mars · 1455 AD (baseline) — SLCorA 9% · SLSA_T→P 765% · Combiné = 0,09 ^ 7,65 = 0,6885 — baseline.",
+        "• Mars · Éclipse 2024 — SLCorA 178% · SLSA_T→P 19196% · Combiné = 1,78 ^ 191,96 = 341,68888.",
+        "• Ratio Mars Éclipse 2024 ÷ baseline = 341,68888 ÷ 0,6885 = 496,28% — charge critique.",
+        "Note de lecture : l'opérateur puissance de Mars amplifie drastiquement les écarts entre baseline et époque active. La charge cosmique d'une éclipse karmique 2024 dépasse de 496,28% le combiné de référence 1455 AD — bascule automatique en cockpit Superviseur et alerte praticien."
+       ]
+      },
+      {
+       "cle": "Phase II · Workflow Écran du Jour",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "contenu": [
+        "1. Détecter le profil (praticienne / superviseur) — Toggle en en-tête, source : réglage app.",
+        "2. Identifier la résonance dominante de la nuit — Carte Corps du Jour, source : radiesthésie au réveil.",
+        "3. Lire le SLCorA_combiné — Jauge circulaire (0–300%), source : calcul automatique.",
+        "4. Afficher l'époque cosmique active — Timeline cosmique, source : table éphémérides + radiesthésie.",
+        "5. Calculer le Ratio de Traumatisme — Badge coloré (vert/orange/rouge/noir), source : artefact SVLBH.",
+        "6. Proposer le protocole d'intégration — Liste d'actions du jour, source : moteur de règles VLBH.",
+        "7. Journaliser dans le Datastore (invisible) — VLBH Evernote Datastore.",
+        "8. Alerter le praticien si Ratio > 30× — Push WhatsApp patrickbays via Make scenario.",
+        "[menu « Session Phase 2 — Référence »]"
+       ]
+      },
+      {
+       "cle": "Phase II · 2.2 Formule de Calcul SLCorA_combiné — Opérateur variable",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "contenu": [
+        "SLCorA_combiné = SLCorA ⊙ SLSA_T→P",
+        "• Multiplicateur (a × b) — Amplification proportionnelle : la charge se multiplie linéairement au score du consultant. Corps : à cartographier.",
+        "• Diviseur (a ÷ b) — Dilution : la charge cosmique est atténuée par la structure astrale du consultant. Corps : à cartographier.",
+        "• Exponentiel / Puissance (a^b) — Loi de puissance : amplification ou compression non-linéaire selon signe et amplitude. Pour Mars ♂, les valeurs se réduisent au produit a · b, notation conservée « puissance ». Corps : Mars ♂.",
+        "• Logarithmique log(a·b) — Compression radicale : amplitudes élevées ramenées à une lecture cliniquement tolérable. Corps : à cartographier.",
+        "où ⊙ est l'opérateur d'influence propre au corps céleste, déterminé radiesthésiquement. L'opérateur n'est pas universel : chaque planète, luminaire, astéroïde ou point karmique exerce sa charge cosmique selon une loi mathématique distincte, à identifier corps par corps.",
+        "Note : il n'existe pas de facteur « SLCor_résidence ». Le corps astral voyage hors de toute résidence terrestre pendant la nuit — la combinaison ne mobilise que deux termes, le score du consultant sur le corps céleste et la baseline Terre→Corps 1455 AD."
+       ]
+      },
+      {
+       "cle": "Phase II · 2.3 Opérateurs d'Influence Planétaire",
+       "genre": "section de la page",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "contenu": [
+        "La radiesthésie identifie quatre grandes familles d'opérateurs par lesquels un corps céleste combine le score du consultant (SLCorA) et sa propre charge cosmique envers la Terre (SLSA_T→P).",
+        "À faire (§7) : identifier radiesthésiquement, corps par corps, l'opérateur d'influence des 22 corps restants, en session de supervision avec Cornelia Althaus.",
+        "→ \"Cette croyance a-t-elle été héritée ?\" → \"De la lignée maternelle ? / paternelle ?\" → \"Sur combien de générations ?\" → \"Y a-t-il un trauma associé chez l'ancêtre ?\"",
+        "1. Visualiser la lignée (mère, grand-mère...)",
+        "2. \"J'honore mes ancêtres et leur survie\"",
+        "3. PowerMag sur colonne : libérer la croyance",
+        "4. Couper le cordon au plexus solaire",
+        "5. Tester : \"Le CBS hérité est-il libéré ?\""
+       ]
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Étapes »",
+     "nom": "Session Phase 2 — Étapes (2 sessions, 26 lignes)",
+     "source": "svlbh-priv-web/src/data/cle-electro/datasets/session_phase2_select.json",
+     "commit": "b23b025 2026-07-07",
+     "entrees": [
+      {
+       "cle": "Session 2 : Déficience Yin - Épuisement maternel",
+       "genre": "session de référence (menu « Session Phase 2 — Étapes »)",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "etapes": [
+        "Patient : Femme 38 ans, mère de 3 enfants, burnout parental",
+        "PN1 : « Je fais tout pour tout le monde, je dors 4h par nuit »",
+        "PN2 : « Je refuse toute aide même quand je m'effondre »",
+        "CL1 : « Si je ne fais pas tout moi-même, je suis une mauvaise mère »",
+        "CL2 : « Demander de l'aide montre ma faiblesse »",
+        "CFE : « Je n'existe qu'à travers ce que je donne aux autres »",
+        "Sab : « Je m'efface complètement pour prouver mon amour »",
+        "Âge 6 : Mère hospitalisée, terreur de l'abandon",
+        "Âge 15 : Père absent, devient la « petite maman »",
+        "CBS Hérité mère : « Une bonne femme se sacrifie sans se plaindre »",
+        "CBS Hérité grand-mère : Accouchement traumatique, deuil périnatal",
+        "CFH : « Je mérite d'être nourrie autant que je nourris »",
+        "PT : « Je suis une source, pas un puits vide »"
+       ]
+      },
+      {
+       "cle": "Session 4 : Vide de Rate - Rumination chronique",
+       "genre": "session de référence (menu « Session Phase 2 — Étapes »)",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "etapes": [
+        "Patient : Homme 55 ans, insomnie, digestion faible, pensées en boucle",
+        "PN1 : « Je passe des heures à analyser tous les scénarios catastrophes »",
+        "PN2 : « Je ne digère plus rien, ballonnements constants »",
+        "CL1 : « Si je ne prévois pas tout, le pire arrivera »",
+        "CL2 : « L'inquiétude me protège des mauvaises surprises »",
+        "CFE : « Contrôler mentalement le futur me garde en sécurité »",
+        "Sab : « Mon mental épuise mon corps pour créer une illusion de contrôle »",
+        "Âge 8 : Parents perdent la maison, déménagement brutal",
+        "Âge 12 : Père au chômage, ambiance de peur constante",
+        "CBS Hérité père : « On ne peut faire confiance à personne »",
+        "CBS Hérité grand-père : Survivant de guerre, hypervigilance",
+        "CFH : « Ma sécurité vient de mon ancrage intérieur »",
+        "PT : « Je suis porté par la Terre. Je digère la vie avec confiance »"
+       ]
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Référence »",
+     "nom": "Session Phase 2 — Référence (6 sessions)",
+     "source": "svlbh-priv-web/src/data/cle-electro/datasets/session_reference_phase2.json",
+     "commit": "b23b025 2026-07-07",
+     "entrees": [
+      {
+       "cle": "Session Phase 2 — Référence",
+       "genre": "menu de la Phase II",
+       "phase": "Phase II — Identification du Faulty Core Belief System",
+       "sessions": [
+        "Session 1 : Surextension Yang — Entrepreneur épuisé (H, 42 ans)",
+        "Session 2 : Déficience Yin — Épuisement maternel (F, 38 ans)",
+        "Session 3 : Stagnation Qi Foie — Colère refoulée transgénérationnelle (F, 51 ans)",
+        "Session 4 : Vide de Rate — Rumination et inquiétude chronique (H, 55 ans)",
+        "Session 5 : Peur Rénale — Paralysie face aux décisions (F, 33 ans)",
+        "Session 6 : Feu du Cœur perturbé — Anxiété et recherche d'amour externe (F, 29 ans)"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

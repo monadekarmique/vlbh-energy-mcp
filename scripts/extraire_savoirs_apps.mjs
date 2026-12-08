@@ -85,6 +85,15 @@ const S = {
   fcd: ['svlbh-core', 'Sources/SVLBHCore/Resources/fcd_select.json',
     'Onglet Libération PN, menu FCD (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
   livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
+  // 08.12.2026, Patrick : « je veux ajouter à DigoSha le Savoir priv.svlbh.com/cle-electro Phase I et phase II - Scores de
+  // lumière du Corps Astral ». La page lit guide_pages.json (copié de l'app iOS SVLBH-CleElectroEpuisement, b23b025) et, pour
+  // ses menus, les datasets voisins. Les 120 PN et les 7 FCD des deux menus de la Phase I sont déjà le savoir
+  // programmes_negatifs : ici, le texte des deux phases et les sessions de la Phase II. Page priv d'une app Priv → ST2.
+  cleElectro: ['svlbh-priv-web', 'src/data/cle-electro/guide_pages.json', 'Clé électro (priv.svlbh.com/cle-electro)', 2],
+  cleElectroS2: ['svlbh-priv-web', 'src/data/cle-electro/datasets/session_phase2_select.json',
+    'Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Étapes »', 2],
+  cleElectroRef: ['svlbh-priv-web', 'src/data/cle-electro/datasets/session_reference_phase2.json',
+    'Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Référence »', 2],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -912,6 +921,82 @@ function montagnes() {
   };
 }
 
+// ── priv.svlbh.com/cle-electro : Phase I et Phase II (Scores de Lumière du Corps Astral), bloc par bloc ──────────────
+function cleElectroPhases() {
+  const blocs = JSON.parse(lire('cleElectro'));
+  const PHASES = {
+    1: 'Phase I — Libération hermétiques des PN (Programmes négatifs) de défunts',
+    2: 'Phase II — Identification du Faulty Core Belief System',
+  };
+  const MENUS = {
+    'programme-negatif': 'Programmes Négatifs', 'fcd-select': 'FCD',
+    'session-phase2-select': 'Session Phase 2 — Étapes', 'session-reference-phase2': 'Session Phase 2 — Référence',
+  };
+  const sections = (n) => {
+    const court = n === '1' ? 'Phase I' : 'Phase II';
+    const out = [];
+    let partie, cur;
+    for (const b of blocs.filter((x) => x.phase === n)) {
+      if (b.type === 'h2' || b.type === 'h3' || b.type === 'h4') {
+        if (b.type === 'h3') partie = b.text;
+        // la page met 2.2, 2.3 et le workflow APRÈS le §3 : un sous-titre n'est rattaché à son § que si les numéros concordent
+        const num = b.type === 'h4' && partie && (b.text.match(/^(\d+)\./) || [])[1];
+        const dans = num && partie.startsWith(`§${num} `) ? partie : undefined;
+        cur = { cle: b.type === 'h2' ? PHASES[n] : `${court} · ${dans ? `${dans.replace(/^§\d+ — /, '')} · ` : ''}${b.text}`,
+          genre: 'section de la page', phase: PHASES[n], ...(dans ? { partie: dans } : {}), contenu: [] };
+        out.push(cur);
+        continue;
+      }
+      if (!cur) throw new Error(`Clé électro ${court} : bloc avant tout titre`);
+      if (b.type === 'p') cur.contenu.push(b.text);
+      else if (b.type === 'ul') cur.contenu.push(...b.items.map((t) => `• ${t}`));
+      else if (b.type === 'ol') cur.contenu.push(...b.items.map((t, i) => `${i + 1}. ${t}`));
+      else if (b.type === 'select') {
+        if (!MENUS[b.id]) throw new Error(`Clé électro : menu inconnu ${b.id}`);
+        cur.contenu.push(`[menu « ${MENUS[b.id]} »]`);
+      } else if (b.type === 'widget') cur.contenu.push(`[instrument « ${b.id} » — dans l'app, pas rendu sur la page web]`);
+      else if (b.type === 'image') cur.contenu.push(`[image : ${b.text}]`);
+      else throw new Error(`Clé électro : bloc ${b.type} non lu`);
+    }
+    return out.filter((e) => e.contenu.length);
+  };
+  const p1 = sections('1');
+  const p2 = sections('2');
+  if (!p1.length || p2.length < 8 || !p2.some((e) => /SLCorA/.test(e.cle))) throw new Error('Clé électro illisible');
+  p1.find((e) => e.cle.includes('Principe fondateur')).renvoi =
+    'les 120 programmes négatifs et les 7 FCD de ces deux menus : savoir « programmes_negatifs »';
+  const etapes = JSON.parse(lire('cleElectroS2'));
+  const parSession = [...new Set(etapes.map((x) => x.category))].map((c) => ({
+    cle: c, genre: 'session de référence (menu « Session Phase 2 — Étapes »)', phase: PHASES[2],
+    etapes: etapes.filter((x) => x.category === c).map((x) => x.label),
+  }));
+  const reference = JSON.parse(lire('cleElectroRef'));
+  return {
+    titre: 'Clé électro — Phase I et Phase II · Scores de Lumière du Corps Astral (SLCorA)',
+    description: 'Le texte des Phases I et II de priv.svlbh.com/cle-electro, section par section. Phase II : SLCorA (Score '
+      + 'de Lumière du Corps Astral), SLSA_T→P (baseline 1455 AD), SLCorA_combiné et ses opérateurs d\'influence, Ratio de '
+      + 'Traumatisme Cosmique et ses seuils, exemple validé de Mars, workflow de l\'Écran du Jour ; les sessions de référence '
+      + 'de ses menus. Cherche « SLCorA », « Ratio », « Mars », « opérateur ».',
+    versions: [
+      version('cleElectro', `Phases I et II — ${p1.length + p2.length} sections`, [
+        { cle: 'Scores de Lumière du Corps Astral — Clé électro Phase II (comment lire)', genre: 'usage',
+          texte: 'Dans la Clé électro (priv.svlbh.com/cle-electro, onglets par phase), la Phase II « Identification du '
+            + 'Faulty Core Belief System » porte les Scores de Lumière du Corps Astral : le SLCorA (2.1), sa formule '
+            + 'combinée et ses opérateurs (2.2, 2.3), le Ratio de Traumatisme Cosmique (§3) et le workflow de l\'Écran du '
+            + 'Jour. La Phase I « Libération hermétiques des PN » tient en deux menus, Programmes Négatifs et FCD, '
+            + 'dont le contenu est le savoir « programmes_negatifs ». Les sections sont rendues dans l\'ordre de la page.',
+          sections: [...p1, ...p2].map((e) => e.cle) },
+        ...p1, ...p2,
+      ]),
+      version('cleElectroS2', `Session Phase 2 — Étapes (${parSession.length} sessions, ${etapes.length} lignes)`, parSession),
+      version('cleElectroRef', `Session Phase 2 — Référence (${reference.length} sessions)`, [
+        { cle: 'Session Phase 2 — Référence', genre: 'menu de la Phase II', phase: PHASES[2],
+          sessions: reference.map((x) => x.label) },
+      ]),
+    ],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -926,6 +1011,7 @@ const savoirs = {
   energies_parasitaires: energiesParasitaires(),
   heritages_transgenerationnels: await heritages(),
   montagnes_chateaux_d_eau: montagnes(),
+  cle_electro_phases_1_2: cleElectroPhases(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {
