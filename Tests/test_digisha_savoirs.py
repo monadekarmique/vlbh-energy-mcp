@@ -15,14 +15,17 @@ def _premier(savoir, requete, stade):
     return r, (r["resultats"][0]["entree"] if r.get("resultats") else None)
 
 
-def test_les_quinze_savoirs_sont_charges():
+def test_tous_les_savoirs_sont_charges():
+    # 17 le 09.12.2026 : 16 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
-                               "semaine_acceleration"}
+                               "benshen_chrono_acupuncture", "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
-        assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5) for v in s["versions"])
+        assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
+    # 09.12.2026 : le seul savoir en ST6 est celui de la page Benshen du cockpit (réservé à Patrick)
+    assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {"benshen_chrono_acupuncture"}
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -388,3 +391,45 @@ def test_la_semaine_d_acceleration_rend_ses_modules():
     assert "Semaine" in sv.SAVOIRS_CADRE and "36 modules" in sv.SAVOIRS_CADRE
     r = json.loads(sv.chercher("semaine_acceleration", "phrase énergétique", 1))
     assert r["resultats"] and "19" in json.dumps(r["resultats"][0], ensure_ascii=False)
+
+
+def test_benshen_chrono_acupuncture():
+    """09.12.2026, Patrick : « je veux que le savoir Benshen Chrono acupuncture entre au savoir DiGiSha sur
+    cockpit.svlbh.com/benshen ». La page ne vit que dans le cockpit : ST6, tant que Patrick n'en dit pas un autre."""
+    S = "benshen_chrono_acupuncture"
+    # fermé sous ST6 : ni dans l'outil, ni à la recherche
+    assert S in sv.outil(6)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(5)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "GB13", 5))
+    # la carte du point
+    _, carte = _premier(S, "GB13", 6)
+    assert carte["cle"] == "GB13 Benshen 本神 — Racine de l'Esprit" and carte["pinyin"] == "Běn Shén"
+    assert "3 cun latéral à la ligne médiane" in carte["localisation"] and len(carte["fonctions"]) == 4
+    # un méridien et sa double-heure ; une branche et son méridien ; un vaisseau et son point de confluence
+    _, gb = _premier(S, "GB", 6)
+    assert gb["ouverture"] == "23h–01h" and gb["double_heure"] == "Zi 子 · Rat"
+    assert any(p.startswith("GB13 Benshen") for p in gb["points_cles"])
+    _, wei = _premier(S, "Wei chèvre", 6)
+    assert wei["double_heure"] == "13h–15h" and wei["meridien_ouvert"].startswith("SI — Intestin grêle")
+    _, du = _premier(S, "Du Mai", 6)
+    assert du["point_de_confluence"] == "SI3 Houxi (後谿)" and du["couple_avec"] == "Yang Qiao Mai"
+    # les Quatre Piliers : les règles lues dans le code de la page, et l'exemple rendu par son module
+    _, piliers = _premier(S, "quatre piliers", 6)
+    assert "1984 = 甲子" in piliers["annee"] and len(piliers["mois"]["termes_solaires"]) == 12
+    assert piliers["mois"]["cinq_tigres"][0] == "année Jia 甲 ou Ji 己 → mois Yin 寅 : Bing 丙"
+    assert piliers["heure"]["cinq_rats"][0] == "jour Jia 甲 ou Ji 己 → heure Zi 子 : Jia 甲"
+    ex = piliers["exemple_rendu_par_le_module"]
+    assert ex["vrai_temps_solaire"][-1] == "= vrai temps solaire à Suisse (Avenches) : 11:28:10"
+    assert ex["piliers"] == ["Heure 丙午 bǐng-wǔ · Horse · Feu · Feu", "Jour 丁巳 dīng-sì · Snake · Feu · Feu",
+                             "Mois 庚子 gēng-zǐ · Rat · Métal · Eau", "Année 丙午 bǐng-wǔ · Horse · Feu · Feu"]
+    # Linggui Bafa : la table entière (un jour par tronc, douze créneaux) ; l'exemple s'y retrouve
+    ding = json.loads(sv.chercher(S, "Linggui Bafa jour Ding", 6))["resultats"][0]["entree"]
+    assert ding["cle"] == "Linggui Bafa — jour Ding 丁" and len(ding["creneaux"]) == 12
+    assert ding["creneaux"][6] == ("11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; "
+                                   "point combiné P7 / LU7 lieque (Ren Mai)")
+    assert ex["linggui_bafa"][1] == "Point principal : R6 / KI6 zhaohai · shining sea · Yin Qiao Mai"
+    jours = [e for v in sv.SAVOIRS[S]["versions"] for e in v["entrees"] if e["cle"].startswith("Linggui Bafa — jour ")]
+    assert len(jours) == 10 and all(len(j["creneaux"]) == 12 for j in jours)
+    # le vrai temps solaire local : la correction d'Avenches
+    _, tlt = _premier(S, "vrai temps solaire Avenches", 6)
+    assert tlt["lieux"][0] == "Suisse (Avenches) · Europe/Zurich · lon 7.04° → +0h 28m 10s"

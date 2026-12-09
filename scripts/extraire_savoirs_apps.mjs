@@ -94,6 +94,14 @@ const S = {
     'Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Étapes »', 2],
   cleElectroRef: ['svlbh-priv-web', 'src/data/cle-electro/datasets/session_reference_phase2.json',
     'Clé électro (priv.svlbh.com/cle-electro), menu « Session Phase 2 — Référence »', 2],
+  // 09.12.2026, Patrick : « je veux que le savoir Benshen Chrono acupuncture entre au savoir DiGiSha sur
+  // cockpit.svlbh.com/benshen ». La page ne vit que dans le cockpit, réservé à Patrick : aucune app ne la porte (mesuré le
+  // 09.12 dans ~/Developer). Son stade est donc celui du cockpit, ST6, tant que Patrick n'en dit pas un autre : un seul
+  // nombre à changer ici, sur les quatre lignes.
+  benshenPage: ['svlbh-cockpit-web', 'src/app/(app)/benshen/page.tsx', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
+  benshenPoint: ['svlbh-cockpit-web', 'src/lib/cercle/benshen.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
+  benshenBazi: ['svlbh-cockpit-web', 'src/lib/cercle/bazi.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
+  benshenBafa: ['svlbh-cockpit-web', 'src/lib/cercle/linggui-bafa.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1043,6 +1051,300 @@ function cleElectroPhase4() {
   };
 }
 
+// ── cockpit.svlbh.com/benshen : Benshen · Chrono-Acupuncture (GB13 本神, Quatre Piliers Bazi, Linggui Bafa) ─────────────
+// La page calcule en direct, pour une date, une heure et un lieu : le vrai temps solaire local, les Quatre Piliers, puis les
+// deux points Linggui Bafa du créneau. Le savoir porte ses textes, ses tables et ses règles de calcul — les nombres sont LUS
+// dans son code, jamais recopiés — et la table entière des points Linggui Bafa (10 troncs du jour × 12 créneaux), rendue par
+// SON module et recoupée ici avec la règle décrite. Un exemple, à un instant fixe, montre la chaîne de bout en bout.
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+async function benshen() {
+  const page = lire('benshenPage');
+  const codeBazi = lire('benshenBazi');
+  const codeBafa = lire('benshenBafa');
+  const un = (texte, re, quoi) => { const m = texte.match(re); if (!m) throw new Error(`benshen : ${quoi} introuvable`); return m[1]; };
+  // JSX → texte : les balises et les {" "} disparaissent, les entités sont rendues
+  const jsx = (h) => h.replace(/\{" "\}/g, ' ').replace(/<[^>]+>/g, '').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+  const B = await module_('benshenBazi');
+  const { BENSHEN } = await module_('benshenPoint');
+  const L = await module_('benshenBafa');
+  const tronc = (t) => `${t.fr} ${t.zh}`;
+  const branche = (z) => `${z.fr} ${z.zh}`;
+  const yy = (x) => (x.yin ? 'Yin' : 'Yang');
+
+  // ── l'écran ──
+  const titre = jsx(un(page, /<h1[^>]*>([\s\S]*?)<\/h1>/, 'le titre'));
+  const chapeau = jsx(un(page, /<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/, 'le chapeau'));
+  const plan = [...page.matchAll(/^\/\/ (\d\)) (.+)$/gm)].map((m) => `${m[1]} ${m[2]}`);
+  const sections = [...page.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => jsx(m[1]));
+  const etiquettes = [...page.matchAll(/<BafaCard label="([^"]+)"/g)].map((m) => m[1]);
+  const groupes = [...page.matchAll(/<optgroup label="([^"]+)"/g)].map((m) => m[1]);
+  const lexique = [...un(page, /const BAFA_TRANSLATION: Record<string, string> = \{([\s\S]*?)\};/, 'le lexique Bafa')
+    .matchAll(/(\w+): "([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  const traduction = Object.fromEntries(lexique);
+  const noteBornes = jsx(un(page, /(Bornes des termes solaires[\s\S]*?)<\/p>/, 'la note des bornes'));
+  const mention = jsx(un(page, /(Contenu MTC standard[^{<]*)/, 'la mention de la carte GB13'));
+  const parDefaut = un(page, /useState<string>\("(\w+)"\)/, 'le méridien ouvert au départ');
+  if (plan.length !== 5 || sections.length !== 5 || etiquettes.length !== 2 || groupes.length !== 2 || lexique.length !== 8)
+    throw new Error(`benshen : la page a changé (${plan.length} lignes de plan, ${sections.length} sections, ${etiquettes.length} `
+      + `étiquettes Bafa, ${groupes.length} groupes du sélecteur, ${lexique.length} mots du lexique)`);
+  for (const t of ['Heure configurée :', '→ UTC :', '+ correction longitude (lon', '= vrai temps solaire à', 'les 4 piliers Bazi',
+    'Créneau {bafa.hourLabel} · {bafa.diZhiName} · jour Tian Gan {bafa.tianGanName}', '(selon troncs du jour)',
+    'Ouverture : variable — Linggui Bafa', 'Point de confluence', 'Couplé avec', 'Points clés'])
+    if (!page.includes(t)) throw new Error(`benshen : la page ne dit plus « ${t} »`);
+
+  // ── le vrai temps solaire local ──
+  if (!codeBazi.includes('const solarOffset = (longitude / 15) * 3600;'))
+    throw new Error('benshen : la correction du vrai temps solaire n\'est plus longitude / 15 × 3600');
+  const tlt = {
+    cle: 'Vrai temps solaire local (True Local Time)', genre: 'instrument de la page',
+    ce_que_c_est: 'l\'heure UTC décalée de la longitude du lieu : correction = longitude ÷ 15 heures (longitude × 240 secondes), '
+      + 'positive à l\'est de Greenwich, négative à l\'ouest ; le fuseau horaire et l\'heure d\'été n\'y entrent pas',
+    a_quoi_il_sert: 'c\'est à cette heure-là que la page lit l\'année, le mois, le jour et l\'heure des Quatre Piliers, et le créneau '
+      + 'Linggui Bafa',
+    entree: `une date et une heure (au départ : l'instant présent) et un lieu (au départ : ${B.DEFAULT_PLACE.label})`,
+    calcul_affiche: ['Heure configurée : <heure> (<fuseau>, UTC±n)', '→ UTC : <heure>',
+      '+ correction longitude (lon <longitude>°/15) = <correction>', '= vrai temps solaire à <lieu> (utilisé pour les 4 piliers Bazi).'],
+    lieux: B.PLACES.map((p) => `${p.label} · ${p.timeZone} · lon ${p.longitude.toFixed(2)}° → `
+      + B.formatCorrection(B.trueLocalTimeCorrectionSeconds(p.longitude, 0))),
+  };
+
+  // ── les Quatre Piliers : les règles, avec les nombres lus dans le code ──
+  const termesCode = [...codeBazi.matchAll(/\{ month: (\d+), day: (\d+), branch: (\d+) \}, \/\/ (\S+) (\S+) → (\S+) (\S+)/g)]
+    .map((m) => ({ mois: +m[1], jour: +m[2], branche: +m[3], zh: m[4] }));
+  const termesDits = [...codeBazi.matchAll(/^\/\/   (\S+) (\S+) ≈ (\d+) (\S+)\s+→ (.+)$/gm)]
+    .map((m) => ({ pinyin: m[1], zh: m[2], jour: +m[3], texte: `${m[1]} ${m[2]} ≈ ${m[3]} ${m[4]} → ${m[5].trim()}` }));
+  if (termesCode.length !== 12 || termesDits.length !== 12 || termesCode.some((t, i) => t.zh !== termesDits[i].zh || t.jour !== termesDits[i].jour))
+    throw new Error('benshen : les 12 termes solaires du commentaire ne sont plus ceux du code');
+  const debut = un(codeBazi, /parts\.month < (\d+ \|\| \(parts\.month === \d+ && parts\.day < \d+)\)/, 'le début de l\'année solaire').match(/\d+/g).map(Number);
+  if (debut[0] !== termesCode[0].mois || debut[1] !== termesCode[0].mois || debut[2] !== termesCode[0].jour)
+    throw new Error('benshen : l\'année solaire ne commence plus au premier terme solaire de la table');
+  const refAnnee = un(codeBazi, /Référence canonique : (\d{4}) = 甲子/, 'l\'année de référence');
+  const decal = un(codeBazi, /\(\(solarYear - (\d+)\) % 10/, 'le décalage du cycle des années');
+  if (un(codeBazi, /\(\(solarYear - (\d+)\) % 12/, 'le décalage des branches de l\'année') !== decal)
+    throw new Error('benshen : tronc et branche de l\'année ne partent plus de la même référence');
+  const regleDuCode = (nom) => Object.fromEntries([...un(codeBazi, new RegExp(`const ${nom}: Record<number, number> = \\{([\\s\\S]*?)\\};`), nom)
+    .matchAll(/(\d+): (\d+),/g)].map((m) => [+m[1], +m[2]]));
+  const tigres = regleDuCode('yinStemByYearStem');
+  const rats = regleDuCode('ziStemByDayStem');
+  if (Object.keys(tigres).length !== 10 || Object.keys(rats).length !== 10)
+    throw new Error('benshen : la règle des 5 tigres ou des 5 rats ne couvre plus les 10 troncs');
+  const regle = (c, de, vers) => {
+    const sources = (cible) => Object.keys(c).map(Number).filter((k) => c[k] === cible).sort((a, b) => a - b);
+    return [...new Set(Object.values(c))].sort((a, b) => sources(a)[0] - sources(b)[0])
+      .map((cible) => `${de} ${sources(cible).map((k) => tronc(B.TIAN_GAN[k])).join(' ou ')} → ${vers} ${tronc(B.TIAN_GAN[cible])}`);
+  };
+  const dateRef = (code, re, quoi) => {
+    const [a, m, j] = un(code, re, quoi).split(', ').map(Number);
+    return `${j === 1 ? '1er' : j} ${MOIS_FR[m]} ${a}`;
+  };
+  const refTronc = dateRef(codeBazi, /function dayGanIndex[\s\S]*?Date\.UTC\((\d+, \d+, \d+)\)/, 'la référence du tronc du jour');
+  const refBranche = dateRef(codeBazi, /function dayZhiIndex[\s\S]*?const ref = Date\.UTC\((\d+, \d+, \d+)\)/, 'la référence de la branche du jour');
+  if (!codeBazi.includes('Math.floor(((hour + 1) % 24) / 2)'))
+    throw new Error('benshen : la double-heure n\'est plus calculée de la même façon');
+
+  // ── Linggui Bafa : les tables lues dans le code, la table entière rendue par le module ──
+  const tab = (nom) => JSON.parse(un(codeBafa, new RegExp(`const ${nom} = (\\[[^\\]]*\\]);`), nom));
+  const coefTronc = tab('TIAN_GAN_COEFF');
+  const coefBranche = tab('DI_ZHI_COEFF');
+  const paires = [...un(codeBafa, /const BAFA_PAIR_MAP[^=]*= \[([\s\S]*?)\n\];/, 'BAFA_PAIR_MAP').matchAll(/\{ upper: (\d+), lower: (\d+) \}/g)]
+    .map((m) => [+m[1], +m[2]]);
+  if (coefTronc.length !== 10 || coefBranche.length !== 12 || paires.length !== 9 || L.BAFA_POINTS.length !== 8)
+    throw new Error('benshen : les tables Linggui Bafa ont changé de taille');
+  if (L.BAFA_POINTS.some((p) => !traduction[p.pinyin]))
+    throw new Error('benshen : un point Bafa n\'a pas sa traduction dans le lexique de la page');
+  if (dateRef(codeBafa, /function tianGanIndex[\s\S]*?Date\.UTC\((\d+, \d+, \d+)\)/, 'la référence Linggui Bafa') !== refTronc)
+    throw new Error('benshen : Linggui Bafa et les Quatre Piliers ne comptent plus le tronc du jour depuis la même date');
+  const court = (p) => `${p.code} ${p.pinyin} (${p.vessel})`;
+  const parTronc = new Map();
+  for (let i = 0; i < 10; i++) {              // dix jours de suite portent les dix troncs ; midi, heure locale, comme le module relit la date
+    const creneaux = L.bafaSlotsForDay(new Date(2026, 0, 1 + i, 12));
+    parTronc.set(creneaux[0].tianGanIndex, creneaux);
+  }
+  if (parTronc.size !== 10) throw new Error('benshen : dix jours de suite ne rendent plus les dix troncs');
+  const jours = B.TIAN_GAN.map((t, i) => {
+    const creneaux = parTronc.get(i);
+    if (creneaux.length !== 12) throw new Error(`benshen : ${creneaux.length} créneaux au lieu de 12 (jour ${t.fr})`);
+    for (const r of creneaux) {               // la règle décrite doit rendre ce que le module calcule
+      const [haut, bas] = paires[(coefTronc[i] + coefBranche[r.diZhiIndex] - 1) % 9];
+      if (r.upper.id !== haut || r.lower.id !== bas || r.tianGanName !== t.fr)
+        throw new Error(`benshen : la règle Linggui Bafa décrite ne rend plus le calcul du module (jour ${t.fr}, ${r.hourLabel})`);
+    }
+    return {
+      cle: `Linggui Bafa — jour ${tronc(t)}`, genre: 'points Linggui Bafa ouverts, créneau par créneau',
+      tronc_du_jour: `${tronc(t)} ${t.pinyin} · ${t.element} · ${yy(t)} · tronc ${i + 1} sur 10`,
+      creneaux: creneaux.map((r) => `${r.hourLabel} · ${r.diZhiName} : ${etiquettes[0].toLowerCase()} ${court(r.upper)} ; `
+        + `${etiquettes[1].toLowerCase()} ${court(r.lower)}`),
+    };
+  });
+  const pointsBafa = {
+    cle: 'Linggui Bafa 灵龟八法 — les 8 points de confluence et leur vaisseau', genre: 'table',
+    points: L.BAFA_POINTS.map((p) => `${p.id} · ${p.code} · ${p.pinyin} (${traduction[p.pinyin]}) · ${p.vessel}`),
+  };
+  const regleBafa = {
+    cle: 'Linggui Bafa — comment la page choisit les deux points d\'un créneau', genre: 'instrument de la page',
+    entree: `le tronc du JOUR (le ${refTronc} est un jour ${tronc(B.TIAN_GAN[0])}, puis un tronc par jour) et la branche de la `
+      + 'double-heure, lus tous deux au vrai temps solaire local',
+    coefficient_du_tronc_du_jour: B.TIAN_GAN.map((t, i) => `${tronc(t)} : ${coefTronc[i]}`),
+    coefficient_de_la_branche_de_l_heure: B.DI_ZHI.map((z, i) => `${branche(z)} ${z.hourLabel} : ${coefBranche[i]}`),
+    calcul: 'somme = coefficient du tronc du jour + coefficient de la branche de l\'heure ; rang = (somme − 1) modulo 9 ; '
+      + 'le rang donne la paire de points',
+    paire_par_rang: paires.map(([haut, bas], i) => `rang ${i} : ${court(L.BAFA_POINTS[haut - 1])} + ${court(L.BAFA_POINTS[bas - 1])}`),
+    affichage: `« Créneau <double-heure> · <branche> · jour Tian Gan <tronc> », puis « ${etiquettes[0]} » et « ${etiquettes[1]} » : `
+      + 'code, pinyin et sa traduction, vaisseau',
+    table_entiere: `une entrée par tronc du jour, de « Linggui Bafa — jour ${tronc(B.TIAN_GAN[0])} » à « Linggui Bafa — jour `
+      + `${tronc(B.TIAN_GAN[9])} »`,
+  };
+
+  // ── un exemple, à un instant fixe : la chaîne entière, rendue par les modules de la page ──
+  const EXEMPLE = new Date(Date.UTC(2026, 11, 9, 11, 0, 0));    // le 9 décembre 2026 à 12h00, heure de Zurich
+  const lieu = B.DEFAULT_PLACE;
+  const hms = (d, tz) => d.toLocaleTimeString('fr-CH', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const offset = B.utcOffsetSeconds(lieu.timeZone, EXEMPLE);
+  const fp = B.fourPillars(EXEMPLE, lieu.longitude, lieu.timeZone);
+  // le même appel que la page ; la date est donnée en heure locale parce que le module la relit en heure locale
+  const bafaEx = L.bafaForDate(new Date(fp.parts.year, fp.parts.month - 1, fp.parts.day, 12), fp.parts.hour);
+  if (bafaEx.tianGanIndex !== fp.day.gan.index)
+    throw new Error('benshen : dans l\'exemple, Linggui Bafa et le pilier du jour ne portent pas le même tronc');
+  const point = (p) => `${p.code} ${p.pinyin} · ${traduction[p.pinyin]} · ${p.vessel}`;
+  const exemple = {
+    instant: `${EXEMPLE.toLocaleDateString('fr-CH', { timeZone: lieu.timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, `
+      + `${hms(EXEMPLE, lieu.timeZone)}, ${lieu.label}`,
+    vrai_temps_solaire: [
+      `Heure configurée : ${hms(EXEMPLE, lieu.timeZone)} (${lieu.timeZone}, UTC${offset >= 0 ? '+' : ''}${(offset / 3600).toFixed(0)})`,
+      `→ UTC : ${hms(EXEMPLE, 'UTC')}`,
+      `+ correction longitude (lon ${lieu.longitude.toFixed(2)}°/15) = ${B.formatCorrection(B.trueLocalTimeCorrectionSeconds(lieu.longitude, offset))}`,
+      `= vrai temps solaire à ${lieu.label.split(' · ')[0]} : ${hms(B.toTrueLocalTime(EXEMPLE, lieu.longitude, lieu.timeZone), 'UTC')}`,
+    ],
+    piliers: [fp.hour, fp.day, fp.month, fp.year]
+      .map((p) => `${p.label} ${B.ganZhiZh(p)} ${B.ganZhiPinyin(p)} · ${p.zhi.animalEn} · ${p.gan.element} · ${p.zhi.element}`),
+    linggui_bafa: [`Créneau ${bafaEx.hourLabel} · ${bafaEx.diZhiName} · jour Tian Gan ${bafaEx.tianGanName}`,
+      `${etiquettes[0]} : ${point(bafaEx.upper)}`, `${etiquettes[1]} : ${point(bafaEx.lower)}`],
+    najia: `Najia 纳甲 : (selon troncs du jour) — ${B.najiaHint(fp)}`,
+  };
+  const piliers = {
+    cle: 'Les Quatre Piliers — Bazi 四柱 (comment la page les calcule)', genre: 'instrument de la page',
+    un_pilier: 'un tronc céleste (Tian Gan 天干) + une branche terrestre (Di Zhi 地支)',
+    affichage: 'quatre cartes dans l\'ordre Heure · Jour · Mois · Année ; chacune montre le binôme en chinois et en pinyin, l\'animal de '
+      + 'la branche en anglais, puis l\'élément du tronc et celui de la branche',
+    lu_au: 'vrai temps solaire local du lieu choisi (année, mois, jour, heure)',
+    annee: `l'année solaire commence à ${termesDits[0].pinyin} ${termesDits[0].zh} (≈ ${termesCode[0].jour} ${MOIS_FR[termesCode[0].mois - 1]}) : `
+      + `avant cette date, c'est encore l'année précédente. Référence ${refAnnee} = 甲子 (${tronc(B.TIAN_GAN[0])}, ${branche(B.DI_ZHI[0])}) : `
+      + `tronc = (année − ${decal}) modulo 10, branche = (année − ${decal}) modulo 12, comptés dans l'ordre des deux tables`,
+    mois: {
+      branche: 'celle du dernier « 节 » franchi (le terme solaire qui ouvre chaque mois solaire), aux dates fixes ci-dessous',
+      termes_solaires: termesDits.map((t) => t.texte),
+      tronc: `règle des « 5 tigres » 五虎遁 : le tronc du mois ${branche(B.DI_ZHI[2])} (premier mois solaire) dépend du tronc de l'année, `
+        + 'puis un tronc de plus par mois solaire',
+      cinq_tigres: regle(tigres, 'année', `mois ${branche(B.DI_ZHI[2])} :`),
+    },
+    jour: `tronc : le ${refTronc} est un jour ${tronc(B.TIAN_GAN[0])}, puis un tronc par jour (modulo 10) ; branche : le ${refBranche} est `
+      + `un jour 甲子 (branche ${branche(B.DI_ZHI[0])}), puis une branche par jour (modulo 12)`,
+    heure: {
+      branche: `la double-heure, de ${branche(B.DI_ZHI[0])} (${B.DI_ZHI[0].hourLabel}) à ${branche(B.DI_ZHI[11])} (${B.DI_ZHI[11].hourLabel}) : `
+        + 'voir « Les 12 Branches terrestres »',
+      tronc: `règle des « 5 rats » 五鼠遁 : le tronc de l'heure ${branche(B.DI_ZHI[0])} (${B.DI_ZHI[0].hourLabel}) dépend du tronc du jour, `
+        + 'puis un tronc de plus par double-heure',
+      cinq_rats: regle(rats, 'jour', `heure ${branche(B.DI_ZHI[0])} :`),
+    },
+    precision: noteBornes,
+    exemple_rendu_par_le_module: exemple,
+  };
+
+  // ── les tables : troncs, branches, méridiens, vaisseaux ──
+  const paire = (a, b, quoi) => { if (!b) throw new Error(`benshen : ${quoi} sans correspondance (${a})`); return b; };
+  const troncs = {
+    cle: 'Les 10 Troncs célestes 天干 (Tian Gan)', genre: 'table',
+    troncs: B.TIAN_GAN.map((t) => `${t.index + 1} · ${tronc(t)} ${t.pinyin} · ${t.element} · ${yy(t)}`),
+  };
+  const branches = {
+    cle: 'Les 12 Branches terrestres 地支 (Di Zhi) et leurs doubles-heures', genre: 'table',
+    branches: B.DI_ZHI.map((z) => {
+      const m = paire(z.hourLabel, B.ORGAN_MERIDIANS.find((x) => x.hourLabel === z.hourLabel), 'double-heure');
+      // la page affiche l'animal en anglais : on le donne à côté du français quand il s'écrit autrement
+      const animal = z.animalEn === z.animalFr ? z.animalFr : `${z.animalFr} (${z.animalEn})`;
+      return `${z.index + 1} · ${branche(z)} ${z.pinyin} · ${animal} · ${z.element} · ${yy(z)} · ${z.hourLabel} · `
+        + `méridien ouvert : ${m.code} ${m.name}`;
+    }),
+  };
+  // une fiche par tronc et par branche : ce que la page et son code en disent, rassemblé (rien n'est ajouté)
+  const fichesTroncs = B.TIAN_GAN.map((t, i) => ({
+    cle: `Tronc céleste ${tronc(t)} (${t.pinyin})`, genre: 'tronc céleste (Tian Gan)', rang: `${i + 1} sur 10`, element: t.element, polarite: yy(t),
+    comme_tronc_de_l_annee: `le mois ${branche(B.DI_ZHI[2])} porte alors le tronc ${tronc(B.TIAN_GAN[tigres[i]])} (règle des 5 tigres)`,
+    comme_tronc_du_jour: `l'heure ${branche(B.DI_ZHI[0])} (${B.DI_ZHI[0].hourLabel}) porte alors le tronc ${tronc(B.TIAN_GAN[rats[i]])} (règle des 5 rats)`,
+    coefficient_linggui_bafa: coefTronc[i], points_linggui_bafa: `voir « Linggui Bafa — jour ${tronc(t)} »`,
+  }));
+  const fichesBranches = B.DI_ZHI.map((z, i) => {
+    const m = paire(z.hourLabel, B.ORGAN_MERIDIANS.find((x) => x.hourLabel === z.hourLabel), 'double-heure');
+    const terme = paire(z.fr, termesDits[termesCode.findIndex((t) => t.branche === i)], 'branche sans terme solaire');
+    return {
+      cle: `Branche terrestre ${branche(z)} — ${z.animalFr} (${z.hourLabel})`, genre: 'branche terrestre (Di Zhi)', rang: `${i + 1} sur 12`,
+      pinyin: z.pinyin, animal: z.animalEn === z.animalFr ? z.animalFr : `${z.animalFr} (${z.animalEn})`, element: z.element, polarite: yy(z),
+      double_heure: z.hourLabel, meridien_ouvert: `${m.code} — ${m.name} ${m.zh}`, mois_solaire: terme.texte,
+      coefficient_linggui_bafa: coefBranche[i],
+    };
+  });
+  const meridiensOrganes = B.ORGAN_MERIDIANS.map((m) => {
+    const z = paire(m.hourLabel, B.DI_ZHI.find((x) => x.hourLabel === m.hourLabel), 'méridien');
+    return {
+      cle: `${m.code} — ${m.name} ${m.zh} (${m.hourLabel})`, genre: 'méridien d\'organe (Zi Wu Liu Zhu)', pinyin: m.pinyin, element: m.element,
+      ouverture: m.hourLabel, double_heure: `${branche(z)} · ${z.animalFr}`, points_cles: m.keyPoints.map((k) => `${k.code} — ${k.role}`),
+    };
+  });
+  const vaisseaux = B.EXTRA_VESSELS.map((v) => {
+    const p = paire(v.code, L.BAFA_POINTS.find((x) => x.vessel === v.code), 'vaisseau');
+    return {
+      cle: `${v.code} ${v.zh} — vaisseau extraordinaire`, genre: 'vaisseau extraordinaire (Linggui Bafa)', pinyin: v.pinyin,
+      ouverture: 'variable — Linggui Bafa', point_de_confluence: v.confluencePoint, couple_avec: v.pairedWith,
+      dans_la_table_linggui_bafa: `${p.code} ${p.pinyin} · ${traduction[p.pinyin]}`,
+    };
+  });
+  const najia = {
+    cle: 'Najia 纳甲 — esquisse', genre: 'instrument de la page (esquisse)',
+    affichage: 'Najia 纳甲 : (selon troncs du jour) — tronc du jour <chinois> <pinyin> (<élément>)',
+    note_du_code: un(codeBazi, /\/\/ ── Najia[^\n]*\n((?:\/\/ .*\n)+)export function najiaHint/, 'la note Najia')
+      .split('\n').map((l) => l.replace(/^\/\/ ?/, '')).join(' ').replace(/\s+/g, ' ').trim(),
+  };
+
+  const laPage = {
+    cle: 'cockpit.svlbh.com/benshen — la page Benshen · Chrono-Acupuncture', genre: 'page du cockpit (réservée à Patrick)',
+    titre, chapeau, plan_de_l_ecran: plan, sections,
+    ce_qu_elle_calcule: 'en direct, pour une date, une heure et un lieu : le vrai temps solaire local, les Quatre Piliers Bazi, puis les '
+      + 'deux points Linggui Bafa du créneau ; elle montre ensuite la carte du point GB13 Benshen et, par un sélecteur, l\'heure '
+      + 'd\'ouverture et les points clés d\'un méridien',
+    selecteur_de_meridien: {
+      groupes, ouvert_au_depart: parDefaut,
+      fiche_d_un_meridien: 'nom chinois et français, code, pinyin, élément, « Ouverture : <double-heure> », « Points clés »',
+      fiche_d_un_vaisseau: '« Ouverture : variable — Linggui Bafa », « Point de confluence », « Couplé avec »',
+    },
+    nature: 'un instrument : il calcule à la demande. Ce savoir en donne les tables, les règles, la table entière des points Linggui Bafa '
+      + 'par tronc du jour et un exemple ; les piliers d\'un instant précis se lisent sur la page',
+  };
+  const lexiqueBafa = { cle: 'Lexique pinyin Bafa', genre: 'lexique de la page', traductions: lexique.map(([k, v]) => `${k} · ${v}`) };
+  const carte13 = {
+    cle: `${BENSHEN.code} Benshen ${BENSHEN.zh} — ${BENSHEN.translation}`, genre: 'point d\'acupuncture (carte de la page)',
+    code: BENSHEN.code, zh: BENSHEN.zh, pinyin: BENSHEN.pinyin, traduction: BENSHEN.translation, meridien: BENSHEN.meridian,
+    localisation: BENSHEN.location, fonctions: [...BENSHEN.functions], mention_de_la_page: mention, note_svlbh: BENSHEN.svlbhNote,
+  };
+  return {
+    titre: 'Benshen · Chrono-Acupuncture — GB13 本神, Quatre Piliers Bazi, Linggui Bafa (cockpit)',
+    description: 'La page cockpit.svlbh.com/benshen : le point GB13 Benshen 本神 « Racine de l\'Esprit » (localisation, fonctions), le '
+      + 'vrai temps solaire local d\'un lieu, les Quatre Piliers Bazi 四柱 (10 troncs célestes, 12 branches terrestres, règles de '
+      + 'l\'année, du mois, du jour et de l\'heure), les deux points Linggui Bafa 灵龟八法 ouverts à chaque double-heure selon le tronc '
+      + 'du jour (table entière), les 12 méridiens d\'organes avec leur heure d\'ouverture Zi Wu Liu Zhu et leurs points clés, les 8 '
+      + 'vaisseaux extraordinaires et leur point de confluence.',
+    versions: [
+      version('benshenPage', 'L\'écran et son lexique', [laPage, lexiqueBafa]),
+      version('benshenPoint', `Carte du point ${BENSHEN.code} Benshen ${BENSHEN.zh}`, [carte13]),
+      version('benshenBazi', `Vrai temps solaire, Quatre Piliers, ${B.TIAN_GAN.length} troncs, ${B.DI_ZHI.length} branches, `
+        + `${B.ORGAN_MERIDIANS.length} méridiens, ${B.EXTRA_VESSELS.length} vaisseaux`,
+        [tlt, piliers, troncs, ...fichesTroncs, branches, ...fichesBranches, ...meridiensOrganes, ...vaisseaux, najia]),
+      version('benshenBafa', `Linggui Bafa : ${L.BAFA_POINTS.length} points, la règle, ${jours.length * 12} créneaux`,
+        [pointsBafa, regleBafa, ...jours]),
+    ],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -1059,6 +1361,7 @@ const savoirs = {
   montagnes_chateaux_d_eau: montagnes(),
   cle_electro_phases_1_2: cleElectroPhases(),
   cle_electro_phase_4: cleElectroPhase4(),
+  benshen_chrono_acupuncture: await benshen(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

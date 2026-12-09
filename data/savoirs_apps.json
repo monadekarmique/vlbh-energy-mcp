@@ -14706,6 +14706,979 @@
      ]
     }
    ]
+  },
+  "benshen_chrono_acupuncture": {
+   "titre": "Benshen · Chrono-Acupuncture — GB13 本神, Quatre Piliers Bazi, Linggui Bafa (cockpit)",
+   "description": "La page cockpit.svlbh.com/benshen : le point GB13 Benshen 本神 « Racine de l'Esprit » (localisation, fonctions), le vrai temps solaire local d'un lieu, les Quatre Piliers Bazi 四柱 (10 troncs célestes, 12 branches terrestres, règles de l'année, du mois, du jour et de l'heure), les deux points Linggui Bafa 灵龟八法 ouverts à chaque double-heure selon le tronc du jour (table entière), les 12 méridiens d'organes avec leur heure d'ouverture Zi Wu Liu Zhu et leurs points clés, les 8 vaisseaux extraordinaires et leur point de confluence.",
+   "versions": [
+    {
+     "stade": 6,
+     "app": "Benshen · Chrono-Acupuncture (cockpit /benshen)",
+     "nom": "L'écran et son lexique",
+     "source": "svlbh-cockpit-web/src/app/(app)/benshen/page.tsx",
+     "commit": "2d3c00d 2026-06-02",
+     "entrees": [
+      {
+       "cle": "cockpit.svlbh.com/benshen — la page Benshen · Chrono-Acupuncture",
+       "genre": "page du cockpit (réservée à Patrick)",
+       "titre": "🧠 Benshen · Chrono-Acupuncture",
+       "chapeau": "Point GB13 本神 « Racine de l'Esprit » · Quatre Piliers Bazi (四柱) en vrai temps solaire local + acupoints chrono-optimaux.",
+       "plan_de_l_ecran": [
+        "1) Configured Time (date/heure + lieu) → True Local Time live",
+        "2) The Four Pillars / Bazi (Heure · Jour · Mois · Année)",
+        "3) Acupoints chrono-optimaux (Linggui Bafa) + Najia (esquisse)",
+        "4) Carte GB13 Benshen",
+        "5) Sélecteur de méridien (12 organes Zi Wu Liu Zhu + 8 vaisseaux extraordinaires)"
+       ],
+       "sections": [
+        "Configured Time",
+        "The Four Pillars · Bazi 四柱",
+        "Acupoints chrono-optimaux · Linggui Bafa 灵龟八法",
+        "Méridien → horaire d'ouverture & points clés",
+        "Lexique pinyin Bafa"
+       ],
+       "ce_qu_elle_calcule": "en direct, pour une date, une heure et un lieu : le vrai temps solaire local, les Quatre Piliers Bazi, puis les deux points Linggui Bafa du créneau ; elle montre ensuite la carte du point GB13 Benshen et, par un sélecteur, l'heure d'ouverture et les points clés d'un méridien",
+       "selecteur_de_meridien": {
+        "groupes": [
+         "12 méridiens d'organes (Zi Wu Liu Zhu)",
+         "8 vaisseaux extraordinaires (Linggui Bafa)"
+        ],
+        "ouvert_au_depart": "GB",
+        "fiche_d_un_meridien": "nom chinois et français, code, pinyin, élément, « Ouverture : <double-heure> », « Points clés »",
+        "fiche_d_un_vaisseau": "« Ouverture : variable — Linggui Bafa », « Point de confluence », « Couplé avec »"
+       },
+       "nature": "un instrument : il calcule à la demande. Ce savoir en donne les tables, les règles, la table entière des points Linggui Bafa par tronc du jour et un exemple ; les piliers d'un instant précis se lisent sur la page"
+      },
+      {
+       "cle": "Lexique pinyin Bafa",
+       "genre": "lexique de la page",
+       "traductions": [
+        "gongsun · grandfather grandson",
+        "neiguan · inner pass",
+        "houxi · back stream",
+        "shenmo · extending vessel",
+        "waiguan · outer pass",
+        "linqi · falling tears",
+        "zhaohai · shining sea",
+        "lieque · broken sequence"
+       ]
+      }
+     ]
+    },
+    {
+     "stade": 6,
+     "app": "Benshen · Chrono-Acupuncture (cockpit /benshen)",
+     "nom": "Carte du point GB13 Benshen 本神",
+     "source": "svlbh-cockpit-web/src/lib/cercle/benshen.ts",
+     "commit": "183a7d4 2026-05-27",
+     "entrees": [
+      {
+       "cle": "GB13 Benshen 本神 — Racine de l'Esprit",
+       "genre": "point d'acupuncture (carte de la page)",
+       "code": "GB13",
+       "zh": "本神",
+       "pinyin": "Běn Shén",
+       "traduction": "Racine de l'Esprit",
+       "meridien": "Vésicule biliaire (GB / Dǎn 膽)",
+       "localisation": "Sur la tête, à 0,5 cun dans la limite du cuir chevelu antérieur, 3 cun latéral à la ligne médiane (à mi-distance entre Shentíng GV24 et Tóuwéi ST8).",
+       "fonctions": [
+        "Apaise le Shen 神 (esprit) et calme l'agitation mentale.",
+        "« Racine de l'esprit » — ancre l'esprit, regroupe l'Âme éthérée Hún 魂 dispersée.",
+        "Point du groupe des « points fantômes » (Guǐ) — utilisé classiquement dans les états convulsifs / épilepsie et la peur.",
+        "Disperse le Vent interne, soulage la rigidité et les céphalées de la région frontale."
+       ],
+       "mention_de_la_page": "Contenu MTC standard — usage formation, pas de revendication médicale grand public.",
+       "note_svlbh": "Couche énergétique transgénérationnelle SVLBH à valider — vibrations ancestrales, hors données patient."
+      }
+     ]
+    },
+    {
+     "stade": 6,
+     "app": "Benshen · Chrono-Acupuncture (cockpit /benshen)",
+     "nom": "Vrai temps solaire, Quatre Piliers, 10 troncs, 12 branches, 12 méridiens, 8 vaisseaux",
+     "source": "svlbh-cockpit-web/src/lib/cercle/bazi.ts",
+     "commit": "1e9113c 2026-06-02",
+     "entrees": [
+      {
+       "cle": "Vrai temps solaire local (True Local Time)",
+       "genre": "instrument de la page",
+       "ce_que_c_est": "l'heure UTC décalée de la longitude du lieu : correction = longitude ÷ 15 heures (longitude × 240 secondes), positive à l'est de Greenwich, négative à l'ouest ; le fuseau horaire et l'heure d'été n'y entrent pas",
+       "a_quoi_il_sert": "c'est à cette heure-là que la page lit l'année, le mois, le jour et l'heure des Quatre Piliers, et le créneau Linggui Bafa",
+       "entree": "une date et une heure (au départ : l'instant présent) et un lieu (au départ : Suisse (Avenches))",
+       "calcul_affiche": [
+        "Heure configurée : <heure> (<fuseau>, UTC±n)",
+        "→ UTC : <heure>",
+        "+ correction longitude (lon <longitude>°/15) = <correction>",
+        "= vrai temps solaire à <lieu> (utilisé pour les 4 piliers Bazi)."
+       ],
+       "lieux": [
+        "Suisse (Avenches) · Europe/Zurich · lon 7.04° → +0h 28m 10s",
+        "France (Paris) · Europe/Paris · lon 2.35° → +0h 9m 24s",
+        "Italie (Rome) · Europe/Rome · lon 12.50° → +0h 50m 0s",
+        "Allemagne (Berlin) · Europe/Berlin · lon 13.40° → +0h 53m 36s",
+        "Royaume-Uni (Londres) · Europe/London · lon -0.12° → −0h 0m 29s",
+        "USA Est (New York) · America/New_York · lon -74.00° → −4h 56m 0s",
+        "USA Ouest (Los Angeles) · America/Los_Angeles · lon -118.24° → −7h 52m 58s",
+        "Japon (Tokyo) · Asia/Tokyo · lon 139.69° → +9h 18m 46s",
+        "Inde (Delhi) · Asia/Kolkata · lon 77.21° → +5h 8m 50s",
+        "Australie (Sydney) · Australia/Sydney · lon 151.21° → +10h 4m 50s",
+        "Brésil (São Paulo) · America/Sao_Paulo · lon -46.63° → −3h 6m 31s",
+        "Maroc (Casablanca) · Africa/Casablanca · lon -7.59° → −0h 30m 22s"
+       ]
+      },
+      {
+       "cle": "Les Quatre Piliers — Bazi 四柱 (comment la page les calcule)",
+       "genre": "instrument de la page",
+       "un_pilier": "un tronc céleste (Tian Gan 天干) + une branche terrestre (Di Zhi 地支)",
+       "affichage": "quatre cartes dans l'ordre Heure · Jour · Mois · Année ; chacune montre le binôme en chinois et en pinyin, l'animal de la branche en anglais, puis l'élément du tronc et celui de la branche",
+       "lu_au": "vrai temps solaire local du lieu choisi (année, mois, jour, heure)",
+       "annee": "l'année solaire commence à Lìchūn 立春 (≈ 4 février) : avant cette date, c'est encore l'année précédente. Référence 1984 = 甲子 (Jia 甲, Zi 子) : tronc = (année − 4) modulo 10, branche = (année − 4) modulo 12, comptés dans l'ordre des deux tables",
+       "mois": {
+        "branche": "celle du dernier « 节 » franchi (le terme solaire qui ouvre chaque mois solaire), aux dates fixes ci-dessous",
+        "termes_solaires": [
+         "Lìchūn 立春 ≈ 4 févr. → début année solaire + mois Yín 寅 (mois 1)",
+         "Jīngzhé 惊蛰 ≈ 6 mars → mois Mǎo 卯",
+         "Qīngmíng 清明 ≈ 5 avr. → mois Chén 辰",
+         "Lìxià 立夏 ≈ 6 mai → mois Sì 巳",
+         "Mángzhòng 芒种 ≈ 6 juin → mois Wǔ 午",
+         "Xiǎoshǔ 小暑 ≈ 7 juil. → mois Wèi 未",
+         "Lìqiū 立秋 ≈ 8 août → mois Shēn 申",
+         "Báilù 白露 ≈ 8 sept. → mois Yǒu 酉",
+         "Hánlù 寒露 ≈ 8 oct. → mois Xū 戌",
+         "Lìdōng 立冬 ≈ 7 nov. → mois Hài 亥",
+         "Dàxuě 大雪 ≈ 7 déc. → mois Zǐ 子",
+         "Xiǎohán 小寒 ≈ 6 janv. → mois Chǒu 丑"
+        ],
+        "tronc": "règle des « 5 tigres » 五虎遁 : le tronc du mois Yin 寅 (premier mois solaire) dépend du tronc de l'année, puis un tronc de plus par mois solaire",
+        "cinq_tigres": [
+         "année Jia 甲 ou Ji 己 → mois Yin 寅 : Bing 丙",
+         "année Yi 乙 ou Geng 庚 → mois Yin 寅 : Wu 戊",
+         "année Bing 丙 ou Xin 辛 → mois Yin 寅 : Geng 庚",
+         "année Ding 丁 ou Ren 壬 → mois Yin 寅 : Ren 壬",
+         "année Wu 戊 ou Gui 癸 → mois Yin 寅 : Jia 甲"
+        ]
+       },
+       "jour": "tronc : le 1er janvier 1900 est un jour Jia 甲, puis un tronc par jour (modulo 10) ; branche : le 7 janvier 2000 est un jour 甲子 (branche Zi 子), puis une branche par jour (modulo 12)",
+       "heure": {
+        "branche": "la double-heure, de Zi 子 (23h–01h) à Hai 亥 (21h–23h) : voir « Les 12 Branches terrestres »",
+        "tronc": "règle des « 5 rats » 五鼠遁 : le tronc de l'heure Zi 子 (23h–01h) dépend du tronc du jour, puis un tronc de plus par double-heure",
+        "cinq_rats": [
+         "jour Jia 甲 ou Ji 己 → heure Zi 子 : Jia 甲",
+         "jour Yi 乙 ou Geng 庚 → heure Zi 子 : Bing 丙",
+         "jour Bing 丙 ou Xin 辛 → heure Zi 子 : Wu 戊",
+         "jour Ding 丁 ou Ren 壬 → heure Zi 子 : Geng 庚",
+         "jour Wu 戊 ou Gui 癸 → heure Zi 子 : Ren 壬"
+        ]
+       },
+       "precision": "Bornes des termes solaires approximées par dates fixes (Lìchūn ≈ 4 févr., etc.) — précision ±1 j autour des bornes.",
+       "exemple_rendu_par_le_module": {
+        "instant": "mercredi, 9 décembre 2026, 12:00:00, Suisse (Avenches)",
+        "vrai_temps_solaire": [
+         "Heure configurée : 12:00:00 (Europe/Zurich, UTC+1)",
+         "→ UTC : 11:00:00",
+         "+ correction longitude (lon 7.04°/15) = +0h 28m 10s",
+         "= vrai temps solaire à Suisse (Avenches) : 11:28:10"
+        ],
+        "piliers": [
+         "Heure 丙午 bǐng-wǔ · Horse · Feu · Feu",
+         "Jour 丁巳 dīng-sì · Snake · Feu · Feu",
+         "Mois 庚子 gēng-zǐ · Rat · Métal · Eau",
+         "Année 丙午 bǐng-wǔ · Horse · Feu · Feu"
+        ],
+        "linggui_bafa": [
+         "Créneau 11h–13h · Wu (Cheval) · jour Tian Gan Ding",
+         "Point principal : R6 / KI6 zhaohai · shining sea · Yin Qiao Mai",
+         "Point combiné : P7 / LU7 lieque · broken sequence · Ren Mai"
+        ],
+        "najia": "Najia 纳甲 : (selon troncs du jour) — tronc du jour 丁 dīng (Feu)"
+       }
+      },
+      {
+       "cle": "Les 10 Troncs célestes 天干 (Tian Gan)",
+       "genre": "table",
+       "troncs": [
+        "1 · Jia 甲 jiǎ · Bois · Yang",
+        "2 · Yi 乙 yǐ · Bois · Yin",
+        "3 · Bing 丙 bǐng · Feu · Yang",
+        "4 · Ding 丁 dīng · Feu · Yin",
+        "5 · Wu 戊 wù · Terre · Yang",
+        "6 · Ji 己 jǐ · Terre · Yin",
+        "7 · Geng 庚 gēng · Métal · Yang",
+        "8 · Xin 辛 xīn · Métal · Yin",
+        "9 · Ren 壬 rén · Eau · Yang",
+        "10 · Gui 癸 guǐ · Eau · Yin"
+       ]
+      },
+      {
+       "cle": "Tronc céleste Jia 甲 (jiǎ)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "1 sur 10",
+       "element": "Bois",
+       "polarite": "Yang",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Bing 丙 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Jia 甲 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 1,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Jia 甲 »"
+      },
+      {
+       "cle": "Tronc céleste Yi 乙 (yǐ)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "2 sur 10",
+       "element": "Bois",
+       "polarite": "Yin",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Wu 戊 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Bing 丙 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 6,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Yi 乙 »"
+      },
+      {
+       "cle": "Tronc céleste Bing 丙 (bǐng)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "3 sur 10",
+       "element": "Feu",
+       "polarite": "Yang",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Geng 庚 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Wu 戊 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 2,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Bing 丙 »"
+      },
+      {
+       "cle": "Tronc céleste Ding 丁 (dīng)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "4 sur 10",
+       "element": "Feu",
+       "polarite": "Yin",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Ren 壬 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Geng 庚 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 7,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Ding 丁 »"
+      },
+      {
+       "cle": "Tronc céleste Wu 戊 (wù)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "5 sur 10",
+       "element": "Terre",
+       "polarite": "Yang",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Jia 甲 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Ren 壬 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 3,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Wu 戊 »"
+      },
+      {
+       "cle": "Tronc céleste Ji 己 (jǐ)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "6 sur 10",
+       "element": "Terre",
+       "polarite": "Yin",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Bing 丙 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Jia 甲 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 8,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Ji 己 »"
+      },
+      {
+       "cle": "Tronc céleste Geng 庚 (gēng)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "7 sur 10",
+       "element": "Métal",
+       "polarite": "Yang",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Wu 戊 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Bing 丙 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 4,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Geng 庚 »"
+      },
+      {
+       "cle": "Tronc céleste Xin 辛 (xīn)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "8 sur 10",
+       "element": "Métal",
+       "polarite": "Yin",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Geng 庚 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Wu 戊 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 9,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Xin 辛 »"
+      },
+      {
+       "cle": "Tronc céleste Ren 壬 (rén)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "9 sur 10",
+       "element": "Eau",
+       "polarite": "Yang",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Ren 壬 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Geng 庚 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 5,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Ren 壬 »"
+      },
+      {
+       "cle": "Tronc céleste Gui 癸 (guǐ)",
+       "genre": "tronc céleste (Tian Gan)",
+       "rang": "10 sur 10",
+       "element": "Eau",
+       "polarite": "Yin",
+       "comme_tronc_de_l_annee": "le mois Yin 寅 porte alors le tronc Jia 甲 (règle des 5 tigres)",
+       "comme_tronc_du_jour": "l'heure Zi 子 (23h–01h) porte alors le tronc Ren 壬 (règle des 5 rats)",
+       "coefficient_linggui_bafa": 10,
+       "points_linggui_bafa": "voir « Linggui Bafa — jour Gui 癸 »"
+      },
+      {
+       "cle": "Les 12 Branches terrestres 地支 (Di Zhi) et leurs doubles-heures",
+       "genre": "table",
+       "branches": [
+        "1 · Zi 子 zǐ · Rat · Eau · Yang · 23h–01h · méridien ouvert : GB Vésicule biliaire",
+        "2 · Chou 丑 chǒu · Buffle (Ox) · Terre · Yin · 01h–03h · méridien ouvert : LR Foie",
+        "3 · Yin 寅 yín · Tigre (Tiger) · Bois · Yang · 03h–05h · méridien ouvert : LU Poumon",
+        "4 · Mao 卯 mǎo · Lapin (Rabbit) · Bois · Yin · 05h–07h · méridien ouvert : LI Gros intestin",
+        "5 · Chen 辰 chén · Dragon · Terre · Yang · 07h–09h · méridien ouvert : ST Estomac",
+        "6 · Si 巳 sì · Serpent (Snake) · Feu · Yin · 09h–11h · méridien ouvert : SP Rate",
+        "7 · Wu 午 wǔ · Cheval (Horse) · Feu · Yang · 11h–13h · méridien ouvert : HT Cœur",
+        "8 · Wei 未 wèi · Chèvre (Sheep) · Terre · Yin · 13h–15h · méridien ouvert : SI Intestin grêle",
+        "9 · Shen 申 shēn · Singe (Monkey) · Métal · Yang · 15h–17h · méridien ouvert : BL Vessie",
+        "10 · You 酉 yǒu · Coq (Cock) · Métal · Yin · 17h–19h · méridien ouvert : KI Rein",
+        "11 · Xu 戌 xū · Chien (Dog) · Terre · Yang · 19h–21h · méridien ouvert : PC Maître du cœur (Péricarde)",
+        "12 · Hai 亥 hài · Cochon (Pig) · Eau · Yin · 21h–23h · méridien ouvert : TE Triple réchauffeur"
+       ]
+      },
+      {
+       "cle": "Branche terrestre Zi 子 — Rat (23h–01h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "1 sur 12",
+       "pinyin": "zǐ",
+       "animal": "Rat",
+       "element": "Eau",
+       "polarite": "Yang",
+       "double_heure": "23h–01h",
+       "meridien_ouvert": "GB — Vésicule biliaire 膽",
+       "mois_solaire": "Dàxuě 大雪 ≈ 7 déc. → mois Zǐ 子",
+       "coefficient_linggui_bafa": 1
+      },
+      {
+       "cle": "Branche terrestre Chou 丑 — Buffle (01h–03h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "2 sur 12",
+       "pinyin": "chǒu",
+       "animal": "Buffle (Ox)",
+       "element": "Terre",
+       "polarite": "Yin",
+       "double_heure": "01h–03h",
+       "meridien_ouvert": "LR — Foie 肝",
+       "mois_solaire": "Xiǎohán 小寒 ≈ 6 janv. → mois Chǒu 丑",
+       "coefficient_linggui_bafa": 6
+      },
+      {
+       "cle": "Branche terrestre Yin 寅 — Tigre (03h–05h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "3 sur 12",
+       "pinyin": "yín",
+       "animal": "Tigre (Tiger)",
+       "element": "Bois",
+       "polarite": "Yang",
+       "double_heure": "03h–05h",
+       "meridien_ouvert": "LU — Poumon 肺",
+       "mois_solaire": "Lìchūn 立春 ≈ 4 févr. → début année solaire + mois Yín 寅 (mois 1)",
+       "coefficient_linggui_bafa": 2
+      },
+      {
+       "cle": "Branche terrestre Mao 卯 — Lapin (05h–07h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "4 sur 12",
+       "pinyin": "mǎo",
+       "animal": "Lapin (Rabbit)",
+       "element": "Bois",
+       "polarite": "Yin",
+       "double_heure": "05h–07h",
+       "meridien_ouvert": "LI — Gros intestin 大腸",
+       "mois_solaire": "Jīngzhé 惊蛰 ≈ 6 mars → mois Mǎo 卯",
+       "coefficient_linggui_bafa": 7
+      },
+      {
+       "cle": "Branche terrestre Chen 辰 — Dragon (07h–09h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "5 sur 12",
+       "pinyin": "chén",
+       "animal": "Dragon",
+       "element": "Terre",
+       "polarite": "Yang",
+       "double_heure": "07h–09h",
+       "meridien_ouvert": "ST — Estomac 胃",
+       "mois_solaire": "Qīngmíng 清明 ≈ 5 avr. → mois Chén 辰",
+       "coefficient_linggui_bafa": 3
+      },
+      {
+       "cle": "Branche terrestre Si 巳 — Serpent (09h–11h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "6 sur 12",
+       "pinyin": "sì",
+       "animal": "Serpent (Snake)",
+       "element": "Feu",
+       "polarite": "Yin",
+       "double_heure": "09h–11h",
+       "meridien_ouvert": "SP — Rate 脾",
+       "mois_solaire": "Lìxià 立夏 ≈ 6 mai → mois Sì 巳",
+       "coefficient_linggui_bafa": 8
+      },
+      {
+       "cle": "Branche terrestre Wu 午 — Cheval (11h–13h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "7 sur 12",
+       "pinyin": "wǔ",
+       "animal": "Cheval (Horse)",
+       "element": "Feu",
+       "polarite": "Yang",
+       "double_heure": "11h–13h",
+       "meridien_ouvert": "HT — Cœur 心",
+       "mois_solaire": "Mángzhòng 芒种 ≈ 6 juin → mois Wǔ 午",
+       "coefficient_linggui_bafa": 4
+      },
+      {
+       "cle": "Branche terrestre Wei 未 — Chèvre (13h–15h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "8 sur 12",
+       "pinyin": "wèi",
+       "animal": "Chèvre (Sheep)",
+       "element": "Terre",
+       "polarite": "Yin",
+       "double_heure": "13h–15h",
+       "meridien_ouvert": "SI — Intestin grêle 小腸",
+       "mois_solaire": "Xiǎoshǔ 小暑 ≈ 7 juil. → mois Wèi 未",
+       "coefficient_linggui_bafa": 9
+      },
+      {
+       "cle": "Branche terrestre Shen 申 — Singe (15h–17h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "9 sur 12",
+       "pinyin": "shēn",
+       "animal": "Singe (Monkey)",
+       "element": "Métal",
+       "polarite": "Yang",
+       "double_heure": "15h–17h",
+       "meridien_ouvert": "BL — Vessie 膀胱",
+       "mois_solaire": "Lìqiū 立秋 ≈ 8 août → mois Shēn 申",
+       "coefficient_linggui_bafa": 5
+      },
+      {
+       "cle": "Branche terrestre You 酉 — Coq (17h–19h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "10 sur 12",
+       "pinyin": "yǒu",
+       "animal": "Coq (Cock)",
+       "element": "Métal",
+       "polarite": "Yin",
+       "double_heure": "17h–19h",
+       "meridien_ouvert": "KI — Rein 腎",
+       "mois_solaire": "Báilù 白露 ≈ 8 sept. → mois Yǒu 酉",
+       "coefficient_linggui_bafa": 10
+      },
+      {
+       "cle": "Branche terrestre Xu 戌 — Chien (19h–21h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "11 sur 12",
+       "pinyin": "xū",
+       "animal": "Chien (Dog)",
+       "element": "Terre",
+       "polarite": "Yang",
+       "double_heure": "19h–21h",
+       "meridien_ouvert": "PC — Maître du cœur (Péricarde) 心包",
+       "mois_solaire": "Hánlù 寒露 ≈ 8 oct. → mois Xū 戌",
+       "coefficient_linggui_bafa": 1
+      },
+      {
+       "cle": "Branche terrestre Hai 亥 — Cochon (21h–23h)",
+       "genre": "branche terrestre (Di Zhi)",
+       "rang": "12 sur 12",
+       "pinyin": "hài",
+       "animal": "Cochon (Pig)",
+       "element": "Eau",
+       "polarite": "Yin",
+       "double_heure": "21h–23h",
+       "meridien_ouvert": "TE — Triple réchauffeur 三焦",
+       "mois_solaire": "Lìdōng 立冬 ≈ 7 nov. → mois Hài 亥",
+       "coefficient_linggui_bafa": 6
+      },
+      {
+       "cle": "LU — Poumon 肺 (03h–05h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Fèi",
+       "element": "Métal",
+       "ouverture": "03h–05h",
+       "double_heure": "Yin 寅 · Tigre",
+       "points_cles": [
+        "LU9 Taiyuan — Shu-stream + Yuan-source (太淵)",
+        "LU7 Lieque — Luo + point clé Ren Mai"
+       ]
+      },
+      {
+       "cle": "LI — Gros intestin 大腸 (05h–07h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Dà Cháng",
+       "element": "Métal",
+       "ouverture": "05h–07h",
+       "double_heure": "Mao 卯 · Lapin",
+       "points_cles": [
+        "LI3 Sanjian — Shu-stream (三間)",
+        "LI4 Hegu — Yuan-source (合谷)"
+       ]
+      },
+      {
+       "cle": "ST — Estomac 胃 (07h–09h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Wèi",
+       "element": "Terre",
+       "ouverture": "07h–09h",
+       "double_heure": "Chen 辰 · Dragon",
+       "points_cles": [
+        "ST43 Xiangu — Shu-stream (陷谷)",
+        "ST42 Chongyang — Yuan-source (衝陽)"
+       ]
+      },
+      {
+       "cle": "SP — Rate 脾 (09h–11h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Pí",
+       "element": "Terre",
+       "ouverture": "09h–11h",
+       "double_heure": "Si 巳 · Serpent",
+       "points_cles": [
+        "SP3 Taibai — Shu-stream + Yuan-source (太白)",
+        "SP4 Gongsun — Luo + point clé Chong Mai"
+       ]
+      },
+      {
+       "cle": "HT — Cœur 心 (11h–13h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Xīn",
+       "element": "Feu",
+       "ouverture": "11h–13h",
+       "double_heure": "Wu 午 · Cheval",
+       "points_cles": [
+        "HT7 Shenmen — Shu-stream + Yuan-source (神門)",
+        "HT5 Tongli — Luo — apaise le Shen"
+       ]
+      },
+      {
+       "cle": "SI — Intestin grêle 小腸 (13h–15h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Xiǎo Cháng",
+       "element": "Feu",
+       "ouverture": "13h–15h",
+       "double_heure": "Wei 未 · Chèvre",
+       "points_cles": [
+        "SI3 Houxi — Shu-stream (後谿) + point clé Du Mai",
+        "SI4 Wangu — Yuan-source (腕骨)"
+       ]
+      },
+      {
+       "cle": "BL — Vessie 膀胱 (15h–17h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Páng Guāng",
+       "element": "Eau",
+       "ouverture": "15h–17h",
+       "double_heure": "Shen 申 · Singe",
+       "points_cles": [
+        "BL65 Shugu — Shu-stream (束骨)",
+        "BL64 Jinggu — Yuan-source (京骨)",
+        "BL62 Shenmai — Point clé Yang Qiao Mai (申脈)"
+       ]
+      },
+      {
+       "cle": "KI — Rein 腎 (17h–19h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Shèn",
+       "element": "Eau",
+       "ouverture": "17h–19h",
+       "double_heure": "You 酉 · Coq",
+       "points_cles": [
+        "KI3 Taixi — Shu-stream + Yuan-source (太谿)",
+        "KI6 Zhaohai — Point clé Yin Qiao Mai (照海)"
+       ]
+      },
+      {
+       "cle": "PC — Maître du cœur (Péricarde) 心包 (19h–21h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Xīn Bāo",
+       "element": "Feu",
+       "ouverture": "19h–21h",
+       "double_heure": "Xu 戌 · Chien",
+       "points_cles": [
+        "PC7 Daling — Shu-stream + Yuan-source (大陵)",
+        "PC6 Neiguan — Luo + point clé Yin Wei Mai (內關)"
+       ]
+      },
+      {
+       "cle": "TE — Triple réchauffeur 三焦 (21h–23h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Sān Jiāo",
+       "element": "Feu",
+       "ouverture": "21h–23h",
+       "double_heure": "Hai 亥 · Cochon",
+       "points_cles": [
+        "TE3 Zhongzhu — Shu-stream (中渚)",
+        "TE4 Yangchi — Yuan-source (陽池)",
+        "TE5 Waiguan — Point clé Yang Wei Mai (外關)"
+       ]
+      },
+      {
+       "cle": "GB — Vésicule biliaire 膽 (23h–01h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Dǎn",
+       "element": "Bois",
+       "ouverture": "23h–01h",
+       "double_heure": "Zi 子 · Rat",
+       "points_cles": [
+        "GB41 Zulinqi — Shu-stream (足臨泣) + point clé Dai Mai",
+        "GB40 Qiuxu — Yuan-source (丘墟)",
+        "GB13 Benshen — Racine de l'Esprit — apaise le Shen (本神)"
+       ]
+      },
+      {
+       "cle": "LR — Foie 肝 (01h–03h)",
+       "genre": "méridien d'organe (Zi Wu Liu Zhu)",
+       "pinyin": "Gān",
+       "element": "Bois",
+       "ouverture": "01h–03h",
+       "double_heure": "Chou 丑 · Buffle",
+       "points_cles": [
+        "LR3 Taichong — Shu-stream + Yuan-source (太衝)",
+        "LR8 Ququan — He-mer — nourrit le Sang du Foie"
+       ]
+      },
+      {
+       "cle": "Du Mai 督脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Dū Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "SI3 Houxi (後谿)",
+       "couple_avec": "Yang Qiao Mai",
+       "dans_la_table_linggui_bafa": "IT3 / SI3 houxi · back stream"
+      },
+      {
+       "cle": "Ren Mai 任脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Rèn Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "LU7 Lieque (列缺)",
+       "couple_avec": "Yin Qiao Mai",
+       "dans_la_table_linggui_bafa": "P7 / LU7 lieque · broken sequence"
+      },
+      {
+       "cle": "Chong Mai 衝脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Chōng Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "SP4 Gongsun (公孫)",
+       "couple_avec": "Yin Wei Mai",
+       "dans_la_table_linggui_bafa": "L4 / SP4 gongsun · grandfather grandson"
+      },
+      {
+       "cle": "Dai Mai 帶脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Dài Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "GB41 Zulinqi (足臨泣)",
+       "couple_avec": "Yang Wei Mai",
+       "dans_la_table_linggui_bafa": "F41 / GB41 linqi · falling tears"
+      },
+      {
+       "cle": "Yang Qiao Mai 陽蹻脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Yáng Qiāo Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "BL62 Shenmai (申脈)",
+       "couple_avec": "Du Mai",
+       "dans_la_table_linggui_bafa": "V62 / UB62 shenmo · extending vessel"
+      },
+      {
+       "cle": "Yin Qiao Mai 陰蹻脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Yīn Qiāo Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "KI6 Zhaohai (照海)",
+       "couple_avec": "Ren Mai",
+       "dans_la_table_linggui_bafa": "R6 / KI6 zhaohai · shining sea"
+      },
+      {
+       "cle": "Yang Wei Mai 陽維脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Yáng Wéi Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "TE5 Waiguan (外關)",
+       "couple_avec": "Dai Mai",
+       "dans_la_table_linggui_bafa": "T5 / TE5 waiguan · outer pass"
+      },
+      {
+       "cle": "Yin Wei Mai 陰維脈 — vaisseau extraordinaire",
+       "genre": "vaisseau extraordinaire (Linggui Bafa)",
+       "pinyin": "Yīn Wéi Mài",
+       "ouverture": "variable — Linggui Bafa",
+       "point_de_confluence": "PC6 Neiguan (內關)",
+       "couple_avec": "Chong Mai",
+       "dans_la_table_linggui_bafa": "Pc6 / P6 neiguan · inner pass"
+      },
+      {
+       "cle": "Najia 纳甲 — esquisse",
+       "genre": "instrument de la page (esquisse)",
+       "affichage": "Najia 纳甲 : (selon troncs du jour) — tronc du jour <chinois> <pinyin> (<élément>)",
+       "note_du_code": "La méthode Najia 纳甲 fait varier le point Bafa ouvert selon le tronc du jour. Une implémentation exacte demande la table complète gan→trigramme→point ; faute de source validée par Patrick, on expose seulement le tronc du jour pour que la page affiche « (selon troncs du jour) »."
+      }
+     ]
+    },
+    {
+     "stade": 6,
+     "app": "Benshen · Chrono-Acupuncture (cockpit /benshen)",
+     "nom": "Linggui Bafa : 8 points, la règle, 120 créneaux",
+     "source": "svlbh-cockpit-web/src/lib/cercle/linggui-bafa.ts",
+     "commit": "6c82399 2026-11-29",
+     "entrees": [
+      {
+       "cle": "Linggui Bafa 灵龟八法 — les 8 points de confluence et leur vaisseau",
+       "genre": "table",
+       "points": [
+        "1 · L4 / SP4 · gongsun (grandfather grandson) · Chong Mai",
+        "2 · Pc6 / P6 · neiguan (inner pass) · Yin Wei Mai",
+        "3 · IT3 / SI3 · houxi (back stream) · Du Mai",
+        "4 · V62 / UB62 · shenmo (extending vessel) · Yang Qiao Mai",
+        "5 · T5 / TE5 · waiguan (outer pass) · Yang Wei Mai",
+        "6 · F41 / GB41 · linqi (falling tears) · Dai Mai",
+        "7 · R6 / KI6 · zhaohai (shining sea) · Yin Qiao Mai",
+        "8 · P7 / LU7 · lieque (broken sequence) · Ren Mai"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — comment la page choisit les deux points d'un créneau",
+       "genre": "instrument de la page",
+       "entree": "le tronc du JOUR (le 1er janvier 1900 est un jour Jia 甲, puis un tronc par jour) et la branche de la double-heure, lus tous deux au vrai temps solaire local",
+       "coefficient_du_tronc_du_jour": [
+        "Jia 甲 : 1",
+        "Yi 乙 : 6",
+        "Bing 丙 : 2",
+        "Ding 丁 : 7",
+        "Wu 戊 : 3",
+        "Ji 己 : 8",
+        "Geng 庚 : 4",
+        "Xin 辛 : 9",
+        "Ren 壬 : 5",
+        "Gui 癸 : 10"
+       ],
+       "coefficient_de_la_branche_de_l_heure": [
+        "Zi 子 23h–01h : 1",
+        "Chou 丑 01h–03h : 6",
+        "Yin 寅 03h–05h : 2",
+        "Mao 卯 05h–07h : 7",
+        "Chen 辰 07h–09h : 3",
+        "Si 巳 09h–11h : 8",
+        "Wu 午 11h–13h : 4",
+        "Wei 未 13h–15h : 9",
+        "Shen 申 15h–17h : 5",
+        "You 酉 17h–19h : 10",
+        "Xu 戌 19h–21h : 1",
+        "Hai 亥 21h–23h : 6"
+       ],
+       "calcul": "somme = coefficient du tronc du jour + coefficient de la branche de l'heure ; rang = (somme − 1) modulo 9 ; le rang donne la paire de points",
+       "paire_par_rang": [
+        "rang 0 : R6 / KI6 zhaohai (Yin Qiao Mai) + P7 / LU7 lieque (Ren Mai)",
+        "rang 1 : R6 / KI6 zhaohai (Yin Qiao Mai) + P7 / LU7 lieque (Ren Mai)",
+        "rang 2 : T5 / TE5 waiguan (Yang Wei Mai) + F41 / GB41 linqi (Dai Mai)",
+        "rang 3 : V62 / UB62 shenmo (Yang Qiao Mai) + IT3 / SI3 houxi (Du Mai)",
+        "rang 4 : R6 / KI6 zhaohai (Yin Qiao Mai) + P7 / LU7 lieque (Ren Mai)",
+        "rang 5 : T5 / TE5 waiguan (Yang Wei Mai) + F41 / GB41 linqi (Dai Mai)",
+        "rang 6 : L4 / SP4 gongsun (Chong Mai) + Pc6 / P6 neiguan (Yin Wei Mai)",
+        "rang 7 : F41 / GB41 linqi (Dai Mai) + T5 / TE5 waiguan (Yang Wei Mai)",
+        "rang 8 : R6 / KI6 zhaohai (Yin Qiao Mai) + P7 / LU7 lieque (Ren Mai)"
+       ],
+       "affichage": "« Créneau <double-heure> · <branche> · jour Tian Gan <tronc> », puis « Point principal » et « Point combiné » : code, pinyin et sa traduction, vaisseau",
+       "table_entiere": "une entrée par tronc du jour, de « Linggui Bafa — jour Jia 甲 » à « Linggui Bafa — jour Gui 癸 »"
+      },
+      {
+       "cle": "Linggui Bafa — jour Jia 甲",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Jia 甲 jiǎ · Bois · Yang · tronc 1 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "01h–03h · Chou (Buffle) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "03h–05h · Yin (Tigre) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "05h–07h · Mao (Lapin) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "07h–09h · Chen (Dragon) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "09h–11h · Si (Serpent) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "13h–15h · Wei (Chèvre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "15h–17h · Shen (Singe) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "17h–19h · You (Coq) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "19h–21h · Xu (Chien) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "21h–23h · Hai (Cochon) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Yi 乙",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Yi 乙 yǐ · Bois · Yin · tronc 2 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "01h–03h · Chou (Buffle) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "03h–05h · Yin (Tigre) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "05h–07h · Mao (Lapin) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "07h–09h · Chen (Dragon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "09h–11h · Si (Serpent) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "13h–15h · Wei (Chèvre) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "15h–17h · Shen (Singe) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "17h–19h · You (Coq) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "19h–21h · Xu (Chien) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "21h–23h · Hai (Cochon) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Bing 丙",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Bing 丙 bǐng · Feu · Yang · tronc 3 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "01h–03h · Chou (Buffle) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "03h–05h · Yin (Tigre) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "05h–07h · Mao (Lapin) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "07h–09h · Chen (Dragon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "09h–11h · Si (Serpent) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "11h–13h · Wu (Cheval) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "13h–15h · Wei (Chèvre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "15h–17h · Shen (Singe) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "17h–19h · You (Coq) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "19h–21h · Xu (Chien) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "21h–23h · Hai (Cochon) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Ding 丁",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Ding 丁 dīng · Feu · Yin · tronc 4 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "01h–03h · Chou (Buffle) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "03h–05h · Yin (Tigre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "05h–07h · Mao (Lapin) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "07h–09h · Chen (Dragon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "09h–11h · Si (Serpent) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "13h–15h · Wei (Chèvre) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "15h–17h · Shen (Singe) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "17h–19h · You (Coq) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "19h–21h · Xu (Chien) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "21h–23h · Hai (Cochon) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Wu 戊",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Wu 戊 wù · Terre · Yang · tronc 5 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "01h–03h · Chou (Buffle) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "03h–05h · Yin (Tigre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "05h–07h · Mao (Lapin) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "07h–09h · Chen (Dragon) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "09h–11h · Si (Serpent) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "11h–13h · Wu (Cheval) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "13h–15h · Wei (Chèvre) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "15h–17h · Shen (Singe) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "17h–19h · You (Coq) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "19h–21h · Xu (Chien) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "21h–23h · Hai (Cochon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Ji 己",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Ji 己 jǐ · Terre · Yin · tronc 6 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "01h–03h · Chou (Buffle) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "03h–05h · Yin (Tigre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "05h–07h · Mao (Lapin) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "07h–09h · Chen (Dragon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "09h–11h · Si (Serpent) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "11h–13h · Wu (Cheval) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "13h–15h · Wei (Chèvre) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "15h–17h · Shen (Singe) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "17h–19h · You (Coq) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "19h–21h · Xu (Chien) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "21h–23h · Hai (Cochon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Geng 庚",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Geng 庚 gēng · Métal · Yang · tronc 7 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "01h–03h · Chou (Buffle) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "03h–05h · Yin (Tigre) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "05h–07h · Mao (Lapin) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "07h–09h · Chen (Dragon) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "09h–11h · Si (Serpent) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "11h–13h · Wu (Cheval) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "13h–15h · Wei (Chèvre) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "15h–17h · Shen (Singe) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "17h–19h · You (Coq) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "19h–21h · Xu (Chien) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "21h–23h · Hai (Cochon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Xin 辛",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Xin 辛 xīn · Métal · Yin · tronc 8 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "01h–03h · Chou (Buffle) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "03h–05h · Yin (Tigre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "05h–07h · Mao (Lapin) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "07h–09h · Chen (Dragon) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "09h–11h · Si (Serpent) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "11h–13h · Wu (Cheval) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "13h–15h · Wei (Chèvre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "15h–17h · Shen (Singe) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "17h–19h · You (Coq) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "19h–21h · Xu (Chien) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "21h–23h · Hai (Cochon) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Ren 壬",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Ren 壬 rén · Eau · Yang · tronc 9 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "01h–03h · Chou (Buffle) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "03h–05h · Yin (Tigre) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "05h–07h · Mao (Lapin) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "07h–09h · Chen (Dragon) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "09h–11h · Si (Serpent) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "13h–15h · Wei (Chèvre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "15h–17h · Shen (Singe) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "17h–19h · You (Coq) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "19h–21h · Xu (Chien) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "21h–23h · Hai (Cochon) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)"
+       ]
+      },
+      {
+       "cle": "Linggui Bafa — jour Gui 癸",
+       "genre": "points Linggui Bafa ouverts, créneau par créneau",
+       "tronc_du_jour": "Gui 癸 guǐ · Eau · Yin · tronc 10 sur 10",
+       "creneaux": [
+        "23h–01h · Zi (Rat) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "01h–03h · Chou (Buffle) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)",
+        "03h–05h · Yin (Tigre) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "05h–07h · Mao (Lapin) : point principal F41 / GB41 linqi (Dai Mai) ; point combiné T5 / TE5 waiguan (Yang Wei Mai)",
+        "07h–09h · Chen (Dragon) : point principal V62 / UB62 shenmo (Yang Qiao Mai) ; point combiné IT3 / SI3 houxi (Du Mai)",
+        "09h–11h · Si (Serpent) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "11h–13h · Wu (Cheval) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "13h–15h · Wei (Chèvre) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "15h–17h · Shen (Singe) : point principal T5 / TE5 waiguan (Yang Wei Mai) ; point combiné F41 / GB41 linqi (Dai Mai)",
+        "17h–19h · You (Coq) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "19h–21h · Xu (Chien) : point principal R6 / KI6 zhaohai (Yin Qiao Mai) ; point combiné P7 / LU7 lieque (Ren Mai)",
+        "21h–23h · Hai (Cochon) : point principal L4 / SP4 gongsun (Chong Mai) ; point combiné Pc6 / P6 neiguan (Yin Wei Mai)"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }
