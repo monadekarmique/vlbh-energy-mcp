@@ -15823,6 +15823,1427 @@
      ]
     }
    ]
+  },
+  "gematrie_cartes_audit": {
+   "titre": "Gématrie des cartes d'audit — le nombre visé, ses combinaisons possibles et les cinq alphabets sacrés",
+   "description": "Dans les cartes d'audit (Audit Entités), le champ « Nombre visé » d'un alphabet sacré : la règle qui fait passer d'un total à son nombre de combinaisons possibles (lettres distinctes, au plus 6), le nombre nécessaire (celles qui matchent radiesthésiquement), la valeur de chaque lettre des cinq alphabets (hébreu, grec, syriaque, phénicien, araméen) et le niveau où chacun libère, et la table des combinaisons de chaque total de 1 à 999, calculée par la fonction de l'app.",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Cartes d'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »",
+     "nom": "La règle, 3 exemples, les combinaisons des totaux 1 à 999 (200 dizaines)",
+     "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift",
+     "commit": "5c29972 2026-12-07",
+     "entrees": [
+      {
+       "cle": "Gématrie des cartes d'audit — du nombre visé au nombre de combinaisons (la règle de l'app)",
+       "genre": "règle de l'app",
+       "ou": "Audit Entités : sur la carte d'une entité, ouvrir un alphabet sacré, puis taper le « Nombre visé ». Apps (mesuré le 10.12) : Priv 2 de-CH, Patrick Bays Programmes suivis, Ancrage Conscience Classique, Désancrage ; iPhone, iPad, Mac ; pas sur Android.",
+       "les_mots_de_patrick_08_08": "« taper le nombre à atteindre, le système propose plusieurs combinaisons qui forment ce nombre, et je sélectionne toutes celles qui matchent radiesthésiquement »",
+       "regle": "toutes les façons d'atteindre le nombre visé en additionnant des lettres DISTINCTES de l'alphabet ouvert (une lettre est posée ou ne l'est pas sur une carte), au plus 6 lettres ; le nombre de combinaisons possibles est le compte de ces façons. La recherche s'arrête à 400 combinaisons (un compte de 400 veut dire « 400 ou plus »). Ordre : moins de lettres d'abord, puis la plus grande dernière lettre ; 60 affichées au plus, le compte réel toujours dit (« N combinaisons pour n · 60 affichées »). Chaque ligne montre les lettres, l'addition écrite (ex. « 50 + 3 = 53 ») et les translittérations.",
+       "nombre_necessaire": "ce n'est pas un calcul : parmi les combinaisons possibles, ce sont celles qui matchent radiesthésiquement (les mots de Patrick ci-dessus) ; cochées, leurs lettres s'ajoutent au ruban de la carte, une lettre commune n'est pas doublée.",
+       "note_du_code": [
+        "Toutes les façons d'atteindre `cible` en additionnant des lettres DISTINCTES de cet alphabet (DEC Patrick 08.08).",
+        "Lettres distinctes, et non répétées : c'est ce que le modèle permet déjà — une lettre est posée ou ne l'est pas sur une carte (`soin` bascule au tap). Proposer « Aleph trois fois » afficherait une combinaison que la carte ne peut pas porter.",
+        "Bornes, et pourquoi : au-delà de 6 lettres un ruban ne se lit plus, et le nombre de sous-ensembles explose. On s'arrête à 6 et on plafonne l'affichage — un écran de trois cents propositions ne se radiesthésie pas, il se subit. Le compte réel est annoncé quand il dépasse le plafond : une liste tronquée en silence se lit comme une liste complète."
+       ],
+       "verifie": "Calculé par la fonction de l'app le jour de l'extraction : 53 en phénicien → 65 combinaisons, 65 en araméen → 86 (les nombres de Patrick pour z95 et z97, 30.11.2026), 342 → 139 (le nombre cité dans le code).",
+       "memes_comptes": [
+        "Hébreu, Syriaque, Phénicien, Araméen",
+        "Grec"
+       ]
+      },
+      {
+       "cle": "Exemples — Hébreu : les trois premières combinaisons de 53, 65 et 342",
+       "genre": "exemple calculé par la fonction de l'app",
+       "combinaisons": [
+        "53 (65 combinaisons) : Gimel 3 + Nun 50 · Aleph 1 + Beth 2 + Nun 50 · Gimel 3 + Yod 10 + Mem 40",
+        "65 (86 combinaisons) : He 5 + Samekh 60 · Aleph 1 + Daleth 4 + Samekh 60 · Beth 2 + Gimel 3 + Samekh 60",
+        "342 (139 combinaisons) : Beth 2 + Mem 40 + Shin 300 · Beth 2 + Yod 10 + Lamed 30 + Shin 300 · Gimel 3 + Tet 9 + Lamed 30 + Shin 300"
+       ]
+      },
+      {
+       "cle": "Exemples — Phénicien : les trois premières combinaisons de 53, 65 et 342",
+       "genre": "exemple calculé par la fonction de l'app",
+       "combinaisons": [
+        "53 (65 combinaisons) : Gimel 3 + Nun 50 · Aleph 1 + Beth 2 + Nun 50 · Gimel 3 + Yodh 10 + Mem 40",
+        "65 (86 combinaisons) : He 5 + Samekh 60 · Aleph 1 + Daleth 4 + Samekh 60 · Beth 2 + Gimel 3 + Samekh 60",
+        "342 (139 combinaisons) : Beth 2 + Mem 40 + Shin 300 · Beth 2 + Yodh 10 + Lamedh 30 + Shin 300 · Gimel 3 + Teth 9 + Lamedh 30 + Shin 300"
+       ]
+      },
+      {
+       "cle": "Exemples — Araméen : les trois premières combinaisons de 53, 65 et 342",
+       "genre": "exemple calculé par la fonction de l'app",
+       "combinaisons": [
+        "53 (65 combinaisons) : Gimel 3 + Nun 50 · Aleph 1 + Beth 2 + Nun 50 · Gimel 3 + Yodh 10 + Mem 40",
+        "65 (86 combinaisons) : He 5 + Samekh 60 · Aleph 1 + Daleth 4 + Samekh 60 · Beth 2 + Gimel 3 + Samekh 60",
+        "342 (139 combinaisons) : Beth 2 + Mem 40 + Shin 300 · Beth 2 + Yodh 10 + Lamedh 30 + Shin 300 · Gimel 3 + Teth 9 + Lamedh 30 + Shin 300"
+       ]
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 1 2 3 4 5 6 7 8 9",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 1 : 1 combinaison · total 2 : 1 combinaison · total 3 : 2 combinaisons · total 4 : 2 combinaisons · total 5 : 3 combinaisons · total 6 : 4 combinaisons · total 7 : 5 combinaisons · total 8 : 6 combinaisons · total 9 : 8 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 10 11 12 13 14 15 16 17 18 19",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 10 : 10 combinaisons · total 11 : 11 combinaisons · total 12 : 13 combinaisons · total 13 : 15 combinaisons · total 14 : 17 combinaisons · total 15 : 20 combinaisons · total 16 : 22 combinaisons · total 17 : 24 combinaisons · total 18 : 27 combinaisons · total 19 : 29 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 20 21 22 23 24 25 26 27 28 29",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 20 : 32 combinaisons · total 21 : 34 combinaisons · total 22 : 36 combinaisons · total 23 : 38 combinaisons · total 24 : 40 combinaisons · total 25 : 42 combinaisons · total 26 : 43 combinaisons · total 27 : 45 combinaisons · total 28 : 45 combinaisons · total 29 : 46 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 30 31 32 33 34 35 36 37 38 39",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 30 : 48 combinaisons · total 31 : 47 combinaisons · total 32 : 46 combinaisons · total 33 : 47 combinaisons · total 34 : 45 combinaisons · total 35 : 46 combinaisons · total 36 : 45 combinaisons · total 37 : 45 combinaisons · total 38 : 45 combinaisons · total 39 : 47 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 40 41 42 43 44 45 46 47 48 49",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 40 : 49 combinaisons · total 41 : 49 combinaisons · total 42 : 51 combinaisons · total 43 : 53 combinaisons · total 44 : 55 combinaisons · total 45 : 58 combinaisons · total 46 : 59 combinaisons · total 47 : 60 combinaisons · total 48 : 62 combinaisons · total 49 : 62 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 50 51 52 53 54 55 56 57 58 59",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 50 : 66 combinaisons · total 51 : 64 combinaisons · total 52 : 65 combinaisons · total 53 : 65 combinaisons · total 54 : 66 combinaisons · total 55 : 67 combinaisons · total 56 : 68 combinaisons · total 57 : 68 combinaisons · total 58 : 70 combinaisons · total 59 : 71 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 60 61 62 63 64 65 66 67 68 69",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 60 : 77 combinaisons · total 61 : 75 combinaisons · total 62 : 78 combinaisons · total 63 : 80 combinaisons · total 64 : 83 combinaisons · total 65 : 86 combinaisons · total 66 : 89 combinaisons · total 67 : 90 combinaisons · total 68 : 94 combinaisons · total 69 : 95 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 70 71 72 73 74 75 76 77 78 79",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 70 : 102 combinaisons · total 71 : 99 combinaisons · total 72 : 102 combinaisons · total 73 : 102 combinaisons · total 74 : 104 combinaisons · total 75 : 105 combinaisons · total 76 : 107 combinaisons · total 77 : 106 combinaisons · total 78 : 109 combinaisons · total 79 : 109 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 80 81 82 83 84 85 86 87 88 89",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 80 : 117 combinaisons · total 81 : 113 combinaisons · total 82 : 117 combinaisons · total 83 : 118 combinaisons · total 84 : 122 combinaisons · total 85 : 124 combinaisons · total 86 : 128 combinaisons · total 87 : 128 combinaisons · total 88 : 133 combinaisons · total 89 : 133 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 90 91 92 93 94 95 96 97 98 99",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 90 : 143 combinaisons · total 91 : 138 combinaisons · total 92 : 142 combinaisons · total 93 : 142 combinaisons · total 94 : 145 combinaisons · total 95 : 146 combinaisons · total 96 : 150 combinaisons · total 97 : 149 combinaisons · total 98 : 154 combinaisons · total 99 : 155 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 100 101 102 103 104 105 106 107 108 109",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 100 : 167 combinaisons · total 101 : 162 combinaisons · total 102 : 168 combinaisons · total 103 : 170 combinaisons · total 104 : 175 combinaisons · total 105 : 178 combinaisons · total 106 : 183 combinaisons · total 107 : 183 combinaisons · total 108 : 189 combinaisons · total 109 : 189 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 110 111 112 113 114 115 116 117 118 119",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 110 : 200 combinaisons · total 111 : 193 combinaisons · total 112 : 197 combinaisons · total 113 : 196 combinaisons · total 114 : 199 combinaisons · total 115 : 199 combinaisons · total 116 : 202 combinaisons · total 117 : 200 combinaisons · total 118 : 204 combinaisons · total 119 : 203 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 120 121 122 123 124 125 126 127 128 129",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 120 : 215 combinaisons · total 121 : 207 combinaisons · total 122 : 211 combinaisons · total 123 : 211 combinaisons · total 124 : 214 combinaisons · total 125 : 214 combinaisons · total 126 : 217 combinaisons · total 127 : 215 combinaisons · total 128 : 218 combinaisons · total 129 : 216 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 130 131 132 133 134 135 136 137 138 139",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 130 : 226 combinaisons · total 131 : 216 combinaisons · total 132 : 217 combinaisons · total 133 : 215 combinaisons · total 134 : 215 combinaisons · total 135 : 214 combinaisons · total 136 : 215 combinaisons · total 137 : 213 combinaisons · total 138 : 215 combinaisons · total 139 : 215 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 140 141 142 143 144 145 146 147 148 149",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 140 : 226 combinaisons · total 141 : 218 combinaisons · total 142 : 220 combinaisons · total 143 : 222 combinaisons · total 144 : 223 combinaisons · total 145 : 225 combinaisons · total 146 : 226 combinaisons · total 147 : 227 combinaisons · total 148 : 228 combinaisons · total 149 : 229 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 150 151 152 153 154 155 156 157 158 159",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 150 : 239 combinaisons · total 151 : 231 combinaisons · total 152 : 229 combinaisons · total 153 : 231 combinaisons · total 154 : 228 combinaisons · total 155 : 230 combinaisons · total 156 : 228 combinaisons · total 157 : 230 combinaisons · total 158 : 228 combinaisons · total 159 : 232 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 160 161 162 163 164 165 166 167 168 169",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 160 : 241 combinaisons · total 161 : 235 combinaisons · total 162 : 233 combinaisons · total 163 : 239 combinaisons · total 164 : 236 combinaisons · total 165 : 242 combinaisons · total 166 : 238 combinaisons · total 167 : 243 combinaisons · total 168 : 239 combinaisons · total 169 : 243 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 170 171 172 173 174 175 176 177 178 179",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 170 : 249 combinaisons · total 171 : 242 combinaisons · total 172 : 234 combinaisons · total 173 : 239 combinaisons · total 174 : 231 combinaisons · total 175 : 236 combinaisons · total 176 : 228 combinaisons · total 177 : 234 combinaisons · total 178 : 226 combinaisons · total 179 : 233 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 180 181 182 183 184 185 186 187 188 189",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 180 : 240 combinaisons · total 181 : 235 combinaisons · total 182 : 227 combinaisons · total 183 : 237 combinaisons · total 184 : 229 combinaisons · total 185 : 239 combinaisons · total 186 : 230 combinaisons · total 187 : 240 combinaisons · total 188 : 231 combinaisons · total 189 : 240 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 190 191 192 193 194 195 196 197 198 199",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 190 : 244 combinaisons · total 191 : 239 combinaisons · total 192 : 226 combinaisons · total 193 : 235 combinaisons · total 194 : 222 combinaisons · total 195 : 231 combinaisons · total 196 : 217 combinaisons · total 197 : 227 combinaisons · total 198 : 213 combinaisons · total 199 : 223 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 200 201 202 203 204 205 206 207 208 209",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 200 : 227 combinaisons · total 201 : 223 combinaisons · total 202 : 209 combinaisons · total 203 : 222 combinaisons · total 204 : 209 combinaisons · total 205 : 222 combinaisons · total 206 : 208 combinaisons · total 207 : 222 combinaisons · total 208 : 208 combinaisons · total 209 : 221 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 210 211 212 213 214 215 216 217 218 219",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 210 : 224 combinaisons · total 211 : 220 combinaisons · total 212 : 204 combinaisons · total 213 : 217 combinaisons · total 214 : 202 combinaisons · total 215 : 216 combinaisons · total 216 : 200 combinaisons · total 217 : 215 combinaisons · total 218 : 200 combinaisons · total 219 : 215 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 220 221 222 223 224 225 226 227 228 229",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 220 : 220 combinaisons · total 221 : 218 combinaisons · total 222 : 203 combinaisons · total 223 : 219 combinaisons · total 224 : 204 combinaisons · total 225 : 219 combinaisons · total 226 : 201 combinaisons · total 227 : 216 combinaisons · total 228 : 197 combinaisons · total 229 : 209 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 230 231 232 233 234 235 236 237 238 239",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 230 : 210 combinaisons · total 231 : 203 combinaisons · total 232 : 182 combinaisons · total 233 : 194 combinaisons · total 234 : 176 combinaisons · total 235 : 189 combinaisons · total 236 : 171 combinaisons · total 237 : 186 combinaisons · total 238 : 169 combinaisons · total 239 : 184 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 240 241 242 243 244 245 246 247 248 249",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 240 : 190 combinaisons · total 241 : 185 combinaisons · total 242 : 170 combinaisons · total 243 : 184 combinaisons · total 244 : 169 combinaisons · total 245 : 183 combinaisons · total 246 : 167 combinaisons · total 247 : 181 combinaisons · total 248 : 165 combinaisons · total 249 : 178 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 250 251 252 253 254 255 256 257 258 259",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 250 : 184 combinaisons · total 251 : 176 combinaisons · total 252 : 160 combinaisons · total 253 : 172 combinaisons · total 254 : 157 combinaisons · total 255 : 169 combinaisons · total 256 : 154 combinaisons · total 257 : 167 combinaisons · total 258 : 152 combinaisons · total 259 : 165 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 260 261 262 263 264 265 266 267 268 269",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 260 : 173 combinaisons · total 261 : 165 combinaisons · total 262 : 152 combinaisons · total 263 : 164 combinaisons · total 264 : 151 combinaisons · total 265 : 163 combinaisons · total 266 : 149 combinaisons · total 267 : 161 combinaisons · total 268 : 147 combinaisons · total 269 : 158 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 270 271 272 273 274 275 276 277 278 279",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 270 : 167 combinaisons · total 271 : 155 combinaisons · total 272 : 141 combinaisons · total 273 : 151 combinaisons · total 274 : 138 combinaisons · total 275 : 148 combinaisons · total 276 : 136 combinaisons · total 277 : 147 combinaisons · total 278 : 135 combinaisons · total 279 : 147 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 280 281 282 283 284 285 286 287 288 289",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 280 : 159 combinaisons · total 281 : 148 combinaisons · total 282 : 139 combinaisons · total 283 : 149 combinaisons · total 284 : 139 combinaisons · total 285 : 149 combinaisons · total 286 : 138 combinaisons · total 287 : 147 combinaisons · total 288 : 136 combinaisons · total 289 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 290 291 292 293 294 295 296 297 298 299",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 290 : 156 combinaisons · total 291 : 140 combinaisons · total 292 : 129 combinaisons · total 293 : 137 combinaisons · total 294 : 127 combinaisons · total 295 : 135 combinaisons · total 296 : 126 combinaisons · total 297 : 135 combinaisons · total 298 : 126 combinaisons · total 299 : 136 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 300 301 302 303 304 305 306 307 308 309",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 300 : 154 combinaisons · total 301 : 139 combinaisons · total 302 : 132 combinaisons · total 303 : 142 combinaisons · total 304 : 134 combinaisons · total 305 : 144 combinaisons · total 306 : 137 combinaisons · total 307 : 146 combinaisons · total 308 : 139 combinaisons · total 309 : 149 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 310 311 312 313 314 315 316 317 318 319",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 310 : 166 combinaisons · total 311 : 149 combinaisons · total 312 : 143 combinaisons · total 313 : 152 combinaisons · total 314 : 146 combinaisons · total 315 : 156 combinaisons · total 316 : 150 combinaisons · total 317 : 159 combinaisons · total 318 : 154 combinaisons · total 319 : 163 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 320 321 322 323 324 325 326 327 328 329",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 320 : 182 combinaisons · total 321 : 165 combinaisons · total 322 : 159 combinaisons · total 323 : 166 combinaisons · total 324 : 158 combinaisons · total 325 : 164 combinaisons · total 326 : 154 combinaisons · total 327 : 159 combinaisons · total 328 : 148 combinaisons · total 329 : 152 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 330 331 332 333 334 335 336 337 338 339",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 330 : 168 combinaisons · total 331 : 145 combinaisons · total 332 : 134 combinaisons · total 333 : 141 combinaisons · total 334 : 132 combinaisons · total 335 : 140 combinaisons · total 336 : 132 combinaisons · total 337 : 141 combinaisons · total 338 : 134 combinaisons · total 339 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 340 341 342 343 344 345 346 347 348 349",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 340 : 163 combinaisons · total 341 : 146 combinaisons · total 342 : 139 combinaisons · total 343 : 148 combinaisons · total 344 : 140 combinaisons · total 345 : 149 combinaisons · total 346 : 140 combinaisons · total 347 : 148 combinaisons · total 348 : 139 combinaisons · total 349 : 146 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 350 351 352 353 354 355 356 357 358 359",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 350 : 164 combinaisons · total 351 : 144 combinaisons · total 352 : 134 combinaisons · total 353 : 143 combinaisons · total 354 : 134 combinaisons · total 355 : 143 combinaisons · total 356 : 135 combinaisons · total 357 : 145 combinaisons · total 358 : 137 combinaisons · total 359 : 148 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 360 361 362 363 364 365 366 367 368 369",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 360 : 167 combinaisons · total 361 : 151 combinaisons · total 362 : 143 combinaisons · total 363 : 153 combinaisons · total 364 : 144 combinaisons · total 365 : 154 combinaisons · total 366 : 144 combinaisons · total 367 : 153 combinaisons · total 368 : 143 combinaisons · total 369 : 151 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 370 371 372 373 374 375 376 377 378 379",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 370 : 167 combinaisons · total 371 : 149 combinaisons · total 372 : 138 combinaisons · total 373 : 148 combinaisons · total 374 : 138 combinaisons · total 375 : 148 combinaisons · total 376 : 139 combinaisons · total 377 : 150 combinaisons · total 378 : 141 combinaisons · total 379 : 153 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 380 381 382 383 384 385 386 387 388 389",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 380 : 171 combinaisons · total 381 : 157 combinaisons · total 382 : 148 combinaisons · total 383 : 159 combinaisons · total 384 : 149 combinaisons · total 385 : 160 combinaisons · total 386 : 149 combinaisons · total 387 : 159 combinaisons · total 388 : 148 combinaisons · total 389 : 157 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 390 391 392 393 394 395 396 397 398 399",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 390 : 173 combinaisons · total 391 : 156 combinaisons · total 392 : 144 combinaisons · total 393 : 155 combinaisons · total 394 : 144 combinaisons · total 395 : 155 combinaisons · total 396 : 145 combinaisons · total 397 : 157 combinaisons · total 398 : 147 combinaisons · total 399 : 160 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 400 401 402 403 404 405 406 407 408 409",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 400 : 179 combinaisons · total 401 : 165 combinaisons · total 402 : 155 combinaisons · total 403 : 167 combinaisons · total 404 : 156 combinaisons · total 405 : 168 combinaisons · total 406 : 157 combinaisons · total 407 : 168 combinaisons · total 408 : 157 combinaisons · total 409 : 168 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 410 411 412 413 414 415 416 417 418 419",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 410 : 184 combinaisons · total 411 : 168 combinaisons · total 412 : 158 combinaisons · total 413 : 170 combinaisons · total 414 : 161 combinaisons · total 415 : 174 combinaisons · total 416 : 165 combinaisons · total 417 : 178 combinaisons · total 418 : 170 combinaisons · total 419 : 183 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 420 421 422 423 424 425 426 427 428 429",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 420 : 203 combinaisons · total 421 : 188 combinaisons · total 422 : 178 combinaisons · total 423 : 188 combinaisons · total 424 : 176 combinaisons · total 425 : 185 combinaisons · total 426 : 171 combinaisons · total 427 : 179 combinaisons · total 428 : 164 combinaisons · total 429 : 171 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 430 431 432 433 434 435 436 437 438 439",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 430 : 186 combinaisons · total 431 : 165 combinaisons · total 432 : 151 combinaisons · total 433 : 161 combinaisons · total 434 : 149 combinaisons · total 435 : 160 combinaisons · total 436 : 149 combinaisons · total 437 : 161 combinaisons · total 438 : 151 combinaisons · total 439 : 164 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 440 441 442 443 444 445 446 447 448 449",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 440 : 185 combinaisons · total 441 : 167 combinaisons · total 442 : 157 combinaisons · total 443 : 168 combinaisons · total 444 : 157 combinaisons · total 445 : 168 combinaisons · total 446 : 156 combinaisons · total 447 : 166 combinaisons · total 448 : 154 combinaisons · total 449 : 163 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 450 451 452 453 454 455 456 457 458 459",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 450 : 184 combinaisons · total 451 : 161 combinaisons · total 452 : 149 combinaisons · total 453 : 160 combinaisons · total 454 : 149 combinaisons · total 455 : 160 combinaisons · total 456 : 150 combinaisons · total 457 : 162 combinaisons · total 458 : 152 combinaisons · total 459 : 165 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 460 461 462 463 464 465 466 467 468 469",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 460 : 189 combinaisons · total 461 : 168 combinaisons · total 462 : 158 combinaisons · total 463 : 169 combinaisons · total 464 : 158 combinaisons · total 465 : 169 combinaisons · total 466 : 157 combinaisons · total 467 : 167 combinaisons · total 468 : 155 combinaisons · total 469 : 164 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 470 471 472 473 474 475 476 477 478 479",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 470 : 186 combinaisons · total 471 : 161 combinaisons · total 472 : 149 combinaisons · total 473 : 160 combinaisons · total 474 : 149 combinaisons · total 475 : 160 combinaisons · total 476 : 150 combinaisons · total 477 : 162 combinaisons · total 478 : 152 combinaisons · total 479 : 165 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 480 481 482 483 484 485 486 487 488 489",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 480 : 192 combinaisons · total 481 : 168 combinaisons · total 482 : 158 combinaisons · total 483 : 169 combinaisons · total 484 : 158 combinaisons · total 485 : 169 combinaisons · total 486 : 157 combinaisons · total 487 : 167 combinaisons · total 488 : 155 combinaisons · total 489 : 164 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 490 491 492 493 494 495 496 497 498 499",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 490 : 188 combinaisons · total 491 : 161 combinaisons · total 492 : 149 combinaisons · total 493 : 160 combinaisons · total 494 : 149 combinaisons · total 495 : 160 combinaisons · total 496 : 150 combinaisons · total 497 : 162 combinaisons · total 498 : 152 combinaisons · total 499 : 165 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 500 501 502 503 504 505 506 507 508 509",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 500 : 195 combinaisons · total 501 : 169 combinaisons · total 502 : 159 combinaisons · total 503 : 171 combinaisons · total 504 : 160 combinaisons · total 505 : 172 combinaisons · total 506 : 161 combinaisons · total 507 : 172 combinaisons · total 508 : 161 combinaisons · total 509 : 172 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 510 511 512 513 514 515 516 517 518 519",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 510 : 198 combinaisons · total 511 : 171 combinaisons · total 512 : 161 combinaisons · total 513 : 173 combinaisons · total 514 : 164 combinaisons · total 515 : 176 combinaisons · total 516 : 167 combinaisons · total 517 : 179 combinaisons · total 518 : 170 combinaisons · total 519 : 181 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 520 521 522 523 524 525 526 527 528 529",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 520 : 209 combinaisons · total 521 : 181 combinaisons · total 522 : 169 combinaisons · total 523 : 176 combinaisons · total 524 : 162 combinaisons · total 525 : 169 combinaisons · total 526 : 154 combinaisons · total 527 : 161 combinaisons · total 528 : 146 combinaisons · total 529 : 154 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 530 531 532 533 534 535 536 537 538 539",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 530 : 177 combinaisons · total 531 : 149 combinaisons · total 532 : 136 combinaisons · total 533 : 148 combinaisons · total 534 : 136 combinaisons · total 535 : 148 combinaisons · total 536 : 136 combinaisons · total 537 : 149 combinaisons · total 538 : 137 combinaisons · total 539 : 150 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 540 541 542 543 544 545 546 547 548 549",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 540 : 176 combinaisons · total 541 : 151 combinaisons · total 542 : 138 combinaisons · total 543 : 150 combinaisons · total 544 : 137 combinaisons · total 545 : 149 combinaisons · total 546 : 135 combinaisons · total 547 : 147 combinaisons · total 548 : 133 combinaisons · total 549 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 550 551 552 553 554 555 556 557 558 559",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 550 : 168 combinaisons · total 551 : 141 combinaisons · total 552 : 127 combinaisons · total 553 : 140 combinaisons · total 554 : 127 combinaisons · total 555 : 140 combinaisons · total 556 : 127 combinaisons · total 557 : 141 combinaisons · total 558 : 128 combinaisons · total 559 : 142 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 560 561 562 563 564 565 566 567 568 569",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 560 : 168 combinaisons · total 561 : 143 combinaisons · total 562 : 129 combinaisons · total 563 : 141 combinaisons · total 564 : 127 combinaisons · total 565 : 139 combinaisons · total 566 : 124 combinaisons · total 567 : 136 combinaisons · total 568 : 121 combinaisons · total 569 : 132 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 570 571 572 573 574 575 576 577 578 579",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 570 : 155 combinaisons · total 571 : 129 combinaisons · total 572 : 115 combinaisons · total 573 : 128 combinaisons · total 574 : 115 combinaisons · total 575 : 128 combinaisons · total 576 : 115 combinaisons · total 577 : 129 combinaisons · total 578 : 116 combinaisons · total 579 : 130 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 580 581 582 583 584 585 586 587 588 589",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 580 : 156 combinaisons · total 581 : 131 combinaisons · total 582 : 117 combinaisons · total 583 : 129 combinaisons · total 584 : 115 combinaisons · total 585 : 127 combinaisons · total 586 : 112 combinaisons · total 587 : 124 combinaisons · total 588 : 109 combinaisons · total 589 : 120 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 590 591 592 593 594 595 596 597 598 599",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 590 : 143 combinaisons · total 591 : 117 combinaisons · total 592 : 103 combinaisons · total 593 : 115 combinaisons · total 594 : 102 combinaisons · total 595 : 114 combinaisons · total 596 : 101 combinaisons · total 597 : 114 combinaisons · total 598 : 101 combinaisons · total 599 : 114 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 600 601 602 603 604 605 606 607 608 609",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 600 : 142 combinaisons · total 601 : 115 combinaisons · total 602 : 102 combinaisons · total 603 : 114 combinaisons · total 604 : 101 combinaisons · total 605 : 113 combinaisons · total 606 : 100 combinaisons · total 607 : 112 combinaisons · total 608 : 99 combinaisons · total 609 : 111 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 610 611 612 613 614 615 616 617 618 619",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 610 : 136 combinaisons · total 611 : 110 combinaisons · total 612 : 99 combinaisons · total 613 : 111 combinaisons · total 614 : 101 combinaisons · total 615 : 113 combinaisons · total 616 : 102 combinaisons · total 617 : 114 combinaisons · total 618 : 103 combinaisons · total 619 : 113 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 620 621 622 623 624 625 626 627 628 629",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 620 : 140 combinaisons · total 621 : 111 combinaisons · total 622 : 98 combinaisons · total 623 : 104 combinaisons · total 624 : 91 combinaisons · total 625 : 97 combinaisons · total 626 : 84 combinaisons · total 627 : 91 combinaisons · total 628 : 78 combinaisons · total 629 : 86 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 630 631 632 633 634 635 636 637 638 639",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 630 : 112 combinaisons · total 631 : 83 combinaisons · total 632 : 74 combinaisons · total 633 : 83 combinaisons · total 634 : 74 combinaisons · total 635 : 83 combinaisons · total 636 : 74 combinaisons · total 637 : 83 combinaisons · total 638 : 74 combinaisons · total 639 : 83 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 640 641 642 643 644 645 646 647 648 649",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 640 : 112 combinaisons · total 641 : 82 combinaisons · total 642 : 73 combinaisons · total 643 : 80 combinaisons · total 644 : 71 combinaisons · total 645 : 78 combinaisons · total 646 : 69 combinaisons · total 647 : 76 combinaisons · total 648 : 67 combinaisons · total 649 : 74 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 650 651 652 653 654 655 656 657 658 659",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 650 : 103 combinaisons · total 651 : 72 combinaisons · total 652 : 65 combinaisons · total 653 : 72 combinaisons · total 654 : 65 combinaisons · total 655 : 72 combinaisons · total 656 : 65 combinaisons · total 657 : 72 combinaisons · total 658 : 65 combinaisons · total 659 : 72 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 660 661 662 663 664 665 666 667 668 669",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 660 : 103 combinaisons · total 661 : 70 combinaisons · total 662 : 63 combinaisons · total 663 : 68 combinaisons · total 664 : 61 combinaisons · total 665 : 66 combinaisons · total 666 : 59 combinaisons · total 667 : 64 combinaisons · total 668 : 57 combinaisons · total 669 : 62 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 670 671 672 673 674 675 676 677 678 679",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 670 : 93 combinaisons · total 671 : 60 combinaisons · total 672 : 55 combinaisons · total 673 : 61 combinaisons · total 674 : 56 combinaisons · total 675 : 62 combinaisons · total 676 : 57 combinaisons · total 677 : 63 combinaisons · total 678 : 58 combinaisons · total 679 : 64 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 680 681 682 683 684 685 686 687 688 689",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 680 : 97 combinaisons · total 681 : 62 combinaisons · total 682 : 56 combinaisons · total 683 : 60 combinaisons · total 684 : 54 combinaisons · total 685 : 58 combinaisons · total 686 : 52 combinaisons · total 687 : 56 combinaisons · total 688 : 50 combinaisons · total 689 : 54 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 690 691 692 693 694 695 696 697 698 699",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 690 : 86 combinaisons · total 691 : 52 combinaisons · total 692 : 48 combinaisons · total 693 : 53 combinaisons · total 694 : 49 combinaisons · total 695 : 54 combinaisons · total 696 : 50 combinaisons · total 697 : 55 combinaisons · total 698 : 51 combinaisons · total 699 : 56 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 700 701 702 703 704 705 706 707 708 709",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 700 : 91 combinaisons · total 701 : 55 combinaisons · total 702 : 50 combinaisons · total 703 : 55 combinaisons · total 704 : 50 combinaisons · total 705 : 55 combinaisons · total 706 : 51 combinaisons · total 707 : 56 combinaisons · total 708 : 52 combinaisons · total 709 : 58 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 710 711 712 713 714 715 716 717 718 719",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 710 : 91 combinaisons · total 711 : 59 combinaisons · total 712 : 57 combinaisons · total 713 : 63 combinaisons · total 714 : 61 combinaisons · total 715 : 67 combinaisons · total 716 : 64 combinaisons · total 717 : 69 combinaisons · total 718 : 66 combinaisons · total 719 : 69 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 720 721 722 723 724 725 726 727 728 729",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 720 : 101 combinaisons · total 721 : 65 combinaisons · total 722 : 59 combinaisons · total 723 : 60 combinaisons · total 724 : 54 combinaisons · total 725 : 55 combinaisons · total 726 : 49 combinaisons · total 727 : 51 combinaisons · total 728 : 45 combinaisons · total 729 : 48 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 730 731 732 733 734 735 736 737 738 739",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 730 : 78 combinaisons · total 731 : 47 combinaisons · total 732 : 43 combinaisons · total 733 : 48 combinaisons · total 734 : 44 combinaisons · total 735 : 49 combinaisons · total 736 : 45 combinaisons · total 737 : 50 combinaisons · total 738 : 46 combinaisons · total 739 : 51 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 740 741 742 743 744 745 746 747 748 749",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 740 : 80 combinaisons · total 741 : 50 combinaisons · total 742 : 45 combinaisons · total 743 : 49 combinaisons · total 744 : 44 combinaisons · total 745 : 48 combinaisons · total 746 : 43 combinaisons · total 747 : 47 combinaisons · total 748 : 42 combinaisons · total 749 : 46 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 750 751 752 753 754 755 756 757 758 759",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 750 : 73 combinaisons · total 751 : 46 combinaisons · total 752 : 42 combinaisons · total 753 : 47 combinaisons · total 754 : 43 combinaisons · total 755 : 48 combinaisons · total 756 : 44 combinaisons · total 757 : 49 combinaisons · total 758 : 45 combinaisons · total 759 : 50 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 760 761 762 763 764 765 766 767 768 769",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 760 : 76 combinaisons · total 761 : 49 combinaisons · total 762 : 44 combinaisons · total 763 : 48 combinaisons · total 764 : 43 combinaisons · total 765 : 47 combinaisons · total 766 : 42 combinaisons · total 767 : 46 combinaisons · total 768 : 41 combinaisons · total 769 : 45 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 770 771 772 773 774 775 776 777 778 779",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 770 : 69 combinaisons · total 771 : 46 combinaisons · total 772 : 42 combinaisons · total 773 : 47 combinaisons · total 774 : 43 combinaisons · total 775 : 48 combinaisons · total 776 : 44 combinaisons · total 777 : 49 combinaisons · total 778 : 45 combinaisons · total 779 : 50 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 780 781 782 783 784 785 786 787 788 789",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 780 : 73 combinaisons · total 781 : 49 combinaisons · total 782 : 44 combinaisons · total 783 : 48 combinaisons · total 784 : 43 combinaisons · total 785 : 47 combinaisons · total 786 : 42 combinaisons · total 787 : 46 combinaisons · total 788 : 41 combinaisons · total 789 : 45 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 790 791 792 793 794 795 796 797 798 799",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 790 : 67 combinaisons · total 791 : 46 combinaisons · total 792 : 42 combinaisons · total 793 : 47 combinaisons · total 794 : 43 combinaisons · total 795 : 48 combinaisons · total 796 : 44 combinaisons · total 797 : 49 combinaisons · total 798 : 45 combinaisons · total 799 : 50 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 800 801 802 803 804 805 806 807 808 809",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 800 : 72 combinaisons · total 801 : 49 combinaisons · total 802 : 44 combinaisons · total 803 : 48 combinaisons · total 804 : 43 combinaisons · total 805 : 47 combinaisons · total 806 : 42 combinaisons · total 807 : 46 combinaisons · total 808 : 41 combinaisons · total 809 : 45 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 810 811 812 813 814 815 816 817 818 819",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 810 : 65 combinaisons · total 811 : 45 combinaisons · total 812 : 41 combinaisons · total 813 : 45 combinaisons · total 814 : 41 combinaisons · total 815 : 45 combinaisons · total 816 : 40 combinaisons · total 817 : 44 combinaisons · total 818 : 39 combinaisons · total 819 : 42 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 820 821 822 823 824 825 826 827 828 829",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 820 : 62 combinaisons · total 821 : 39 combinaisons · total 822 : 33 combinaisons · total 823 : 36 combinaisons · total 824 : 31 combinaisons · total 825 : 34 combinaisons · total 826 : 29 combinaisons · total 827 : 33 combinaisons · total 828 : 28 combinaisons · total 829 : 32 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 830 831 832 833 834 835 836 837 838 839",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 830 : 52 combinaisons · total 831 : 32 combinaisons · total 832 : 28 combinaisons · total 833 : 32 combinaisons · total 834 : 28 combinaisons · total 835 : 32 combinaisons · total 836 : 28 combinaisons · total 837 : 32 combinaisons · total 838 : 28 combinaisons · total 839 : 32 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 840 841 842 843 844 845 846 847 848 849",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 840 : 53 combinaisons · total 841 : 31 combinaisons · total 842 : 27 combinaisons · total 843 : 30 combinaisons · total 844 : 26 combinaisons · total 845 : 29 combinaisons · total 846 : 25 combinaisons · total 847 : 28 combinaisons · total 848 : 24 combinaisons · total 849 : 27 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 850 851 852 853 854 855 856 857 858 859",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 850 : 47 combinaisons · total 851 : 27 combinaisons · total 852 : 24 combinaisons · total 853 : 27 combinaisons · total 854 : 24 combinaisons · total 855 : 27 combinaisons · total 856 : 24 combinaisons · total 857 : 27 combinaisons · total 858 : 24 combinaisons · total 859 : 27 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 860 861 862 863 864 865 866 867 868 869",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 860 : 47 combinaisons · total 861 : 25 combinaisons · total 862 : 22 combinaisons · total 863 : 24 combinaisons · total 864 : 21 combinaisons · total 865 : 23 combinaisons · total 866 : 20 combinaisons · total 867 : 22 combinaisons · total 868 : 19 combinaisons · total 869 : 21 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 870 871 872 873 874 875 876 877 878 879",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 870 : 41 combinaisons · total 871 : 21 combinaisons · total 872 : 19 combinaisons · total 873 : 21 combinaisons · total 874 : 19 combinaisons · total 875 : 21 combinaisons · total 876 : 19 combinaisons · total 877 : 21 combinaisons · total 878 : 19 combinaisons · total 879 : 21 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 880 881 882 883 884 885 886 887 888 889",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 880 : 41 combinaisons · total 881 : 19 combinaisons · total 882 : 17 combinaisons · total 883 : 18 combinaisons · total 884 : 16 combinaisons · total 885 : 17 combinaisons · total 886 : 15 combinaisons · total 887 : 16 combinaisons · total 888 : 14 combinaisons · total 889 : 15 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 890 891 892 893 894 895 896 897 898 899",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 890 : 34 combinaisons · total 891 : 14 combinaisons · total 892 : 13 combinaisons · total 893 : 14 combinaisons · total 894 : 13 combinaisons · total 895 : 14 combinaisons · total 896 : 13 combinaisons · total 897 : 14 combinaisons · total 898 : 13 combinaisons · total 899 : 14 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 900 901 902 903 904 905 906 907 908 909",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 900 : 34 combinaisons · total 901 : 13 combinaisons · total 902 : 12 combinaisons · total 903 : 13 combinaisons · total 904 : 12 combinaisons · total 905 : 13 combinaisons · total 906 : 13 combinaisons · total 907 : 14 combinaisons · total 908 : 14 combinaisons · total 909 : 16 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 910 911 912 913 914 915 916 917 918 919",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 910 : 35 combinaisons · total 911 : 17 combinaisons · total 912 : 18 combinaisons · total 913 : 19 combinaisons · total 914 : 19 combinaisons · total 915 : 20 combinaisons · total 916 : 19 combinaisons · total 917 : 19 combinaisons · total 918 : 18 combinaisons · total 919 : 17 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 920 921 922 923 924 925 926 927 928 929",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 920 : 34 combinaisons · total 921 : 13 combinaisons · total 922 : 11 combinaisons · total 923 : 11 combinaisons · total 924 : 10 combinaisons · total 925 : 10 combinaisons · total 926 : 9 combinaisons · total 927 : 10 combinaisons · total 928 : 9 combinaisons · total 929 : 10 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 930 931 932 933 934 935 936 937 938 939",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 930 : 27 combinaisons · total 931 : 10 combinaisons · total 932 : 9 combinaisons · total 933 : 10 combinaisons · total 934 : 9 combinaisons · total 935 : 10 combinaisons · total 936 : 9 combinaisons · total 937 : 10 combinaisons · total 938 : 9 combinaisons · total 939 : 10 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 940 941 942 943 944 945 946 947 948 949",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 940 : 26 combinaisons · total 941 : 9 combinaisons · total 942 : 8 combinaisons · total 943 : 9 combinaisons · total 944 : 8 combinaisons · total 945 : 9 combinaisons · total 946 : 8 combinaisons · total 947 : 9 combinaisons · total 948 : 8 combinaisons · total 949 : 9 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 950 951 952 953 954 955 956 957 958 959",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 950 : 23 combinaisons · total 951 : 9 combinaisons · total 952 : 8 combinaisons · total 953 : 9 combinaisons · total 954 : 8 combinaisons · total 955 : 9 combinaisons · total 956 : 8 combinaisons · total 957 : 9 combinaisons · total 958 : 8 combinaisons · total 959 : 9 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 960 961 962 963 964 965 966 967 968 969",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 960 : 22 combinaisons · total 961 : 8 combinaisons · total 962 : 7 combinaisons · total 963 : 8 combinaisons · total 964 : 7 combinaisons · total 965 : 8 combinaisons · total 966 : 7 combinaisons · total 967 : 8 combinaisons · total 968 : 7 combinaisons · total 969 : 8 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 970 971 972 973 974 975 976 977 978 979",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 970 : 20 combinaisons · total 971 : 9 combinaisons · total 972 : 8 combinaisons · total 973 : 9 combinaisons · total 974 : 8 combinaisons · total 975 : 9 combinaisons · total 976 : 8 combinaisons · total 977 : 9 combinaisons · total 978 : 8 combinaisons · total 979 : 9 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 980 981 982 983 984 985 986 987 988 989",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 980 : 19 combinaisons · total 981 : 8 combinaisons · total 982 : 7 combinaisons · total 983 : 8 combinaisons · total 984 : 7 combinaisons · total 985 : 8 combinaisons · total 986 : 7 combinaisons · total 987 : 8 combinaisons · total 988 : 7 combinaisons · total 989 : 8 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Hébreu Syriaque Phénicien Araméen 990 991 992 993 994 995 996 997 998 999",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Hébreu, Syriaque, Phénicien, Araméen",
+       "comptes": "total 990 : 18 combinaisons · total 991 : 9 combinaisons · total 992 : 8 combinaisons · total 993 : 9 combinaisons · total 994 : 8 combinaisons · total 995 : 9 combinaisons · total 996 : 8 combinaisons · total 997 : 9 combinaisons · total 998 : 8 combinaisons · total 999 : 9 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 1 2 3 4 5 6 7 8 9",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 1 : 1 combinaison · total 2 : 1 combinaison · total 3 : 2 combinaisons · total 4 : 2 combinaisons · total 5 : 3 combinaisons · total 6 : 3 combinaisons · total 7 : 4 combinaisons · total 8 : 5 combinaisons · total 9 : 6 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 10 11 12 13 14 15 16 17 18 19",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 10 : 8 combinaisons · total 11 : 8 combinaisons · total 12 : 10 combinaisons · total 13 : 11 combinaisons · total 14 : 12 combinaisons · total 15 : 14 combinaisons · total 16 : 14 combinaisons · total 17 : 16 combinaisons · total 18 : 17 combinaisons · total 19 : 18 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 20 21 22 23 24 25 26 27 28 29",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 20 : 20 combinaisons · total 21 : 20 combinaisons · total 22 : 22 combinaisons · total 23 : 22 combinaisons · total 24 : 23 combinaisons · total 25 : 24 combinaisons · total 26 : 23 combinaisons · total 27 : 25 combinaisons · total 28 : 24 combinaisons · total 29 : 25 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 30 31 32 33 34 35 36 37 38 39",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 30 : 26 combinaisons · total 31 : 25 combinaisons · total 32 : 25 combinaisons · total 33 : 26 combinaisons · total 34 : 26 combinaisons · total 35 : 27 combinaisons · total 36 : 25 combinaisons · total 37 : 26 combinaisons · total 38 : 26 combinaisons · total 39 : 28 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 40 41 42 43 44 45 46 47 48 49",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 40 : 30 combinaisons · total 41 : 30 combinaisons · total 42 : 32 combinaisons · total 43 : 33 combinaisons · total 44 : 34 combinaisons · total 45 : 36 combinaisons · total 46 : 35 combinaisons · total 47 : 37 combinaisons · total 48 : 36 combinaisons · total 49 : 37 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 50 51 52 53 54 55 56 57 58 59",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 50 : 40 combinaisons · total 51 : 39 combinaisons · total 52 : 40 combinaisons · total 53 : 40 combinaisons · total 54 : 41 combinaisons · total 55 : 42 combinaisons · total 56 : 40 combinaisons · total 57 : 42 combinaisons · total 58 : 42 combinaisons · total 59 : 44 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 60 61 62 63 64 65 66 67 68 69",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 60 : 48 combinaisons · total 61 : 47 combinaisons · total 62 : 50 combinaisons · total 63 : 51 combinaisons · total 64 : 53 combinaisons · total 65 : 55 combinaisons · total 66 : 54 combinaisons · total 67 : 57 combinaisons · total 68 : 57 combinaisons · total 69 : 59 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 70 71 72 73 74 75 76 77 78 79",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 70 : 64 combinaisons · total 71 : 62 combinaisons · total 72 : 66 combinaisons · total 73 : 65 combinaisons · total 74 : 67 combinaisons · total 75 : 67 combinaisons · total 76 : 65 combinaisons · total 77 : 67 combinaisons · total 78 : 67 combinaisons · total 79 : 69 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 80 81 82 83 84 85 86 87 88 89",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 80 : 75 combinaisons · total 81 : 72 combinaisons · total 82 : 77 combinaisons · total 83 : 76 combinaisons · total 84 : 80 combinaisons · total 85 : 80 combinaisons · total 86 : 79 combinaisons · total 87 : 82 combinaisons · total 88 : 82 combinaisons · total 89 : 84 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 90 91 92 93 94 95 96 97 98 99",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 90 : 91 combinaisons · total 91 : 87 combinaisons · total 92 : 93 combinaisons · total 93 : 90 combinaisons · total 94 : 94 combinaisons · total 95 : 92 combinaisons · total 96 : 90 combinaisons · total 97 : 92 combinaisons · total 98 : 92 combinaisons · total 99 : 94 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 100 101 102 103 104 105 106 107 108 109",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 100 : 102 combinaisons · total 101 : 97 combinaisons · total 102 : 104 combinaisons · total 103 : 101 combinaisons · total 104 : 106 combinaisons · total 105 : 103 combinaisons · total 106 : 101 combinaisons · total 107 : 103 combinaisons · total 108 : 102 combinaisons · total 109 : 104 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 110 111 112 113 114 115 116 117 118 119",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 110 : 112 combinaisons · total 111 : 105 combinaisons · total 112 : 113 combinaisons · total 113 : 107 combinaisons · total 114 : 112 combinaisons · total 115 : 108 combinaisons · total 116 : 106 combinaisons · total 117 : 109 combinaisons · total 118 : 110 combinaisons · total 119 : 113 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 120 121 122 123 124 125 126 127 128 129",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 120 : 123 combinaisons · total 121 : 116 combinaisons · total 122 : 126 combinaisons · total 123 : 120 combinaisons · total 124 : 127 combinaisons · total 125 : 122 combinaisons · total 126 : 119 combinaisons · total 127 : 121 combinaisons · total 128 : 118 combinaisons · total 129 : 120 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 130 131 132 133 134 135 136 137 138 139",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 130 : 129 combinaisons · total 131 : 120 combinaisons · total 132 : 128 combinaisons · total 133 : 120 combinaisons · total 134 : 125 combinaisons · total 135 : 119 combinaisons · total 136 : 115 combinaisons · total 137 : 118 combinaisons · total 138 : 117 combinaisons · total 139 : 121 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 140 141 142 143 144 145 146 147 148 149",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 140 : 131 combinaisons · total 141 : 122 combinaisons · total 142 : 133 combinaisons · total 143 : 125 combinaisons · total 144 : 131 combinaisons · total 145 : 126 combinaisons · total 146 : 121 combinaisons · total 147 : 125 combinaisons · total 148 : 121 combinaisons · total 149 : 125 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 150 151 152 153 154 155 156 157 158 159",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 150 : 135 combinaisons · total 151 : 125 combinaisons · total 152 : 133 combinaisons · total 153 : 123 combinaisons · total 154 : 127 combinaisons · total 155 : 122 combinaisons · total 156 : 115 combinaisons · total 157 : 121 combinaisons · total 158 : 117 combinaisons · total 159 : 123 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 160 161 162 163 164 165 166 167 168 169",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 160 : 133 combinaisons · total 161 : 124 combinaisons · total 162 : 135 combinaisons · total 163 : 127 combinaisons · total 164 : 131 combinaisons · total 165 : 128 combinaisons · total 166 : 119 combinaisons · total 167 : 126 combinaisons · total 168 : 119 combinaisons · total 169 : 125 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 170 171 172 173 174 175 176 177 178 179",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 170 : 133 combinaisons · total 171 : 123 combinaisons · total 172 : 129 combinaisons · total 173 : 118 combinaisons · total 174 : 119 combinaisons · total 175 : 116 combinaisons · total 176 : 105 combinaisons · total 177 : 114 combinaisons · total 178 : 106 combinaisons · total 179 : 114 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 180 181 182 183 184 185 186 187 188 189",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 180 : 123 combinaisons · total 181 : 115 combinaisons · total 182 : 123 combinaisons · total 183 : 116 combinaisons · total 184 : 116 combinaisons · total 185 : 117 combinaisons · total 186 : 104 combinaisons · total 187 : 116 combinaisons · total 188 : 107 combinaisons · total 189 : 116 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 190 191 192 193 194 195 196 197 198 199",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 190 : 123 combinaisons · total 191 : 115 combinaisons · total 192 : 121 combinaisons · total 193 : 112 combinaisons · total 194 : 110 combinaisons · total 195 : 111 combinaisons · total 196 : 97 combinaisons · total 197 : 110 combinaisons · total 198 : 99 combinaisons · total 199 : 108 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 200 201 202 203 204 205 206 207 208 209",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 200 : 115 combinaisons · total 201 : 108 combinaisons · total 202 : 113 combinaisons · total 203 : 105 combinaisons · total 204 : 101 combinaisons · total 205 : 103 combinaisons · total 206 : 85 combinaisons · total 207 : 100 combinaisons · total 208 : 89 combinaisons · total 209 : 99 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 210 211 212 213 214 215 216 217 218 219",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 210 : 105 combinaisons · total 211 : 98 combinaisons · total 212 : 102 combinaisons · total 213 : 96 combinaisons · total 214 : 92 combinaisons · total 215 : 98 combinaisons · total 216 : 81 combinaisons · total 217 : 100 combinaisons · total 218 : 90 combinaisons · total 219 : 101 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 220 221 222 223 224 225 226 227 228 229",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 220 : 108 combinaisons · total 221 : 103 combinaisons · total 222 : 108 combinaisons · total 223 : 103 combinaisons · total 224 : 98 combinaisons · total 225 : 103 combinaisons · total 226 : 83 combinaisons · total 227 : 100 combinaisons · total 228 : 86 combinaisons · total 229 : 95 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 230 231 232 233 234 235 236 237 238 239",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 230 : 99 combinaisons · total 231 : 92 combinaisons · total 232 : 92 combinaisons · total 233 : 86 combinaisons · total 234 : 79 combinaisons · total 235 : 84 combinaisons · total 236 : 66 combinaisons · total 237 : 85 combinaisons · total 238 : 75 combinaisons · total 239 : 85 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 240 241 242 243 244 245 246 247 248 249",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 240 : 91 combinaisons · total 241 : 86 combinaisons · total 242 : 91 combinaisons · total 243 : 86 combinaisons · total 244 : 80 combinaisons · total 245 : 84 combinaisons · total 246 : 65 combinaisons · total 247 : 83 combinaisons · total 248 : 73 combinaisons · total 249 : 80 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 250 251 252 253 254 255 256 257 258 259",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 250 : 86 combinaisons · total 251 : 78 combinaisons · total 252 : 80 combinaisons · total 253 : 76 combinaisons · total 254 : 72 combinaisons · total 255 : 76 combinaisons · total 256 : 59 combinaisons · total 257 : 77 combinaisons · total 258 : 70 combinaisons · total 259 : 78 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 260 261 262 263 264 265 266 267 268 269",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 260 : 86 combinaisons · total 261 : 79 combinaisons · total 262 : 84 combinaisons · total 263 : 80 combinaisons · total 264 : 76 combinaisons · total 265 : 79 combinaisons · total 266 : 61 combinaisons · total 267 : 78 combinaisons · total 268 : 70 combinaisons · total 269 : 76 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 270 271 272 273 274 275 276 277 278 279",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 270 : 83 combinaisons · total 271 : 73 combinaisons · total 272 : 75 combinaisons · total 273 : 70 combinaisons · total 274 : 67 combinaisons · total 275 : 69 combinaisons · total 276 : 54 combinaisons · total 277 : 70 combinaisons · total 278 : 64 combinaisons · total 279 : 70 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 280 281 282 283 284 285 286 287 288 289",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 280 : 80 combinaisons · total 281 : 71 combinaisons · total 282 : 76 combinaisons · total 283 : 73 combinaisons · total 284 : 71 combinaisons · total 285 : 73 combinaisons · total 286 : 58 combinaisons · total 287 : 73 combinaisons · total 288 : 68 combinaisons · total 289 : 73 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 290 291 292 293 294 295 296 297 298 299",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 290 : 82 combinaisons · total 291 : 71 combinaisons · total 292 : 75 combinaisons · total 293 : 71 combinaisons · total 294 : 70 combinaisons · total 295 : 71 combinaisons · total 296 : 58 combinaisons · total 297 : 71 combinaisons · total 298 : 66 combinaisons · total 299 : 71 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 300 301 302 303 304 305 306 307 308 309",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 300 : 83 combinaisons · total 301 : 72 combinaisons · total 302 : 76 combinaisons · total 303 : 72 combinaisons · total 304 : 70 combinaisons · total 305 : 71 combinaisons · total 306 : 56 combinaisons · total 307 : 70 combinaisons · total 308 : 66 combinaisons · total 309 : 72 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 310 311 312 313 314 315 316 317 318 319",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 310 : 84 combinaisons · total 311 : 72 combinaisons · total 312 : 78 combinaisons · total 313 : 77 combinaisons · total 314 : 78 combinaisons · total 315 : 83 combinaisons · total 316 : 72 combinaisons · total 317 : 87 combinaisons · total 318 : 83 combinaisons · total 319 : 90 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 320 321 322 323 324 325 326 327 328 329",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 320 : 103 combinaisons · total 321 : 92 combinaisons · total 322 : 97 combinaisons · total 323 : 91 combinaisons · total 324 : 89 combinaisons · total 325 : 89 combinaisons · total 326 : 74 combinaisons · total 327 : 85 combinaisons · total 328 : 76 combinaisons · total 329 : 81 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 330 331 332 333 334 335 336 337 338 339",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 330 : 91 combinaisons · total 331 : 79 combinaisons · total 332 : 81 combinaisons · total 333 : 78 combinaisons · total 334 : 76 combinaisons · total 335 : 79 combinaisons · total 336 : 66 combinaisons · total 337 : 80 combinaisons · total 338 : 75 combinaisons · total 339 : 83 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 340 341 342 343 344 345 346 347 348 349",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 340 : 94 combinaisons · total 341 : 84 combinaisons · total 342 : 90 combinaisons · total 343 : 85 combinaisons · total 344 : 82 combinaisons · total 345 : 84 combinaisons · total 346 : 70 combinaisons · total 347 : 83 combinaisons · total 348 : 75 combinaisons · total 349 : 81 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 350 351 352 353 354 355 356 357 358 359",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 350 : 92 combinaisons · total 351 : 81 combinaisons · total 352 : 84 combinaisons · total 353 : 81 combinaisons · total 354 : 79 combinaisons · total 355 : 83 combinaisons · total 356 : 69 combinaisons · total 357 : 84 combinaisons · total 358 : 78 combinaisons · total 359 : 87 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 360 361 362 363 364 365 366 367 368 369",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 360 : 99 combinaisons · total 361 : 90 combinaisons · total 362 : 96 combinaisons · total 363 : 91 combinaisons · total 364 : 87 combinaisons · total 365 : 90 combinaisons · total 366 : 73 combinaisons · total 367 : 89 combinaisons · total 368 : 80 combinaisons · total 369 : 87 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 370 371 372 373 374 375 376 377 378 379",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 370 : 96 combinaisons · total 371 : 86 combinaisons · total 372 : 89 combinaisons · total 373 : 85 combinaisons · total 374 : 82 combinaisons · total 375 : 86 combinaisons · total 376 : 70 combinaisons · total 377 : 87 combinaisons · total 378 : 80 combinaisons · total 379 : 89 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 380 381 382 383 384 385 386 387 388 389",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 380 : 101 combinaisons · total 381 : 92 combinaisons · total 382 : 98 combinaisons · total 383 : 94 combinaisons · total 384 : 90 combinaisons · total 385 : 94 combinaisons · total 386 : 76 combinaisons · total 387 : 94 combinaisons · total 388 : 86 combinaisons · total 389 : 94 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 390 391 392 393 394 395 396 397 398 399",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 390 : 104 combinaisons · total 391 : 94 combinaisons · total 392 : 99 combinaisons · total 393 : 94 combinaisons · total 394 : 91 combinaisons · total 395 : 94 combinaisons · total 396 : 75 combinaisons · total 397 : 93 combinaisons · total 398 : 84 combinaisons · total 399 : 92 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 400 401 402 403 404 405 406 407 408 409",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 400 : 104 combinaisons · total 401 : 92 combinaisons · total 402 : 95 combinaisons · total 403 : 89 combinaisons · total 404 : 84 combinaisons · total 405 : 87 combinaisons · total 406 : 66 combinaisons · total 407 : 86 combinaisons · total 408 : 78 combinaisons · total 409 : 87 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 410 411 412 413 414 415 416 417 418 419",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 410 : 100 combinaisons · total 411 : 89 combinaisons · total 412 : 95 combinaisons · total 413 : 94 combinaisons · total 414 : 92 combinaisons · total 415 : 100 combinaisons · total 416 : 81 combinaisons · total 417 : 104 combinaisons · total 418 : 97 combinaisons · total 419 : 107 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 420 421 422 423 424 425 426 427 428 429",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 420 : 121 combinaisons · total 421 : 109 combinaisons · total 422 : 114 combinaisons · total 423 : 107 combinaisons · total 424 : 102 combinaisons · total 425 : 104 combinaisons · total 426 : 81 combinaisons · total 427 : 100 combinaisons · total 428 : 88 combinaisons · total 429 : 95 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 430 431 432 433 434 435 436 437 438 439",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 430 : 107 combinaisons · total 431 : 93 combinaisons · total 432 : 95 combinaisons · total 433 : 92 combinaisons · total 434 : 88 combinaisons · total 435 : 93 combinaisons · total 436 : 72 combinaisons · total 437 : 94 combinaisons · total 438 : 87 combinaisons · total 439 : 97 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 440 441 442 443 444 445 446 447 448 449",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 440 : 112 combinaisons · total 441 : 97 combinaisons · total 442 : 103 combinaisons · total 443 : 97 combinaisons · total 444 : 92 combinaisons · total 445 : 95 combinaisons · total 446 : 74 combinaisons · total 447 : 94 combinaisons · total 448 : 84 combinaisons · total 449 : 91 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 450 451 452 453 454 455 456 457 458 459",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 450 : 107 combinaisons · total 451 : 91 combinaisons · total 452 : 94 combinaisons · total 453 : 91 combinaisons · total 454 : 88 combinaisons · total 455 : 93 combinaisons · total 456 : 72 combinaisons · total 457 : 94 combinaisons · total 458 : 87 combinaisons · total 459 : 97 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 460 461 462 463 464 465 466 467 468 469",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 460 : 114 combinaisons · total 461 : 98 combinaisons · total 462 : 104 combinaisons · total 463 : 98 combinaisons · total 464 : 93 combinaisons · total 465 : 96 combinaisons · total 466 : 74 combinaisons · total 467 : 95 combinaisons · total 468 : 85 combinaisons · total 469 : 92 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 470 471 472 473 474 475 476 477 478 479",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 470 : 107 combinaisons · total 471 : 90 combinaisons · total 472 : 93 combinaisons · total 473 : 89 combinaisons · total 474 : 86 combinaisons · total 475 : 90 combinaisons · total 476 : 70 combinaisons · total 477 : 91 combinaisons · total 478 : 84 combinaisons · total 479 : 93 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 480 481 482 483 484 485 486 487 488 489",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 480 : 112 combinaisons · total 481 : 95 combinaisons · total 482 : 101 combinaisons · total 483 : 97 combinaisons · total 484 : 93 combinaisons · total 485 : 97 combinaisons · total 486 : 76 combinaisons · total 487 : 97 combinaisons · total 488 : 89 combinaisons · total 489 : 97 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 490 491 492 493 494 495 496 497 498 499",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 490 : 113 combinaisons · total 491 : 96 combinaisons · total 492 : 101 combinaisons · total 493 : 96 combinaisons · total 494 : 93 combinaisons · total 495 : 96 combinaisons · total 496 : 75 combinaisons · total 497 : 95 combinaisons · total 498 : 86 combinaisons · total 499 : 94 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 500 501 502 503 504 505 506 507 508 509",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 500 : 113 combinaisons · total 501 : 94 combinaisons · total 502 : 97 combinaisons · total 503 : 92 combinaisons · total 504 : 87 combinaisons · total 505 : 91 combinaisons · total 506 : 69 combinaisons · total 507 : 91 combinaisons · total 508 : 84 combinaisons · total 509 : 94 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 510 511 512 513 514 515 516 517 518 519",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 510 : 114 combinaisons · total 511 : 98 combinaisons · total 512 : 106 combinaisons · total 513 : 106 combinaisons · total 514 : 105 combinaisons · total 515 : 114 combinaisons · total 516 : 95 combinaisons · total 517 : 120 combinaisons · total 518 : 113 combinaisons · total 519 : 123 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 520 521 522 523 524 525 526 527 528 529",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 520 : 142 combinaisons · total 521 : 124 combinaisons · total 522 : 130 combinaisons · total 523 : 121 combinaisons · total 524 : 116 combinaisons · total 525 : 116 combinaisons · total 526 : 92 combinaisons · total 527 : 110 combinaisons · total 528 : 98 combinaisons · total 529 : 105 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 530 531 532 533 534 535 536 537 538 539",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 530 : 121 combinaisons · total 531 : 103 combinaisons · total 532 : 106 combinaisons · total 533 : 103 combinaisons · total 534 : 100 combinaisons · total 535 : 105 combinaisons · total 536 : 83 combinaisons · total 537 : 106 combinaisons · total 538 : 99 combinaisons · total 539 : 110 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 540 541 542 543 544 545 546 547 548 549",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 540 : 128 combinaisons · total 541 : 110 combinaisons · total 542 : 117 combinaisons · total 543 : 110 combinaisons · total 544 : 105 combinaisons · total 545 : 108 combinaisons · total 546 : 86 combinaisons · total 547 : 107 combinaisons · total 548 : 96 combinaisons · total 549 : 104 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 550 551 552 553 554 555 556 557 558 559",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 550 : 123 combinaisons · total 551 : 105 combinaisons · total 552 : 109 combinaisons · total 553 : 106 combinaisons · total 554 : 103 combinaisons · total 555 : 109 combinaisons · total 556 : 86 combinaisons · total 557 : 110 combinaisons · total 558 : 102 combinaisons · total 559 : 114 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 560 561 562 563 564 565 566 567 568 569",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 560 : 134 combinaisons · total 561 : 116 combinaisons · total 562 : 123 combinaisons · total 563 : 116 combinaisons · total 564 : 110 combinaisons · total 565 : 114 combinaisons · total 566 : 89 combinaisons · total 567 : 113 combinaisons · total 568 : 101 combinaisons · total 569 : 110 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 570 571 572 573 574 575 576 577 578 579",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 570 : 127 combinaisons · total 571 : 109 combinaisons · total 572 : 113 combinaisons · total 573 : 109 combinaisons · total 574 : 105 combinaisons · total 575 : 111 combinaisons · total 576 : 87 combinaisons · total 577 : 112 combinaisons · total 578 : 103 combinaisons · total 579 : 115 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 580 581 582 583 584 585 586 587 588 589",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 580 : 136 combinaisons · total 581 : 118 combinaisons · total 582 : 125 combinaisons · total 583 : 120 combinaisons · total 584 : 114 combinaisons · total 585 : 120 combinaisons · total 586 : 94 combinaisons · total 587 : 120 combinaisons · total 588 : 109 combinaisons · total 589 : 120 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 590 591 592 593 594 595 596 597 598 599",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 590 : 138 combinaisons · total 591 : 120 combinaisons · total 592 : 126 combinaisons · total 593 : 120 combinaisons · total 594 : 115 combinaisons · total 595 : 120 combinaisons · total 596 : 92 combinaisons · total 597 : 118 combinaisons · total 598 : 105 combinaisons · total 599 : 116 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 600 601 602 603 604 605 606 607 608 609",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 600 : 137 combinaisons · total 601 : 116 combinaisons · total 602 : 118 combinaisons · total 603 : 112 combinaisons · total 604 : 104 combinaisons · total 605 : 111 combinaisons · total 606 : 82 combinaisons · total 607 : 112 combinaisons · total 608 : 102 combinaisons · total 609 : 116 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 610 611 612 613 614 615 616 617 618 619",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 610 : 139 combinaisons · total 611 : 122 combinaisons · total 612 : 132 combinaisons · total 613 : 132 combinaisons · total 614 : 128 combinaisons · total 615 : 140 combinaisons · total 616 : 112 combinaisons · total 617 : 145 combinaisons · total 618 : 134 combinaisons · total 619 : 147 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 620 621 622 623 624 625 626 627 628 629",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 620 : 168 combinaisons · total 621 : 147 combinaisons · total 622 : 152 combinaisons · total 623 : 141 combinaisons · total 624 : 133 combinaisons · total 625 : 135 combinaisons · total 626 : 102 combinaisons · total 627 : 129 combinaisons · total 628 : 113 combinaisons · total 629 : 123 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 630 631 632 633 634 635 636 637 638 639",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 630 : 143 combinaisons · total 631 : 122 combinaisons · total 632 : 125 combinaisons · total 633 : 122 combinaisons · total 634 : 116 combinaisons · total 635 : 124 combinaisons · total 636 : 92 combinaisons · total 637 : 125 combinaisons · total 638 : 115 combinaisons · total 639 : 129 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 640 641 642 643 644 645 646 647 648 649",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 640 : 151 combinaisons · total 641 : 128 combinaisons · total 642 : 135 combinaisons · total 643 : 127 combinaisons · total 644 : 119 combinaisons · total 645 : 124 combinaisons · total 646 : 93 combinaisons · total 647 : 123 combinaisons · total 648 : 109 combinaisons · total 649 : 119 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 650 651 652 653 654 655 656 657 658 659",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 650 : 144 combinaisons · total 651 : 121 combinaisons · total 652 : 125 combinaisons · total 653 : 122 combinaisons · total 654 : 117 combinaisons · total 655 : 125 combinaisons · total 656 : 92 combinaisons · total 657 : 126 combinaisons · total 658 : 116 combinaisons · total 659 : 130 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 660 661 662 663 664 665 666 667 668 669",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 660 : 156 combinaisons · total 661 : 130 combinaisons · total 662 : 137 combinaisons · total 663 : 129 combinaisons · total 664 : 121 combinaisons · total 665 : 126 combinaisons · total 666 : 93 combinaisons · total 667 : 125 combinaisons · total 668 : 111 combinaisons · total 669 : 121 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 670 671 672 673 674 675 676 677 678 679",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 670 : 146 combinaisons · total 671 : 120 combinaisons · total 672 : 124 combinaisons · total 673 : 120 combinaisons · total 674 : 115 combinaisons · total 675 : 122 combinaisons · total 676 : 90 combinaisons · total 677 : 123 combinaisons · total 678 : 113 combinaisons · total 679 : 126 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 680 681 682 683 684 685 686 687 688 689",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 680 : 156 combinaisons · total 681 : 128 combinaisons · total 682 : 135 combinaisons · total 683 : 130 combinaisons · total 684 : 123 combinaisons · total 685 : 130 combinaisons · total 686 : 97 combinaisons · total 687 : 130 combinaisons · total 688 : 118 combinaisons · total 689 : 130 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 690 691 692 693 694 695 696 697 698 699",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 690 : 157 combinaisons · total 691 : 129 combinaisons · total 692 : 135 combinaisons · total 693 : 128 combinaisons · total 694 : 122 combinaisons · total 695 : 127 combinaisons · total 696 : 93 combinaisons · total 697 : 125 combinaisons · total 698 : 111 combinaisons · total 699 : 122 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 700 701 702 703 704 705 706 707 708 709",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 700 : 153 combinaisons · total 701 : 121 combinaisons · total 702 : 123 combinaisons · total 703 : 118 combinaisons · total 704 : 110 combinaisons · total 705 : 118 combinaisons · total 706 : 85 combinaisons · total 707 : 120 combinaisons · total 708 : 111 combinaisons · total 709 : 126 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 710 711 712 713 714 715 716 717 718 719",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 710 : 161 combinaisons · total 711 : 134 combinaisons · total 712 : 146 combinaisons · total 713 : 147 combinaisons · total 714 : 144 combinaisons · total 715 : 157 combinaisons · total 716 : 126 combinaisons · total 717 : 164 combinaisons · total 718 : 153 combinaisons · total 719 : 166 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 720 721 722 723 724 725 726 727 728 729",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 720 : 197 combinaisons · total 721 : 164 combinaisons · total 722 : 170 combinaisons · total 723 : 157 combinaisons · total 724 : 149 combinaisons · total 725 : 149 combinaisons · total 726 : 113 combinaisons · total 727 : 141 combinaisons · total 728 : 125 combinaisons · total 729 : 135 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 730 731 732 733 734 735 736 737 738 739",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 730 : 165 combinaisons · total 731 : 134 combinaisons · total 732 : 138 combinaisons · total 733 : 135 combinaisons · total 734 : 130 combinaisons · total 735 : 138 combinaisons · total 736 : 103 combinaisons · total 737 : 139 combinaisons · total 738 : 129 combinaisons · total 739 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 740 741 742 743 744 745 746 747 748 749",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 740 : 174 combinaisons · total 741 : 142 combinaisons · total 742 : 150 combinaisons · total 743 : 141 combinaisons · total 744 : 133 combinaisons · total 745 : 138 combinaisons · total 746 : 105 combinaisons · total 747 : 137 combinaisons · total 748 : 122 combinaisons · total 749 : 133 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 750 751 752 753 754 755 756 757 758 759",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 750 : 167 combinaisons · total 751 : 136 combinaisons · total 752 : 141 combinaisons · total 753 : 138 combinaisons · total 754 : 133 combinaisons · total 755 : 142 combinaisons · total 756 : 106 combinaisons · total 757 : 143 combinaisons · total 758 : 132 combinaisons · total 759 : 148 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 760 761 762 763 764 765 766 767 768 769",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 760 : 181 combinaisons · total 761 : 148 combinaisons · total 762 : 156 combinaisons · total 763 : 147 combinaisons · total 764 : 138 combinaisons · total 765 : 144 combinaisons · total 766 : 108 combinaisons · total 767 : 143 combinaisons · total 768 : 127 combinaisons · total 769 : 139 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 770 771 772 773 774 775 776 777 778 779",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 770 : 170 combinaisons · total 771 : 139 combinaisons · total 772 : 144 combinaisons · total 773 : 140 combinaisons · total 774 : 134 combinaisons · total 775 : 143 combinaisons · total 776 : 107 combinaisons · total 777 : 144 combinaisons · total 778 : 132 combinaisons · total 779 : 148 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 780 781 782 783 784 785 786 787 788 789",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 780 : 183 combinaisons · total 781 : 151 combinaisons · total 782 : 159 combinaisons · total 783 : 153 combinaisons · total 784 : 144 combinaisons · total 785 : 153 combinaisons · total 786 : 115 combinaisons · total 787 : 153 combinaisons · total 788 : 138 combinaisons · total 789 : 153 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 790 791 792 793 794 795 796 797 798 799",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 790 : 184 combinaisons · total 791 : 153 combinaisons · total 792 : 160 combinaisons · total 793 : 152 combinaisons · total 794 : 144 combinaisons · total 795 : 151 combinaisons · total 796 : 110 combinaisons · total 797 : 148 combinaisons · total 798 : 130 combinaisons · total 799 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 800 801 802 803 804 805 806 807 808 809",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 800 : 178 combinaisons · total 801 : 143 combinaisons · total 802 : 144 combinaisons · total 803 : 138 combinaisons · total 804 : 127 combinaisons · total 805 : 138 combinaisons · total 806 : 98 combinaisons · total 807 : 141 combinaisons · total 808 : 129 combinaisons · total 809 : 148 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 810 811 812 813 814 815 816 817 818 819",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 810 : 187 combinaisons · total 811 : 158 combinaisons · total 812 : 172 combinaisons · total 813 : 173 combinaisons · total 814 : 167 combinaisons · total 815 : 183 combinaisons · total 816 : 143 combinaisons · total 817 : 189 combinaisons · total 818 : 174 combinaisons · total 819 : 190 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 820 821 822 823 824 825 826 827 828 829",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 820 : 223 combinaisons · total 821 : 187 combinaisons · total 822 : 192 combinaisons · total 823 : 177 combinaisons · total 824 : 166 combinaisons · total 825 : 168 combinaisons · total 826 : 123 combinaisons · total 827 : 160 combinaisons · total 828 : 140 combinaisons · total 829 : 153 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 830 831 832 833 834 835 836 837 838 839",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 830 : 187 combinaisons · total 831 : 153 combinaisons · total 832 : 157 combinaisons · total 833 : 154 combinaisons · total 834 : 146 combinaisons · total 835 : 157 combinaisons · total 836 : 112 combinaisons · total 837 : 158 combinaisons · total 838 : 145 combinaisons · total 839 : 163 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 840 841 842 843 844 845 846 847 848 849",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 840 : 197 combinaisons · total 841 : 160 combinaisons · total 842 : 168 combinaisons · total 843 : 158 combinaisons · total 844 : 147 combinaisons · total 845 : 154 combinaisons · total 846 : 112 combinaisons · total 847 : 153 combinaisons · total 848 : 135 combinaisons · total 849 : 148 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 850 851 852 853 854 855 856 857 858 859",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 850 : 188 combinaisons · total 851 : 152 combinaisons · total 852 : 157 combinaisons · total 853 : 154 combinaisons · total 854 : 147 combinaisons · total 855 : 158 combinaisons · total 856 : 112 combinaisons · total 857 : 159 combinaisons · total 858 : 146 combinaisons · total 859 : 164 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 860 861 862 863 864 865 866 867 868 869",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 860 : 203 combinaisons · total 861 : 162 combinaisons · total 862 : 170 combinaisons · total 863 : 160 combinaisons · total 864 : 149 combinaisons · total 865 : 156 combinaisons · total 866 : 112 combinaisons · total 867 : 155 combinaisons · total 868 : 137 combinaisons · total 869 : 150 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 870 871 872 873 874 875 876 877 878 879",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 870 : 189 combinaisons · total 871 : 150 combinaisons · total 872 : 155 combinaisons · total 873 : 151 combinaisons · total 874 : 144 combinaisons · total 875 : 154 combinaisons · total 876 : 110 combinaisons · total 877 : 155 combinaisons · total 878 : 142 combinaisons · total 879 : 159 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 880 881 882 883 884 885 886 887 888 889",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 880 : 203 combinaisons · total 881 : 161 combinaisons · total 882 : 169 combinaisons · total 883 : 163 combinaisons · total 884 : 153 combinaisons · total 885 : 163 combinaisons · total 886 : 118 combinaisons · total 887 : 163 combinaisons · total 888 : 147 combinaisons · total 889 : 163 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 890 891 892 893 894 895 896 897 898 899",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 890 : 203 combinaisons · total 891 : 162 combinaisons · total 892 : 169 combinaisons · total 893 : 160 combinaisons · total 894 : 151 combinaisons · total 895 : 158 combinaisons · total 896 : 111 combinaisons · total 897 : 155 combinaisons · total 898 : 136 combinaisons · total 899 : 150 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 900 901 902 903 904 905 906 907 908 909",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 900 : 194 combinaisons · total 901 : 148 combinaisons · total 902 : 149 combinaisons · total 903 : 144 combinaisons · total 904 : 133 combinaisons · total 905 : 145 combinaisons · total 906 : 101 combinaisons · total 907 : 149 combinaisons · total 908 : 138 combinaisons · total 909 : 158 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 910 911 912 913 914 915 916 917 918 919",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 910 : 208 combinaisons · total 911 : 169 combinaisons · total 912 : 185 combinaisons · total 913 : 186 combinaisons · total 914 : 180 combinaisons · total 915 : 195 combinaisons · total 916 : 151 combinaisons · total 917 : 200 combinaisons · total 918 : 183 combinaisons · total 919 : 198 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 920 921 922 923 924 925 926 927 928 929",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 920 : 239 combinaisons · total 921 : 190 combinaisons · total 922 : 194 combinaisons · total 923 : 176 combinaisons · total 924 : 164 combinaisons · total 925 : 164 combinaisons · total 926 : 116 combinaisons · total 927 : 155 combinaisons · total 928 : 136 combinaisons · total 929 : 150 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 930 931 932 933 934 935 936 937 938 939",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 930 : 194 combinaisons · total 931 : 151 combinaisons · total 932 : 156 combinaisons · total 933 : 153 combinaisons · total 934 : 145 combinaisons · total 935 : 157 combinaisons · total 936 : 107 combinaisons · total 937 : 157 combinaisons · total 938 : 142 combinaisons · total 939 : 161 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 940 941 942 943 944 945 946 947 948 949",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 940 : 201 combinaisons · total 941 : 156 combinaisons · total 942 : 162 combinaisons · total 943 : 152 combinaisons · total 944 : 139 combinaisons · total 945 : 148 combinaisons · total 946 : 102 combinaisons · total 947 : 147 combinaisons · total 948 : 127 combinaisons · total 949 : 142 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 950 951 952 953 954 955 956 957 958 959",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 950 : 189 combinaisons · total 951 : 147 combinaisons · total 952 : 151 combinaisons · total 953 : 149 combinaisons · total 954 : 139 combinaisons · total 955 : 153 combinaisons · total 956 : 101 combinaisons · total 957 : 153 combinaisons · total 958 : 137 combinaisons · total 959 : 157 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 960 961 962 963 964 965 966 967 968 969",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 960 : 200 combinaisons · total 961 : 153 combinaisons · total 962 : 158 combinaisons · total 963 : 148 combinaisons · total 964 : 133 combinaisons · total 965 : 143 combinaisons · total 966 : 94 combinaisons · total 967 : 142 combinaisons · total 968 : 121 combinaisons · total 969 : 136 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 970 971 972 973 974 975 976 977 978 979",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 970 : 179 combinaisons · total 971 : 137 combinaisons · total 972 : 140 combinaisons · total 973 : 138 combinaisons · total 974 : 127 combinaisons · total 975 : 141 combinaisons · total 976 : 90 combinaisons · total 977 : 141 combinaisons · total 978 : 125 combinaisons · total 979 : 144 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 980 981 982 983 984 985 986 987 988 989",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 980 : 190 combinaisons · total 981 : 145 combinaisons · total 982 : 149 combinaisons · total 983 : 144 combinaisons · total 984 : 129 combinaisons · total 985 : 143 combinaisons · total 986 : 91 combinaisons · total 987 : 143 combinaisons · total 988 : 124 combinaisons · total 989 : 142 combinaisons"
+      },
+      {
+       "cle": "Combinaisons Grec 990 991 992 993 994 995 996 997 998 999",
+       "genre": "table calculée par la fonction de l'app",
+       "alphabets": "Grec",
+       "comptes": "total 990 : 184 combinaisons · total 991 : 141 combinaisons · total 992 : 145 combinaisons · total 993 : 137 combinaisons · total 994 : 123 combinaisons · total 995 : 133 combinaisons · total 996 : 78 combinaisons · total 997 : 129 combinaisons · total 998 : 107 combinaisons · total 999 : 121 combinaisons"
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "Cartes d'audit (Audit Entités) — les cinq alphabets sacrés",
+     "nom": "5 alphabets sacrés",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Resources/sacred-scripts.json",
+     "commit": "c06a083 2026-11-20",
+     "entrees": [
+      {
+       "cle": "Alphabet Hébreu (cartes d'audit) — la valeur de chaque lettre",
+       "genre": "alphabet sacré",
+       "pilier": "féminin (pilier de Binah, nombre à gauche)",
+       "libere_au_niveau": "Famille d'Âmes · 25",
+       "lettres": [
+        "א Aleph 1 — Bœuf — souffle premier, unité indivise.",
+        "ב Beth 2 — Maison — réceptacle, ancrage racine.",
+        "ג Gimel 3 — Chameau — la traversée, la lignée portée.",
+        "ד Daleth 4 — Porte — seuil, passage dimensionnel.",
+        "ה He 5 — Fenêtre — souffle d'incarnation, respiration.",
+        "ו Vav 6 — Crochet — lien ciel-terre, axe vertical.",
+        "ז Zayin 7 — Épée — discernement, ce qui tranche.",
+        "ח Chet 8 — Enclos — la barrière, ce qui contient.",
+        "ט Tet 9 — Panier — la matrice, le bien enfoui.",
+        "י Yod 10 — Main — le point d'origine, la semence.",
+        "כ Kaph 20 — Paume ouverte — la puissance qui reçoit.",
+        "ל Lamed 30 — Aiguillon — l'enseignement, l'élévation.",
+        "מ Mem 40 — Eau — les profondeurs, la mémoire des lignées.",
+        "נ Nun 50 — Poisson — la vie dans le mouvement, la descendance.",
+        "ס Samekh 60 — Appui — le soutien, le cercle qui protège.",
+        "ע Ayin 70 — Œil — la vision, la source.",
+        "פ Pe 80 — Bouche — le Verbe, ce qui est prononcé.",
+        "צ Tsadi 90 — Hameçon — le juste, ce qui pêche l'âme.",
+        "ק Qoph 100 — Nuque — l'arrière-tête, le passage de l'ombre.",
+        "ר Resh 200 — Tête — le commencement, la direction.",
+        "ש Shin 300 — Dent — le feu transformateur, les trois piliers.",
+        "ת Tav 400 — Signe — la marque, l'achèvement du cycle."
+       ]
+      },
+      {
+       "cle": "Alphabet Grec (cartes d'audit) — la valeur de chaque lettre",
+       "genre": "alphabet sacré",
+       "pilier": "masculin (pilier de Chokmah, nombre à droite)",
+       "libere_au_niveau": "Famille d'Âmes · 25",
+       "lettres": [
+        "Α Alpha 1 — Commencement absolu — souffle premier, ouverture de la Monade dans l'incarnation.",
+        "Β Bêta 2 — Maison-corps — réceptacle de la Lumière descendante, ancrage racine.",
+        "Γ Gamma 3 — Triade créatrice — articulation Père-Mère-Enfant dans la lignée.",
+        "Δ Delta 4 — Porte triangulaire — passage S0 → S1, seuil tétraédrique du Feu.",
+        "Ε Epsilon 5 — Souffle d'incarnation — descente du pneuma dans la chair, écho hébreu He.",
+        "Ζ Zêta 7 — Kundalini lovée — éclair vertical du serpent au long de Sushumna.",
+        "Η Êta 8 — Limite gardienne — clôture du champ aurique, décordage thérapeute-patient.",
+        "Θ Thêta 9 — Œil cosmique — vision intérieure radiesthésique, regard du praticien éveillé.",
+        "Ι Iota 10 — Plus petit trait — graine yodh, point d'origine indivisible de l'âme.",
+        "Κ Kappa 20 — Paume offrante — geste d'accueil du Johrei, transmission de la Lumière.",
+        "Λ Lambda 30 — Mont sacré — montée du Pont Cœur Supérieur (C9), élévation guidée.",
+        "Μ Mu 40 — Eaux maternelles — icosaèdre, mémoire liquide transgénérationnelle.",
+        "Ν Nu 50 — Âme plongée — Nefesh dans le sel des larmes, deuil ancestral.",
+        "Ξ Xi 60 — Tissage sacré — entrelacs des trois fils d'âme (Hun-Shen-Po).",
+        "Ο Omicron 70 — Cercle petit — œil de la conscience locale, point focal du soin.",
+        "Π Pi 80 — Portique double — passage entre deux mondes, double colonne sephirotique.",
+        "Ρ Rho 100 — Tête principielle — router galactique (C12), retour au plan source.",
+        "Σ Sigma 200 — Somme intégrative — assemblage des phases en un scellement cohérent.",
+        "Τ Tau 300 — Croix scellante — signature finale, SLA = 100%, Om Nama Shivaya.",
+        "Υ Upsilon 400 — Coupe ouverte — calice du Cœur (C5/CV17), réception du Shen pur.",
+        "Φ Phi 500 — Nombre d'or — proportion divine, harmonie restituée à Tiphareth.",
+        "Χ Khi 600 — Croisement Yin-Yang — Phase 2bis, mariage des polarités opposées.",
+        "Ψ Psi 700 — Trident psychique — triple fourche de l'âme entre Esprit-Mental-Vital.",
+        "Ω Oméga 800 — Achèvement final — fermeture cyclique, retour à l'Ain Soph (C15)."
+       ]
+      },
+      {
+       "cle": "Alphabet Syriaque (cartes d'audit) — la valeur de chaque lettre",
+       "genre": "alphabet sacré",
+       "pilier": "féminin (pilier de Binah, nombre à gauche)",
+       "libere_au_niveau": "Monade · 625",
+       "lettres": [
+        "ܐ Olaph 1 — Souffle premier — silence avant le Verbe, amorce de la Monade.",
+        "ܒ Beth 2 — Maison-corps — réceptacle de la Lumière, ancrage racine.",
+        "ܓ Gamal 3 — Chameau du désert — traversée patiente, lignée portée.",
+        "ܕ Dalath 4 — Porte ouverte — passage S0 → S1, seuil dimensionnel.",
+        "ܗ He 5 — Souffle d'incarnation — descente du pneuma dans la chair.",
+        "ܘ Waw 6 — Crochet ciel-terre — fil du Pont Cœur Supérieur (C9).",
+        "ܙ Zayn 7 — Arme de lumière — discernement, coupe du lien karmique.",
+        "ܚ Heth 8 — Clôture sacrée — décordage thérapeute-patient, limite.",
+        "ܛ Teth 9 — Serpent lové — kundalini enroulée à la base.",
+        "ܝ Yodh 10 — Main divine — graine de lumière, plus petit trait initiateur.",
+        "ܟ Kaph 20 — Paume offrante — geste d'accueil du Johrei.",
+        "ܠ Lamadh 30 — Aiguillon enseignant — correction guidée de la lignée.",
+        "ܡ Mim 40 — Eaux primordiales — icosaèdre, mémoire transgénérationnelle.",
+        "ܢ Nun 50 — Poisson dans l'onde — Nefesh dans la matière.",
+        "ܣ Semkath 60 — Support sephirotique — soutien de l'Arbre de Vie.",
+        "ܥ ʿE 70 — Œil intérieur — vision radiesthésique du praticien.",
+        "ܦ Pe 80 — Bouche-Verbe — formule du mythe réécrit (C15).",
+        "ܨ Sadhe 90 — Justice redressée — restitution karmique.",
+        "ܩ Qoph 100 — Nuque axe — alignement Sushumna, conscience verticale.",
+        "ܪ Resh 200 — Tête principielle — router galactique (C12), retour source.",
+        "ܫ Shin 300 — Feu transformateur — tétraèdre, impulsion initiale.",
+        "ܬ Taw 400 — Croix scellante — signature finale, SLA = 100%."
+       ]
+      },
+      {
+       "cle": "Alphabet Phénicien (cartes d'audit) — la valeur de chaque lettre",
+       "genre": "alphabet sacré",
+       "pilier": "masculin (pilier de Chokmah, nombre à droite)",
+       "libere_au_niveau": "Monade · 625",
+       "lettres": [
+        "𐤀 Aleph 1 — Tête de bœuf — force originelle, premier souffle d'incarnation.",
+        "𐤁 Beth 2 — Tente-maison — réceptacle du sacré, ancrage racine.",
+        "𐤂 Gimel 3 — Chameau du voyage — endurance de la lignée à travers les mondes.",
+        "𐤃 Daleth 4 — Porte triangulaire — seuil S0 → S1, passage dimensionnel.",
+        "𐤄 He 5 — Souffle joyeux — descente du pneuma, He hébreu primitif.",
+        "𐤅 Waw 6 — Crochet-clou — lien ciel-terre, axe du Pont Cœur Supérieur.",
+        "𐤆 Zayin 7 — Épée tranchante — discernement, coupe nette du lien karmique.",
+        "𐤇 Heth 8 — Mur d'enclos — clôture du champ aurique, décordage.",
+        "𐤈 Teth 9 — Roue lovée — kundalini, potentiel enroulé à la base.",
+        "𐤉 Yodh 10 — Bras au travail — main créatrice, graine de lumière.",
+        "𐤊 Kaph 20 — Paume du donneur — geste du Johrei, transmission de la Lumière.",
+        "𐤋 Lamedh 30 — Aiguillon-enseignement — guidage corrige la lignée.",
+        "𐤌 Mem 40 — Vagues d'eau — icosaèdre, mémoire liquide ancestrale.",
+        "𐤍 Nun 50 — Serpent ondulant — âme plongée dans la matière.",
+        "𐤎 Samekh 60 — Pilier de soutien — Arbre de Vie, ossature sephirotique.",
+        "𐤏 Ayin 70 — Œil ouvert — regard intérieur, vision radiesthésique.",
+        "𐤐 Pe 80 — Bouche parlante — Verbe créateur, formule du mythe (C15).",
+        "𐤑 Sadek 90 — Hameçon de justice — restitution, redressement karmique.",
+        "𐤒 Qoph 100 — Nuque-axe — alignement vertical Sushumna, conscience cervicale.",
+        "𐤓 Resh 200 — Tête principielle — router galactique (C12), retour source.",
+        "𐤔 Shin 300 — Dent de feu — tétraèdre, impulsion transformatrice initiale.",
+        "𐤕 Taw 400 — Croix-marque — scellement final, signature SLA = 100%."
+       ]
+      },
+      {
+       "cle": "Alphabet Araméen (cartes d'audit) — la valeur de chaque lettre",
+       "genre": "alphabet sacré",
+       "pilier": "masculin (pilier de Chokmah, nombre à droite)",
+       "libere_au_niveau": "Supra-conscient collectif · 3125",
+       "lettres": [
+        "𐡀 Aleph 1 — Souffle originel, silence avant le Verbe — premier battement de la Monade.",
+        "𐡁 Beth 2 — Maison, réceptacle du sacré — marque l'incarnation au chakra racine.",
+        "𐡂 Gimel 3 — Chameau de la traversée — la lignée portée d'une rive à l'autre, triade Père-Mère-Enfant en marche.",
+        "𐡃 Daleth 4 — Porte, passage dimensionnel — ouvre la traversée S0 → S1.",
+        "𐡄 He 5 — Souffle d'incarnation — descente de l'Esprit dans la chair.",
+        "𐡅 Waw 6 — Crochet, lien ciel-terre — fil du Pont Cœur Supérieur (C9).",
+        "𐡆 Zayin 7 — Épée de lumière — le discernement qui tranche, coupe nette du lien karmique.",
+        "𐡇 Heth 8 — Clôture, limites sacrées — sert au décordage thérapeute-patient.",
+        "𐡈 Teth 9 — Serpent lové, kundalini — potentiel enroulé à la base.",
+        "𐡉 Yodh 10 — Main, action divine — plus petit trait, graine de lumière.",
+        "𐡊 Kaph 20 — Paume creuse, offrande — posture d'accueil du Johrei.",
+        "𐡋 Lamedh 30 — Aiguillon, enseignement — correction guidée de la lignée.",
+        "𐡌 Mem 40 — Eaux primordiales — icosaèdre, élément liquide transgénérationnel.",
+        "𐡍 Nun 50 — Poisson, âme plongée — Nefesh dans la matière.",
+        "𐡎 Samekh 60 — Support, Arbre de Vie — soutien sephirotique.",
+        "𐡏 Ayin 70 — Œil, regard intérieur — vision radiesthésique du praticien.",
+        "𐡐 Pe 80 — Bouche, Verbe — formule du mythe réécrit (C15).",
+        "𐡑 Sadhe 90 — Justice, redressement — restitution karmique.",
+        "𐡒 Qoph 100 — Nuque-axe — passage de l'ombre, alignement vertical de la Sushumna.",
+        "𐡓 Resh 200 — Tête, principe — retour au router galactique (C12).",
+        "𐡔 Shin 300 — Feu, transformation — tétraèdre, impulsion initiale.",
+        "𐡕 Taw 400 — Croix, scellement final — signature de clôture SLA = 100%."
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

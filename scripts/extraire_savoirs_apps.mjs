@@ -109,6 +109,15 @@ const S = {
   // toute personne connectée sur priv).
   paletteLumiere: ['svlbh-cockpit-web', 'public/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
     'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 6],
+  // 10.12.2026, Patrick : DiGiSha demandait « la règle qui fait passer d'un total (52, 91, 143) à son nombre de combinaisons
+  // possibles » ; sa réponse : « la réponse est dans les cartes audit des app qui permettent d'afficher le nombre cible et qui
+  // calculent le nombre de combinaisons possible pour créer ce nombre ». Le calcul est la fonction sousEnsembles de
+  // l'inspecteur des cartes d'audit (socle), montée dans Priv 2 de-CH (z2), Patrick Bays Programmes suivis et Ancrage
+  // Conscience Classique (z3), Désancrage (z4) — mesuré le 10.12 ; pas sur Android. La plus basse est en z2 → ST2.
+  gemaAudit: ['svlbh-socle', 'Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift',
+    'Cartes d\'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »', 2],
+  gemaAlphabets: ['svlbh-socle', 'Sources/SVLBHSocle/Resources/sacred-scripts.json',
+    'Cartes d\'audit (Audit Entités) — les cinq alphabets sacrés', 2],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1426,6 +1435,112 @@ function paletteDeLumiere() {
   };
 }
 
+// ── Les cartes d'audit : du nombre visé au nombre de combinaisons (gématrie) ───────────────────────────────────────────
+// La fonction de l'app (sousEnsembles, inspecteur des cartes d'audit du socle) est COMPILÉE telle quelle, sur les alphabets
+// de l'app : elle compte elle-même les combinaisons de chaque total de 1 à 999. Rien n'est recalculé ici.
+function gematrieAudit() {
+  const code = lire('gemaAudit');
+  const un = (re, quoi) => { const m = code.match(re); if (!m) throw new Error(`gématrie : ${quoi} introuvable`); return m[1]; };
+  const fonction = un(/\n(    private func sousEnsembles\([\s\S]*?\n    \})\n\n    @ViewBuilder/, 'la fonction sousEnsembles');
+  const doc = un(/((?:    \/\/\/.*\n)+)    private func sousEnsembles\(/, 'la note de la fonction')
+    .split('\n').map((l) => l.replace(/^\s*\/\/\/ ?/, '')).join('\n').replace(/\n(?!\n)/g, ' ').replace(/ {2,}/g, ' ').trim()
+    .split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  const sesMots = un(/DEC Patrick 08\.08 : (« taper le nombre[^»]*»)/, 'les mots de Patrick (08.08)')
+    .replace(/\s*\n\s*\/\/\s*/g, ' ').replace(/\s+/g, ' ');
+  const maxLettres = Number(un(/maxLettres: Int = (\d+)\)/, 'le nombre maximum de lettres'));
+  const plafond = Number(un(/trouvees\.count >= (\d+) \{ return \}/, 'le plafond de la recherche'));
+  const affichees = Number(un(/Array\(toutes\.prefix\((\d+)\)\)/, 'le nombre affiché'));
+  for (const t of ['Text("Nombre visé")', 'combinaison\\(toutes.count > 1 ? "s" : "") pour \\(n)', '· \\(affichees.count) affichées',
+    'Sélectionne celles qui matchent — elles s\'ajoutent au ruban de la carte.', 'joined(separator: " + ")'])
+    if (!code.includes(t)) throw new Error(`gématrie : l'inspecteur ne dit plus « ${t} »`);
+  const scripts = JSON.parse(lire('gemaAlphabets')).sacredScripts;
+  if (scripts.length !== 5) throw new Error(`gématrie : ${scripts.length} alphabets au lieu de 5`);
+  const GEN = `import Foundation
+struct SVLBHSacredGlyph: Codable { let id: String; let glyph: String; let translit: String; let explanation: String; let gematria: Int? }
+struct SVLBHSacredScript: Codable { let id: String; let glyphs: [SVLBHSacredGlyph] }
+struct Enveloppe: Codable { let sacredScripts: [SVLBHSacredScript] }
+${fonction}
+let d = try! JSONDecoder().decode(Enveloppe.self, from: try! Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
+var sortie: [String: Any] = [:]
+for s in d.sacredScripts {
+  var comptes: [Int] = []
+  for n in 1...999 { comptes.append(sousEnsembles(s.glyphs, cible: n).count) }
+  let exemples = [53, 65, 342].map { n in sousEnsembles(s.glyphs, cible: n).prefix(3).map { c in c.map { "\\($0.translit) \\($0.gematria ?? 0)" } } }
+  sortie[s.id] = ["comptes": comptes, "exemples": exemples]
+}
+print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: [.sortedKeys]), encoding: .utf8)!)
+`;
+  const dossier = mkdtempSync(join(tmpdir(), 'savoir-gematrie-'));
+  writeFileSync(join(dossier, 'main.swift'), GEN);
+  execFileSync('swiftc', ['-O', join(dossier, 'main.swift'), '-o', join(dossier, 'gematrie')], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const calcul = JSON.parse(execFileSync(join(dossier, 'gematrie'), [chemin('gemaAlphabets')], { encoding: 'utf8' }));
+  // le témoin : les nombres de Patrick (30.11 : phénicien 53 → 65 combinaisons, araméen 65 → 86) et celui du code (342 → 139)
+  const compte = (id, n) => calcul[id].comptes[n - 1];
+  if (compte('phoenician', 53) !== 65 || compte('aramaic', 65) !== 86 || compte('hebrew', 342) !== 139)
+    throw new Error('gématrie : la fonction de l\'app ne redonne plus 53 → 65, 65 → 86, 342 → 139');
+  const NIVEAU = { famille_ames: "Famille d'Âmes · 25", monade: 'Monade · 625', supra_conscient: 'Supra-conscient collectif · 3125' };
+  const valeurs = (s) => s.glyphs.map((g) => g.gematria ?? 0).join(',');
+  // des alphabets qui ont les mêmes valeurs ont les mêmes comptes : une table pour eux
+  const groupes = [];
+  for (const s of scripts) {
+    const g = groupes.find((x) => x.valeurs === valeurs(s));
+    if (g) g.scripts.push(s); else groupes.push({ valeurs: valeurs(s), scripts: [s] });
+  }
+  for (const g of groupes) if (g.scripts.some((s) => calcul[s.id].comptes.join() !== calcul[g.scripts[0].id].comptes.join()))
+    throw new Error('gématrie : deux alphabets aux mêmes valeurs n\'ont pas les mêmes comptes');
+  const regle = {
+    cle: 'Gématrie des cartes d\'audit — du nombre visé au nombre de combinaisons (la règle de l\'app)', genre: 'règle de l\'app',
+    ou: 'Audit Entités : sur la carte d\'une entité, ouvrir un alphabet sacré, puis taper le « Nombre visé ». Apps (mesuré le 10.12) : '
+      + 'Priv 2 de-CH, Patrick Bays Programmes suivis, Ancrage Conscience Classique, Désancrage ; iPhone, iPad, Mac ; pas sur Android.',
+    les_mots_de_patrick_08_08: sesMots,
+    regle: `toutes les façons d'atteindre le nombre visé en additionnant des lettres DISTINCTES de l'alphabet ouvert (une lettre est posée `
+      + `ou ne l'est pas sur une carte), au plus ${maxLettres} lettres ; le nombre de combinaisons possibles est le compte de ces façons. `
+      + `La recherche s'arrête à ${plafond} combinaisons (un compte de ${plafond} veut dire « ${plafond} ou plus »). Ordre : moins de lettres `
+      + `d'abord, puis la plus grande dernière lettre ; ${affichees} affichées au plus, le compte réel toujours dit (« N combinaisons `
+      + `pour n · ${affichees} affichées »). Chaque ligne montre les lettres, l'addition écrite (ex. « 50 + 3 = 53 ») et les translittérations.`,
+    nombre_necessaire: 'ce n\'est pas un calcul : parmi les combinaisons possibles, ce sont celles qui matchent radiesthésiquement '
+      + '(les mots de Patrick ci-dessus) ; cochées, leurs lettres s\'ajoutent au ruban de la carte, une lettre commune n\'est pas doublée.',
+    note_du_code: doc,
+    verifie: 'Calculé par la fonction de l\'app le jour de l\'extraction : 53 en phénicien → 65 combinaisons, 65 en araméen → 86 '
+      + '(les nombres de Patrick pour z95 et z97, 30.11.2026), 342 → 139 (le nombre cité dans le code).',
+    memes_comptes: groupes.map((g) => g.scripts.map((s) => s.label).join(', ')),
+  };
+  const alphabets = scripts.map((s) => ({
+    cle: `Alphabet ${s.label} (cartes d'audit) — la valeur de chaque lettre`, genre: 'alphabet sacré',
+    pilier: s.genre === 'F' ? 'féminin (pilier de Binah, nombre à gauche)' : 'masculin (pilier de Chokmah, nombre à droite)',
+    libere_au_niveau: NIVEAU[s.niveau] ?? s.niveau,
+    lettres: s.glyphs.map((g) => `${g.glyph} ${g.translit} ${g.gematria ?? '—'}${g.explanation ? ' — ' + g.explanation : ''}`),
+  }));
+  // Une entrée par dizaine de totaux, les totaux ÉCRITS DANS LA CLÉ : la recherche de DiGiSha pèse la clé, et un compte
+  // (« → 91 combinaisons ») ne doit pas passer pour le total 91.
+  const tables = groupes.flatMap((g) => {
+    const noms = g.scripts.map((s) => s.label).join(', ');
+    const c = calcul[g.scripts[0].id].comptes;
+    return Array.from({ length: 100 }, (_, k) => {
+      const totaux = Array.from({ length: 10 }, (_, i) => k * 10 + i).filter((n) => n >= 1);
+      return {
+        cle: `Combinaisons ${noms.replace(/, /g, ' ')} ${totaux.join(' ')}`, genre: 'table calculée par la fonction de l\'app',
+        alphabets: noms,
+        comptes: totaux.map((n) => `total ${n} : ${c[n - 1]} combinaison${c[n - 1] > 1 ? 's' : ''}`
+          + (c[n - 1] >= plafond ? ` (plafond de la recherche : ${plafond} ou plus)` : '')).join(' · '),
+      };
+    });
+  });
+  const exemples = scripts.filter((s) => ['phoenician', 'aramaic', 'hebrew'].includes(s.id)).map((s) => ({
+    cle: `Exemples — ${s.label} : les trois premières combinaisons de 53, 65 et 342`, genre: 'exemple calculé par la fonction de l\'app',
+    combinaisons: [53, 65, 342].map((n, i) => `${n} (${compte(s.id, n)} combinaisons) : ` + calcul[s.id].exemples[i].map((x) => x.join(' + ')).join(' · ')),
+  }));
+  return {
+    titre: 'Gématrie des cartes d\'audit — le nombre visé, ses combinaisons possibles et les cinq alphabets sacrés',
+    description: 'Dans les cartes d\'audit (Audit Entités), le champ « Nombre visé » d\'un alphabet sacré : la règle qui fait passer '
+      + 'd\'un total à son nombre de combinaisons possibles (lettres distinctes, au plus 6), le nombre nécessaire (celles qui matchent '
+      + 'radiesthésiquement), la valeur de chaque lettre des cinq alphabets (hébreu, grec, syriaque, phénicien, araméen) et le niveau '
+      + 'où chacun libère, et la table des combinaisons de chaque total de 1 à 999, calculée par la fonction de l\'app.',
+    versions: [version('gemaAudit', `La règle, 3 exemples, les combinaisons des totaux 1 à 999 (${tables.length} dizaines)`, [regle, ...exemples, ...tables]),
+      version('gemaAlphabets', `${scripts.length} alphabets sacrés`, alphabets)],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -1444,6 +1559,7 @@ const savoirs = {
   cle_electro_phase_4: cleElectroPhase4(),
   benshen_chrono_acupuncture: await benshen(),
   palette_de_lumiere: paletteDeLumiere(),
+  gematrie_cartes_audit: gematrieAudit(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

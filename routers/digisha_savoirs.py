@@ -236,6 +236,11 @@ def _borne(objet: dict, toutes: list[dict] | None = None) -> str:
             f"{e.get('cle')} · {_titre(e)}".rstrip(" ·") for e in (toutes or [])
             if json.dumps(e, ensure_ascii=False, sort_keys=True) not in gardees][:30]
         texte = json.dumps(objet, ensure_ascii=False)
+        # 10.12.2026 (digisha) : la liste des autres se raccourcit jusqu'à tenir. Avec des clés longues (les tables de la
+        # gématrie), trente clés dépassaient la borne et le texte était coupé au milieu d'une chaîne : un JSON qui ne se lit plus.
+        while len(texte) > MAX_CAR_RESULTAT and objet["autres_a_redemander_par_cle"]:
+            objet["autres_a_redemander_par_cle"].pop()
+            texte = json.dumps(objet, ensure_ascii=False)
     return texte[:MAX_CAR_RESULTAT]
 
 

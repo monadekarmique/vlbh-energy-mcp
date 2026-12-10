@@ -16,12 +16,13 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 18 le 10.12.2026 : 17 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 19 le 10.12.2026 : 18 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
-                               "benshen_chrono_acupuncture", "palette_de_lumiere", "semaine_acceleration"}
+                               "benshen_chrono_acupuncture", "palette_de_lumiere", "gematrie_cartes_audit",
+                               "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # 09 et 10.12.2026 : les savoirs en ST6 sont ceux des deux pages qui ne vivent que dans le cockpit (réservé à Patrick)
@@ -469,3 +470,36 @@ def test_la_palette_de_lumiere():
     assert dettes["contenu"][-1].startswith("« Lire une dette akakarmique avec la palette")
     _, liens = _premier(S, "où l'ouvrir", 6)
     assert liens["pas_encore_inscrite"][0] == "Pas encore inscrite ?" and liens["ouvrir_la_palette"][-1].endswith("https://priv.svlbh.com/palette")
+
+
+def test_la_gematrie_des_cartes_d_audit():
+    """10.12.2026 — DiGiSha demandait « la règle qui fait passer d'un total (52, 91, 143) à son nombre de combinaisons
+    possibles » ; Patrick : « la réponse est dans les cartes audit des app qui permettent d'afficher le nombre cible et qui
+    calculent le nombre de combinaisons possible pour créer ce nombre ». La fonction de l'app est compilée telle quelle."""
+    S = "gematrie_cartes_audit"
+    assert S in sv.outil(2)["input_schema"]["properties"]["savoir"]["enum"] and S not in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    _, regle = _premier(S, "règle combinaisons nombre visé", 2)
+    assert "lettres DISTINCTES" in regle["regle"] and "au plus 6 lettres" in regle["regle"] and "400" in regle["regle"]
+    assert regle["les_mots_de_patrick_08_08"].startswith("« taper le nombre à atteindre")
+    assert "radiesthésiquement" in regle["nombre_necessaire"]
+    # les nombres de Patrick (30.11 : z95 phénicien 53 → 65, z97 araméen 65 → 86) et celui du code (342 → 139)
+    def total(requete, n):
+        # la table du total parmi les résultats (l'entrée « Exemples » de l'alphabet peut passer devant : elle dit aussi le compte)
+        rendus = json.loads(sv.chercher(S, requete, 2))["resultats"]
+        return next(x for r in rendus if "comptes" in r["entree"]
+                    for x in r["entree"]["comptes"].split(" · ") if x.startswith(f"total {n} :"))
+    assert total("53 phénicien", 53) == "total 53 : 65 combinaisons"
+    assert total("65 araméen combinaisons", 65) == "total 65 : 86 combinaisons"
+    assert total("342 hébreu", 342) == "total 342 : 139 combinaisons"
+    assert total("714 grec", 714) == "total 714 : 144 combinaisons"
+    grec = _premier(S, "valeur des lettres grec", 2)[1]
+    assert grec["libere_au_niveau"] == "Famille d'Âmes · 25" and len(grec["lettres"]) == 24
+
+
+def test_un_resultat_borne_reste_un_json_lisible():
+    """10.12.2026 — avec des clés longues, trente clés « à redemander » dépassaient la borne et le texte était coupé au milieu
+    d'une chaîne. La liste se raccourcit jusqu'à tenir."""
+    for savoir, requete in (("gematrie_cartes_audit", "combinaisons 91 hébreu"), ("gematrie_cartes_audit", "combinaisons"),
+                            ("srotas", "srotas"), ("hdom_phantom", "chakra symptomes signes")):
+        t = sv.chercher(savoir, requete, 9)
+        assert len(t) <= sv.MAX_CAR_RESULTAT and json.loads(t)["resultats"]
