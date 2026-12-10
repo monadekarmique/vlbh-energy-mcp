@@ -433,3 +433,7 @@ def test_benshen_chrono_acupuncture():
     # le vrai temps solaire local : la correction d'Avenches
     _, tlt = _premier(S, "vrai temps solaire Avenches", 6)
     assert tlt["lieux"][0] == "Suisse (Avenches) · Europe/Zurich · lon 7.04° → +0h 28m 10s"
+    # ce que la page dit elle-même « à valider » porte un statut : cockpit /admin/digisha/savoirs le montre à Patrick
+    statuts = {e["cle"]: e["statut"] for v in sv.SAVOIRS[S]["versions"] for e in v["entrees"] if e.get("statut")}
+    assert set(statuts) == {"GB13 Benshen 本神 — Racine de l'Esprit", "Najia 纳甲 — esquisse"}
+    assert "à valider" in carte["note_svlbh"] and "pas encore validée par Patrick" in statuts[carte["cle"]]

@@ -14788,7 +14788,8 @@
         "Disperse le Vent interne, soulage la rigidité et les céphalées de la région frontale."
        ],
        "mention_de_la_page": "Contenu MTC standard — usage formation, pas de revendication médicale grand public.",
-       "note_svlbh": "Couche énergétique transgénérationnelle SVLBH à valider — vibrations ancestrales, hors données patient."
+       "note_svlbh": "Couche énergétique transgénérationnelle SVLBH à valider — vibrations ancestrales, hors données patient.",
+       "statut": "GB13 Benshen : la note SVLBH de la carte est marquée « à valider » dans le code de la page — pas encore validée par Patrick"
       }
      ]
     },
@@ -15416,7 +15417,8 @@
        "cle": "Najia 纳甲 — esquisse",
        "genre": "instrument de la page (esquisse)",
        "affichage": "Najia 纳甲 : (selon troncs du jour) — tronc du jour <chinois> <pinyin> (<élément>)",
-       "note_du_code": "La méthode Najia 纳甲 fait varier le point Bafa ouvert selon le tronc du jour. Une implémentation exacte demande la table complète gan→trigramme→point ; faute de source validée par Patrick, on expose seulement le tronc du jour pour que la page affiche « (selon troncs du jour) »."
+       "note_du_code": "La méthode Najia 纳甲 fait varier le point Bafa ouvert selon le tronc du jour. Une implémentation exacte demande la table complète gan→trigramme→point ; faute de source validée par Patrick, on expose seulement le tronc du jour pour que la page affiche « (selon troncs du jour) ».",
+       "statut": "Najia : esquisse seulement — la méthode exacte attend une source validée par Patrick (écrit dans le code de la page)"
       }
      ]
     },

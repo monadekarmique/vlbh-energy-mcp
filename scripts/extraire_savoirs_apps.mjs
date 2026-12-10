@@ -1299,11 +1299,16 @@ async function benshen() {
       dans_la_table_linggui_bafa: `${p.code} ${p.pinyin} · ${traduction[p.pinyin]}`,
     };
   });
+  const noteNajia = un(codeBazi, /\/\/ ── Najia[^\n]*\n((?:\/\/ .*\n)+)export function najiaHint/, 'la note Najia')
+    .split('\n').map((l) => l.replace(/^\/\/ ?/, '')).join(' ').replace(/\s+/g, ' ').trim();
+  // Un « statut » fait paraître l'entrée dans cockpit /admin/digisha/savoirs, sous « écrit mais pas encore validé par toi ».
+  // Il est tiré de la source : le jour où la page ne dit plus « faute de source validée » / « à valider », il disparaît.
   const najia = {
     cle: 'Najia 纳甲 — esquisse', genre: 'instrument de la page (esquisse)',
     affichage: 'Najia 纳甲 : (selon troncs du jour) — tronc du jour <chinois> <pinyin> (<élément>)',
-    note_du_code: un(codeBazi, /\/\/ ── Najia[^\n]*\n((?:\/\/ .*\n)+)export function najiaHint/, 'la note Najia')
-      .split('\n').map((l) => l.replace(/^\/\/ ?/, '')).join(' ').replace(/\s+/g, ' ').trim(),
+    note_du_code: noteNajia,
+    ...(/faute de source validée/.test(noteNajia)
+      ? { statut: 'Najia : esquisse seulement — la méthode exacte attend une source validée par Patrick (écrit dans le code de la page)' } : {}),
   };
 
   const laPage = {
@@ -1325,6 +1330,8 @@ async function benshen() {
     cle: `${BENSHEN.code} Benshen ${BENSHEN.zh} — ${BENSHEN.translation}`, genre: 'point d\'acupuncture (carte de la page)',
     code: BENSHEN.code, zh: BENSHEN.zh, pinyin: BENSHEN.pinyin, traduction: BENSHEN.translation, meridien: BENSHEN.meridian,
     localisation: BENSHEN.location, fonctions: [...BENSHEN.functions], mention_de_la_page: mention, note_svlbh: BENSHEN.svlbhNote,
+    ...(/à valider/i.test(BENSHEN.svlbhNote)
+      ? { statut: 'GB13 Benshen : la note SVLBH de la carte est marquée « à valider » dans le code de la page — pas encore validée par Patrick' } : {}),
   };
   return {
     titre: 'Benshen · Chrono-Acupuncture — GB13 本神, Quatre Piliers Bazi, Linggui Bafa (cockpit)',
