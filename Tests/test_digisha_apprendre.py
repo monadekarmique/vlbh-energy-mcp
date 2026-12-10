@@ -14,10 +14,67 @@ def test_la_ligne_part_et_le_terme_reste():
     assert termes == [("COEX", "ce que Patrick appelle un nœud COEX")]
 
 
-def test_trait_d_union_deux_au_plus_sans_doublon():
+def test_trait_d_union_une_seule_ligne_par_reponse():
+    # 10.12.2026 : la consigne ne demande plus qu'UNE ligne par réponse ; les lignes de trop sont retirées, pas rangées
     t = "x\n⟦À apprendre : Sthāna-saṃśraya — le temps 4⟧\n⟦À apprendre : coex : a⟧\n⟦À apprendre : COEX — b⟧\n⟦À apprendre : trois — c⟧"
     propre, termes = a.extraire(t)
-    assert propre == "x" and [x for x, _ in termes] == ["Sthāna-saṃśraya", "coex"]
+    assert propre == "x" and termes == [("Sthāna-saṃśraya", "le temps 4")]
+
+
+def test_la_consigne_du_10_12_cherche_d_abord_et_ne_demande_plus_tout():
+    """Patrick, 10.12.2026 : « j'ai 103 termes à apprendre ou franchement les questions sont ridicules et inintéressantes » ;
+    à la consigne proposée : « on le fait »."""
+    c = a.APPRENDRE_CADRE
+    assert "une ligne par terme (deux au plus)" not in c and "je le demande à Patrick" not in c
+    for phrase in ("**D'abord, tu cherches**", "tu ne demandes jamais ce qu'elle mesure", "« je lis : blocages »",
+                   "une ligne, une seule par réponse", "⟦À apprendre : lettres Malachim › Nun — …⟧",
+                   "À Patrick : tu ne lui écris jamais que tu le lui demandes", "signaler_difficulte", "chercher_savoir"):
+        assert phrase in c, phrase
+    # les deux autres parties de la consigne ne changent pas
+    assert "⟦Appris : <le terme>⟧" in c and "⟦Corrigé : <le sujet, en quelques mots>" in c
+
+
+def test_une_serie_se_lit_avec_son_element():
+    propre, termes = a.extraire("Je continue.\n⟦À apprendre : lettres Malachim › Nun — ce que Nun libère ; cherché dans le lexique⟧")
+    assert propre == "Je continue." and termes == [("lettres Malachim › Nun", "ce que Nun libère ; cherché dans le lexique")]
+
+
+def test_un_terme_deja_dans_un_savoir_n_est_pas_garde():
+    appels = []
+
+    async def rpc(nom, corps):
+        appels.append(corps["p_terme"])
+        return "note"
+    # la clé d'une entrée de la table des méridiens : pas une question pour Patrick
+    assert asyncio.run(a.noter(rpc, [("Chong Mai", "ce que c'est")], "s", None, "q", "r")) == ["dans_un_savoir:meridiens_vifa · Chg — Chong Mai 衝脈"]
+    # pour une série, c'est l'élément qui est cherché
+    assert asyncio.run(a.noter(rpc, [("srotas › 01 Prana", "à quelle grille renvoie ce numéro")], "s", None, "q", "r"))[0].startswith("dans_un_savoir:srotas")
+    assert appels == []
+    # DiGiSha a cherché et l'entrée ne suffit pas : c'est un trou de la table, la question se garde
+    assert asyncio.run(a.noter(rpc, [("Multiples portes", "quelles portes elle regroupe : la table ne donne aucun point")], "s", None, "q", "r")) == ["note"]
+    # un terme de méthode absent des savoirs part à la base
+    assert asyncio.run(a.noter(rpc, [("structure karmique", "la définition de Patrick")], "s", None, "q", "r")) == ["note"]
+    assert appels == ["Multiples portes", "structure karmique"]
+
+
+def test_le_nom_des_series_precede_le_lexique():
+    a._cache.update(t=0.0, bloc="", series="")
+
+    async def rpc(nom, corps):
+        if nom == "digisha_series":
+            return [{"nom": "lettres Malachim", "etat": "attente", "elements": 9}, {"nom": "canaux z et x", "etat": "attente", "elements": 6}]
+        if nom == "digisha_lexique":
+            return [{"terme": "COEX", "explication": "système d'expériences condensées (Grof)"}]
+        return []
+    bloc = asyncio.run(a.lexique(rpc, ttl=0))
+    assert bloc.startswith("## Séries déjà ouvertes\n") and "lettres Malachim · canaux z et x." in bloc
+    assert bloc.index("Séries déjà ouvertes") < bloc.index("## Lexique de Patrick") and "**COEX**" in bloc
+
+    async def avant_la_pose(nom, corps):        # digisha_series n'existe pas encore : le lexique sort quand même
+        return None if nom == "digisha_series" else ([{"terme": "COEX", "explication": "x"}] if nom == "digisha_lexique" else [])
+    a._cache.update(t=0.0, bloc="", series="")
+    assert asyncio.run(a.lexique(avant_la_pose, ttl=0)).startswith("## Lexique de Patrick")
+    a._cache.update(t=0.0, bloc="", series="")
 
 
 def test_sans_ligne_rien_ne_change():

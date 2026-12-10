@@ -196,6 +196,25 @@ def _empreinte(e: dict) -> str:
     return json.dumps(e, ensure_ascii=False, sort_keys=True)
 
 
+def deja_dans_un_savoir(terme: str) -> str | None:
+    """« savoir · clé » quand un terme que DiGiSha dit ne pas savoir porte la clé d'une entrée d'un savoir des apps, à
+    n'importe quel stade — None sinon. 10.12.2026 (Patrick : « les questions sont ridicules et inintéressantes ») : trois
+    des 103 termes en attente étaient des entrées du décodeur des srotas et de la table des méridiens. La règle est étroite
+    exprès : TOUS les mots du terme (sans ses parenthèses), dont un d'au moins quatre lettres, dans la clé d'UNE entrée ;
+    et le terme couvre au moins la moitié des mots de cette clé (« Chong Mai » ouvre « Chg — Chong Mai 衝脈 », pas une
+    phrase qui le cite en passant)."""
+    mots = _mots(re.sub(r"\([^)]*\)", " ", terme or ""))
+    if not mots or len(mots) > 6 or not any(len(m) >= 4 for m in mots):
+        return None
+    for sid, savoir in SAVOIRS.items():
+        for v in savoir.get("versions", []):
+            for e in v.get("entrees", []):
+                cle = _plat(str(e.get("cle") or ""))
+                if all(_dans_cle(m, cle) for m in mots) and len(mots) * 2 >= len(_mots(cle)):
+                    return f"{sid} · {e.get('cle')}"
+    return None
+
+
 def _titre(e: dict) -> str:
     for k in ("nom_fr", "nom", "name", "label", "titre", "emotion", "qualite", "concept", "assoc", "theme"):
         if e.get(k):

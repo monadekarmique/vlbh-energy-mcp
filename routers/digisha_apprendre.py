@@ -6,19 +6,47 @@ expliquer les décodages ». Cas d'origine : Giulia, 19.10 03h36, « le noed coe
 DiGiSha termine sa réponse par une ligne ⟦À apprendre : terme — ce qui manque⟧ quand un terme lui échappe ; le serveur la retire
 avant tout affichage, dépôt ou journal, et la range en base (digisha_a_apprendre_noter). Patrick répond dans le Kanban ; ses
 réponses reviennent ici par digisha_lexique() et sont données au modèle à chaque tour.
+
+10.12.2026 (voix digisha, pose 2026-12-10a) — Patrick : « j'ai 103 termes à apprendre ou franchement les questions sont ridicules
+et inintéressantes », puis, à la consigne et aux trois règles proposées : « on le fait ». Mesuré ce jour-là : 103 termes en
+attente, chacun demandé une fois, 77 nés dans ses propres séances ; la consigne demandait « dès qu'un terme, une abréviation, une
+mesure ou un décodage cité » échappait, deux lignes par réponse, sans chercher d'abord. Désormais : DiGiSha cherche d'abord ;
+une donnée de séance, une notation, une frappe, un dessin, un mode d'emploi, un savoir général ne font plus de ligne ; UNE ligne
+par réponse, pour un concept, un geste ou un protocole de la méthode ; « série › élément » pour ce qui appartient à une série.
+Côté serveur : un terme déjà dans un savoir des apps n'est pas gardé (deja_dans_un_savoir) ; la base range les séries dans une
+fiche par série et compte, sans question, ce qui naît dans les séances de Patrick.
 """
 import re
 import time
 import unicodedata
 
+from routers.digisha_savoirs import deja_dans_un_savoir
+
 APPRENDRE_CADRE = (
     "## Ce que tu ne sais pas expliquer\n"
-    "Quand un terme, une abréviation, une mesure ou un décodage cité t'échappe — il n'est ni dans ce que tu sais d'elle, ni "
-    "dans le lexique de Patrick — tu ne l'inventes pas et tu ne le paraphrases pas pour donner le change. Tu le dis simplement "
-    "(« je ne sais pas encore l'expliquer ; je le demande à Patrick ») et tu continues avec ce que tu sais. Puis, À LA TOUTE FIN "
-    "de ta réponse, une ligne par terme (deux au plus) :\n"
-    "⟦À apprendre : <le terme> — <ce qui te manque pour l'expliquer>⟧\n"
-    "Cette ligne n'est pas montrée : elle part à Patrick, qui te l'apprendra.\n\n"
+    "Quand quelque chose t'échappe, tu ne l'inventes pas et tu ne le paraphrases pas pour donner le change.\n\n"
+    "**D'abord, tu cherches** : dans ce que tu sais de la personne, dans les savoirs des apps (chercher_savoir) et dans le "
+    "lexique de Patrick. Ce que tu y trouves, tu l'expliques, avec sa source.\n\n"
+    "**Tout ce qui t'échappe n'est pas une question.** Tu continues sans rien demander pour :\n"
+    "- une donnée de séance (un nombre, un rapport, un pourcentage, une tension, un compte, le numéro d'un canal, d'une face "
+    "ou d'un point, une date) : tu la notes telle qu'elle est écrite, tu ne demandes jamais ce qu'elle mesure ;\n"
+    "- une abréviation ou une notation de travail : tu la recopies telle quelle ;\n"
+    "- une frappe douteuse : tu prends la lecture évidente et tu le dis en trois mots (« je lis : blocages ») ;\n"
+    "- un dessin, un symbole, une couleur sur une image : tu décris ce que tu vois, sans lui prêter de sens ;\n"
+    "- le fonctionnement d'une app : tu réponds si tu le sais, sinon tu le signales (signaler_difficulte) ;\n"
+    "- un savoir général (un point d'acupuncture classique, un muscle, un texte connu) : tu le donnes, en disant que c'est "
+    "le savoir général et non la lecture de Patrick.\n\n"
+    "**Ce que seul Patrick peut donner** : un concept, un geste ou un protocole de sa méthode, dont la personne a besoin et "
+    "que tu n'as trouvé nulle part. Alors, à la toute fin de ta réponse, une ligne, une seule par réponse :\n"
+    "⟦À apprendre : <le concept, le geste ou le protocole> — <ce que la personne cherchait à faire ; où tu as cherché>⟧\n"
+    "Si le terme appartient à une série (une lettre Malachim, un canal, une face d'un solide, un point), écris la série "
+    "d'abord : ⟦À apprendre : lettres Malachim › Nun — …⟧\n"
+    "Cette ligne n'est pas montrée. Tu ne l'écris pas deux fois pour le même terme dans une conversation.\n\n"
+    "**Ce que tu dis à la personne**\n"
+    "- À Patrick : tu ne lui écris jamais que tu le lui demandes. Si ce qui manque t'empêche vraiment de répondre, tu lui "
+    "poses une seule question courte dans ta réponse ; sinon tu notes et tu continues.\n"
+    "- À une autre personne : « je ne sais pas encore expliquer ce point », en une phrase, puis tu continues avec ce que tu "
+    "sais.\n\n"
     "## Quand Patrick te donne lui-même une définition\n"
     "Si c'est Patrick qui, dans ce dernier message, te donne lui-même le sens d'un terme (souvent un terme que tu viens de dire "
     "ne pas savoir), termine ta réponse par une ligne :\n"
@@ -42,12 +70,13 @@ _LIGNE = re.compile(r"\n?[ \t]*⟦\s*À apprendre\s*:\s*(?P<terme>[^⟧\n]{1,120
 
 
 def extraire(texte: str) -> tuple[str, list[tuple[str, str]]]:
-    """(le texte sans les lignes ⟦À apprendre…⟧, [(terme, ce qui manque)]) — deux termes au plus, sans doublon."""
+    """(le texte sans les lignes ⟦À apprendre…⟧, [(terme, ce qui manque)]) — UN terme par réponse depuis le 10.12.2026 (la
+    consigne n'en demande qu'un ; les lignes de trop sont retirées du texte, pas rangées)."""
     termes: list[tuple[str, str]] = []
     vus = set()
     for m in _LIGNE.finditer(texte or ""):
         t = m.group("terme").strip().strip("«»\"' ")
-        if t and t.lower() not in vus and len(termes) < 2:
+        if t and t.lower() not in vus and len(termes) < 1:
             vus.add(t.lower())
             termes.append((t, (m.group("manque") or "").strip()))
     propre = _LIGNE.sub("", texte or "").rstrip()
@@ -179,8 +208,25 @@ def bloc_lexique(lignes, illus: dict | None = None) -> str:
         + LEXIQUE_CADRE + "\n".join(entrees)
 
 
+SERIES_CADRE = (
+    "## Séries déjà ouvertes\n"
+    "Quand un terme appartient à l'une d'elles, reprends son nom exact avant le « › » : "
+)
+
+
+def bloc_series(lignes) -> str:
+    """Le nom des séries (digisha_series), pour que ⟦À apprendre : série › élément⟧ reprenne celui qui existe."""
+    noms: list[str] = []
+    for l in lignes if isinstance(lignes, list) else []:
+        nom = l.get("nom") if isinstance(l, dict) else None
+        if nom and nom not in noms:
+            noms.append(str(nom))
+    return (SERIES_CADRE + " · ".join(noms[:40]) + ".\n\n") if noms else ""
+
+
 async def lexique(rpc_service, ttl: int = 300) -> str:
-    """Le lexique de Patrick, relu au plus toutes les 5 minutes (une réponse dans l'app sert au plus 5 minutes plus tard)."""
+    """Le lexique de Patrick, relu au plus toutes les 5 minutes (une réponse dans l'app sert au plus 5 minutes plus tard).
+    10.12.2026 : précédé du nom des séries ouvertes."""
     if time.monotonic() - _cache["t"] < ttl:
         return _cache["bloc"]
     lignes = await rpc_service("digisha_lexique", {})
@@ -189,14 +235,32 @@ async def lexique(rpc_service, ttl: int = 300) -> str:
     illus = await rpc_service("digisha_lexique_illustrations", {})
     if illus is not None:                         # panne : on garde les dernières illustrations connues
         _cache["illus"] = _illustrations_par_cle(illus)
-    _cache.update(t=time.monotonic(), bloc=bloc_lexique(lignes, _cache["illus"]))
+    series = await rpc_service("digisha_series", {})
+    if series is not None:                        # panne, ou base d'avant la pose 2026-12-10a : on garde les dernières séries
+        _cache["series"] = bloc_series(series)
+    _cache.update(t=time.monotonic(), bloc=_cache.get("series", "") + bloc_lexique(lignes, _cache["illus"]))
     return _cache["bloc"]
+
+
+_A_CHERCHE = re.compile(r"table|savoir|cherch|nulle part|absent|ne (?:le |la |les |l')?(?:donne|detaille|dit|porte|precise)")
+
+
+def _sans_accents(t: str | None) -> str:
+    t = unicodedata.normalize("NFD", t or "")
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").lower()
 
 
 async def noter(rpc_service, termes, svlbh: str | None, consultante: str | None, question: str, reponse: str) -> list:
     extrait = (question or "")[:700] + "\n— DiGiSha : " + (reponse or "")[:600]
     sorties = []
     for terme, manque in termes:
+        # 10.12.2026 : le terme porte la clé d'une entrée d'un savoir des apps → ce n'est pas une question pour Patrick (pour
+        # une série, c'est l'élément qu'on cherche). Sauf si DiGiSha dit avoir cherché et que l'entrée ne suffit pas (« la
+        # table ne donne aucun point ») : là c'est un trou de la table, et la question se garde.
+        ou = deja_dans_un_savoir(terme.split("›")[-1])
+        if ou and not _A_CHERCHE.search(_sans_accents(manque)):
+            sorties.append(f"dans_un_savoir:{ou}")
+            continue
         sorties.append(await rpc_service("digisha_a_apprendre_noter",
                                          {"p_svlbh": svlbh, "p_consultante": consultante, "p_terme": terme,
                                           "p_manque": manque or None, "p_extrait": extrait}))
