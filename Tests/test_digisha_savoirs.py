@@ -16,16 +16,17 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 17 le 09.12.2026 : 16 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 18 le 10.12.2026 : 17 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
-                               "benshen_chrono_acupuncture", "semaine_acceleration"}
+                               "benshen_chrono_acupuncture", "palette_de_lumiere", "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
-    # 09.12.2026 : le seul savoir en ST6 est celui de la page Benshen du cockpit (réservé à Patrick)
-    assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {"benshen_chrono_acupuncture"}
+    # 09 et 10.12.2026 : les savoirs en ST6 sont ceux des deux pages qui ne vivent que dans le cockpit (réservé à Patrick)
+    assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {
+        "benshen_chrono_acupuncture", "palette_de_lumiere"}
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -437,3 +438,34 @@ def test_benshen_chrono_acupuncture():
     statuts = {e["cle"]: e["statut"] for v in sv.SAVOIRS[S]["versions"] for e in v["entrees"] if e.get("statut")}
     assert set(statuts) == {"GB13 Benshen 本神 — Racine de l'Esprit", "Najia 纳甲 — esquisse"}
     assert "à valider" in carte["note_svlbh"] and "pas encore validée par Patrick" in statuts[carte["cle"]]
+
+
+def test_un_terme_qui_porte_la_cle_d_une_entree_est_deja_dans_un_savoir():
+    """10.12.2026 — DiGiSha demandait à Patrick des termes qui étaient des entrées de ses savoirs (01 Prāna, Chong Mai…).
+    La règle est étroite : tous les mots du terme dans la clé d'une entrée, et le terme couvre la moitié de cette clé."""
+    assert sv.deja_dans_un_savoir("Multiples portes") == "hdom_phantom · Multiples portes"
+    assert sv.deja_dans_un_savoir("Chong Mai") == "meridiens_vifa · Chg — Chong Mai 衝脈"
+    assert sv.deja_dans_un_savoir("01 Prana").startswith("srotas · 01 Pr")
+    assert sv.deja_dans_un_savoir("KI-DE-02") == "types_de_lmasc · KI-DE-02"
+    for terme in ("structure karmique", "Malachim Nun (נ)", "z99", "COEX", "porte", "Hun", "", "sceller GV16 (Porte de la Nuque)"):
+        assert sv.deja_dans_un_savoir(terme) is None, terme
+
+
+def test_la_palette_de_lumiere():
+    """10.12.2026, Patrick : « ajoute le savoir cockpit.svlbh.com/palette-de-lumiere.presentation.html à DiGiSha ». L'article
+    ne vit que dans le cockpit : ST6, tant que Patrick n'en dit pas un autre."""
+    S = "palette_de_lumiere"
+    assert S in sv.outil(6)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(5)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "gradient ancestral", 5))
+    v = sv.SAVOIRS[S]["versions"][0]
+    assert len(v["entrees"]) == 11 and v["source"].endswith("palette-de-lumiere-presentation.html")
+    _, origine = _premier(S, "origine bleu marine", 6)
+    assert origine["cle"] == "La Palette de Lumière · 1 Origine" and any("bleu marine #000099" in t for t in origine["contenu"])
+    _, grouper = _premier(S, "Mode Grouper", 6)
+    assert grouper["etiquette"] == "multi-select" and "liserets jaunes" in grouper["contenu"][0]
+    _, dettes = _premier(S, "dettes akakarmiques", 6)
+    assert "• Les verts codent les dettes liées au Bois (foie, vésicule biliaire — colères figées)" in dettes["contenu"]
+    assert dettes["contenu"][-1].startswith("« Lire une dette akakarmique avec la palette")
+    _, liens = _premier(S, "où l'ouvrir", 6)
+    assert liens["pas_encore_inscrite"][0] == "Pas encore inscrite ?" and liens["ouvrir_la_palette"][-1].endswith("https://priv.svlbh.com/palette")

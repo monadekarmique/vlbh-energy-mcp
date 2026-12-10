@@ -102,6 +102,13 @@ const S = {
   benshenPoint: ['svlbh-cockpit-web', 'src/lib/cercle/benshen.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
   benshenBazi: ['svlbh-cockpit-web', 'src/lib/cercle/bazi.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
   benshenBafa: ['svlbh-cockpit-web', 'src/lib/cercle/linggui-bafa.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
+  // 10.12.2026, Patrick : « ajoute le savoir cockpit.svlbh.com/palette-de-lumiere.presentation.html à DiGiSha ». Le document du
+  // cockpit qui porte ce nom est public/dettes-akakarm-docs/palette-de-lumiere-presentation.html — le seul fichier « palette
+  // de lumière » du dépôt (cherché le 10.12), relié depuis la page /dettes-akakarm-articles. Il ne vit que dans le cockpit :
+  // ST6, comme Benshen, tant que Patrick n'en dit pas un autre (la palette elle-même, priv.svlbh.com/palette, est ouverte à
+  // toute personne connectée sur priv).
+  paletteLumiere: ['svlbh-cockpit-web', 'public/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
+    'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 6],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1352,6 +1359,73 @@ async function benshen() {
   };
 }
 
+// ── cockpit : « La Palette de Lumière — présentation, symbolique & mode d'emploi », l'article, section par section ────────
+function paletteDeLumiere() {
+  const html = lire('paletteLumiere');
+  const un = (h, re, quoi) => { const m = h.match(re); if (!m) throw new Error(`palette de lumière : ${quoi} introuvable`); return m[1]; };
+  // le texte reste mot pour mot : les balises disparaissent, les entités sont rendues
+  const txt = (h) => (h ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  const corps = html.split('<body')[1].replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const titre = txt(un(corps, /<h1>([\s\S]*?)<\/h1>/, 'le titre'));
+  const blocs = (h) => [...h.matchAll(/<(p|ul|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)].flatMap(([, balise, dedans]) => {
+    if (balise === 'ul') return [...dedans.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => `• ${txt(m[1])}`);
+    return [balise === 'blockquote' ? `« ${txt(dedans)} »` : txt(dedans)];
+  }).filter(Boolean);
+  const entrees = [];
+  const sections = [...corps.matchAll(/<section>([\s\S]*?)<\/section>/g)].map(([, sec]) => {
+    const numero = txt(un(sec, /<span class="num">([\s\S]*?)<\/span>/, 'le numéro d\'une section'));
+    const nom = txt(un(sec, /<h2>([\s\S]*?)<\/h2>/, 'le titre d\'une section').replace(/<span class="num">[\s\S]*?<\/span>/, ''));
+    const carte = un(sec, /<div class="card">([\s\S]*)<\/div>/, `le texte de la section ${numero}`);
+    const cle = `La Palette de Lumière · ${numero} ${nom}`;
+    // une section à sous-titres (le mode d'emploi) : une entrée par sous-titre, en plus de la section
+    const parties = carte.split(/<h3>/).slice(1).map((m) => {
+      const [h3, suite] = [m.slice(0, m.indexOf('</h3>')), m.slice(m.indexOf('</h3>') + 5)];
+      const etiquette = h3.match(/<span class="tag">([\s\S]*?)<\/span>/);
+      const sous = txt(h3.replace(/<span class="tag">[\s\S]*?<\/span>/, ''));
+      return { cle: `${cle} · ${sous}`, genre: 'partie d\'une section', section: `${numero} ${nom}`,
+        ...(etiquette ? { etiquette: txt(etiquette[1]) } : {}), contenu: blocs(suite) };
+    });
+    const tete = blocs(carte.split(/<h3>/)[0]);
+    entrees.push({ cle, genre: 'section de la page', ...(tete.length ? { contenu: tete } : {}),
+      ...(parties.length ? { parties: parties.map((x) => x.cle) } : {}) }, ...parties);
+    return cle;
+  });
+  if (sections.length !== 5) throw new Error(`palette de lumière : ${sections.length} sections au lieu de 5`);
+  if (entrees.some((e) => !e.contenu?.length && !e.parties?.length)) throw new Error('palette de lumière : une entrée est vide');
+  const appel = (classe, quoi) => {
+    const b = un(corps, new RegExp(`<div class="${classe}">([\\s\\S]*?)<\\/div>\\s*(?=<div class="cta-alt">|<p class="brand">)`), quoi);
+    const lien = b.match(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/);
+    const accroche = b.match(/<div class="alt-kicker">([\s\S]*?)<\/div>/);
+    return (accroche ? [txt(accroche[1])] : [])
+      .concat([...b.matchAll(/<(h3|p)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => txt(m[2])).filter(Boolean))
+      .concat(lien ? [`${txt(lien[2])} ${lien[1]}`] : []);
+  };
+  const page = {
+    cle: 'La Palette de Lumière — présentation, symbolique et mode d\'emploi (l\'article)', genre: 'article du cockpit',
+    titre, chapeau: txt(un(corps, /<p class="lede">([\s\S]*?)<\/p>/, 'le chapeau')),
+    resume: un(html, /<meta name="description" content="([^"]+)"/, 'la description'),
+    ou: 'cockpit.svlbh.com/dettes-akakarm-docs/palette-de-lumiere-presentation.html, relié depuis la page « Articles AkaKarm » du cockpit',
+    sections,
+  };
+  const liens = {
+    cle: 'La Palette de Lumière · où l\'ouvrir', genre: 'liens de la page',
+    ouvrir_la_palette: appel('cta', 'l\'appel « Ouvrir la palette »'),
+    pas_encore_inscrite: appel('cta-alt', 'l\'appel « Pas encore inscrite »'),
+    signature: txt(un(corps, /<p class="brand">([\s\S]*?)<\/p>/, 'la signature')),
+  };
+  return {
+    titre: 'La Palette de Lumière — origine, symbolique, mode d\'emploi, dettes akakarmiques (article du cockpit)',
+    description: 'L\'article de référence du cockpit sur la Palette de Lumière : son origine en cabinet (palette statique), puis '
+      + 'l\'app (2026) et priv.svlbh.com/palette ; l\'ancre bleu marine #000099 et le gradient ancestral ; les trois axes '
+      + '(ancestral, rédempteur, pulsionnel) ; le mode d\'emploi (en cabinet, mode simple, mode Grouper, champs Génération, '
+      + 'Incarnation, Éclair, Nerfs, Grosseurs, Muscles) ; ce que chaque famille de teintes code d\'une dette akakarmique ; '
+      + 'les trois versions de la palette.',
+    versions: [version('paletteLumiere', `${sections.length} sections · ${entrees.length - sections.length} parties du mode d'emploi`,
+      [page, ...entrees, liens])],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -1369,6 +1443,7 @@ const savoirs = {
   cle_electro_phases_1_2: cleElectroPhases(),
   cle_electro_phase_4: cleElectroPhase4(),
   benshen_chrono_acupuncture: await benshen(),
+  palette_de_lumiere: paletteDeLumiere(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

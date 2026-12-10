@@ -15681,6 +15681,148 @@
      ]
     }
    ]
+  },
+  "palette_de_lumiere": {
+   "titre": "La Palette de Lumière — origine, symbolique, mode d'emploi, dettes akakarmiques (article du cockpit)",
+   "description": "L'article de référence du cockpit sur la Palette de Lumière : son origine en cabinet (palette statique), puis l'app (2026) et priv.svlbh.com/palette ; l'ancre bleu marine #000099 et le gradient ancestral ; les trois axes (ancestral, rédempteur, pulsionnel) ; le mode d'emploi (en cabinet, mode simple, mode Grouper, champs Génération, Incarnation, Éclair, Nerfs, Grosseurs, Muscles) ; ce que chaque famille de teintes code d'une dette akakarmique ; les trois versions de la palette.",
+   "versions": [
+    {
+     "stade": 6,
+     "app": "La Palette de Lumière — présentation (cockpit, Articles AkaKarm)",
+     "nom": "5 sections · 4 parties du mode d'emploi",
+     "source": "svlbh-cockpit-web/public/dettes-akakarm-docs/palette-de-lumiere-presentation.html",
+     "commit": "e3ed070 2026-06-03",
+     "entrees": [
+      {
+       "cle": "La Palette de Lumière — présentation, symbolique et mode d'emploi (l'article)",
+       "genre": "article du cockpit",
+       "titre": "La Palette de Lumière",
+       "chapeau": "Outil de décodage chromatique symbolique — palette statique née en cabinet, déclinée en app native iOS (2026), puis portée sur le web.",
+       "resume": "La Palette de Lumière SVLBH — présentation, symbolique et mode d'emploi. Outil de décodage chromatique transgénérationnel, né en cabinet sous forme de palette statique, décliné en app native iOS (2026) puis porté sur le web.",
+       "ou": "cockpit.svlbh.com/dettes-akakarm-docs/palette-de-lumiere-presentation.html, relié depuis la page « Articles AkaKarm » du cockpit",
+       "sections": [
+        "La Palette de Lumière · 1 Origine",
+        "La Palette de Lumière · 2 Symbolique",
+        "La Palette de Lumière · 3 Mode d'emploi",
+        "La Palette de Lumière · 4 Lien avec les dettes akakarmiques",
+        "La Palette de Lumière · 5 Versions existantes"
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 1 Origine",
+       "genre": "section de la page",
+       "contenu": [
+        "La Palette est née d'un besoin de mettre à disposition de mes consultantes en cabinet : en séance, elles parvenaient à identifier les couleurs des conflits qui, en s'accumulant, généraient des pathologies chroniques. L'usage de la palette statique permettait alors d'identifier les teintes qui les ramenaient au blanc.",
+        "La première app native Palette de Lumière a été bâtie en 2026 grâce à l'aide de Claude.ai. Elle propose un spectre hexagonal complet (du bleu marine ancestral au blanc rédempteur, en passant par toutes les teintes vives) destiné à la lecture transgénérationnelle des héritages, et a depuis été portée sur le web (priv.svlbh.com/palette) et embarquée dans l'app iOS SVLBH Routines Cercle Lum (anciennement SVLBH Panel / Bash).",
+        "Son ancrage chromatique est le bleu marine #000099 — l'ancre ancestrale du gradient — vers lequel toutes les couleurs choisies se voient harmoniser pour reconstituer le gradient ancestral du soin."
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 2 Symbolique",
+       "genre": "section de la page",
+       "contenu": [
+        "Chaque hexagone porte une fréquence vibratoire. Le pavage hexagonal n'est pas décoratif — il reflète la structure cristalline du Cercle de Lumière, où chaque cellule est connectée à six voisines, comme le sont les âmes d'une lignée à leurs ascendantes immédiates.",
+        "Trois axes structurent la palette :",
+        "• Axe ancestral — bleu marine au centre haut, descend vers les verts (Bois) et bleus (Eau)",
+        "• Axe rédempteur — du blanc central vers les pâleurs périphériques",
+        "• Axe pulsionnel — rouges et orangés (Feu), magentas et violets (transmutation)",
+        "Le gradient ancestral — affiché en bas de la palette — interpole linéairement entre le bleu marine et la dernière teinte touchée. Il représente le chemin chromatique du soin, du connu ancestral vers l'émergence singulière.",
+        "Exemple — gradient bleu ancestral → pâleur émergente"
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 3 Mode d'emploi",
+       "genre": "section de la page",
+       "parties": [
+        "La Palette de Lumière · 3 Mode d'emploi · En cabinet — palette statique",
+        "La Palette de Lumière · 3 Mode d'emploi · Mode simple",
+        "La Palette de Lumière · 3 Mode d'emploi · Mode Grouper",
+        "La Palette de Lumière · 3 Mode d'emploi · Champs annexes"
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 3 Mode d'emploi · En cabinet — palette statique",
+       "genre": "partie d'une section",
+       "section": "3 Mode d'emploi",
+       "etiquette": "origine",
+       "contenu": [
+        "La consultante, en séance, parcourt visuellement la planche et désigne les teintes qu'elle associe à ses conflits. La praticienne note les couleurs successives jusqu'à atteindre la teinte qui ramène au blanc — signe que le conflit chromatiquement codé a trouvé son chemin de rédemption."
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 3 Mode d'emploi · Mode simple",
+       "genre": "partie d'une section",
+       "section": "3 Mode d'emploi",
+       "etiquette": "app · web",
+       "contenu": [
+        "Tape une cellule hexagonale pour la sélectionner. Son code HEX et son RGB s'affichent dans la barre supérieure, et la couleur devient le second stop du gradient ancestral. La cellule est ajoutée aux 20 box d'accumulation (clé de décodage) sous la palette — utile pour repérer les teintes-clés d'une lecture."
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 3 Mode d'emploi · Mode Grouper",
+       "genre": "partie d'une section",
+       "section": "3 Mode d'emploi",
+       "etiquette": "multi-select",
+       "contenu": [
+        "Active ✦ Grouper pour poser des liserets jaunes sur plusieurs cellules. Chaque cellule liseretée devient un stop du gradient ancestral, créant un multi-gradient qui reconstitue l'arc chromatique complet du soin (ancre bleu marine → teinte 1 → teinte 2 → … → teinte finale)."
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 3 Mode d'emploi · Champs annexes",
+       "genre": "partie d'une section",
+       "section": "3 Mode d'emploi",
+       "contenu": [
+        "• Génération · Incarnation — entiers 0-999 (par défaut 0), témoins du périmètre transgénérationnel de la lecture",
+        "• Éclair ⚡ — déclenche un drawer de gestes vibratoires associés à la couleur sélectionnée",
+        "• Nerfs · Grosseurs · Muscles — drawers anatomiques pour lier la couleur à un tissu ou un point"
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 4 Lien avec les dettes akakarmiques",
+       "genre": "section de la page",
+       "contenu": [
+        "La palette n'est pas un simple sélecteur — elle est un instrument de lecture des dettes akakarmiques. Une dette akakarmique est une trace mémorielle dans la lignée monadique : une émotion non métabolisée, un serment non honoré, une transmission non descendue.",
+        "Chaque teinte sélectionnée code une vibration de la dette :",
+        "• Les tons bleus profonds codent les dettes ancestrales fixées (≥ 7 générations)",
+        "• Les verts codent les dettes liées au Bois (foie, vésicule biliaire — colères figées)",
+        "• Les rouges codent les dettes liées au Feu (Cœur — joies non vécues, peurs)",
+        "• Les jaunes-bruns codent les dettes liées à la Terre (Rate-Pancréas — ruminations)",
+        "• Les blancs-gris codent les dettes liées au Métal (Poumons — deuils inachevés)",
+        "• Les noirs codent les dettes liées à l'Eau (Reins — peurs profondes, survies)",
+        "• Les magentas / violets codent la phase de transmutation en cours",
+        "« Lire une dette akakarmique avec la palette, c'est offrir à l'héritage figé une amorce de couleur qui permet sa remise en mouvement vibratoire vers la rédemption (le blanc) ou vers la racine ancestrale (le bleu). »"
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · 5 Versions existantes",
+       "genre": "section de la page",
+       "contenu": [
+        "La palette existe sous trois formes, par ordre chronologique d'apparition :",
+        "• Palette statique — cabinet (origine) · planche physique utilisée en séance avec les consultantes",
+        "• App native iOS (2026, bâtie avec Claude.ai) · PDLPaletteView.swift dans SVLBH Panel/PaletteDeLumiere/, aujourd'hui embarquée dans l'app SVLBH Routines Cercle Lum",
+        "• Web priv · priv.svlbh.com/palette (Next.js React, lien externe accessible depuis la liste Articles)",
+        "Depuis cockpit, la palette est accessible via le lien externe vers priv.svlbh.com/palette. L'authentification est partagée par le cookie .svlbh.com — la praticienne déjà connectée au cockpit y entre sans re-login."
+       ]
+      },
+      {
+       "cle": "La Palette de Lumière · où l'ouvrir",
+       "genre": "liens de la page",
+       "ouvrir_la_palette": [
+        "Ouvrir la palette interactive",
+        "La version web complète est servie depuis priv.svlbh.com — accès en un clic via Apple Sign-In ou Google Sign-In.",
+        "priv.svlbh.com/palette ↗ https://priv.svlbh.com/palette"
+       ],
+       "pas_encore_inscrite": [
+        "Pas encore inscrite ?",
+        "Commence par le Stage 1 — Visiteuse",
+        "Cinq jours guidés sur priv.svlbh.com pour explorer la lecture vibratoire de ta pathologie. Cohorte mensuelle, 29 CHF — création de compte via Apple Sign-In ou Google Sign-In incluse.",
+        "Rejoindre une cohorte de Visiteuses ↗ https://svlbh.com/st1"
+       ],
+       "signature": "Digital Shaman Lab — VLBH · « Seul ce qui est radiesthésiquement vérifiable est vrai » v0.1.0"
+      }
+     ]
+    }
+   ]
   }
  }
 }
