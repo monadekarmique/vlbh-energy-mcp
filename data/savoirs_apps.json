@@ -17244,6 +17244,161 @@
      ]
     }
    ]
+  },
+  "teinte_couleur_ame": {
+   "titre": "Teinte de Couleur de l'Âme (Audit) — le HSV d'une teinte donne la Hue, donc l'azimut et son quadrant",
+   "description": "Dans les cartes d'audit (Audit Entités), la feuille « Teinte de Couleur de l'Âme » : la Hue d'une teinte (HSV) est son azimut (0° au Nord, sens horaire) et donne son quadrant (I à IV) ; Saturation = pureté (pure ou parasitée), Valeur = taux de lumière (claire ou sombre), seuil 85 % ; les grilles Sur-Âme 25 et Monade 625 gardent la Hue ; les quatre bulles ⓘ ; les directions de la Rose des Vents par quadrant ; des exemples calculés par l'app.",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Cartes d'audit (Audit Entités) — feuille « Teinte de Couleur de l'Âme »",
+     "nom": "La feuille : la règle, les grilles 25 et 625, les 4 bulles ⓘ",
+     "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditSheets.swift",
+     "commit": "a0b8d07 2026-12-02",
+     "entrees": [
+      {
+       "cle": "Teinte de Couleur de l'Âme — le HSV d'une teinte donne la Hue, donc l'azimut (Audit)",
+       "genre": "règle de l'app",
+       "les_mots_de_patrick_11_12": "« savoir DiGisha, dans audit - les teintes de Couleur de l'Âme - le HSV d'une teinte de couleur de l'Âme donne le Hue donc l'Azimute. »",
+       "ou": "Audit Entités : dans l'inspecteur d'une carte, en haut à droite, la pastille ronde à côté de l'étoile des favoris (une clé blanche tant qu'aucune clé n'est posée) ouvre la feuille « Teinte de Couleur de l'Âme » ; la section du même nom de l'inspecteur enregistre la clé (« Enregistrer la clé de « rôle » »). La même feuille s'ouvre depuis la Palette chromatique. Apps des cartes d'audit (mesuré le 10.12) : Priv 2 de-CH, Patrick Bays Programmes suivis, Ancrage Conscience Classique, Désancrage ; iPhone, iPad, Mac.",
+       "regle": "La clé se pose en HSV, par trois curseurs : Hue (0 à 360), Saturation et Valeur (0 à 100 %). La Hue se lit comme un azimut : le même nombre, ramené entre 0 et 360°, 0° au Nord, l'angle tournant dans le sens horaire. Sous le curseur Hue, l'écran écrit « Azimut N° · Quadrant X » ; sous Saturation « N % · pure » ou « parasitée » ; sous Valeur « N % · claire » ou « sombre ». Le quadrant suit l'azimut : I de 0 à 90° (N→E), II de 90 à 180° (E→S), III de 180 à 270° (S→O), IV de 270 à 360° (O→N) ; une borne appartient au quadrant qui commence (90° est en II, 180° en III, 270° en IV ; 360° est 0°, le Nord, en I).",
+       "releve": "En haut de la feuille, quatre lignes décrivent la même couleur : HEX, RGB, HSL, HSV. La ligne HSV est celle des curseurs (« HSV: Hue, Saturation %, Valeur % ») ; HSL partage la Hue, donc l'azimut, mais pas ses deux autres nombres.",
+       "exemple": "La clé d'une carte d'audit s'ouvre sur HSV 265, 45 %, 94 % (HEX #B184F0) ; l'écran lit « Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire ». C'est la clé telle que Patrick l'écrit le 13.08 : « la clé s'écrit Hue Azimut 265° Quadrant III Saturation 45% V 94% » (« Valeur » a remplacé « V » le même jour).",
+       "depuis_un_hex": "« Prendre cette teinte comme clé », sur la fiche d'une tuile, convertit son HEX en HSV : la Hue lue devient celle de la clé, donc son azimut. Calculé par l'app : #660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre » ; la clé par défaut, relue depuis son HEX #B184F0 → HSV 265, 45 %, 94 % → « Azimut 265° · Quadrant III »."
+      },
+      {
+       "cle": "Teinte de la Sur-Âme · 25 et de la Monade · 625 — la grille garde la Hue de l'Âme, donc son azimut",
+       "genre": "règle de l'app",
+       "les_mots_de_patrick_07_11": "« devrait en fait s'appeler Teinte de Couleur de l'Âme 1, de la Sur-Âme 25 et de la Monade 625 »",
+       "ecran": [
+        "L'ÂME · 1 — réglée en HSV",
+        "Teinte de la Sur-Âme · 25 ou Teinte de la Monade · 625 (sélecteur « Sur-Âme 25 » · « Monade 625 »)",
+        "L'Âme 1 · 25 dégradés — l'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan."
+       ],
+       "regle": "Toutes les tuiles gardent la Hue de la clé : un seul azimut, un seul quadrant. De gauche à droite, la Saturation monte de 0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade (les paires ordonnées d'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.",
+       "calcul": "Calculé par les fonctions de l'app sur la clé par défaut (Hue 265) : les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265. Relue depuis son HEX, comme le fait « Prendre cette teinte comme clé », une tuile de la Monade rend « Azimut 265° » dans 366 cas sur 625. 49 n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) : prise comme clé, une telle tuile donne Hue 0, « Azimut 0° · Quadrant I » (exemple : #808080). Les autres s'écartent au plus de 35° (la tuile HSV 265, 4 %, 8 %, HEX #151415, relue HSV 300, 5 %, 8 %)."
+      },
+      {
+       "cle": "La clé chromatique — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »",
+       "genre": "texte de l'app",
+       "ou": "à côté de « L'ÂME · 1 — réglée en HSV »",
+       "texte": [
+        "Une clé chromatique est une INTERSECTION entre plusieurs systèmes de mesure. Une seule couleur est posée ; les quatre lignes du relevé la décrivent chacune à leur manière. Rien n'est converti « en » autre chose — c'est le même point, vu de quatre côtés.",
+        "HEX — un code à six signes, #635971. Une écriture, pas une mesure : il se copie, il ne se lit pas.",
+        "RGB — trois lumières, rouge / vert / bleu, de 0 à 255. La façon dont un écran FABRIQUE la couleur, pas la façon dont on la perçoit.",
+        "HSL et HSV — les deux partent d'un ANGLE (la Hue) et ajoutent deux proportions. Elles partagent l'angle et divergent sur le reste.",
+        "Ce que la praticienne POSE, c'est la clé. Les quatre lignes en sont les visages."
+       ]
+      },
+      {
+       "cle": "Qu'est-ce qu'un azimut ? — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »",
+       "genre": "texte de l'app",
+       "ou": "à côté du curseur Hue",
+       "texte": [
+        "Une DIRECTION sur la Rose des Vents, mesurée sur le plan transverse (Hara) — de 0° à 360°.",
+        "Le balayage canonique en retient 16, tous les 22,5° : les quatre cardinaux et les intercardinaux. À chaque azimut on ne mesure QUE le SLM sur le chakra cible, puis on trace radiairement vers le point d'entrée du Gu. La direction compte autant que l'azimut lui-même.",
+        "Le 0° est le NORD, et l'angle tourne dans le sens horaire. Les quatre quadrants suivent : I de 0 à 90° (N→E), II de 90 à 180° (E→S), III de 180 à 270° (S→O), IV de 270 à 360° (O→N).",
+        "Ici, l'azimut est la lecture de la Hue : le même nombre que le canal de couleur, mais c'est la direction qui a un sens en séance.",
+        "Réf. Corpus Chromatique SVLBH — fiche du croisement avec la Rose des Vents."
+       ]
+      },
+      {
+       "cle": "La saturation — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »",
+       "genre": "texte de l'app",
+       "ou": "à côté du curseur Saturation",
+       "texte": [
+        "COMBIEN de l'angle est réellement présent dans la couleur.",
+        "À 0 %, l'azimut ne se voit plus : il reste un gris de même valeur — l'angle est toujours là, il ne se manifeste pas. À 100 %, la Hue est pure.",
+        "La saturation ne change JAMAIS quel angle est posé, seulement sa présence."
+       ]
+      },
+      {
+       "cle": "La valeur, et pourquoi pas « luminosité » — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »",
+       "genre": "texte de l'app",
+       "ou": "à côté du curseur Valeur",
+       "texte": [
+        "V mesure la quantité de LUMIÈRE que la couleur porte. À 0, c'est noir — quel que soit l'azimut, quelle que soit la saturation. À 100 %, la couleur est au plus clair qu'elle peut être POUR SA SATURATION.",
+        "⚠️ V n'est pas la « luminosité » de HSL, et c'est la confusion la plus coûteuse ici. En HSV, V à 100 % avec la saturation à 100 % donne la Hue PURE, pas du blanc — le blanc, c'est V à 100 % et saturation à 0. En HSL au contraire, la luminosité à 100 % donne du blanc quoi qu'il arrive, et à 50 % la couleur la plus franche.",
+        "POURQUOI HSV ICI : parce que les trois curseurs SONT les coordonnées HSV. La clé se pose en HSV — la lire en HSV, c'est lire ce qui a été posé, sans passer par une conversion. HSL est donnée en second visage pour l'interopérabilité ; elle ne partage que l'angle, et ses deux autres nombres diffèrent (mesuré le 05.08 : 265 · 22 % · 44 % en HSV s'écrit 265 · 12 % · 40 % en HSL — même couleur, deux relevés)."
+       ]
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "Cartes d'audit (Audit Entités) — les lectures de la clé, calculées par le modèle du socle",
+     "nom": "Les lectures calculées : Teinte, Saturation, Valeur ; les 4 quadrants et les 16 directions ; exemples",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHChromatique.swift",
+     "commit": "c06a083 2026-11-20",
+     "entrees": [
+      {
+       "cle": "Les trois lectures d'une clé — Teinte (azimut, quadrant), Saturation (pureté), Valeur (taux de lumière)",
+       "genre": "règle de l'app (modèle du socle)",
+       "lignes": [
+        "Teinte — l'azimut, qui donne le quadrant",
+        "Saturation — la pureté de la couleur",
+        "Valeur — le taux de lumière"
+       ],
+       "les_mots_de_patrick_14_08": "« oui saturation = pureté de la couleur et valeur = taux de lumière ce sont les mots que je veux dans les explications de Saturation et Valeur sur toutes les plateformes chaque lorsque nous expliquons ce que sont Hue, Saturation et Valeur »",
+       "seuils": "Saturation à 85 % ou plus : « pure » ; en dessous : « parasitée ». Valeur à 85 % ou plus : « claire » ; en dessous : « sombre ». Seuil tranché par Patrick le 13.08 (0,85)."
+      },
+      {
+       "cle": "Quadrant I — Hue de 0 à 90 : azimut de 0° à 90° (N→E)",
+       "genre": "table calculée par les fonctions de l'app",
+       "directions_de_la_rose": [
+        "Hue 0 → azimut 0° → N (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 22,5 → azimut 22,5° → NNE (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 45 → azimut 45° → NE (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 67,5 → azimut 67,5° → ENE (savoir rose_des_vents, Priv 4 VIFA)"
+       ],
+       "borne": "Hue 90 → quadrant II : une borne appartient au quadrant qui commence."
+      },
+      {
+       "cle": "Quadrant II — Hue de 90 à 180 : azimut de 90° à 180° (E→S)",
+       "genre": "table calculée par les fonctions de l'app",
+       "directions_de_la_rose": [
+        "Hue 90 → azimut 90° → E (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 112,5 → azimut 112,5° → ESE (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 135 → azimut 135° → SE (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 157,5 → azimut 157,5° → SSE (savoir rose_des_vents, Priv 4 VIFA)"
+       ],
+       "borne": "Hue 180 → quadrant III : une borne appartient au quadrant qui commence."
+      },
+      {
+       "cle": "Quadrant III — Hue de 180 à 270 : azimut de 180° à 270° (S→O)",
+       "genre": "table calculée par les fonctions de l'app",
+       "directions_de_la_rose": [
+        "Hue 180 → azimut 180° → S (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 202,5 → azimut 202,5° → SSO (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 225 → azimut 225° → SO (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 247,5 → azimut 247,5° → OSO (savoir rose_des_vents, Priv 4 VIFA)"
+       ],
+       "borne": "Hue 270 → quadrant IV : une borne appartient au quadrant qui commence."
+      },
+      {
+       "cle": "Quadrant IV — Hue de 270 à 360 : azimut de 270° à 360° (O→N)",
+       "genre": "table calculée par les fonctions de l'app",
+       "directions_de_la_rose": [
+        "Hue 270 → azimut 270° → O (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 292,5 → azimut 292,5° → ONO (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 315 → azimut 315° → NO (savoir rose_des_vents, Priv 4 VIFA)",
+        "Hue 337,5 → azimut 337,5° → NNO (savoir rose_des_vents, Priv 4 VIFA)"
+       ],
+       "borne": "Hue 360 → azimut 0°, le Nord, quadrant I : une borne appartient au quadrant qui commence."
+      },
+      {
+       "cle": "Exemples — Hue 265 (clé par défaut d'une carte), #660033, une tuile grise : azimut, quadrant, pureté, taux de lumière",
+       "genre": "exemple calculé par les fonctions de l'app",
+       "exemples": [
+        "HSV 265, 45 %, 94 % (HEX #B184F0) → « Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire »",
+        "#660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre »",
+        "Hue 360 → azimut 0°, quadrant I (le Nord)",
+        "Tuile grise #808080 de la Monade de la Hue 265 (HSV 265, 0 %, 50 %), relue depuis son HEX → HSV 0, 0 %, 50 % → « Azimut 0° · Quadrant I »"
+       ]
+      }
+     ]
+    }
+   ]
   }
  }
 }

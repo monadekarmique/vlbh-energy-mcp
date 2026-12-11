@@ -118,6 +118,17 @@ const S = {
     'Cartes d\'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »', 2],
   gemaAlphabets: ['svlbh-socle', 'Sources/SVLBHSocle/Resources/sacred-scripts.json',
     'Cartes d\'audit (Audit Entités) — les cinq alphabets sacrés', 2],
+  // 11.12.2026, Patrick (message à la voix digisha, lu à 12h08) : « savoir DiGisha, dans audit - les teintes de Couleur de
+  // l'Âme - le HSV d'une teinte de couleur de l'Âme donne le Hue donc l'Azimute. » La feuille « Teinte de Couleur de l'Âme »
+  // est celle de la clé chromatique d'une carte d'audit (socle) ; ses lectures (azimut, quadrant, pureté, taux de lumière)
+  // sont calculées par le modèle du socle. Mêmes apps que la gématrie des cartes d'audit (mesuré le 10.12) : ST2.
+  teinteFeuille: ['svlbh-socle', 'Sources/SVLBHSocle/UI/AuditEntites/AuditSheets.swift',
+    'Cartes d\'audit (Audit Entités) — feuille « Teinte de Couleur de l\'Âme »', 2],
+  teinteModele: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHChromatique.swift',
+    'Cartes d\'audit (Audit Entités) — les lectures de la clé, calculées par le modèle du socle', 2],
+  // lus pour le calcul seulement : les paires ordonnées de la grille et la lecture d'un HEX en octets
+  teinteVoie: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHVoie.swift', 'Grille de la clé (socle)', 2],
+  teinteHex: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHOKHSL.swift', 'Lecture d\'un HEX (socle)', 2],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1541,6 +1552,221 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
   };
 }
 
+// ── Teinte de Couleur de l'Âme : le HSV d'une teinte donne la Hue, donc l'azimut (11.12.2026) ─────────────────────────
+// Les fonctions du socle (la couleur HSV et ses lectures, la grille, la lecture d'un HEX par la fiche d'une tuile) sont
+// compilées telles quelles et rendent les nombres ; les textes de la feuille sont lus tels qu'ils s'affichent. Les mots de
+// Patrick qui ne vivent dans aucune app (11.12) sont écrits ici ; ceux du 13.08, du 14.08 et du 07.11 sont lus dans le code.
+const MOTS_11_12 = '« savoir DiGisha, dans audit - les teintes de Couleur de l\'Âme - le HSV d\'une teinte de couleur de l\'Âme '
+  + 'donne le Hue donc l\'Azimute. »';
+async function teinteCouleurAme() {
+  const quoi = 'teinte de Couleur de l\'Âme';
+  const feuille = lire('teinteFeuille'), modele = lire('teinteModele'), carte = lire('gemaAudit');
+  const un = (code, re, nom) => { const m = code.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  // un bloc de premier niveau (struct, enum, extension) : de sa première ligne à son accolade fermante, en colonne 0
+  const bloc = (code, debut, nom, contient = '') => {
+    for (let i = code.indexOf(`\n${debut}`); i >= 0; i = code.indexOf(`\n${debut}`, i + 1)) {
+      const fin = code.indexOf('\n}\n', i + 1);
+      const b = fin < 0 ? '' : code.slice(i + 1, fin + 2);
+      if (b && b.includes(contient)) return b;
+    }
+    throw new Error(`${quoi} : ${nom} introuvable`);
+  };
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  exige(feuille, 'la feuille', ['.navigationTitle("Teinte de Couleur de l\'Âme")', 'Text("L\'ÂME · 1")', 'Text("— réglée en HSV")',
+    'BoutonAide(titre: Self.aideCle.titre, texte: Self.aideCle.texte)', 'curseur("Hue", valeur: $hue, borne: 0...360,',
+    'affichage: "Azimut \\(Int(round(lecture.azimut)))° · Quadrant \\(lecture.quadrant)"', 'aide: Self.aideAzimut)',
+    'curseur("Saturation", valeur: $saturation, borne: 0...1,', 'affichage: "\\(Int(round(saturation * 100))) % · \\(lecture.lecturePurete)"',
+    'aide: Self.aideSaturation)', 'curseur("Valeur", valeur: $brightness, borne: 0...1,',
+    'affichage: "\\(Int(round(brightness * 100))) % · \\(lecture.lectureLumiere)"', 'aide: Self.aideValeur)',
+    'Text("HSV: \\(Int(round(hue))), \\(Int(round(saturation*100)))%, \\(Int(round(brightness*100)))%")',
+    'SVLBHSoinMatinal.gradients(hue: hue, n: pas)', 'Text(pas == 5 ? "Teinte de la Sur-Âme · 25" : "Teinte de la Monade · 625")',
+    'Text("Sur-Âme 25").tag(5)', 'Text("Monade 625").tag(25)',
+    'Text("L\'Âme 1 · \\(tuiles.count) dégradés — l\'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan.")',
+    'Label("Prendre cette teinte comme clé"', 'let hsv = hsvDepuis(r: Double(r) / 255, g: Double(g) / 255, b: Double(b) / 255)']);
+  exige(carte, 'la carte d\'audit', ['Button(card.favori == true ? "⭐" : "☆")', 'Button { showCleChromatique = true } label: {',
+    'Image(systemName: "key")', '.help("Teinte de Couleur de l\'Âme")', 'sectionTitle("Teinte de Couleur de l\'Âme")',
+    'Label("Enregistrer la clé de « \\(card.template.relation_type) »"']);
+  exige(modele, 'le modèle', ['HSVColor(hue: hue, saturation: paire.1, brightness: 1 - paire.0)', 'TRANCHÉ PAR PATRICK le 13.08 : 0,85.']);
+  exige(lire('gemaAudit'), 'la carte d\'audit', ['CleChromatiqueSheet(']);
+  exige(readFileSync(join(DEV, 'svlbh-socle', 'Sources/SVLBHSocle/UI/Chromatique/PaletteChromatique/MenusMimetiques.swift'), 'utf8'),
+    'la Palette chromatique', ['CleChromatiqueSheet(hue: $seance.cleHue', 'sujet: "Teinte de Couleur de l\'Âme"']);
+  // les mots de Patrick que le code cite, rejoints là où le commentaire passe à la ligne
+  const rejoint = (s) => s.replace(/\s*\n\s*\/\/\/?\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const mots1308 = un(feuille, /DEC Patrick 13\.08, sa formulation exacte :\s*\/\/ (« la clé s'écrit[^»]*»)/, 'la formulation du 13.08');
+  const mots0711 = rejoint(un(feuille, /Patrick, 07\.11\.2026 : ce sélecteur (« devrait[^»]*»)/, 'les mots du 07.11'));
+  const mots1408 = [...modele.matchAll(/(« oui saturation = pureté de la couleur[^»]*»)/g)].map((m) => rejoint(m[1]));
+  if (mots1408.length < 2 || new Set(mots1408).size !== 1) throw new Error(`${quoi} : les mots du 14.08 ne sont plus cités à l'identique`);
+  // les bulles ⓘ, telles qu'elles s'affichent (chaîne Swift multiligne : « \ » en fin de ligne colle la ligne suivante)
+  const bulle = (nom) => {
+    const m = feuille.match(new RegExp(String.raw`private static let ${nom} = \(\n\s*titre: "((?:[^"\\]|\\.)*)",\n\s*texte: """\n([\s\S]*?)\n( *)"""`));
+    if (!m) throw new Error(`${quoi} : la bulle ${nom} introuvable`);
+    const texte = m[2].split('\n').map((l) => l.slice(Math.min(m[3].length, l.search(/\S|$/)))).join('\n').replace(/\\\n/g, '');
+    return { titre: chaineSwift(m[1]), paragraphes: chaineSwift(texte).split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean) };
+  };
+  const BULLES = [['aideCle', 'à côté de « L\'ÂME · 1 — réglée en HSV »'], ['aideAzimut', 'à côté du curseur Hue'],
+    ['aideSaturation', 'à côté du curseur Saturation'], ['aideValeur', 'à côté du curseur Valeur']].map(([nom, ou]) => ({ ou, ...bulle(nom) }));
+  const sens = {};
+  for (const m of BULLES[1].paragraphes.join(' ').matchAll(/\b(I{1,3}|IV) de (\d+) à (\d+)° \(([^)]+)\)/g)) sens[m[1]] = { de: +m[2], a: +m[3], sens: m[4] };
+  if (Object.keys(sens).join() !== 'I,II,III,IV') throw new Error(`${quoi} : la bulle de l'azimut ne décrit plus les quatre quadrants`);
+  // le calcul : les fonctions de l'app, compilées telles quelles
+  const blocs = [
+    bloc(modele, 'public struct HSVColor: Equatable, Sendable {', 'la couleur HSV'),
+    bloc(modele, 'public extension HSVColor {', 'les lectures (azimut, quadrant, pureté, lumière)', 'var azimut: Double'),
+    bloc(modele, 'public enum SVLBHLectureChromatique {', 'les seuils et les mots des lectures'),
+    bloc(modele, 'public struct SVLBHGrilleCarree: Equatable, Sendable {', 'la grille et sa forme'),
+    bloc(modele, 'public enum SVLBHSoinMatinal {', 'le générateur de grille'),
+    bloc(lire('teinteVoie'), 'public enum SVLBHVoieEchelle {', 'les paires ordonnées'),
+    'private ' + un(feuille, /\n    private (func hsvDepuis\([\s\S]*?\n    \})\n/, 'la lecture d\'un HEX par la fiche d\'une tuile'),
+    un(lire('teinteHex'), /\n    public static (func rgb8\([\s\S]*?\n    \})\n/, 'la lecture d\'un HEX en octets'),
+  ];
+  const GEN = `import Foundation
+${blocs.join('\n\n')}
+
+struct Demande: Decodable { let cle: [Double]; let hues: [Double]; let hexes: [String] }
+let demande = try! JSONDecoder().decode(Demande.self, from: Data(CommandLine.arguments[1].utf8))
+func lecture(_ c: HSVColor) -> [String: Any] {
+  ["hue": c.hue, "saturation": c.saturation, "valeur": c.brightness, "hex": c.hex,
+   "azimut": c.azimut, "quadrant": c.quadrant, "purete": c.lecturePurete, "lumiere": c.lectureLumiere]
+}
+// ce que fait « Prendre cette teinte comme clé » : HEX → octets → HSV
+func depuisHex(_ hex: String) -> HSVColor? {
+  guard let (r, g, b) = rgb8(hex) else { return nil }
+  let t = hsvDepuis(r: Double(r) / 255, g: Double(g) / 255, b: Double(b) / 255)
+  return HSVColor(hue: t.h, saturation: t.s, brightness: t.v)
+}
+func relue(_ hex: String) -> [String: Any] {
+  guard let c = depuisHex(hex) else { return ["lu": hex] }
+  var l = lecture(c); l["lu"] = hex; return l
+}
+let cle = HSVColor(hue: demande.cle[0], saturation: demande.cle[1], brightness: demande.cle[2])
+var sortie: [String: Any] = [
+  "cle": lecture(cle), "cle_relue": relue(cle.hex), "hexes": demande.hexes.map(relue),
+  "hues": demande.hues.map { h -> [String: Any] in
+    let c = HSVColor(hue: h, saturation: 1, brightness: 1)
+    return ["hue": h, "azimut": c.azimut, "quadrant": c.quadrant]
+  },
+  "seuils": [SVLBHLectureChromatique.seuilPurete, SVLBHLectureChromatique.seuilLumiere],
+  "lignes": [SVLBHLectureChromatique.Explication.ligneTeinte, SVLBHLectureChromatique.Explication.ligneSaturation,
+             SVLBHLectureChromatique.Explication.ligneValeur],
+]
+for n in [5, 25] {
+  let g = SVLBHSoinMatinal.grilleCarree(hue: cle.hue, n: n)
+  var sansTeinte = 0, memeAzimut = 0, ecartMax = 0.0, tuileEcart = g.cases[0]
+  for c in g.cases {
+    guard let l = depuisHex(c.hex), l.saturation > 0 else { sansTeinte += 1; continue }
+    if Int(round(l.azimut)) == Int(round(cle.azimut)) { memeAzimut += 1 }
+    var d = abs(l.azimut - cle.azimut)
+    if d > 180 { d = 360 - d }
+    if d > ecartMax { ecartMax = d; tuileEcart = c }
+  }
+  let grise = g.cases[(n / 2) * n]   // première colonne : Saturation 0
+  sortie["grille\\(n)"] = ["colonnes": g.colonnes, "cases": g.cases.count, "meme_hue": g.cases.filter { $0.hue == cle.hue }.count,
+    "sans_teinte_dans_le_hex": sansTeinte, "meme_azimut_depuis_le_hex": memeAzimut, "ecart_max": ecartMax,
+    "tuile_ecart": lecture(tuileEcart), "tuile_ecart_relue": relue(tuileEcart.hex), "grise": lecture(grise), "grise_relue": relue(grise.hex),
+    "libelle": SVLBHSoinMatinal.sessionLabel(for: cle, count: g.cases.count)]
+}
+print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: [.sortedKeys]), encoding: .utf8)!)
+`;
+  const dossier = mkdtempSync(join(tmpdir(), 'savoir-teinte-'));
+  writeFileSync(join(dossier, 'main.swift'), GEN);
+  execFileSync('swiftc', ['-O', join(dossier, 'main.swift'), '-o', join(dossier, 'teinte')], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const { DIRS } = await module_('roseVifa');
+  const defaut = (c) => Number(un(carte, new RegExp(String.raw`${c}: composanteCle\(\\\.cle${c[0].toUpperCase()}${c.slice(1)}, defaut: ([\d.]+)\)`), `la clé par défaut d'une carte (${c})`));
+  const BORNES = [90, 180, 270, 360];
+  const demande = { cle: [defaut('hue'), defaut('saturation'), defaut('brightness')], hues: [...DIRS.map((d) => d.deg), ...BORNES],
+    hexes: ['#660033'] };
+  const calcul = JSON.parse(execFileSync(join(dossier, 'teinte'), [JSON.stringify(demande)], { encoding: 'utf8' }));
+  const c = calcul.cle, quadrantDe = (h) => calcul.hues[demande.hues.indexOf(h)];
+  // le témoin : le cas de Patrick (265° → III), les bornes (elles appartiennent au quadrant qui commence), la grille à Hue constante
+  if (c.azimut !== 265 || c.quadrant !== 'III' || c.purete !== 'parasitée' || c.lumiere !== 'claire')
+    throw new Error(`${quoi} : la clé par défaut ne se lit plus « Azimut 265° · Quadrant III », parasitée, claire`);
+  if (BORNES.map((h) => quadrantDe(h).quadrant).join() !== 'II,III,IV,I' || quadrantDe(360).azimut !== 0)
+    throw new Error(`${quoi} : les bornes des quadrants ont changé`);
+  if (DIRS.some((d, i) => calcul.hues[i].azimut !== d.deg)) throw new Error(`${quoi} : une Hue n'est plus son azimut`);
+  if (calcul.seuils.join() !== '0.85,0.85' || !calcul.lignes[1].includes('la pureté de la couleur') || !calcul.lignes[2].includes('le taux de lumière'))
+    throw new Error(`${quoi} : les lectures ne disent plus pureté et taux de lumière à 85 %`);
+  for (const n of [5, 25]) if (calcul[`grille${n}`].meme_hue !== n * n) throw new Error(`${quoi} : la grille ${n * n} ne garde plus la Hue`);
+  const fr = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
+  const pc = (x) => `${Math.round(x * 100)} %`;
+  const ecran = (l) => `« Azimut ${Math.round(l.azimut)}° · Quadrant ${l.quadrant} » · « ${pc(l.saturation)} · ${l.purete} » · « ${pc(l.valeur)} · ${l.lumiere} »`;
+  const hsv = (l) => `HSV ${fr(l.hue)}, ${pc(l.saturation)}, ${pc(l.valeur)}`;
+  const g25 = calcul.grille25, g5 = calcul.grille5;
+  const quadrants = Object.entries(sens).map(([q, s]) => `${q} de ${s.de} à ${s.a}° (${s.sens})`).join(', ');
+  const regle = {
+    cle: 'Teinte de Couleur de l\'Âme — le HSV d\'une teinte donne la Hue, donc l\'azimut (Audit)', genre: 'règle de l\'app',
+    les_mots_de_patrick_11_12: MOTS_11_12,
+    ou: 'Audit Entités : dans l\'inspecteur d\'une carte, en haut à droite, la pastille ronde à côté de l\'étoile des favoris (une '
+      + 'clé blanche tant qu\'aucune clé n\'est posée) ouvre la feuille « Teinte de Couleur de l\'Âme » ; la section du même nom de '
+      + 'l\'inspecteur enregistre la clé (« Enregistrer la clé de « rôle » »). La même feuille s\'ouvre depuis la Palette '
+      + 'chromatique. Apps des cartes d\'audit (mesuré le 10.12) : Priv 2 de-CH, Patrick Bays Programmes suivis, Ancrage Conscience '
+      + 'Classique, Désancrage ; iPhone, iPad, Mac.',
+    regle: 'La clé se pose en HSV, par trois curseurs : Hue (0 à 360), Saturation et Valeur (0 à 100 %). La Hue se lit comme un '
+      + 'azimut : le même nombre, ramené entre 0 et 360°, 0° au Nord, l\'angle tournant dans le sens horaire. Sous le curseur Hue, '
+      + 'l\'écran écrit « Azimut N° · Quadrant X » ; sous Saturation « N % · pure » ou « parasitée » ; sous Valeur « N % · claire » '
+      + `ou « sombre ». Le quadrant suit l'azimut : ${quadrants} ; une borne appartient au quadrant qui commence (90° est en II, `
+      + '180° en III, 270° en IV ; 360° est 0°, le Nord, en I).',
+    releve: 'En haut de la feuille, quatre lignes décrivent la même couleur : HEX, RGB, HSL, HSV. La ligne HSV est celle des '
+      + 'curseurs (« HSV: Hue, Saturation %, Valeur % ») ; HSL partage la Hue, donc l\'azimut, mais pas ses deux autres nombres.',
+    exemple: `La clé d'une carte d'audit s'ouvre sur ${hsv(c)} (HEX ${c.hex}) ; l'écran lit ${ecran(c)}. C'est la clé telle que `
+      + `Patrick l'écrit le 13.08 : ${mots1308} (« Valeur » a remplacé « V » le même jour).`,
+    depuis_un_hex: '« Prendre cette teinte comme clé », sur la fiche d\'une tuile, convertit son HEX en HSV : la Hue lue devient celle '
+      + `de la clé, donc son azimut. Calculé par l'app : ${calcul.hexes.map((l) => `${l.lu} → ${hsv(l)} → ${ecran(l)}`).join(' ; ')} ; `
+      + `la clé par défaut, relue depuis son HEX ${c.hex} → ${hsv(calcul.cle_relue)} → « Azimut ${Math.round(calcul.cle_relue.azimut)}° · `
+      + `Quadrant ${calcul.cle_relue.quadrant} ».`,
+  };
+  const grilles = {
+    cle: 'Teinte de la Sur-Âme · 25 et de la Monade · 625 — la grille garde la Hue de l\'Âme, donc son azimut', genre: 'règle de l\'app',
+    les_mots_de_patrick_07_11: mots0711,
+    ecran: ['L\'ÂME · 1 — réglée en HSV', 'Teinte de la Sur-Âme · 25 ou Teinte de la Monade · 625 (sélecteur « Sur-Âme 25 » · « Monade 625 »)',
+      'L\'Âme 1 · 25 dégradés — l\'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan.'],
+    regle: 'Toutes les tuiles gardent la Hue de la clé : un seul azimut, un seul quadrant. De gauche à droite, la Saturation monte de '
+      + '0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade '
+      + '(les paires ordonnées d\'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.',
+    calcul: `Calculé par les fonctions de l'app sur la clé par défaut (Hue ${c.hue}) : les ${g5.cases} tuiles de la Sur-Âme et les `
+      + `${g25.cases} de la Monade portent toutes la Hue ${c.hue}. Relue depuis son HEX, comme le fait « Prendre cette teinte comme `
+      + `clé », une tuile de la Monade rend « Azimut ${Math.round(c.azimut)}° » dans ${g25.meme_azimut_depuis_le_hex} cas sur ${g25.cases}. `
+      + `${g25.sans_teinte_dans_le_hex} n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) : `
+      + `prise comme clé, une telle tuile donne Hue ${fr(g25.grise_relue.hue)}, « Azimut ${Math.round(g25.grise_relue.azimut)}° · Quadrant `
+      + `${g25.grise_relue.quadrant} » (exemple : ${g25.grise.hex}). Les autres s'écartent au plus de ${fr(g25.ecart_max)}° (la tuile `
+      + `${hsv(g25.tuile_ecart)}, HEX ${g25.tuile_ecart.hex}, relue ${hsv(g25.tuile_ecart_relue)}).`,
+  };
+  const bulles = BULLES.map((b) => ({
+    cle: `${b.titre} — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »`, genre: 'texte de l\'app', ou: b.ou, texte: b.paragraphes,
+  }));
+  const lectures = {
+    cle: 'Les trois lectures d\'une clé — Teinte (azimut, quadrant), Saturation (pureté), Valeur (taux de lumière)',
+    genre: 'règle de l\'app (modèle du socle)', lignes: calcul.lignes, les_mots_de_patrick_14_08: mots1408[0],
+    seuils: `Saturation à ${pc(calcul.seuils[0])} ou plus : « pure » ; en dessous : « parasitée ». Valeur à ${pc(calcul.seuils[1])} ou `
+      + 'plus : « claire » ; en dessous : « sombre ». Seuil tranché par Patrick le 13.08 (0,85).',
+  };
+  const parQuadrant = Object.entries(sens).map(([q, s]) => ({
+    cle: `Quadrant ${q} — Hue de ${s.de} à ${s.a} : azimut de ${s.de}° à ${s.a}° (${s.sens})`, genre: 'table calculée par les fonctions de l\'app',
+    directions_de_la_rose: DIRS.filter((d, i) => calcul.hues[i].quadrant === q)
+      .map((d) => `Hue ${fr(d.deg)} → azimut ${fr(d.deg)}° → ${d.label} (savoir rose_des_vents, Priv 4 VIFA)`),
+    borne: `Hue ${s.a} → ${q === 'IV' ? 'azimut 0°, le Nord, quadrant I' : `quadrant ${quadrantDe(s.a).quadrant}`} : une borne appartient au quadrant qui commence.`,
+  }));
+  const exemples = {
+    cle: 'Exemples — Hue 265 (clé par défaut d\'une carte), #660033, une tuile grise : azimut, quadrant, pureté, taux de lumière',
+    genre: 'exemple calculé par les fonctions de l\'app',
+    exemples: [`${hsv(c)} (HEX ${c.hex}) → ${ecran(c)}`, ...calcul.hexes.map((l) => `${l.lu} → ${hsv(l)} → ${ecran(l)}`),
+      `Hue 360 → azimut ${quadrantDe(360).azimut}°, quadrant ${quadrantDe(360).quadrant} (le Nord)`,
+      `Tuile grise ${g25.grise.hex} de la Monade de la Hue ${c.hue} (${hsv(g25.grise)}), relue depuis son HEX → ${hsv(g25.grise_relue)} → `
+        + `« Azimut ${Math.round(g25.grise_relue.azimut)}° · Quadrant ${g25.grise_relue.quadrant} »`],
+  };
+  return {
+    titre: 'Teinte de Couleur de l\'Âme (Audit) — le HSV d\'une teinte donne la Hue, donc l\'azimut et son quadrant',
+    description: 'Dans les cartes d\'audit (Audit Entités), la feuille « Teinte de Couleur de l\'Âme » : la Hue d\'une teinte (HSV) '
+      + 'est son azimut (0° au Nord, sens horaire) et donne son quadrant (I à IV) ; Saturation = pureté (pure ou parasitée), Valeur = '
+      + 'taux de lumière (claire ou sombre), seuil 85 % ; les grilles Sur-Âme 25 et Monade 625 gardent la Hue ; les quatre bulles ⓘ ; '
+      + 'les directions de la Rose des Vents par quadrant ; des exemples calculés par l\'app.',
+    versions: [version('teinteFeuille', `La feuille : la règle, les grilles 25 et 625, les ${bulles.length} bulles ⓘ`, [regle, grilles, ...bulles]),
+      version('teinteModele', 'Les lectures calculées : Teinte, Saturation, Valeur ; les 4 quadrants et les 16 directions ; exemples',
+        [lectures, ...parQuadrant, exemples])],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -1560,6 +1786,7 @@ const savoirs = {
   benshen_chrono_acupuncture: await benshen(),
   palette_de_lumiere: paletteDeLumiere(),
   gematrie_cartes_audit: gematrieAudit(),
+  teinte_couleur_ame: await teinteCouleurAme(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

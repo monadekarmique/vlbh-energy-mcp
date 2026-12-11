@@ -16,13 +16,13 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 19 le 10.12.2026 : 18 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 20 le 11.12.2026 : 19 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "gematrie_cartes_audit",
-                               "semaine_acceleration"}
+                               "teinte_couleur_ame", "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # 09 et 10.12.2026 : les savoirs en ST6 sont ceux des deux pages qui ne vivent que dans le cockpit (réservé à Patrick)
@@ -494,6 +494,38 @@ def test_la_gematrie_des_cartes_d_audit():
     assert total("714 grec", 714) == "total 714 : 144 combinaisons"
     grec = _premier(S, "valeur des lettres grec", 2)[1]
     assert grec["libere_au_niveau"] == "Famille d'Âmes · 25" and len(grec["lettres"]) == 24
+
+
+def test_la_teinte_de_couleur_de_l_ame_donne_l_azimut():
+    """11.12.2026, Patrick : « savoir DiGisha, dans audit - les teintes de Couleur de l'Âme - le HSV d'une teinte de couleur
+    de l'Âme donne le Hue donc l'Azimute. » Les fonctions du socle (azimut, quadrant, lectures, grille, lecture d'un HEX) sont
+    compilées telles quelles ; les textes de la feuille sont ceux qu'elle affiche."""
+    S = "teinte_couleur_ame"
+    assert S in sv.outil(2)["input_schema"]["properties"]["savoir"]["enum"] and S not in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    _, regle = _premier(S, "Hue azimut", 2)
+    assert regle["les_mots_de_patrick_11_12"] == ("« savoir DiGisha, dans audit - les teintes de Couleur de l'Âme - le HSV d'une "
+                                                  "teinte de couleur de l'Âme donne le Hue donc l'Azimute. »")
+    assert "La Hue se lit comme un azimut" in regle["regle"] and "0° au Nord" in regle["regle"] and "270° en IV" in regle["regle"]
+    # la clé par défaut d'une carte d'audit est la clé que Patrick écrit le 13.08
+    assert "« Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire »" in regle["exemple"]
+    assert "« la clé s'écrit Hue Azimut 265° Quadrant III Saturation 45% V 94% »" in regle["exemple"]
+    assert "#660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV »" in regle["depuis_un_hex"]
+    lectures = _premier(S, "pureté taux de lumière", 2)[1]
+    assert lectures["lignes"] == ["Teinte — l'azimut, qui donne le quadrant", "Saturation — la pureté de la couleur",
+                                  "Valeur — le taux de lumière"]
+    assert lectures["les_mots_de_patrick_14_08"].startswith("« oui saturation = pureté de la couleur et valeur = taux de lumière")
+    assert "Saturation à 85 % ou plus : « pure »" in lectures["seuils"]
+    # chaque Hue d'une direction de la Rose est son azimut ; une borne appartient au quadrant qui commence
+    q4 = _premier(S, "quadrant IV", 2)[1]
+    assert q4["cle"] == "Quadrant IV — Hue de 270 à 360 : azimut de 270° à 360° (O→N)"
+    assert q4["directions_de_la_rose"][0].startswith("Hue 270 → azimut 270° → O ") and "→ NNO " in q4["directions_de_la_rose"][-1]
+    assert "azimut 0°, le Nord, quadrant I" in q4["borne"]
+    grille = _premier(S, "Monade 625", 2)[1]
+    assert "les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265" in grille["calcul"]
+    assert grille["les_mots_de_patrick_07_11"].startswith("« devrait en fait s'appeler Teinte de Couleur de l'Âme 1")
+    azimut = _premier(S, "qu'est-ce qu'un azimut", 2)[1]
+    assert azimut["genre"] == "texte de l'app" and azimut["ou"] == "à côté du curseur Hue"
+    assert azimut["texte"][0] == "Une DIRECTION sur la Rose des Vents, mesurée sur le plan transverse (Hara) — de 0° à 360°."
 
 
 def test_un_resultat_borne_reste_un_json_lisible():
