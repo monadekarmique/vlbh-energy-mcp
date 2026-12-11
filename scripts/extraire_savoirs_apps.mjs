@@ -506,9 +506,13 @@ async function meridiens() {
 // ── Décodeur des srotas, 05.12.2026 : ce que bee srotas y a ajouté (lectures, réactivations, listes, pierres) ───────
 // Patrick, 05.12 : « je veux intégrer dans le savoir diGisha le nouveau savoir de cockpit.svlbh.com/srotas les méridiens
 // impliqués et les ajouts sur les srotas - je veux aussi ajouter une explication brève de ce que sont les srotas ».
+// 11.12.2026 (digisha) : la liste numérotée (« ol ») de la lecture du 18 tombait sans bruit — un type de bloc inconnu
+// fait maintenant échouer l'extraction au lieu de disparaître du savoir.
 const blocsTexte = (blocs) => blocs.flatMap((b) =>
   b.type === 'p' ? [b.text] : b.type === 'h4' ? [`— ${b.text}`] : b.type === 'ul' ? b.items.map((i) => `• ${i}`)
-    : b.type === 'gradient' ? [`[${b.titre}] ${b.source}`] : b.type === 'wushen' ? ['[arbre des Cinq Esprits — Wu Shen, ci-dessous]'] : []);
+    : b.type === 'ol' ? b.items.map((i, k) => `${k + 1}. ${i}`)
+    : b.type === 'gradient' ? [`[${b.titre}] ${b.source}`] : b.type === 'wushen' ? ['[arbre des Cinq Esprits — Wu Shen, ci-dessous]']
+    : (() => { throw new Error(`décodeur des srotas : bloc de lecture inconnu « ${b.type} »`); })());
 const itemsTexte = (items) => items.map((i) => (i.description ? `${i.label} — ${i.description}` : i.label));
 function srotasAjouts(d, n) {
   const libelle = (num) => { const x = n.donnees.find((y) => y.numero === Number(num)); return x ? `${num} ${x.texte_source}` : String(num); };
@@ -524,9 +528,14 @@ function srotasAjouts(d, n) {
           dans_le_savoir: 'le livre entier s\'ouvre dans le décodeur ; son texte n\'est pas recopié ici' });
         continue;
       }
+      // 11.12.2026 : une section sans titre (les lectures du 18 et du 27) est le texte de la lecture elle-même — elle n'a pas
+      // d'entrée à part, dont la clé finirait par « — ».
+      const titrees = l.sections.filter((s) => s.titre), sansTitre = l.sections.filter((s) => !s.titre);
       entrees.push({ cle: l.titre, genre: 'lecture du décodeur', sur, intro: l.intro, source: l.source,
-        sections: l.sections.map((s) => s.titre), ...(l.termes?.length ? { termes: l.termes.map((t) => t.titre) } : {}) });
-      for (const s of l.sections) {
+        ...(titrees.length || !sansTitre.length ? { sections: titrees.map((s) => s.titre) } : {}),
+        ...(sansTitre.length ? { texte: sansTitre.flatMap((s) => blocsTexte(s.blocs)) } : {}),
+        ...(l.termes?.length ? { termes: l.termes.map((t) => t.titre) } : {}) });
+      for (const s of titrees) {
         const iH4 = s.blocs.map((b, i) => (b.type === 'h4' ? i : -1)).filter((i) => i >= 0);
         const tete = iH4.length >= 2 ? s.blocs.slice(0, iH4[0]) : s.blocs;
         entrees.push({ cle: `${l.titre} — ${s.titre}`, genre: 'lecture du décodeur', sur, texte: blocsTexte(tete),
@@ -643,7 +652,8 @@ function srotas() {
       + 'n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »). Contient aussi la '
       + 'définition des srotas (« qu\'est-ce que les srotas »), les lectures ouvertes sur un numéro (102 : fibromes utérins et '
       + 'les méridiens MTC impliqués — SP, LR, CV15/Vaisseau Conception, KI —, totems, portails, alphabet sacré, Wu Shen ; '
-      + '37 : l\'allèle ApoE et la libération lymphatique ; 12 : le Livre d\'Enoch), les réactivations de fréquences bloquées '
+      + '37 : l\'allèle ApoE et la libération lymphatique ; 12 : le Livre d\'Enoch ; 18 : la muqueuse gastro-intestinale ; 27 : la '
+      + 'jonction iléocæcale), les réactivations de fréquences bloquées '
       + '(83), les listes à cocher (AOC, Auto-Soin, Abondance Phase VIII) et les 8 pierres de l\'App Ancrage.',
     versions: [
       version('srotas', `${n.srotas.length} srotas · ${n.donnees.length} données · ${n.ponts.length} ponts`,

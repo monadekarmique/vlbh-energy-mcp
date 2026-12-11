@@ -302,6 +302,21 @@ def test_le_decodeur_des_srotas_porte_ses_ajouts_du_05_12():
     assert json.loads(sv.chercher("srotas", "Tourmaline noire", 3))["resultats"][0]["entree"]["cle"] == "Pierre — Tourmaline noire"
 
 
+def test_les_lectures_du_18_et_du_27_entieres():
+    """11.12.2026 — les textes que Patrick a donnés au décodeur pour le 18 et le 27 : une section sans titre est le texte de
+    la lecture elle-même, et la liste numérotée du 18 (trois couches de la muqueuse) ne tombe plus."""
+    muqueuse = _premier("srotas", "muqueuse gastro-intestinale", 3)[1]
+    assert muqueuse["cle"] == "La muqueuse gastro-intestinale" and muqueuse["sur"] == "18 GI mucous membrane"
+    assert muqueuse["texte"][-4:-1] == ["1. un **épithélium**,", "2. une **lamina propria** (tissu conjonctif),",
+                                        "3. une **muscularis mucosae** (fine couche musculaire)."]
+    assert "sections" not in muqueuse and muqueuse["source"].startswith("Texte donné par Patrick le 11.12.2026")
+    jonction = _premier("srotas", "jonction iléocæcale", 3)[1]
+    assert jonction["sur"] == "27 GI tract, lips through to ileocecal" and "**fosse iliaque droite**" in jonction["texte"][2]
+    donnee = _premier("srotas", "18", 3)[1]
+    assert donnee["lectures"] == ["La muqueuse gastro-intestinale"]
+    assert not [e["cle"] for s in sv.SAVOIRS.values() for v in s["versions"] for e in v["entrees"] if str(e.get("cle")).endswith("— ")]
+
+
 def test_les_energies_parasitaires_du_socle():
     # Patrick, 06.12.2026 : « je veux ajouter le savoir de énergies parasitaires à DiGiSha ».
     v = sv.SAVOIRS["energies_parasitaires"]["versions"][0]

@@ -7619,14 +7619,14 @@
   },
   "srotas": {
    "titre": "Décodeur des srotas — 16 srotas × 4 couches, ponts, Gu",
-   "description": "Le décodeur des srotas de bee srotas (prototype-2026-12-02) : les 16 srotas (Prāna, Ambu, Anna…), chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — 149 données numérotées (code SS.C.I) ; les 23 ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »). Contient aussi la définition des srotas (« qu'est-ce que les srotas »), les lectures ouvertes sur un numéro (102 : fibromes utérins et les méridiens MTC impliqués — SP, LR, CV15/Vaisseau Conception, KI —, totems, portails, alphabet sacré, Wu Shen ; 37 : l'allèle ApoE et la libération lymphatique ; 12 : le Livre d'Enoch), les réactivations de fréquences bloquées (83), les listes à cocher (AOC, Auto-Soin, Abondance Phase VIII) et les 8 pierres de l'App Ancrage.",
+   "description": "Le décodeur des srotas de bee srotas (prototype-2026-12-02) : les 16 srotas (Prāna, Ambu, Anna…), chacun en 4 couches (Fonctions, Mūla racine, Marga chemin, Mukha ouverture) — 149 données numérotées (code SS.C.I) ; les 23 ponts entre srotas par notion (cœur, communication…) ; les points d'arrivée et de consolidation ; les menus : Emotion Code, les 17 Gu, Dark Entities & Spirit Attachments, Body Parts or System affected, fréquences vibratoires. Nomenclature : « 01 Prāna bloqué par 31 et 18 » = le srotas n° 01 et les données n° 31 et 18 du tableau (numéro global, unique) — cherche chaque numéro par sa clé (« 31 »). Contient aussi la définition des srotas (« qu'est-ce que les srotas »), les lectures ouvertes sur un numéro (102 : fibromes utérins et les méridiens MTC impliqués — SP, LR, CV15/Vaisseau Conception, KI —, totems, portails, alphabet sacré, Wu Shen ; 37 : l'allèle ApoE et la libération lymphatique ; 12 : le Livre d'Enoch ; 18 : la muqueuse gastro-intestinale ; 27 : la jonction iléocæcale), les réactivations de fréquences bloquées (83), les listes à cocher (AOC, Auto-Soin, Abondance Phase VIII) et les 8 pierres de l'App Ancrage.",
    "versions": [
     {
      "stade": 3,
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "8d33141 2026-12-06",
+     "commit": "955977a 2026-12-11",
      "entrees": [
       {
        "cle": "Srotas — qu'est-ce que les srotas ? (définition)",
@@ -7661,7 +7661,20 @@
           "arrivee": "Incisive latérale mandibulaire",
           "consolidation": "Canine mandibulaire"
          }
-        ]
+        ],
+        "seuls": {
+         "demande": "Patrick 11.12.2026 : « je veux ajouter à Point d'arrivée : Muqueuse gastrique - tissu conjonctif, Muqueuse gasdtrique - épithélium et dans point de consolidation Pharynx, oesophage -tissu conjonctif, estomac - muqueuse gastriqu, intesting grêle - duodenum, intestin grêle - iléon » ; sans paire : choisir l'un ne change pas l'autre",
+         "arrivee": [
+          "Muqueuse gastrique – tissu conjonctif",
+          "Muqueuse gastrique – épithélium"
+         ],
+         "consolidation": [
+          "Pharynx, œsophage – tissu conjonctif",
+          "Estomac – muqueuse gastrique",
+          "Intestin grêle – duodénum",
+          "Intestin grêle – iléon"
+         ]
+        }
        },
        "interrupteur_disembodied_entities": {
         "emplacement": "en-tête de la colonne 1 Fonctions",
@@ -9347,6 +9360,9 @@
        "notion": "tube digestif",
        "ponts": [
         "P07 tube digestif"
+       ],
+       "lectures": [
+        "La muqueuse gastro-intestinale"
        ]
       },
       {
@@ -9452,6 +9468,9 @@
        "notion": "tube digestif",
        "ponts": [
         "P07 tube digestif"
+       ],
+       "lectures": [
+        "La jonction iléocæcale"
        ]
       },
       {
@@ -11194,6 +11213,42 @@
        "dans_le_savoir": "le livre entier s'ouvre dans le décodeur ; son texte n'est pas recopié ici"
       },
       {
+       "cle": "La muqueuse gastro-intestinale",
+       "genre": "lecture du décodeur",
+       "sur": "18 GI mucous membrane",
+       "intro": "La **muqueuse gastro-intestinale** (GI mucous membrane) n’est pas située à un seul endroit : elle **tapisse l’intérieur de tout le tube digestif**, de la bouche à l’anus.",
+       "source": "Texte donné par Patrick le 11.12.2026 (« je veux ajouter à 18 Mucous membrane, le texte suivant »), recopié mot pour mot.",
+       "texte": [
+        "Elle se trouve donc successivement dans :",
+        "• **la bouche** (muqueuse buccale)",
+        "• **le pharynx** et **l’œsophage**",
+        "• **l’estomac** (muqueuse gastrique)",
+        "• **l’intestin grêle** : duodénum, jéjunum, iléon (avec villosités)",
+        "• **le gros intestin / côlon** (avec cryptes)",
+        "• **le rectum** et **le canal anal**",
+        "Histologiquement, la muqueuse GI est la **couche la plus interne** de la paroi digestive. Elle comprend généralement :",
+        "1. un **épithélium**,",
+        "2. une **lamina propria** (tissu conjonctif),",
+        "3. une **muscularis mucosae** (fine couche musculaire).",
+        "Donc, si vous cherchez « où se trouve la GI mucous membrane » : elle est **partout le long de la paroi interne du tractus gastro-intestinal**, pas dans un organe unique."
+       ]
+      },
+      {
+       "cle": "La jonction iléocæcale",
+       "genre": "lecture du décodeur",
+       "sur": "27 GI tract, lips through to ileocecal",
+       "intro": "Le **tube digestif (GI tract)** est relié, à cet endroit, par la **jonction iléocæcale** (ou **valve iléocæcale**), qui se trouve :",
+       "source": "Texte donné par Patrick le 11.12.2026 (« je veux ajouter à 27 Gi tract, lips through ileocecal ce texte »), recopié mot pour mot.",
+       "texte": [
+        "• **entre la fin de l’intestin grêle** — le **dernier segment de l’iléon** (iléon terminal) —",
+        "• **et le début du gros intestin** — le **cæcum**.",
+        "Anatomiquement, cette jonction est située dans le **bas-ventre à droite**, dans la **fosse iliaque droite**. Le cæcum est dans cette région, et l’iléon terminal vient s’y aboucher par l’**orifice iléocæcal**, muni de la **valve iléocæcale**.",
+        "Donc le trajet est continu :",
+        "**estomac → intestin grêle (duodénum, jéjunum, iléon) → jonction iléocæcale → cæcum → côlon → rectum → canal anal.**",
+        "La **valve iléocæcale** est donc le « carrefour » entre l’intestin grêle et le gros intestin, situé en **bas à droite de l’abdomen**."
+       ]
+      },
+      {
        "cle": "L'allèle ApoE",
        "genre": "lecture du décodeur",
        "sur": "37 Arteriole/Venous junction",
@@ -11954,7 +12009,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "8d33141 2026-12-06",
+     "commit": "955977a 2026-12-11",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -14716,7 +14771,7 @@
      "app": "Benshen · Chrono-Acupuncture (cockpit /benshen)",
      "nom": "L'écran et son lexique",
      "source": "svlbh-cockpit-web/src/app/(app)/benshen/page.tsx",
-     "commit": "2d3c00d 2026-06-02",
+     "commit": "7c7fcc9 2026-12-11",
      "entrees": [
       {
        "cle": "cockpit.svlbh.com/benshen — la page Benshen · Chrono-Acupuncture",
