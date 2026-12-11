@@ -82,8 +82,9 @@ def test_lmasc_une_seule_entree_par_type():
 
 
 def test_requete_vide_rend_la_liste_des_cles():
+    # 11.12.2026 : la résultante vectorielle de VIFA (ST2) se range entre les 16 directions de VIFA et les 12 de « Et après »
     r = json.loads(sv.chercher("rose_des_vents", "", 3))
-    assert [v["stade"] for v in r["versions"]] == ["ST2", "ST3"] and "NNE" in r["versions"][0]["cles"]
+    assert [v["stade"] for v in r["versions"]] == ["ST2", "ST2", "ST3"] and "NNE" in r["versions"][0]["cles"]
 
 
 def test_le_resultat_est_borne_et_nomme_ce_qu_il_coupe():
@@ -541,6 +542,44 @@ def test_la_teinte_de_couleur_de_l_ame_donne_l_azimut():
     azimut = _premier(S, "qu'est-ce qu'un azimut", 2)[1]
     assert azimut["genre"] == "texte de l'app" and azimut["ou"] == "à côté du curseur Hue"
     assert azimut["texte"][0] == "Une DIRECTION sur la Rose des Vents, mesurée sur le plan transverse (Hara) — de 0° à 360°."
+
+
+def test_la_rose_porte_la_resultante_calculee_par_vifa():
+    """11.12.2026, Patrick : « si je choisis deux azimute (disons 45°et 315°) , j'attribue deux intensité, (disons 25 à 45°  et
+    40 à 315°) - je peux alors calculer la résultante […] », puis « c'est l'application VIFA qui calcule cette résultante ».
+    Le code de l'écran de la Rose de VIFA tourne tel quel ; ce qu'il afficherait est relu."""
+    S = "rose_des_vents"
+    v = sv.SAVOIRS[S]["versions"][1]
+    assert v["stade"] == 2 and v["source"].endswith("Data/rose-des-vents-v0.5.2.html") and v["app"].startswith("SVLBH Priv 4 VIFA")
+    _, regle = _premier(S, "résultante vectorielle", 2)
+    assert regle["cle"].startswith("Résultante vectorielle de la Rose des Vents — des azimuts")
+    assert "EX-B28 Oejeongcheon , sur la résultante cectorielle calculée" in regle["les_mots_de_patrick_11_12"][0]
+    assert regle["les_mots_de_patrick_11_12"][1] == "« c'est l'application VIFA qui calcule cette résultante »"
+    assert any("« ↯ Élimination » quand l'écart dépasse 100°" in c for c in regle["calcul"])
+    assert any("x = Σ intensité × sin(azimut), y = Σ intensité × cos(azimut)" in c for c in regle["calcul"])
+    # l'exemple de Patrick, tel que VIFA l'affiche
+    _, ex = _premier(S, "45° 315° 25 40", 2)
+    assert ex["cle"] == "Résultante — l'exemple de Patrick : 45° à 25 et 315° à 40"
+    assert ex["etapes"] == ["Étape 1 · 90° · ⊕ Composition — A1 25 ⊕ A2 40 → 47 @ 347.0°"]
+    assert ex["ecran"] == ["« 347.0° »", "intensité « 47 »", "« ≈ NNO 337.5° · Transverse »"]
+    assert ex["points_porteurs_de_cette_direction"] == ["EX-B6 Youi", "EX-B7 Yoan", "EX-B28 Oejeongcheon"]
+    assert ex["direction_la_plus_proche"].startswith("NNO 337.5° · Transverse — Endométriose")
+    assert ex["les_points_dans_les_mots_de_patrick"].endswith("porteurs coréens dans ces cas EX-B28 Oejeongcheon »")
+    # trois monades : une élimination, puis R1 ; deux égales et opposées s'annulent
+    et = _premier(S, "élimination successive étape", 2)[1]
+    assert et["exemple_a_trois_monades"]["etapes"][1] == "Étape 2 · 142° · ↯ Élimination — A2 40 ⊕ R1 18 → 28 @ 337.8°"
+    assert et["deux_monades_egales_et_opposees"]["ecran"] == "aucun panneau de résultante : elles s'annulent"
+    nuit = _premier(S, "vaisseaux extraordinaires", 2)[1]
+    assert len(nuit["vaisseaux"]) == 8 and "Chg — Chong Mai 衝脈" in nuit["vaisseaux"] and "YaQ — Yang Qiao Mai 陽蹻脈" in nuit["vaisseaux"]
+    assert nuit["les_mots_de_patrick_11_12"] == ("« je peux ajouter les méridiens de nuit - vaisseaux axtraordinaires par "
+                                                 "radiesthésie »")
+    pts = _premier(S, "points porteurs Oejeongcheon", 2)[1]
+    assert pts["par_point"]["EX-B28 Oejeongcheon"].startswith("NNE 22.5°, NE 45°") and "NO 315°" in pts["par_point"]["EX-B28 Oejeongcheon"]
+    prend = _premier(S, "monade sans intensité", 2)[1]
+    assert "« Rien à calculer : trace au moins une monade active. »" in prend["avis_de_l_ecran"]
+    assert prend["les_mots_de_patrick_04_11"] == "« calculer la résultante ne fonctionne pas pourquoi ? »"
+    # une direction reste la première pour sa clé, et la Rose reste fermée en ST1
+    assert _premier(S, "NNO", 2)[1]["cle"] == "NNO" and S not in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
 
 
 def test_un_resultat_borne_reste_un_json_lisible():

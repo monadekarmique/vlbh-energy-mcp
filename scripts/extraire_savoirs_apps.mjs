@@ -15,6 +15,7 @@ import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir, homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const DEV = join(homedir(), 'Developer');
 const SORTIE = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'savoirs_apps.json');
@@ -22,6 +23,12 @@ const SORTIE = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'savo
 // ── Les sources : dépôt, chemin, app qui la montre, stade ─────────────────────────────────────────────────────────
 const S = {
   roseVifa: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Data/roseDesVentsDirs.js', 'SVLBH Priv 4 VIFA', 2],
+  // 11.12.2026, Patrick : « c'est l'application VIFA qui calcule cette résultante ». L'écran de la Rose de VIFA est cette page
+  // (RoseDesVentsView la charge) ; vectorMath.js, le calcul partagé du même dossier, est lu pour le témoin seulement.
+  roseEcran: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Data/rose-des-vents-v0.5.2.html',
+              'SVLBH Priv 4 VIFA — écran de la Rose des Vents (la résultante)', 2],
+  roseVue: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Views/RoseDesVentsView.swift', 'SVLBH Priv 4 VIFA', 2],
+  roseVecteurs: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Data/vectorMath.js', 'SVLBH Priv 4 VIFA', 2],
   roseApres: ['svlbh-cercle-lumiere-mac', 'Sources/SVLBHCercleLumiere/Panel/Views/EtApresTab.swift',
               'Ancrage Conscience Classique · Chroma 5 (page « Et après »)', 3],
   lmascVifa: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Data/typesDE_Lmasc.js', 'SVLBH Priv 4 VIFA', 2],
@@ -202,15 +209,259 @@ function tableauSwift(texte, nom, type) {
 async function rose() {
   const { DIRS } = await module_('roseVifa');
   const apres = tableauSwift(lire('roseApres'), 'roseDirections', 'RoseDirection');
+  const resultante = await roseResultante(DIRS);
   return {
     titre: 'Rose des Vents du Hara',
     description: 'Directions de la Rose des Vents : azimut, plan anatomique, associations (karmique, transgénérationnel, '
-      + 'multiverses, famille, monde extérieur…) et points d\'acupression ; puis élément, saison, organe et thème de chaque direction.',
+      + 'multiverses, famille, monde extérieur…) et points d\'acupression ; la résultante vectorielle calculée par VIFA (des '
+      + 'azimuts, une intensité chacun, l\'élimination successive, la direction la plus proche, ses points porteurs, les '
+      + 'méridiens de nuit — vaisseaux extraordinaires) ; puis élément, saison, organe et thème de chaque direction.',
     versions: [
       version('roseVifa', '16 directions · plan transverse, associations et points', DIRS.map((d) => ({ cle: d.label, ...d }))),
+      version('roseEcran', 'La résultante vectorielle · azimuts, intensités, élimination successive, points porteurs, '
+        + 'méridiens de nuit', resultante),
       version('roseApres', '12 directions · élément, saison, organe, thème', apres.map(({ id, colorId, ...d }) => ({ cle: d.abbr, ...d }))),
     ],
   };
+}
+
+// ── Rose des Vents : la résultante vectorielle, calculée par VIFA (11.12.2026) ────────────────────────────────────────
+// Patrick, 11.12.2026, deux messages à la voix digisha (le premier lu à 13h07) ; ses mots ne vivent dans aucune app, ils
+// sont écrits ici tels quels. L'écran de la Rose de VIFA (rose-des-vents-v0.5.2.html, chargé par RoseDesVentsView) porte
+// son propre calcul : ses déclarations (DIRS, MTC) et ses fonctions (toVec, adiff, comb2, succElim, closestD, compute, les
+// puces des méridiens de nuit) tournent ici telles quelles dans une machine virtuelle de Node, sur un document factice
+// dont on relit ce que l'écran afficherait.
+const MOTS_ROSE_11_12 = [
+  '« le savoir de la rose des vents n\'est pas encore dans DiGiSha , si je choisis deux azimute (disons 45°et 315°) , '
+    + 'j\'attribue deux intensité, (disons 25 à 45°  et 40 à 315°) - je peux alors calculer la résultante  et sur cette '
+    + 'résultante , je peux activer les points d\'acupressure porteurs coréens dans ces cas EX-B28 Oejeongcheon , sur la '
+    + 'résultante cectorielle calculée, je peux ajouter les méridiens de nuit - vaisseaux axtraordinaires par radiesthésie »',
+  '« c\'est l\'application VIFA qui calcule cette résultante »',
+];
+async function roseResultante(DIRS) {
+  const quoi = 'résultante de la Rose des Vents (VIFA)';
+  const h = lire('roseEcran');
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  exige(lire('roseVue'), 'la vue de la Rose', ['Bundle.main.url(forResource: "rose-des-vents-v0.5.2", withExtension: "html")']);
+  exige(h, 'l\'écran de la Rose', ['<div class="int-label">Intensité</div>', 'min="0" max="99999" step="1"',
+    'let v=parseInt(document.getElementById(\'int-inp\').value)||0;', 'if(v<0)v=0;if(v>99999)v=99999;', 'result=null;draw();',
+    'if(type===\'active\'&&activeMonades.length>=15) return;', 'if(type===\'passive\'&&passiveMonades.length>=125) return;',
+    '◎ Calculer résultante', 'Resultante vectorielle', '✕ Supprimer', '↗ Exporter', 'attachedMeridians: resultAttachedMeridians',
+    '🌙 Méridiens de nuit · Vaisseaux extraordinaires', '<div class="ph">Élimination successive</div>',
+    'Points d\'acupressure porteurs', 'Direction alignée — aucun point perturbé', 'steps.push({vA,vB,res,df,isOpp:df>100});',
+    'function clearResult(){\n  result=null;resultAttachedMeridians=[];', 'const MTC_NUIT=MTC.slice(12);']);
+  // Patrick, 04.11.2026, lu dans le code de l'écran (l'avis quand rien n'est calculé)
+  const mots0411 = h.match(/Patrick 04\.11\.2026 : (« calculer la résultante ne fonctionne pas pourquoi \? »)/)?.[1];
+  if (!mots0411) throw new Error(`${quoi} : les mots de Patrick du 04.11 introuvables`);
+  // les morceaux des mots du 11.12 cités plus bas : tirés de la phrase entière, jamais retapés
+  const morceau = (debut, fin) => {
+    const t = MOTS_ROSE_11_12[0], i = t.indexOf(debut), j = i < 0 ? -1 : t.indexOf(fin, i);
+    if (j < 0) throw new Error(`${quoi} : morceau introuvable dans les mots du 11.12 (${debut})`);
+    return `« ${t.slice(i, j + fin.length)} »`;
+  };
+  const motsPoints = morceau('sur cette résultante ,', 'EX-B28 Oejeongcheon');
+  const motsNuit = morceau('je peux ajouter les méridiens de nuit', 'par radiesthésie');
+
+  // ── le code de l'écran, tel quel, sur un document factice ──
+  const entre = (debut, fin, inclus = false) => {
+    const i = h.indexOf(debut), j = i < 0 ? -1 : h.indexOf(fin, i + debut.length);
+    if (j < 0) throw new Error(`${quoi} : bloc introuvable (${i < 0 ? debut : fin})`);
+    return h.slice(i, inclus ? j + fin.length : j);
+  };
+  const code = [entre('const DIRS=[', 'let mtcColors=MTC.map(m=>m.color);', true), entre('function toVec(', '/* ═══ MTC ═══'),
+    entre('const MTC_JOUR=', 'const MTC_NUIT=MTC.slice(12);', true)].join('\n');
+  const harnais = `
+let activeMonades=[],passiveMonades=[],result=null,resultAttachedMeridians=[];
+function draw(){}
+const __el={};
+var document={getElementById:(id)=>__el[id]||(__el[id]={id,textContent:'',innerHTML:'',style:{display:''}})};
+globalThis.essai=(monades,nuit)=>{
+  for(const k in __el)delete __el[k];
+  activeMonades=monades.map((m,i)=>({id:i+1,dirIdx:m.dir===null?null:DIRS.findIndex(d=>d.label===m.dir),intensity:m.i,
+    color:'#BD3482',attachedPts:[]}));
+  resultAttachedMeridians=[];compute();
+  for(const a of nuit||[])toggleNuitMeridian(a);
+  const g=(id)=>__el[id]||{textContent:'',innerHTML:'',style:{}};
+  return {panneau:g('rpnl').style.display==='block',azimut:g('rv').textContent,intensite:g('rm').textContent,
+    direction:g('rd').innerHTML,avis:g('avis-resultante').textContent,etapes:g('slist').innerHTML,nuit:g('nuit-chips').innerHTML,
+    attaches:[...resultAttachedMeridians],brut:result&&result.resultant};
+};
+globalThis.ecran={DIRS,MTC_NUIT};`;
+  const ctx = vm.createContext({});
+  vm.runInContext(code + harnais, ctx);
+  const texte = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const essai = (monades, nuit = []) => {
+    const r = ctx.essai(monades, nuit);
+    return { ...r, direction: texte(r.direction), nuit: texte(r.nuit),
+      etapes: r.etapes.split('<div class="sc"').slice(1).map((b) => {
+        const [tete, paire, donne] = `<div${b}`.split('</div>').map(texte).filter(Boolean);
+        return `${tete} — ${paire} ${donne}`;
+      }) };
+  };
+
+  // ── témoin : l'écran et le fichier de données de VIFA disent les mêmes 16 directions (l'écran écrit sans accents) ──
+  const plat = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s*♂/g, '').replace(/↔/g, '/');
+  const ed = ctx.ecran.DIRS;
+  if (ed.length !== DIRS.length) throw new Error(`${quoi} : l'écran n'a plus ${DIRS.length} directions`);
+  ed.forEach((d, i) => {
+    const o = DIRS[i];
+    if (d.label !== o.label || d.deg !== o.deg || d.plan !== o.plan || d.cardinal !== o.cardinal
+      || JSON.stringify(d.pts) !== JSON.stringify(o.pts) || plat(d.assoc) !== plat(o.assoc)) {
+      throw new Error(`${quoi} : la direction ${d.label} de l'écran diffère de roseDesVentsDirs.js`);
+    }
+  });
+  const parLabel = Object.fromEntries(DIRS.map((d) => [d.label, d]));
+
+  // ── témoin : la résultante de l'écran = la somme des vecteurs, quel que soit l'ordre des étapes ; vectorMath.js pareil ──
+  const somme = (ms) => {
+    let x = 0, y = 0;
+    for (const m of ms) { const r = parLabel[m.dir].deg * Math.PI / 180; x += m.i * Math.sin(r); y += m.i * Math.cos(r); }
+    const magnitude = Math.hypot(x, y);
+    return { x, y, magnitude, bearing: magnitude > 0.001 ? (Math.atan2(x, y) * 180 / Math.PI + 360) % 360 : 0 };
+  };
+  const vec = (r) => [r.magnitude * Math.sin(r.bearing * Math.PI / 180), r.magnitude * Math.cos(r.bearing * Math.PI / 180)];
+  const ecart = (a, b) => { const [p, q] = [vec(a), vec(b)]; return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+  const { succElim } = await module_('roseVecteurs', 'roseVifa');
+  let graine = 1211, pire = 0, tirages = 0;
+  const hasard = () => {
+    graine = (graine + 0x6D2B79F5) | 0;
+    let t = Math.imul(graine ^ (graine >>> 15), 1 | graine);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  for (; tirages < 300; tirages++) {
+    const ms = Array.from({ length: 2 + Math.floor(hasard() * 6) },
+      () => ({ dir: DIRS[Math.floor(hasard() * 16)].label, i: 1 + Math.floor(hasard() * 100) }));
+    const e = ctx.essai(ms).brut;
+    const p = succElim(ms.map((m, j) => ({ label: `A${j + 1}`, bearing: parLabel[m.dir].deg, intensity: m.i }))).resultant;
+    pire = Math.max(pire, ecart(e, somme(ms)), ecart(e, p));
+  }
+  if (pire > 1e-6) throw new Error(`${quoi} : la résultante de l'écran s'écarte de la somme des vecteurs (${pire})`);
+
+  // ── les cas montrés : l'exemple de Patrick, trois monades, deux égales et opposées, une seule, les avis ──
+  const pat = [{ dir: 'NE', i: 25 }, { dir: 'NO', i: 40 }], tri = [...pat, { dir: 'S', i: 20 }];
+  const opp = [{ dir: 'E', i: 30 }, { dir: 'O', i: 30 }], une = [{ dir: 'SO', i: 12 }];
+  const P = essai(pat, ['Chg', 'YiQ']), T = essai(tri), O = essai(opp), U = essai(une);
+  if (P.azimut !== '347.0°' || P.intensite !== '47' || P.direction !== '≈ NNO 337.5° · Transverse'
+    || P.etapes.join(' | ') !== 'Étape 1 · 90° · ⊕ Composition — A1 25 ⊕ A2 40 → 47 @ 347.0°'
+    || P.nuit !== 'Ren Du Chg ✓ Dai YiW YaW YiQ ✓ YaQ') {
+    throw new Error(`${quoi} : l'exemple de Patrick ne rend plus « 347.0° · 47 · ≈ NNO 337.5° » (${JSON.stringify(P)})`);
+  }
+  if (!T.panneau || T.etapes.length !== 2 || !T.etapes[0].includes('↯ Élimination') || O.panneau || O.etapes.length !== 1
+    || !U.panneau || U.etapes.length) throw new Error(`${quoi} : les cas à trois, opposés ou à une monade ont changé`);
+  const avis = [essai([]), essai([{ dir: null, i: 0 }]), essai([{ dir: 'NE', i: 0 }]), essai([{ dir: 'NE', i: 0 }, { dir: 'NO', i: 0 }]),
+    essai([{ dir: 'NE', i: 25 }, { dir: 'NO', i: 0 }]), essai([{ dir: 'NE', i: 25 }, { dir: 'NO', i: 0 }, { dir: 'S', i: 0 }])]
+    .map((r) => r.avis);
+  if (avis.some((a) => !a)) throw new Error(`${quoi} : un avis de l'écran est vide`);
+  const nuitEcran = ctx.ecran.MTC_NUIT;
+  if (nuitEcran.length !== 8) throw new Error(`${quoi} : l'écran n'a plus 8 méridiens de nuit`);
+
+  const fr1 = (x) => x.toFixed(1).replace('.', ','), fr2 = (x) => x.toFixed(2).replace('.', ',').replace('-', '−');
+  const monade = (m, j) => {
+    const d = parLabel[m.dir];
+    return `A${j + 1} : ${d.label} ${d.deg}°${d.plan ? ` · ${d.plan}` : ''}, intensité ${m.i}`;
+  };
+  const ecranDe = (r) => [`« ${r.azimut} »`, `intensité « ${r.intensite} »`, `« ${r.direction} »`];
+  const sp = somme(pat), dp = parLabel[P.direction.match(/^≈ (\S+) /)[1]];
+  const sansPoint = DIRS.filter((d) => !d.pts.length).map((d) => d.label);
+  const parPoint = {};
+  for (const d of DIRS) for (const p of d.pts) (parPoint[p] ||= []).push(`${d.label} ${d.deg}°`);
+  const abbrs = nuitEcran.map((m) => m.abbr).join(', ');
+
+  return [
+    {
+      cle: 'Résultante vectorielle de la Rose des Vents — des azimuts, une intensité chacun, puis ses points porteurs et les '
+        + 'méridiens de nuit (VIFA)',
+      genre: 'règle de l\'app',
+      les_mots_de_patrick_11_12: MOTS_ROSE_11_12,
+      ou: 'SVLBH Priv 4 VIFA, Rose des Vents. Une monade active est une flèche : sa direction parmi les 16 (le champ « Direction » '
+        + 'accepte « NNO, 337.5°, endométriose… ») et son « Intensité », un nombre entier de 0 à 99 999 ; jusqu\'à 15 monades '
+        + 'actives et 125 passives. « ◎ Calculer résultante » calcule ; une intensité changée retire la flèche de la résultante '
+        + 'du dessin : on relance le calcul.',
+      calcul: [
+        'Chaque monade active qui a une direction et une intensité devient un vecteur : l\'azimut de sa direction (0° au Nord, '
+          + 'sens horaire) et son intensité.',
+        'Élimination successive : VIFA additionne d\'abord les deux vecteurs les plus opposés (le plus grand écart d\'angle), '
+          + 'puis recommence avec ce résultat (R1, R2…) et ceux qui restent, jusqu\'au dernier : la résultante. Une étape '
+          + 's\'affiche « ↯ Élimination » quand l\'écart dépasse 100°, sinon « ⊕ Composition ».',
+        `La résultante est la somme des vecteurs ; l'ordre des étapes ne la change pas (vérifié sur ${tirages} tirages par les `
+          + 'fonctions de VIFA) : x = Σ intensité × sin(azimut), y = Σ intensité × cos(azimut) ; azimut = atan2(x, y), ramené '
+          + 'entre 0° et 360° ; intensité = √(x² + y²).',
+        'Le panneau « Resultante vectorielle » affiche l\'azimut au dixième de degré, l\'intensité arrondie à l\'unité, et « ≈ » '
+          + 'la plus proche des 16 directions avec son plan et son association ; dessous, « 🌙 Méridiens de nuit · Vaisseaux '
+          + 'extraordinaires ».',
+      ],
+      exemple_de_patrick: `${pat.map(monade).join(' ; ')} → ${ecranDe(P).join(' · ')} (entrée « Résultante — l'exemple de Patrick »).`,
+    },
+    {
+      cle: 'Résultante — l\'exemple de Patrick : 45° à 25 et 315° à 40',
+      genre: 'exemple calculé par les fonctions de l\'app',
+      monades: pat.map(monade),
+      etapes: P.etapes,
+      ecran: ecranDe(P),
+      calcul: `x = ${pat.map((m) => `${m.i} × sin ${parLabel[m.dir].deg}°`).join(' + ')} = ${fr2(sp.x)} ; y = `
+        + `${pat.map((m) => `${m.i} × cos ${parLabel[m.dir].deg}°`).join(' + ')} = ${fr2(sp.y)} ; azimut = atan2(x, y) = `
+        + `${fr1(sp.bearing)}° ; intensité = √(x² + y²) = ${fr2(sp.magnitude)}`,
+      direction_la_plus_proche: `${dp.label} ${dp.deg}° · ${dp.plan} — ${dp.assoc} (savoir rose_des_vents, Priv 4 VIFA)`,
+      points_porteurs_de_cette_direction: dp.pts,
+      les_points_dans_les_mots_de_patrick: motsPoints,
+      meridiens_de_nuit: `les 8 puces du panneau de la résultante (${abbrs}) ; Patrick : ${motsNuit}`,
+    },
+    {
+      cle: 'Résultante — l\'élimination successive, étape par étape',
+      genre: 'règle de l\'app',
+      regle: [
+        'Le panneau « Élimination successive » montre chaque étape : « Étape n · écart° · ↯ Élimination » (écart plus grand '
+          + 'que 100°) ou « ⊕ Composition », les deux vecteurs pris (A1, A2… les monades ; R1, R2… les résultats '
+          + 'intermédiaires) avec leur intensité, et ce qu\'ils donnent : « → intensité @ azimut ».',
+        'À chaque étape la paire prise est la plus opposée ; ensuite, ce qui reste est rangé de la plus forte intensité à la '
+          + 'plus faible.',
+        'Un résultat d\'intensité nulle (0,01 ou moins : deux vecteurs égaux et opposés) disparaît ; s\'il ne reste rien, le '
+          + 'panneau de la résultante ne s\'ouvre pas.',
+      ],
+      exemple_a_trois_monades: { monades: tri.map(monade), etapes: T.etapes, ecran: ecranDe(T) },
+      deux_monades_egales_et_opposees: { monades: opp.map(monade), etapes: O.etapes,
+        ecran: 'aucun panneau de résultante : elles s\'annulent' },
+    },
+    {
+      cle: 'Résultante — ce que le calcul prend et ce qu\'il laisse : monades sans intensité, monades passives',
+      genre: 'texte de l\'app',
+      regle: [
+        'Entrent dans le calcul les monades actives qui ont une direction et une intensité plus grande que 0 ; les monades '
+          + 'passives (sans intensité) n\'y entrent pas.',
+        `Une seule monade : la résultante est elle-même (${monade(une[0], 0)} → ${ecranDe(U).join(' · ')}).`,
+      ],
+      les_mots_de_patrick_04_11: mots0411,
+      avis_de_l_ecran: avis.map((a) => `« ${a} »`),
+    },
+    {
+      cle: 'Résultante — méridiens de nuit · vaisseaux extraordinaires : les 8 puces de VIFA',
+      genre: 'texte de l\'app',
+      titre_a_l_ecran: '🌙 Méridiens de nuit · Vaisseaux extraordinaires',
+      vaisseaux: nuitEcran.map((m) => `${m.abbr} — ${m.fr.includes(m.zh) ? m.fr : `${m.fr} ${m.zh}`}`),
+      regle: [
+        'Les 8 puces sont sur le panneau de la résultante, une fois calculée. Une puce touchée s\'attache à la résultante : '
+          + 'elle prend « ✓ », et un point de sa couleur, à son nom, se pose au bout de la flèche ; touchée encore, elle se retire.',
+        `Exemple : Chg et YiQ touchées → « ${P.nuit} ».`,
+        '« ✕ Supprimer » efface la résultante et ses méridiens ; « ↗ Exporter » emporte la résultante avec ses méridiens attachés.',
+      ],
+      les_mots_de_patrick_11_12: motsNuit,
+    },
+    {
+      cle: 'Résultante — les points d\'acupressure porteurs de la Rose : EX-B6 Youi, EX-B7 Yoan, EX-B28 Oejeongcheon',
+      genre: 'règle de l\'app',
+      dans_vifa: [
+        '« Points d\'acupressure porteurs » : chaque direction porte ses points (code et nom) ; sur une monade, ses puces '
+          + 's\'attachent d\'un toucher, et « ↗ Exporter » les emporte avec la monade.',
+        `${sansPoint.join(', ')} n'en portent pas : « Direction alignée — aucun point perturbé ».`,
+        'Le panneau de la résultante donne sa direction la plus proche, son plan et son association.',
+      ],
+      par_point: Object.fromEntries(Object.entries(parPoint).map(([p, ds]) => [p, ds.join(', ')])),
+      les_mots_de_patrick_11_12: motsPoints,
+    },
+  ];
 }
 
 async function lmasc() {

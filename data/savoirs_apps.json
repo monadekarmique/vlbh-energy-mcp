@@ -3,7 +3,7 @@
  "savoirs": {
   "rose_des_vents": {
    "titre": "Rose des Vents du Hara",
-   "description": "Directions de la Rose des Vents : azimut, plan anatomique, associations (karmique, transgénérationnel, multiverses, famille, monde extérieur…) et points d'acupression ; puis élément, saison, organe et thème de chaque direction.",
+   "description": "Directions de la Rose des Vents : azimut, plan anatomique, associations (karmique, transgénérationnel, multiverses, famille, monde extérieur…) et points d'acupression ; la résultante vectorielle calculée par VIFA (des azimuts, une intensité chacun, l'élimination successive, la direction la plus proche, ses points porteurs, les méridiens de nuit — vaisseaux extraordinaires) ; puis élément, saison, organe et thème de chaque direction.",
    "versions": [
     {
      "stade": 2,
@@ -194,6 +194,144 @@
         "EX-B7 Yoan",
         "EX-B28 Oejeongcheon"
        ]
+      }
+     ]
+    },
+    {
+     "stade": 2,
+     "app": "SVLBH Priv 4 VIFA — écran de la Rose des Vents (la résultante)",
+     "nom": "La résultante vectorielle · azimuts, intensités, élimination successive, points porteurs, méridiens de nuit",
+     "source": "SVLBH-VIFA-essentielles/SVLBH VIFA essentielles/Data/rose-des-vents-v0.5.2.html",
+     "commit": "97207df 2026-12-05",
+     "entrees": [
+      {
+       "cle": "Résultante vectorielle de la Rose des Vents — des azimuts, une intensité chacun, puis ses points porteurs et les méridiens de nuit (VIFA)",
+       "genre": "règle de l'app",
+       "les_mots_de_patrick_11_12": [
+        "« le savoir de la rose des vents n'est pas encore dans DiGiSha , si je choisis deux azimute (disons 45°et 315°) , j'attribue deux intensité, (disons 25 à 45°  et 40 à 315°) - je peux alors calculer la résultante  et sur cette résultante , je peux activer les points d'acupressure porteurs coréens dans ces cas EX-B28 Oejeongcheon , sur la résultante cectorielle calculée, je peux ajouter les méridiens de nuit - vaisseaux axtraordinaires par radiesthésie »",
+        "« c'est l'application VIFA qui calcule cette résultante »"
+       ],
+       "ou": "SVLBH Priv 4 VIFA, Rose des Vents. Une monade active est une flèche : sa direction parmi les 16 (le champ « Direction » accepte « NNO, 337.5°, endométriose… ») et son « Intensité », un nombre entier de 0 à 99 999 ; jusqu'à 15 monades actives et 125 passives. « ◎ Calculer résultante » calcule ; une intensité changée retire la flèche de la résultante du dessin : on relance le calcul.",
+       "calcul": [
+        "Chaque monade active qui a une direction et une intensité devient un vecteur : l'azimut de sa direction (0° au Nord, sens horaire) et son intensité.",
+        "Élimination successive : VIFA additionne d'abord les deux vecteurs les plus opposés (le plus grand écart d'angle), puis recommence avec ce résultat (R1, R2…) et ceux qui restent, jusqu'au dernier : la résultante. Une étape s'affiche « ↯ Élimination » quand l'écart dépasse 100°, sinon « ⊕ Composition ».",
+        "La résultante est la somme des vecteurs ; l'ordre des étapes ne la change pas (vérifié sur 300 tirages par les fonctions de VIFA) : x = Σ intensité × sin(azimut), y = Σ intensité × cos(azimut) ; azimut = atan2(x, y), ramené entre 0° et 360° ; intensité = √(x² + y²).",
+        "Le panneau « Resultante vectorielle » affiche l'azimut au dixième de degré, l'intensité arrondie à l'unité, et « ≈ » la plus proche des 16 directions avec son plan et son association ; dessous, « 🌙 Méridiens de nuit · Vaisseaux extraordinaires »."
+       ],
+       "exemple_de_patrick": "A1 : NE 45° · Coronal, intensité 25 ; A2 : NO 315° · Coronal, intensité 40 → « 347.0° » · intensité « 47 » · « ≈ NNO 337.5° · Transverse » (entrée « Résultante — l'exemple de Patrick »)."
+      },
+      {
+       "cle": "Résultante — l'exemple de Patrick : 45° à 25 et 315° à 40",
+       "genre": "exemple calculé par les fonctions de l'app",
+       "monades": [
+        "A1 : NE 45° · Coronal, intensité 25",
+        "A2 : NO 315° · Coronal, intensité 40"
+       ],
+       "etapes": [
+        "Étape 1 · 90° · ⊕ Composition — A1 25 ⊕ A2 40 → 47 @ 347.0°"
+       ],
+       "ecran": [
+        "« 347.0° »",
+        "intensité « 47 »",
+        "« ≈ NNO 337.5° · Transverse »"
+       ],
+       "calcul": "x = 25 × sin 45° + 40 × sin 315° = −10,61 ; y = 25 × cos 45° + 40 × cos 315° = 45,96 ; azimut = atan2(x, y) = 347,0° ; intensité = √(x² + y²) = 47,17",
+       "direction_la_plus_proche": "NNO 337.5° · Transverse — Endométriose · douleurs permanentes · égrégores · Chakra Couronne (savoir rose_des_vents, Priv 4 VIFA)",
+       "points_porteurs_de_cette_direction": [
+        "EX-B6 Youi",
+        "EX-B7 Yoan",
+        "EX-B28 Oejeongcheon"
+       ],
+       "les_points_dans_les_mots_de_patrick": "« sur cette résultante , je peux activer les points d'acupressure porteurs coréens dans ces cas EX-B28 Oejeongcheon »",
+       "meridiens_de_nuit": "les 8 puces du panneau de la résultante (Ren, Du, Chg, Dai, YiW, YaW, YiQ, YaQ) ; Patrick : « je peux ajouter les méridiens de nuit - vaisseaux axtraordinaires par radiesthésie »"
+      },
+      {
+       "cle": "Résultante — l'élimination successive, étape par étape",
+       "genre": "règle de l'app",
+       "regle": [
+        "Le panneau « Élimination successive » montre chaque étape : « Étape n · écart° · ↯ Élimination » (écart plus grand que 100°) ou « ⊕ Composition », les deux vecteurs pris (A1, A2… les monades ; R1, R2… les résultats intermédiaires) avec leur intensité, et ce qu'ils donnent : « → intensité @ azimut ».",
+        "À chaque étape la paire prise est la plus opposée ; ensuite, ce qui reste est rangé de la plus forte intensité à la plus faible.",
+        "Un résultat d'intensité nulle (0,01 ou moins : deux vecteurs égaux et opposés) disparaît ; s'il ne reste rien, le panneau de la résultante ne s'ouvre pas."
+       ],
+       "exemple_a_trois_monades": {
+        "monades": [
+         "A1 : NE 45° · Coronal, intensité 25",
+         "A2 : NO 315° · Coronal, intensité 40",
+         "A3 : S 180°, intensité 20"
+        ],
+        "etapes": [
+         "Étape 1 · 135° · ↯ Élimination — A1 25 ⊕ A3 20 → 18 @ 97.5°",
+         "Étape 2 · 142° · ↯ Élimination — A2 40 ⊕ R1 18 → 28 @ 337.8°"
+        ],
+        "ecran": [
+         "« 337.8° »",
+         "intensité « 28 »",
+         "« ≈ NNO 337.5° · Transverse »"
+        ]
+       },
+       "deux_monades_egales_et_opposees": {
+        "monades": [
+         "A1 : E 90°, intensité 30",
+         "A2 : O 270°, intensité 30"
+        ],
+        "etapes": [
+         "Étape 1 · 180° · ↯ Élimination — A1 30 ⊕ A2 30 → 0 @ 0.0°"
+        ],
+        "ecran": "aucun panneau de résultante : elles s'annulent"
+       }
+      },
+      {
+       "cle": "Résultante — ce que le calcul prend et ce qu'il laisse : monades sans intensité, monades passives",
+       "genre": "texte de l'app",
+       "regle": [
+        "Entrent dans le calcul les monades actives qui ont une direction et une intensité plus grande que 0 ; les monades passives (sans intensité) n'y entrent pas.",
+        "Une seule monade : la résultante est elle-même (A1 : SO 225° · Coronal, intensité 12 → « 225.0° » · intensité « 12 » · « ≈ SO 225° · Coronal »)."
+       ],
+       "les_mots_de_patrick_04_11": "« calculer la résultante ne fonctionne pas pourquoi ? »",
+       "avis_de_l_ecran": [
+        "« Rien à calculer : trace au moins une monade active. »",
+        "« Rien à calculer : choisis la direction de la monade, puis son intensité. »",
+        "« Rien à calculer : la monade n'a pas d'intensité. Touche une monade, saisis son intensité, puis relance le calcul. »",
+        "« Rien à calculer : les 2 monades n'ont pas d'intensité. Touche une monade, saisis son intensité, puis relance le calcul. »",
+        "« 1 monade sans intensité ne compte pas dans ce calcul. »",
+        "« 2 monades sans intensité ne comptent pas dans ce calcul. »"
+       ]
+      },
+      {
+       "cle": "Résultante — méridiens de nuit · vaisseaux extraordinaires : les 8 puces de VIFA",
+       "genre": "texte de l'app",
+       "titre_a_l_ecran": "🌙 Méridiens de nuit · Vaisseaux extraordinaires",
+       "vaisseaux": [
+        "Ren — Ren Mai 任脈",
+        "Du — Du Mai 督脈",
+        "Chg — Chong Mai 衝脈",
+        "Dai — Dai Mai 帶脈",
+        "YiW — Yin Wei Mai 陰維脈",
+        "YaW — Yang Wei Mai 陽維脈",
+        "YiQ — Yin Qiao Mai 陰蹻脈",
+        "YaQ — Yang Qiao Mai 陽蹻脈"
+       ],
+       "regle": [
+        "Les 8 puces sont sur le panneau de la résultante, une fois calculée. Une puce touchée s'attache à la résultante : elle prend « ✓ », et un point de sa couleur, à son nom, se pose au bout de la flèche ; touchée encore, elle se retire.",
+        "Exemple : Chg et YiQ touchées → « Ren Du Chg ✓ Dai YiW YaW YiQ ✓ YaQ ».",
+        "« ✕ Supprimer » efface la résultante et ses méridiens ; « ↗ Exporter » emporte la résultante avec ses méridiens attachés."
+       ],
+       "les_mots_de_patrick_11_12": "« je peux ajouter les méridiens de nuit - vaisseaux axtraordinaires par radiesthésie »"
+      },
+      {
+       "cle": "Résultante — les points d'acupressure porteurs de la Rose : EX-B6 Youi, EX-B7 Yoan, EX-B28 Oejeongcheon",
+       "genre": "règle de l'app",
+       "dans_vifa": [
+        "« Points d'acupressure porteurs » : chaque direction porte ses points (code et nom) ; sur une monade, ses puces s'attachent d'un toucher, et « ↗ Exporter » les emporte avec la monade.",
+        "N, E, S, O n'en portent pas : « Direction alignée — aucun point perturbé ».",
+        "Le panneau de la résultante donne sa direction la plus proche, son plan et son association."
+       ],
+       "par_point": {
+        "EX-B6 Youi": "NNE 22.5°, NE 45°, ESE 112.5°, SE 135°, SSO 202.5°, SO 225°, ONO 292.5°, NO 315°, NNO 337.5°",
+        "EX-B7 Yoan": "NNE 22.5°, ENE 67.5°, ESE 112.5°, SSE 157.5°, SSO 202.5°, OSO 247.5°, ONO 292.5°, NNO 337.5°",
+        "EX-B28 Oejeongcheon": "NNE 22.5°, NE 45°, ENE 67.5°, SE 135°, SSE 157.5°, SSO 202.5°, SO 225°, OSO 247.5°, NO 315°, NNO 337.5°"
+       },
+       "les_mots_de_patrick_11_12": "« sur cette résultante , je peux activer les points d'acupressure porteurs coréens dans ces cas EX-B28 Oejeongcheon »"
       }
      ]
     },
