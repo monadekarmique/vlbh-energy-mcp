@@ -77,6 +77,9 @@ LEXIQUE_NOYAU_CADRE = (
     "savoir « lexique », le terme tel qu'il est écrit) et explique-le avec ses mots ; ne le redemande jamais.\n\n"
 )
 LEXIQUE_ID = "lexique"
+# 12.12.2026 (carte b20c087a) — Patrick : « ST1 pour les 5 séries me va ». Une série apprise (digisha_series, état « apprise »)
+# quitte le savoir « lexique » pour son propre savoir, cherchable élément par élément (« z54 », « Beth (ב) »), dès ST1.
+SERIES_ID = "series"
 _CORRECTION = "Correction de Patrick"
 _EXCLU = "TERME EXCLU"
 
@@ -227,15 +230,17 @@ def _valides(lignes) -> list[dict]:
         if isinstance(lignes, list) else []
 
 
-def bloc_noyau(lignes, illus: dict | None = None) -> str:
+def bloc_noyau(lignes, illus: dict | None = None, series: set | None = None) -> str:
     """Ce qui reste du lexique dans la consigne quand DiGiSha peut le chercher (12.12.2026) : les corrections de Patrick en
-    entier, le nom de ses autres termes (avec l'illustration qu'ils portent), et les termes qu'il a exclus."""
-    valides, illus = _valides(lignes), illus or {}
+    entier, le nom de ses autres termes (avec l'illustration qu'ils portent), le nom de ses séries apprises (savoir
+    « series ») et les termes qu'il a exclus."""
+    valides, illus, series = _valides(lignes), illus or {}, series or set()
     if not valides:
         return ""
-    corrections = [l for l in valides if str(l["explication"]).startswith(_CORRECTION)]
-    exclus = [l for l in valides if str(l["explication"]).startswith(_EXCLU)]
-    autres = [l for l in valides if l not in corrections and l not in exclus]
+    de_serie = [l for l in valides if l["terme"] in series]
+    corrections = [l for l in valides if str(l["explication"]).startswith(_CORRECTION) and l not in de_serie]
+    exclus = [l for l in valides if str(l["explication"]).startswith(_EXCLU) and l not in de_serie]
+    autres = [l for l in valides if l not in corrections and l not in exclus and l not in de_serie]
     marque = lambda l: f" (illustration : ⟦Montrer : {l['terme']}⟧)" if cle(l["terme"]) in illus else ""
     parties = [LEXIQUE_NOYAU_CADRE]
     if corrections:
@@ -244,25 +249,57 @@ def bloc_noyau(lignes, illus: dict | None = None) -> str:
     if autres:
         parties.append("### Ses termes (définition : chercher_savoir · lexique)\n"
                        + " · ".join(f"{l['terme']}{marque(l)}" for l in autres) + "\n\n")
+    if de_serie:
+        parties.append("### Ses séries apprises (chaque élément : chercher_savoir · series, l'élément tel qu'il est écrit)\n"
+                       + " · ".join(f"{l['terme']}{marque(l)}" for l in de_serie) + "\n\n")
     if exclus:
         parties.append("### Termes qu'il a exclus : tu ne les relèves pas, tu ne les expliques pas, tu ne les demandes pas\n"
                        + " · ".join(l["terme"] for l in exclus) + "\n")
     return (MONTRER_CADRE if any(cle(l["terme"]) in illus for l in valides) else "") + "".join(parties)
 
 
-def savoir_du_lexique(lignes, illus: dict | None = None) -> dict | None:
+def savoir_du_lexique(lignes, illus: dict | None = None, series: set | None = None) -> dict | None:
     """Le lexique dans la forme d'un savoir (digisha_savoirs.VIVANTS), lisible dès ST1 : une entrée par terme, avec la ligne
-    ⟦Montrer : terme⟧ quand il porte une illustration. Les termes exclus n'y sont pas (rien à expliquer)."""
-    illus = illus or {}
+    ⟦Montrer : terme⟧ quand il porte une illustration. Les termes exclus n'y sont pas (rien à expliquer), ni les séries
+    apprises (elles ont leur savoir, « series »)."""
+    illus, series = illus or {}, series or set()
     entrees = [{"cle": l["terme"], "explication": l["explication"], "appris_le": str(l.get("appris_le") or "")[:10] or None}
                | ({"illustration": f"⟦Montrer : {l['terme']}⟧"} if cle(l["terme"]) in illus else {})
-               for l in _valides(lignes) if not str(l["explication"]).startswith(_EXCLU)]
+               for l in _valides(lignes) if not str(l["explication"]).startswith(_EXCLU) and l["terme"] not in series]
     if not entrees:
         return None
     return {"titre": "Lexique de Patrick",
             "description": "les termes, gestes, protocoles et corrections que Patrick t'a appris, avec ses mots (fait foi) ; "
                            "cherche le terme tel qu'il est nommé dans ta consigne.",
             "versions": [{"nom": "lexique", "stade": 1, "app": "Lexique de Patrick (DiGiSha)", "entrees": entrees}]}
+
+
+def series_apprises(series) -> set[str]:
+    """Le nom des séries que Patrick a remplies (digisha_series, état « apprise »)."""
+    return {str(s["nom"]) for s in series if isinstance(s, dict) and s.get("nom") and s.get("etat") == "apprise"} \
+        if isinstance(series, list) else set()
+
+
+def savoir_des_series(lignes, series: set | None = None) -> dict | None:
+    """Les séries apprises dans la forme d'un savoir (VIVANTS[« series »]), lisible dès ST1. Leur réponse, dans le lexique,
+    est une ligne de titre puis une ligne par élément, « élément — « ses mots » (jour) » : une entrée par série (sa réponse
+    entière) et une par élément, pour qu'on trouve « z54 » ou « Beth (ב) » sans relire la série."""
+    series, entrees = series or set(), []
+    for l in _valides(lignes):
+        if l["terme"] not in series:
+            continue
+        texte, appris = str(l["explication"]), str(l.get("appris_le") or "")[:10] or None
+        entrees.append({"cle": l["terme"], "serie": l["terme"], "explication": texte, "appris_le": appris})
+        for ligne in texte.split("\n")[1:]:
+            element, sep, dit = ligne.strip().partition(" — ")
+            if sep and element.strip() and dit.strip():
+                entrees.append({"cle": element.strip(), "serie": l["terme"], "explication": dit.strip(), "appris_le": appris})
+    if not entrees:
+        return None
+    return {"titre": "Séries de Patrick",
+            "description": "les séries qu'il t'a apprises (canaux z et x, lettres Malachim, solides, notations, symboles…) : "
+                           "un élément par entrée, avec ses mots (fait foi) ; cherche l'élément ou la série par son nom.",
+            "versions": [{"nom": "series", "stade": 1, "app": "Séries de Patrick (DiGiSha)", "entrees": entrees}]}
 
 
 SERIES_CADRE = (
@@ -297,11 +334,18 @@ async def lexique(rpc_service, ttl: int = 300, a_la_demande: bool = False) -> st
     series = await rpc_service("digisha_series", {})
     if series is not None:                        # panne, ou base d'avant la pose 2026-12-10a : on garde les dernières séries
         _cache["series"] = bloc_series(series)
+        _cache["apprises"] = series_apprises(series)
+    apprises = _cache.get("apprises") or set()
     _cache.update(t=time.monotonic(), bloc=_cache.get("series", "") + bloc_lexique(lignes, _cache["illus"]),
-                  noyau=_cache.get("series", "") + bloc_noyau(lignes, _cache["illus"]))
-    vivant = savoir_du_lexique(lignes, _cache["illus"])
+                  noyau=_cache.get("series", "") + bloc_noyau(lignes, _cache["illus"], apprises))
+    vivant = savoir_du_lexique(lignes, _cache["illus"], apprises)
     if vivant:
         VIVANTS[LEXIQUE_ID] = vivant
+    vivant = savoir_des_series(lignes, apprises)
+    if vivant:
+        VIVANTS[SERIES_ID] = vivant
+    else:
+        VIVANTS.pop(SERIES_ID, None)
     return _cache[cle_bloc]
 
 

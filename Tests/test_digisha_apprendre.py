@@ -1,5 +1,6 @@
 """Ce que DiGiSha ne sait pas expliquer part à Patrick ; ce qu'il lui apprend revient en lexique (carte 6f1ef080, 19.10.2026)."""
 import asyncio
+import json
 
 from routers import digisha as d
 from routers import digisha_apprendre as a
@@ -247,3 +248,39 @@ def test_lexique_a_la_demande_devient_un_savoir_cherchable_des_st1():
     async def panne(nom, corps):
         return None
     assert asyncio.run(a.lexique(panne, ttl=0, a_la_demande=True)) == noyau     # panne : le dernier noyau connu
+
+
+# 12.12.2026 (carte b20c087a) — Patrick : « ST1 pour les 5 séries me va ». Forme mesurée ce jour-là dans la base : une ligne de
+# titre, puis « élément — « ses mots » (jour) » par ligne.
+_SERIE_12_12 = {"terme": "lettres Malachim", "appris_le": "2026-12-10T12:00:00+00:00", "explication":
+                "Lettres Malachim — ce que chaque lettre libère :\n"
+                "Beth (ב) — « Elle libère la table des méridiens déséquilibrée de 25 lignées » (09.12)\n"
+                "Kaph (כ) — « permet de libérer définitivement sur 25 générations » (09.12)"}
+
+
+def test_une_serie_apprise_devient_son_savoir_cherchable_element_par_element_des_st1():
+    from routers import digisha_savoirs as sv
+    a._cache.update(t=0.0, bloc="", noyau="", series="", apprises=set())
+
+    async def rpc(nom, corps):
+        if nom == "digisha_series":
+            return [{"nom": "lettres Malachim", "etat": "apprise", "elements": 9},
+                    {"nom": "lettres Malachim", "etat": "releve", "elements": 2},
+                    {"nom": "canaux z et x", "etat": "attente", "elements": 6}]
+        return _LIGNES_12_12 + [_SERIE_12_12] if nom == "digisha_lexique" else []
+    try:
+        noyau = asyncio.run(a.lexique(rpc, ttl=0, a_la_demande=True))
+        entier = asyncio.run(a.lexique(rpc, ttl=0))
+        assert "25 lignées" in entier and "25 lignées" not in noyau                 # sans l'outil : la série reste entière
+        assert "### Ses séries apprises" in noyau and "lettres Malachim" in noyau.split("### Ses séries apprises")[1]
+        assert "lettres Malachim" not in noyau.split("### Ses termes")[1].split("###")[0]
+        assert json.loads(sv.chercher("lexique", "lettres Malachim", 1))["trouves"] == 0   # plus en double dans le lexique
+        assert "series" in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+        trouve = json.loads(sv.chercher("series", "Kaph (כ)", 1))
+        assert trouve["resultats"][0]["entree"]["cle"] == "Kaph (כ)"
+        assert "25 générations" in trouve["resultats"][0]["entree"]["explication"]
+        assert trouve["resultats"][0]["entree"]["serie"] == "lettres Malachim"
+        assert "Beth (ב)" in sv.chercher("series", "lettres Malachim", 1)            # la série entière, par son nom
+        assert "fermé" in sv.chercher("series", "Kaph", 0)
+    finally:
+        a._cache.update(t=0.0, apprises=set())
