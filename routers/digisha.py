@@ -39,6 +39,7 @@ from routers.digisha_memoire import (RESUME_MODEL, RESUME_PAGE_MODEL, extrait_jo
 from routers.digisha_apprendre import APPRENDRE_CADRE, extraire as extraire_a_apprendre, lexique as lexique_patrick, noter as noter_a_apprendre
 from routers.digisha_apprendre import apprendre_en_seance, extraire_appris, corriger_en_seance, extraire_corrige
 from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
+from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -2028,6 +2029,7 @@ async def _digisha_chat(
             digisha_non_garde.noter_ecritures("a_apprendre", digisha_non_garde.MOTIF_A_APPRENDRE, notes)
     text, montrer = extraire_montrer(text)
     illus = illustrations_du_lexique(montrer, heure_zurich())
+    illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
     if depot_fil is None and moi:
@@ -2351,6 +2353,7 @@ async def _digisha_accompagnement(
         text = (text + "\n\n" + bloc).strip()
     text, montrer = extraire_montrer(text)
     illus = illustrations_du_lexique(montrer, heure_zurich())
+    illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
     if moi_acc and canal_acc:

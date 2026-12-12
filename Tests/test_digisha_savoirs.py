@@ -367,12 +367,35 @@ def test_apres_liberation_bipolarite_le_programme_priv_entier_en_st2():
     assert [v["stade"] for v in s["versions"]] == [2]
     entrees = s["versions"][0]["entrees"]
     assert entrees[0]["genre"] == "programme d'auto-soin" and entrees[0]["page"].endswith("apres-liberation-bipolarite-lignees")
-    blocs = entrees[1:]
+    blocs = [e for e in entrees[1:] if e["genre"] in ("bloc guide", "exercice")]   # puis les vidéos transcrites
     assert len(blocs) == len(entrees[0]["blocs"]) >= 29 and all(b["texte"] for b in blocs)
     assert blocs[0]["cle"] == "Jour 1 · Bloc 1 — Le vide qui n'est pas le tien" and blocs[0]["jour"] == 1
     d = json.loads(sv.chercher("apres_liberation_bipolarite", "culpabilité résignation", 2))["resultats"][0]["entree"]
     assert d["cle"] == "Jour 1 · Bloc 2 — L'ancêtre qui revit la même chose" and "**culpabilité**" in d["texte"]
     assert "erreur" in json.loads(sv.chercher("apres_liberation_bipolarite", "culpabilité", 1))
+
+
+def test_apres_liberation_bipolarite_ses_images_et_ses_videos():
+    # Patrick, 12.12.2026 : « il va falloir modifier DiGiSha pour que les médias y entrent aussi », puis « oui tu pousses et
+    # tu fais comme tu proposes ». Les images copiées dans digisha-pieces (lexique/), désignées par ⟦Montrer : bloc⟧ ;
+    # les vidéos, transcrites, en entrées à part.
+    entrees = sv.SAVOIRS["apres_liberation_bipolarite"]["versions"][0]["entrees"]
+    bois = next(e for e in entrees if e["cle"].startswith("Jour 4 · Bloc 7"))
+    assert bois["montrer"] == f"⟦Montrer : {bois['cle']}⟧"
+    assert [i["chemin"].split("/")[-1] for i in bois["illustrations"]] == [
+        "00-planche-chromatique-svlbh.png", "01-planche-annotee-patrick.jpg"]
+    assert all(i["chemin"].startswith("lexique/savoir-apres-liberation-bipolarite/") for i in bois["illustrations"])
+    images = [i["chemin"] for e in entrees for i in e.get("illustrations", [])]
+    assert not any(c.endswith("01-12h18.jpg") for c in images), "la capture avec une adresse électronique reste écartée"
+    # Montrer : les images du bloc, à son stade seulement, sans celles déjà rendues par le lexique
+    vues = sv.illustrations([bois["cle"]], "06h00", 2)
+    assert [v["genre"] for v in vues] == ["photo", "photo"] and vues[0]["titre"].startswith("Jour 4 · Bloc 7")
+    assert sv.illustrations([bois["cle"]], "06h00", 1) == []
+    assert len(sv.illustrations([bois["cle"]], "06h00", 2, {vues[0]["chemin"]})) == 1
+    # Les vidéos : trois, transcrites, chacune rattachée à ses blocs et nommée par eux
+    videos = [e for e in entrees if e["genre"] == "transcription de la vidéo"]
+    assert len(videos) == 3 and all(v["texte"].startswith("[0:00]") and v["blocs"] for v in videos)
+    assert all(any(v["cle"] in e.get("videos", []) for e in entrees) for v in videos)
 
 def test_les_montagnes_chateau_d_eau():
     # Patrick, 07.12.2026 : « Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité », puis

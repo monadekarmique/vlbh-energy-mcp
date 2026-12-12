@@ -19,6 +19,7 @@ import vm from 'node:vm';
 
 const DEV = join(homedir(), 'Developer');
 const SORTIE = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'savoirs_apps.json');
+const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 
 // ── Les sources : dépôt, chemin, app qui la montre, stade ─────────────────────────────────────────────────────────
 const S = {
@@ -1144,6 +1145,15 @@ async function lireBase(table, filtre) {
   return r.json();
 }
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// Les fichiers d'un dossier d'un seau (12.12.2026 : les images d'un savoir, copiées par scripts/copier_images_savoir.py).
+async function listerSeau(seau, dossier) {
+  const cle = readFileSync(join(homedir(), '.claude', 'vlbh-credentials.md'), 'utf8').match(/eyJ[A-Za-z0-9_.-]+/)?.[0];
+  const r = await fetch(`${BASE.replace('/rest/v1/', '/storage/v1/')}object/list/${seau}`, { method: 'POST',
+    headers: { apikey: cle, Authorization: `Bearer ${cle}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prefix: dossier, limit: 1000, sortBy: { column: 'name', order: 'asc' } }) });
+  if (!r.ok) throw new Error(`${seau}/${dossier} : HTTP ${r.status}`);
+  return (await r.json()).filter((o) => o.metadata?.mimetype);
+}
 async function heritages() {
   const slug = 'integration-heritages-transgenerationnels';
   const [tpl] = await lireBase('auto_soin_template', `slug=eq.${slug}&select=slug,label,audience_target,raw_text,video_storage_path,video_clips,source_doc,updated_at`);
@@ -1188,6 +1198,32 @@ async function apresBipolarite() {
   const jours = Object.entries(p.day_subtitles ?? {}).filter(([k]) => /^\d+$/.test(k)).map(([k, v]) => `Jour ${k} — ${v}`);
   const maj = [p.updated_at, ...blocs.map((m) => m.updated_at)].filter(Boolean).sort().at(-1).slice(0, 10);
   const genre = { GUIDE: 'bloc guide', EXERCICE: 'exercice' };
+  // 12.12.2026, Patrick : « il va falloir modifier DiGiSha pour que les médias y entrent aussi ». Les images : celles que
+  // scripts/copier_images_savoir.py a copiées dans digisha-pieces (lexique/savoir-…/<dossier du bloc>/), lues là, pour que le
+  // savoir ne désigne jamais une image absente. Les vidéos : leur transcription (data/transcriptions/<programme>.json).
+  const conf = JSON.parse(readFileSync(join(DATA, 'images_savoirs.json'), 'utf8')).apres_liberation_bipolarite;
+  const dossierDe = (m) => m.content_url?.match(new RegExp(`^bucket:programme-decouverte/${conf.source}/([^/]+)/$`))?.[1];
+  const images = {};
+  for (const d of conf.dossiers)
+    images[d] = (await listerSeau('digisha-pieces', `lexique/${conf.cible}/${d}/`)).filter((o) => o.metadata.mimetype.startsWith('image/'));
+  const transcrits = JSON.parse(readFileSync(join(DATA, 'transcriptions', `${conf.source}.json`), 'utf8'));
+  const videos = transcrits.videos.map((v) => {
+    const dossiers = [...new Set(v.fichiers.map((f) => f.split('/')[0]))];
+    const de = blocs.filter((m) => dossiers.includes(dossierDe(m))).map((m) => m.label);
+    return { ...v, de, cle: `Vidéo ${v.fichiers[0].split('/').pop().replace(/\.mp4$/, '')} (${v.duree}) — ${de.map((l) => l.split(' — ')[0]).join(' et ')}` };
+  });
+  const medias = (m) => {
+    const d = dossierDe(m);
+    if (!d) return {};
+    const im = images[d] ?? [];
+    const vi = videos.filter((v) => v.de.includes(m.label));
+    return {
+      ...(im.length ? { illustrations: im.map((o, i) => ({ chemin: `lexique/${conf.cible}/${d}/${o.name}`,
+        media_type: o.metadata.mimetype, titre: `${m.label} · image ${i + 1}/${im.length}` })),
+        montrer: `⟦Montrer : ${m.label}⟧` } : {}),
+      ...(vi.length ? { videos: vi.map((v) => v.cle) } : {}),
+    };
+  };
   return {
     titre: p.label,
     description: `Le programme Priv « ${p.label} » (${p.audience}, priv.svlbh.com/programmes/${slug}), mot pour mot : `
@@ -1200,7 +1236,10 @@ async function apresBipolarite() {
           page: `priv.svlbh.com/programmes/${slug}`, description: p.description, jours, blocs: blocs.map((m) => m.label) },
         ...blocs.map((m) => ({ cle: m.label, genre: genre[m.kind] ?? m.kind, jour: m.jour,
           jour_titre: p.day_subtitles?.[String(m.jour)] ?? null, texte: m.description,
-          ...(m.content_url ? { media: m.content_url } : {}) })),
+          ...(m.content_url ? { media: m.content_url } : {}), ...medias(m) })),
+        ...videos.map((v) => ({ cle: v.cle, genre: 'transcription de la vidéo', blocs: v.de, duree: v.duree,
+          fichiers: v.fichiers.map((f) => `programme-decouverte/${conf.source}/${f}`), transcription: transcrits.modele,
+          texte: v.segments.map((s) => `[${s.debut}] ${s.texte}`).join('\n') })),
       ],
     }],
   };

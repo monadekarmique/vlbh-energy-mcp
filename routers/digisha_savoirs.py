@@ -33,6 +33,41 @@ for _f in sorted(_FICHIER.parent.glob("savoir_*.json")):
     except (OSError, ValueError, KeyError) as exc:      # jamais bloquant
         log.error("digisha — savoir %s illisible (%s) : ignoré", _f.name, exc)
 
+
+def _cle_large(terme: str) -> str:
+    """La clé large d'un terme, comme digisha_apprendre.cle (qui importe ce module : la fonction est recopiée, pas importée)."""
+    t = unicodedata.normalize("NFD", terme or "")
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in t if unicodedata.category(c) != "Mn").lower())
+
+
+# Les images d'un savoir (12.12.2026, Patrick : « il va falloir modifier DiGiSha pour que les médias y entrent aussi »).
+# Une entrée qui porte « illustrations » les désigne dans le seau digisha-pieces (dossier lexique/, que toute app lit) ;
+# son champ « montrer » est la ligne ⟦Montrer : <clé de l'entrée>⟧ que DiGiSha écrit pour les afficher sous sa réponse,
+# comme celles du lexique. Par clé large : (stade de la version, images).
+_ILLUS_SAVOIRS: dict[str, list[tuple[int, list[dict]]]] = {}
+for _s in SAVOIRS.values():
+    for _v in _s.get("versions", []):
+        for _e in _v.get("entrees", []):
+            if _e.get("illustrations") and _e.get("cle"):
+                _ILLUS_SAVOIRS.setdefault(_cle_large(_e["cle"]), []).append((int(_v.get("stade") or 99), _e["illustrations"]))
+
+
+def illustrations(termes, heure: str, stade: int, deja=()) -> list[dict]:
+    """Les images des entrées de savoir désignées par ⟦Montrer : <clé>⟧, lisibles à ce stade seulement, dans la forme d'une
+    pièce gardée (heure, genre, chemin, media_type, titre) ; `deja` : les chemins déjà rendus (le lexique passe avant)."""
+    sortie, vus = [], set(deja or ())
+    for t in termes or []:
+        for st, pieces in _ILLUS_SAVOIRS.get(_cle_large(t), []):
+            if st > stade:
+                continue
+            for p in pieces:
+                if p.get("chemin") and p["chemin"] not in vus:
+                    vus.add(p["chemin"])
+                    sortie.append({"heure": heure, "genre": "photo", "chemin": p["chemin"],
+                                   "media_type": p.get("media_type"), "titre": p.get("titre") or t})
+    return sortie
+
+
 MAX_TOURS_OUTIL = 2            # deux recherches au plus par réponse : la latence et le coût restent bornés
 MAX_CAR_RESULTAT = 7000        # ce que rend une recherche, au plus
 MAX_RESULTATS = 6
@@ -115,7 +150,12 @@ SAVOIRS_CADRE = (
     "direction, une séphirah, une porte). Quand Patrick ou la personne te dit d'aller chercher, tu le fais.\n"
     "Ce que l'outil rend fait foi pour le contenu des apps : tu le cites avec sa source (« Rose des Vents, Priv 4 VIFA »), "
     "tu n'y ajoutes rien qu'il ne dit pas, et s'il ne trouve rien tu le dis. Tu n'annonces pas ta recherche : tu réponds. "
-    "Le lexique et les corrections de Patrick passent avant les apps."
+    "Le lexique et les corrections de Patrick passent avant les apps.\n"
+    "Une entrée qui porte un champ « montrer » a des images (la photo, la planche, la capture que Patrick a mises dans ce "
+    "bloc) : quand ta réponse s'appuie sur elle, termine-la par la ligne de ce champ, telle quelle (deux lignes ⟦Montrer⟧ au "
+    "plus par réponse). Elle n'est pas montrée : l'app affiche les images sous ta réponse, et tu peux y renvoyer. Tu ne "
+    "décris pas une image au-delà de ce que dit l'entrée. Une entrée « transcription de la vidéo » est ce qui se dit dans "
+    "une vidéo du programme, transcrit automatiquement : tu la cites avec son minutage."
 )
 
 

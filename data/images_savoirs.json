@@ -1,0 +1,10 @@
+{
+ "apres_liberation_bipolarite": {
+  "source": "apres-bipolarite-2026-07",
+  "cible": "savoir-apres-liberation-bipolarite",
+  "dossiers": ["apres-j2-b1", "apres-j4-b1", "apres-j4-b2", "apres-j5-b1", "apres-j6-b6"],
+  "ecartees": {
+   "apres-j4-b1/01-12h18.jpg": "capture de Priv-1 qui montre l'adresse électronique d'une certifiée (bee srotas, 12.12.2026) : écartée jusqu'au mot de Patrick"
+  }
+ }
+}
