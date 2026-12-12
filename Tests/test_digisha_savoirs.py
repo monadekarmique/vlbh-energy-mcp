@@ -16,10 +16,11 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 20 le 11.12.2026 : 19 tirés des apps et des pages (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 21 le 12.12.2026 : 20 tirés des apps, des pages et de la base (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
+                               "apres_liberation_bipolarite",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "gematrie_cartes_audit",
                                "teinte_couleur_ame", "semaine_acceleration"}
@@ -357,6 +358,21 @@ def test_comment_savoir_si_vous_avez_une_entite_en_vous():
     assert d["cle"] == "D — Symptômes localisés" and "Sur l'utérus → règles douloureuses" in d["verbatim"]
     assert "erreur" in json.loads(sv.chercher("heritages_transgenerationnels", "entité", 2))
 
+
+
+def test_apres_liberation_bipolarite_le_programme_priv_entier_en_st2():
+    # Patrick, 12.12.2026 : « je veux que le savoir de priv.svlbh.com/programmes/apres-liberation-bipolarité lignée soit
+    # ajouté à DiGiSha ». Le programme de la base, mot pour mot : une entrée pour lui, une par bloc, ST2.
+    s = sv.SAVOIRS["apres_liberation_bipolarite"]
+    assert [v["stade"] for v in s["versions"]] == [2]
+    entrees = s["versions"][0]["entrees"]
+    assert entrees[0]["genre"] == "programme d'auto-soin" and entrees[0]["page"].endswith("apres-liberation-bipolarite-lignees")
+    blocs = entrees[1:]
+    assert len(blocs) == len(entrees[0]["blocs"]) >= 29 and all(b["texte"] for b in blocs)
+    assert blocs[0]["cle"] == "Jour 1 · Bloc 1 — Le vide qui n'est pas le tien" and blocs[0]["jour"] == 1
+    d = json.loads(sv.chercher("apres_liberation_bipolarite", "culpabilité résignation", 2))["resultats"][0]["entree"]
+    assert d["cle"] == "Jour 1 · Bloc 2 — L'ancêtre qui revit la même chose" and "**culpabilité**" in d["texte"]
+    assert "erreur" in json.loads(sv.chercher("apres_liberation_bipolarite", "culpabilité", 1))
 
 def test_les_montagnes_chateau_d_eau():
     # Patrick, 07.12.2026 : « Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité », puis

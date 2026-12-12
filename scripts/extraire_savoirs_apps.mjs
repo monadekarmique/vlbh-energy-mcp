@@ -1171,6 +1171,41 @@ async function heritages() {
   };
 }
 
+// ── Après avoir libéré la bipolarité transgénérationnelle accumulée dans les lignées (programme Priv) ────────────────
+// 12.12.2026, Patrick (fenêtre de bee srotas) : « je veux que le savoir de priv.svlbh.com/programmes/apres-liberation-
+// bipolarité lignée soit ajouté à DiGiSha ». Le programme ne vit dans aucun dépôt : c'est la base (auto_soin_program, slug
+// apres-liberation-bipolarite-lignees, et ses blocs auto_soin_module), lue telle quelle par l'API REST comme les
+// héritages. Public apprenante-st2 → ST2. Une entrée pour le programme, une par bloc, dans l'ordre de la page ; le texte
+// de chaque bloc est celui que la page affiche (description), mot pour mot.
+async function apresBipolarite() {
+  const slug = 'apres-liberation-bipolarite-lignees';
+  const [p] = await lireBase('auto_soin_program', `slug=eq.${slug}&select=id,slug,label,description,audience,day_subtitles,updated_at`);
+  if (!p?.id) throw new Error(`auto_soin_program ${slug} illisible`);
+  const lignes = await lireBase('auto_soin_program_module',
+    `program_id=eq.${p.id}&select=sort_order,day_index,auto_soin_module(slug,label,kind,description,content_url,is_active,updated_at)&order=sort_order`);
+  const blocs = lignes.map((l) => ({ ...l.auto_soin_module, jour: l.day_index })).filter((m) => m.label && m.is_active !== false);
+  if (!blocs.length || blocs.some((m) => !m.description)) throw new Error(`blocs de ${slug} illisibles`);
+  const jours = Object.entries(p.day_subtitles ?? {}).filter(([k]) => /^\d+$/.test(k)).map(([k, v]) => `Jour ${k} — ${v}`);
+  const maj = [p.updated_at, ...blocs.map((m) => m.updated_at)].filter(Boolean).sort().at(-1).slice(0, 10);
+  const genre = { GUIDE: 'bloc guide', EXERCICE: 'exercice' };
+  return {
+    titre: p.label,
+    description: `Le programme Priv « ${p.label} » (${p.audience}, priv.svlbh.com/programmes/${slug}), mot pour mot : `
+      + `sa présentation, puis ses ${blocs.length} blocs dans l'ordre de la page, chacun avec son jour. ${p.description}`,
+    versions: [{
+      stade: 2, app: `Programme Priv « ${p.label} »`, nom: `${blocs.length} blocs, chacun avec son jour`,
+      source: `base qodnztqsawsofimbsfhb · auto_soin_program · ${slug}`, commit: `maj ${maj}`,
+      entrees: [
+        { cle: p.label, genre: 'programme d\'auto-soin', slug, public: p.audience,
+          page: `priv.svlbh.com/programmes/${slug}`, description: p.description, jours, blocs: blocs.map((m) => m.label) },
+        ...blocs.map((m) => ({ cle: m.label, genre: genre[m.kind] ?? m.kind, jour: m.jour,
+          jour_titre: p.day_subtitles?.[String(m.jour)] ?? null, texte: m.description,
+          ...(m.content_url ? { media: m.content_url } : {}) })),
+      ],
+    }],
+  };
+}
+
 // ── Les montagnes château d'eau : le Kailash et ses pareils sur les autres continents ────────────────────────────────
 // 07.12.2026, Patrick : « Le kailash est une montagne sacrée dont les 4 fleuve irriguent un 50% de l'humanité », puis
 // « avec l'himalaya, Yangtsé et Mékong ce sont 50% de l'humaité que ces montagnes abreuvent » ; « oui je le veux sous forme
@@ -2040,6 +2075,7 @@ const savoirs = {
   cent_dix_hz: centDixHz(),
   energies_parasitaires: energiesParasitaires(),
   heritages_transgenerationnels: await heritages(),
+  apres_liberation_bipolarite: await apresBipolarite(),
   montagnes_chateaux_d_eau: montagnes(),
   cle_electro_phases_1_2: cleElectroPhases(),
   cle_electro_phase_4: cleElectroPhase4(),
