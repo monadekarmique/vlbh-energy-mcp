@@ -25,9 +25,10 @@ def test_tous_les_savoirs_sont_charges():
                                "teinte_couleur_ame", "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
-    # 09 et 10.12.2026 : les savoirs en ST6 sont ceux des deux pages qui ne vivent que dans le cockpit (réservé à Patrick)
+    # 09.12.2026 : le savoir en ST6 est celui de la page Benshen, qui ne vit que dans le cockpit (réservé à Patrick). La
+    # Palette de Lumière y était aussi depuis le 10.12 ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
     assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {
-        "benshen_chrono_acupuncture", "palette_de_lumiere"}
+        "benshen_chrono_acupuncture"}
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -469,22 +470,22 @@ def test_un_terme_qui_porte_la_cle_d_une_entree_est_deja_dans_un_savoir():
 
 
 def test_la_palette_de_lumiere():
-    """10.12.2026, Patrick : « ajoute le savoir cockpit.svlbh.com/palette-de-lumiere.presentation.html à DiGiSha ». L'article
-    ne vit que dans le cockpit : ST6, tant que Patrick n'en dit pas un autre."""
+    """10.12.2026, Patrick : « ajoute le savoir cockpit.svlbh.com/palette-de-lumiere.presentation.html à DiGiSha ». Posé
+    d'abord en ST6 (l'article ne vit que dans le cockpit) ; 12.12.2026, Patrick : « dès ST2 et on pousse »."""
     S = "palette_de_lumiere"
-    assert S in sv.outil(6)["input_schema"]["properties"]["savoir"]["enum"]
-    assert S not in sv.outil(5)["input_schema"]["properties"]["savoir"]["enum"]
-    assert "erreur" in json.loads(sv.chercher(S, "gradient ancestral", 5))
+    assert S in sv.outil(2)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "gradient ancestral", 1))
     v = sv.SAVOIRS[S]["versions"][0]
-    assert len(v["entrees"]) == 11 and v["source"].endswith("palette-de-lumiere-presentation.html")
-    _, origine = _premier(S, "origine bleu marine", 6)
+    assert v["stade"] == 2 and len(v["entrees"]) == 11 and v["source"].endswith("palette-de-lumiere-presentation.html")
+    _, origine = _premier(S, "origine bleu marine", 2)
     assert origine["cle"] == "La Palette de Lumière · 1 Origine" and any("bleu marine #000099" in t for t in origine["contenu"])
-    _, grouper = _premier(S, "Mode Grouper", 6)
+    _, grouper = _premier(S, "Mode Grouper", 2)
     assert grouper["etiquette"] == "multi-select" and "liserets jaunes" in grouper["contenu"][0]
-    _, dettes = _premier(S, "dettes akakarmiques", 6)
+    _, dettes = _premier(S, "dettes akakarmiques", 2)
     assert "• Les verts codent les dettes liées au Bois (foie, vésicule biliaire — colères figées)" in dettes["contenu"]
     assert dettes["contenu"][-1].startswith("« Lire une dette akakarmique avec la palette")
-    _, liens = _premier(S, "où l'ouvrir", 6)
+    _, liens = _premier(S, "où l'ouvrir", 2)
     assert liens["pas_encore_inscrite"][0] == "Pas encore inscrite ?" and liens["ouvrir_la_palette"][-1].endswith("https://priv.svlbh.com/palette")
 
 

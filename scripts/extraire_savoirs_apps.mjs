@@ -111,11 +111,10 @@ const S = {
   benshenBafa: ['svlbh-cockpit-web', 'src/lib/cercle/linggui-bafa.ts', 'Benshen · Chrono-Acupuncture (cockpit /benshen)', 6],
   // 10.12.2026, Patrick : « ajoute le savoir cockpit.svlbh.com/palette-de-lumiere.presentation.html à DiGiSha ». Le document du
   // cockpit qui porte ce nom est public/dettes-akakarm-docs/palette-de-lumiere-presentation.html — le seul fichier « palette
-  // de lumière » du dépôt (cherché le 10.12), relié depuis la page /dettes-akakarm-articles. Il ne vit que dans le cockpit :
-  // ST6, comme Benshen, tant que Patrick n'en dit pas un autre (la palette elle-même, priv.svlbh.com/palette, est ouverte à
-  // toute personne connectée sur priv).
+  // de lumière » du dépôt (cherché le 10.12), relié depuis la page /dettes-akakarm-articles. Posé d'abord en ST6, comme
+  // Benshen, parce que la page ne vit que dans le cockpit ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
   paletteLumiere: ['svlbh-cockpit-web', 'public/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
-    'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 6],
+    'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 2],
   // 10.12.2026, Patrick : DiGiSha demandait « la règle qui fait passer d'un total (52, 91, 143) à son nombre de combinaisons
   // possibles » ; sa réponse : « la réponse est dans les cartes audit des app qui permettent d'afficher le nombre cible et qui
   // calculent le nombre de combinaisons possible pour créer ce nombre ». Le calcul est la fonction sousEnsembles de

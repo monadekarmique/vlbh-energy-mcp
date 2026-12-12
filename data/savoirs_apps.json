@@ -7764,7 +7764,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "955977a 2026-12-11",
+     "commit": "a9c3738 2026-12-12",
      "entrees": [
       {
        "cle": "Srotas — qu'est-ce que les srotas ? (définition)",
@@ -7801,16 +7801,19 @@
          }
         ],
         "seuls": {
-         "demande": "Patrick 11.12.2026 : « je veux ajouter à Point d'arrivée : Muqueuse gastrique - tissu conjonctif, Muqueuse gasdtrique - épithélium et dans point de consolidation Pharynx, oesophage -tissu conjonctif, estomac - muqueuse gastriqu, intesting grêle - duodenum, intestin grêle - iléon » ; sans paire : choisir l'un ne change pas l'autre",
+         "demande": "Patrick 11.12.2026 : « je veux ajouter à Point d'arrivée : Muqueuse gastrique - tissu conjonctif, Muqueuse gasdtrique - épithélium et dans point de consolidation Pharynx, oesophage -tissu conjonctif, estomac - muqueuse gastriqu, intesting grêle - duodenum, intestin grêle - iléon » ; puis 12.12.2026 : « on rajoute au point d'arrivée - la \"muqueuse gastro intestinale\" et \"estomac - oesophage\" et dans point de condolidation le \"rectum et canal anal\" » ; sans paire : choisir l'un ne change pas l'autre",
          "arrivee": [
           "Muqueuse gastrique – tissu conjonctif",
-          "Muqueuse gastrique – épithélium"
+          "Muqueuse gastrique – épithélium",
+          "Muqueuse gastro-intestinale",
+          "Estomac – œsophage"
          ],
          "consolidation": [
           "Pharynx, œsophage – tissu conjonctif",
           "Estomac – muqueuse gastrique",
           "Intestin grêle – duodénum",
-          "Intestin grêle – iléon"
+          "Intestin grêle – iléon",
+          "Rectum et canal anal"
          ]
         }
        },
@@ -11447,7 +11450,7 @@
        "genre": "lecture du décodeur",
        "sur": "102 Fallopian tubes",
        "intro": "Lecture pour comprendre et accompagner la libération quand la médecine ne trouve pas la cause : pourquoi mon / son corps a-t-il créé cette accumulation tissulaire ? C'est une question qui appartient à un autre registre que les analyses sanguines : celui des mémoires électromagnétiques inscrites sur les corps énergétiques. L'approche VLBH (Vibrational Light Body Healing) pour les Âmes incarnées, développée au Digital Shaman Lab par Patrick Bays et co-créée avec les premières apprenantes du cercle de lumière Suisse à Avenches, celles qui savent lire les origines des énergies bloquées sur un fibrome utérin.",
-       "source": "Introduction : Patrick, 05.12.2026. Regards et lecture MTC recopiés mot pour mot du Guide de la Clé électro, « Cas · Fibromes » (svlbh-cleelectro-ios, Guide/Donnees/guide_pages.json, blocs 249-258 et 263-285, phase FIB). Lecture Wu Shen : les Cinq Esprits de la section Wu Shen du Décodage (« Décoder l'arbre de transformation », Palette de Lumière, Ancrage Conscience) — svlbh-socle, Sources/SVLBHSocle/Models/SVLBHWuShen.swift (c06a083, 20.11.2026), recopiés mot pour mot ; arborescence réordonnable et dynamique Wu Xing comme WuShenSection.swift du Cercle (ordre par défaut po, hun, shen, zhi, yi).",
+       "source": "Introduction : Patrick, 05.12.2026. Regards et lecture MTC recopiés mot pour mot du Guide de la Clé électro, « Cas · Fibromes » (svlbh-cleelectro-ios, Guide/Donnees/guide_pages.json, blocs 249-258 et 263-285, phase FIB) ; deux phrases qui annonçaient un lien absent retirées (Patrick 12.12.2026 : « tu retires »). Lecture Wu Shen : les Cinq Esprits de la section Wu Shen du Décodage (« Décoder l'arbre de transformation », Palette de Lumière, Ancrage Conscience) — svlbh-socle, Sources/SVLBHSocle/Models/SVLBHWuShen.swift (c06a083, 20.11.2026), recopiés mot pour mot ; arborescence réordonnable et dynamique Wu Xing comme WuShenSection.swift du Cercle (ordre par défaut po, hun, shen, zhi, yi).",
        "sections": [
         "Le regard symbolique",
         "Le regard pragmatique",
@@ -11521,7 +11524,7 @@
         "• Colère non exprimée : des émotions contenues qui compriment le Qi au lieu de le laisser circuler",
         "• Décisions non prises : LR gouverne la capacité de décision — l'indécision prolongée crée une stagnation caractéristique",
         "• Pression externe : contraintes professionnelles, familiales, relationnelles qui empêchent l'expression libre de soi",
-        "Le point LR-3 (Taichong), \"la Grande Poussée\", est le premier choix pour restaurer la libre circulation du Qi. En lecture pragmatique, c'est un point d'acupression que chaque femme peut stimuler chez elle, entre les séances. En savoir plus sur le méridien du Foie (LR) en médecine chinoise ."
+        "Le point LR-3 (Taichong), \"la Grande Poussée\", est le premier choix pour restaurer la libre circulation du Qi. En lecture pragmatique, c'est un point d'acupression que chaque femme peut stimuler chez elle, entre les séances."
        ]
       },
       {
@@ -11534,7 +11537,7 @@
         "CV15 (Jiuwei) est un point spécifique qui, dans le cadre hDOM, est surnommé la \"Porte de la Mère Universelle\". Quand CV15 est verrouillé, l'énergie de l'axe utérin ne circule plus. La communication entre le haut et le bas du corps est interrompue. Le Sang stagne dans la zone pelvienne.",
         "• En lecture symbolique : CV15 verrouillé signifie que la femme est coupée de sa dimension maternelle universelle — pas seulement la maternité biologique, mais la capacité de créer, de nourrir, de mettre au monde (un projet, une oeuvre, une vie).",
         "• En lecture pragmatique : CV15 est un point d'acupression situé sous le processus xiphoïde du sternum. Sa stimulation douce favorise la descente de l'énergie vers le bassin et la détente du diaphragme — un muscle souvent contracté chez les femmes qui \"retiennent\" leurs émotions.",
-        "Le Vaisseau Conception forme un couple fonctionnel avec le Chong Mai (Vaisseau Pénétrant, la \"Mer du Sang\"). Ensemble, ils régulent le volume, le rythme et la qualité du Sang utérin. Un déséquilibre de cet axe est quasi systématiquement présent dans les cas de fibromes. Lire aussi : règles et énergie bloquée — accompagnement du cycle ."
+        "Le Vaisseau Conception forme un couple fonctionnel avec le Chong Mai (Vaisseau Pénétrant, la \"Mer du Sang\"). Ensemble, ils régulent le volume, le rythme et la qualité du Sang utérin. Un déséquilibre de cet axe est quasi systématiquement présent dans les cas de fibromes."
        ]
       },
       {
@@ -11995,18 +11998,18 @@
        "cle": "Vibrations par Aspects de Consciences (AOC) — impermanents — 26 Stomach-fundus",
        "genre": "liste à cocher du décodeur",
        "sur": "26 Stomach-fundus",
-       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026",
+       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026 ; « Addiction » et non « Abuse » (Patrick 12.12.2026 : « Addictions »)",
        "items": [
-        "Abuse Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
+        "Addiction Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
        ]
       },
       {
        "cle": "Vibrations par Aspects de Consciences (AOC) — impermanents — 34 Right chamber of heart",
        "genre": "liste à cocher du décodeur",
        "sur": "34 Right chamber of heart",
-       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026",
+       "source": "AOC impermanents : liste du Priv 6 (svlbh-priv1-android, src/lib/priv6Page.ts, const AOC) ; descriptions données par Patrick le 05.12.2026 ; « Addiction » et non « Abuse » (Patrick 12.12.2026 : « Addictions »)",
        "items": [
-        "Abuse Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
+        "Addiction Consciousness — An impermanent aspect of one's experienced bad addiction consciousness"
        ]
       },
       {
@@ -12147,7 +12150,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "955977a 2026-12-11",
+     "commit": "a9c3738 2026-12-12",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -15880,7 +15883,7 @@
    "description": "L'article de référence du cockpit sur la Palette de Lumière : son origine en cabinet (palette statique), puis l'app (2026) et priv.svlbh.com/palette ; l'ancre bleu marine #000099 et le gradient ancestral ; les trois axes (ancestral, rédempteur, pulsionnel) ; le mode d'emploi (en cabinet, mode simple, mode Grouper, champs Génération, Incarnation, Éclair, Nerfs, Grosseurs, Muscles) ; ce que chaque famille de teintes code d'une dette akakarmique ; les trois versions de la palette.",
    "versions": [
     {
-     "stade": 6,
+     "stade": 2,
      "app": "La Palette de Lumière — présentation (cockpit, Articles AkaKarm)",
      "nom": "5 sections · 4 parties du mode d'emploi",
      "source": "svlbh-cockpit-web/public/dettes-akakarm-docs/palette-de-lumiere-presentation.html",
