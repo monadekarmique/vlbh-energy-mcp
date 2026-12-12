@@ -1939,8 +1939,10 @@ async def _digisha_chat(
             {"type": "text", "text": base},
             {"type": "text", "text": m1_block},
             # Le lexique de Patrick : stable, commun à toutes — dans la consigne, plus dans le contexte du tour (13.11.2026).
+            # 12.12.2026 (carte b20c087a) : avec l'outil des savoirs (ST1+), son noyau seulement ; le reste se cherche.
             partage({"type": "text", "text": APPRENDRE_CADRE
-                     + (("\n" + lex) if (lex := await lexique_patrick(_rpc_service)) else "")}),
+                     + (("\n" + lex) if (lex := await lexique_patrick(
+                         _rpc_service, a_la_demande=stade_de((ident or {}).get("stx")) >= 1)) else "")}),
             du_tour("## État du membre\n" + json.dumps(
                  {"parcours_accompagnante": body.parcours,
                   "parcours_proche": parcours_proche,
@@ -2203,7 +2205,8 @@ async def _digisha_accompagnement(
     # Le lexique de Patrick fait partie de la consigne stable, commune à toutes (13.11.2026, fiche 9daa60f4). Rangé avec le
     # contexte du tour, ses 68 termes (23 445 caractères, ≈ 8 000 jetons) repartaient hors cache à chaque message alors
     # qu'il ne change que lorsque Patrick enseigne un terme : 60 % du coût de l'accompagnement sur Opus.
-    lex = await lexique_patrick(_rpc_service)
+    # 12.12.2026 (carte b20c087a) : avec l'outil des savoirs (ST1+), son noyau seulement ; le reste se cherche.
+    lex = await lexique_patrick(_rpc_service, a_la_demande=stade_de((ident or {}).get("stx")) >= 1)
     system_blocks = [{"type": "text", "text": system},
                      partage({"type": "text", "text": APPRENDRE_CADRE + (("\n" + lex) if lex else "")})]
     if resume_block:

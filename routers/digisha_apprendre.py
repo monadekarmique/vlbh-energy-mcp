@@ -20,7 +20,7 @@ import re
 import time
 import unicodedata
 
-from routers.digisha_savoirs import deja_dans_un_savoir
+from routers.digisha_savoirs import VIVANTS, deja_dans_un_savoir
 
 APPRENDRE_CADRE = (
     "## Ce que tu ne sais pas expliquer\n"
@@ -65,6 +65,20 @@ LEXIQUE_CADRE = (
     "## Lexique de Patrick — ce qu'il t'a appris (fait foi)\n"
     "Explique ces termes avec ses mots ; ne les redemande pas.\n\n"
 )
+# 12.12.2026 (carte b20c087a) — Patrick, à la consultation à la demande : « oui - vas-y ». Mesuré ce jour-là : 185 lignes,
+# 85 163 caractères recopiés dans la consigne de chaque réponse. Ne restent dans la consigne que ses corrections, entières
+# (elles font foi pour toutes : une correction qu'on irait chercher pourrait ne pas l'être), les noms de ses autres termes
+# et ceux qu'il a exclus ; les définitions se cherchent (chercher_savoir, savoir « lexique »). Sans l'outil (stade < 1), le
+# lexique reste entier.
+LEXIQUE_NOYAU_CADRE = (
+    "## Lexique de Patrick — ce qu'il t'a appris (fait foi)\n"
+    "Ses corrections sont ci-dessous en entier : elles valent pour toutes, reprends-les telles quelles. Ses autres termes sont "
+    "seulement nommés : dès que l'un d'eux touche la question ou ta réponse, va chercher sa définition (chercher_savoir, "
+    "savoir « lexique », le terme tel qu'il est écrit) et explique-le avec ses mots ; ne le redemande jamais.\n\n"
+)
+LEXIQUE_ID = "lexique"
+_CORRECTION = "Correction de Patrick"
+_EXCLU = "TERME EXCLU"
 
 _LIGNE = re.compile(r"\n?[ \t]*⟦\s*À apprendre\s*:\s*(?P<terme>[^⟧\n]{1,120}?)(?:(?:\s+[—–-]\s+|\s*:\s+)(?P<manque>[^⟧\n]{0,600}))?\s*⟧[ \t]*")
 
@@ -139,7 +153,7 @@ async def apprendre_en_seance(rpc_service, termes, svlbh: str | None, message: s
             for t in termes]
 
 
-_cache: dict = {"t": 0.0, "bloc": "", "illus": {}}
+_cache: dict = {"t": 0.0, "bloc": "", "noyau": "", "illus": {}}
 
 # 04.11.2026 (migration 2026-11-04c, carte 0eceae35) — Patrick : « y-a-t-il possibilité d'ajouter des images ou des stickers à
 # cette explication ? ». Un terme du lexique peut porter une illustration (seau « digisha-pieces », dossier lexique/) ; DiGiSha
@@ -208,6 +222,49 @@ def bloc_lexique(lignes, illus: dict | None = None) -> str:
         + LEXIQUE_CADRE + "\n".join(entrees)
 
 
+def _valides(lignes) -> list[dict]:
+    return [l for l in lignes if isinstance(l, dict) and l.get("terme") and l.get("explication")] \
+        if isinstance(lignes, list) else []
+
+
+def bloc_noyau(lignes, illus: dict | None = None) -> str:
+    """Ce qui reste du lexique dans la consigne quand DiGiSha peut le chercher (12.12.2026) : les corrections de Patrick en
+    entier, le nom de ses autres termes (avec l'illustration qu'ils portent), et les termes qu'il a exclus."""
+    valides, illus = _valides(lignes), illus or {}
+    if not valides:
+        return ""
+    corrections = [l for l in valides if str(l["explication"]).startswith(_CORRECTION)]
+    exclus = [l for l in valides if str(l["explication"]).startswith(_EXCLU)]
+    autres = [l for l in valides if l not in corrections and l not in exclus]
+    marque = lambda l: f" (illustration : ⟦Montrer : {l['terme']}⟧)" if cle(l["terme"]) in illus else ""
+    parties = [LEXIQUE_NOYAU_CADRE]
+    if corrections:
+        parties.append("### Ses corrections (en entier)\n" + "\n".join(
+            f"- **{l['terme']}** : {l['explication']}{marque(l)}" for l in corrections) + "\n\n")
+    if autres:
+        parties.append("### Ses termes (définition : chercher_savoir · lexique)\n"
+                       + " · ".join(f"{l['terme']}{marque(l)}" for l in autres) + "\n\n")
+    if exclus:
+        parties.append("### Termes qu'il a exclus : tu ne les relèves pas, tu ne les expliques pas, tu ne les demandes pas\n"
+                       + " · ".join(l["terme"] for l in exclus) + "\n")
+    return (MONTRER_CADRE if any(cle(l["terme"]) in illus for l in valides) else "") + "".join(parties)
+
+
+def savoir_du_lexique(lignes, illus: dict | None = None) -> dict | None:
+    """Le lexique dans la forme d'un savoir (digisha_savoirs.VIVANTS), lisible dès ST1 : une entrée par terme, avec la ligne
+    ⟦Montrer : terme⟧ quand il porte une illustration. Les termes exclus n'y sont pas (rien à expliquer)."""
+    illus = illus or {}
+    entrees = [{"cle": l["terme"], "explication": l["explication"], "appris_le": str(l.get("appris_le") or "")[:10] or None}
+               | ({"illustration": f"⟦Montrer : {l['terme']}⟧"} if cle(l["terme"]) in illus else {})
+               for l in _valides(lignes) if not str(l["explication"]).startswith(_EXCLU)]
+    if not entrees:
+        return None
+    return {"titre": "Lexique de Patrick",
+            "description": "les termes, gestes, protocoles et corrections que Patrick t'a appris, avec ses mots (fait foi) ; "
+                           "cherche le terme tel qu'il est nommé dans ta consigne.",
+            "versions": [{"nom": "lexique", "stade": 1, "app": "Lexique de Patrick (DiGiSha)", "entrees": entrees}]}
+
+
 SERIES_CADRE = (
     "## Séries déjà ouvertes\n"
     "Quand un terme appartient à l'une d'elles, reprends son nom exact avant le « › » : "
@@ -224,22 +281,28 @@ def bloc_series(lignes) -> str:
     return (SERIES_CADRE + " · ".join(noms[:40]) + ".\n\n") if noms else ""
 
 
-async def lexique(rpc_service, ttl: int = 300) -> str:
+async def lexique(rpc_service, ttl: int = 300, a_la_demande: bool = False) -> str:
     """Le lexique de Patrick, relu au plus toutes les 5 minutes (une réponse dans l'app sert au plus 5 minutes plus tard).
-    10.12.2026 : précédé du nom des séries ouvertes."""
+    10.12.2026 : précédé du nom des séries ouvertes. 12.12.2026 : `a_la_demande` (la personne a l'outil des savoirs) rend le
+    noyau seulement, et le lexique entier devient le savoir vivant « lexique »."""
+    cle_bloc = "noyau" if a_la_demande else "bloc"
     if time.monotonic() - _cache["t"] < ttl:
-        return _cache["bloc"]
+        return _cache[cle_bloc]
     lignes = await rpc_service("digisha_lexique", {})
     if lignes is None:
-        return _cache["bloc"]                     # panne : on garde le dernier lexique connu
+        return _cache[cle_bloc]                   # panne : on garde le dernier lexique connu
     illus = await rpc_service("digisha_lexique_illustrations", {})
     if illus is not None:                         # panne : on garde les dernières illustrations connues
         _cache["illus"] = _illustrations_par_cle(illus)
     series = await rpc_service("digisha_series", {})
     if series is not None:                        # panne, ou base d'avant la pose 2026-12-10a : on garde les dernières séries
         _cache["series"] = bloc_series(series)
-    _cache.update(t=time.monotonic(), bloc=_cache.get("series", "") + bloc_lexique(lignes, _cache["illus"]))
-    return _cache["bloc"]
+    _cache.update(t=time.monotonic(), bloc=_cache.get("series", "") + bloc_lexique(lignes, _cache["illus"]),
+                  noyau=_cache.get("series", "") + bloc_noyau(lignes, _cache["illus"]))
+    vivant = savoir_du_lexique(lignes, _cache["illus"])
+    if vivant:
+        VIVANTS[LEXIQUE_ID] = vivant
+    return _cache[cle_bloc]
 
 
 _A_CHERCHE = re.compile(r"table|savoir|cherch|nulle part|absent|ne (?:le |la |les |l')?(?:donne|detaille|dit|porte|precise)")

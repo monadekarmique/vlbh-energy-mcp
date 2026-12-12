@@ -541,7 +541,7 @@ def test_accompagnement_le_lexique_est_dans_la_consigne_stable_et_le_cache_tient
     async def liste(*a, **k):
         return []
 
-    async def lexique(rpc):
+    async def lexique(rpc, **k):
         return "## Lexique de Patrick\n- **Gu** : nœud."
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k")

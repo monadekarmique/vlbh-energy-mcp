@@ -675,3 +675,14 @@ def test_un_resultat_borne_reste_un_json_lisible():
                             ("srotas", "srotas"), ("hdom_phantom", "chakra symptomes signes")):
         t = sv.chercher(savoir, requete, 9)
         assert len(t) <= sv.MAX_CAR_RESULTAT and json.loads(t)["resultats"]
+
+
+def test_la_cle_entiere_demandee_passe_devant():
+    """12.12.2026 (carte b20c087a) : le lexique se cherche par le nom de ses termes ; « a i a » n'a aucun mot de deux lettres,
+    « Malachim Kaph (כ) » perdait contre l'entrée de la série entière."""
+    sv.VIVANTS["essai"] = {"titre": "Essai", "description": "", "versions": [{"nom": "v", "stade": 1, "app": "t", "entrees": [
+        {"cle": "a i a", "explication": "les voyelles"},
+        {"cle": "lettres Malachim", "explication": "Malachim Kaph (כ), Malachim Kaph, Malachim Kaph : la série entière"},
+        {"cle": "Malachim Kaph (כ)", "explication": "la lettre"}]}]}
+    assert json.loads(sv.chercher("essai", "a i a", 1))["resultats"][0]["entree"]["cle"] == "a i a"
+    assert json.loads(sv.chercher("essai", "Malachim Kaph (כ)", 1))["resultats"][0]["entree"]["cle"] == "Malachim Kaph (כ)"

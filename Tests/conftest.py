@@ -77,6 +77,15 @@ def mock_supabase(monkeypatch):
     monkeypatch.setattr("services.supabase_client.get_supabase", lambda: _mock_sb)
     yield _mock_sb
 
+
+@pytest.fixture(autouse=True)
+def savoirs_vivants_vides():
+    """12.12.2026 : un lexique tiré par un test (digisha_savoirs.VIVANTS) ne reste pas pour le suivant."""
+    sv = sys.modules.get("routers.digisha_savoirs")
+    if sv is not None:
+        sv.VIVANTS.clear()
+    yield
+
 @pytest.fixture()
 def client():
     """TestClient with mocked lifespan (no real Make.com connection)."""

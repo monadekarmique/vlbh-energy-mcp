@@ -175,7 +175,11 @@ def test_accompagnement_retire_la_ligne_avant_affichage_et_depot(monkeypatch):
     assert notes == ["COEX"]
     # 13.11.2026 : le lexique est dans la consigne stable (cache commun), plus dans le contexte du tour.
     consigne = "\n".join(b["text"] for b in systemes[0]["system"])
-    assert "Ce que tu ne sais pas expliquer" in consigne and "**logoïque** : projection mentale" in consigne
+    # 12.12.2026 (carte b20c087a) : en ST4 elle a l'outil des savoirs — le terme est nommé, sa définition se cherche.
+    assert "Ce que tu ne sais pas expliquer" in consigne and "logoïque" in consigne
+    assert "projection mentale" not in consigne
+    from routers import digisha_savoirs as sv
+    assert "projection mentale" in sv.chercher("lexique", "logoïque", 4)
     assert "logoïque" not in systemes[0]["messages"][-1]["content"][0]["text"]
 
 
@@ -199,3 +203,47 @@ def test_apprendre_en_seance_passe_son_message_tel_quel():
 
 def test_le_cadre_annonce_la_ligne_appris():
     assert "⟦Appris : <le terme>⟧" in a.APPRENDRE_CADRE
+
+
+# 12.12.2026 (carte b20c087a) — Patrick : « oui - vas-y ». Mesuré ce jour-là : 185 lignes, 85 163 caractères recopiés dans la
+# consigne de chaque réponse. Avec l'outil des savoirs (ST1+), la consigne ne garde que le noyau ; le reste se cherche.
+_LIGNES_12_12 = [
+    {"terme": "logoïque", "explication": "projection mentale d'un système masculin ego sur une Âme", "appris_le": "2026-10-19T21:59:12+00:00"},
+    {"terme": "FAI (type de Gu)", "explication": "Correction de Patrick du 09.11.2026 : « FAI est un Gu de la famille »"},
+    {"terme": "Abo 349", "explication": "TERME EXCLU par Patrick — ce n'est pas un terme à expliquer."},
+    {"terme": "Gui", "explication": "ancêtre non honoré bloque les descendants"},
+]
+
+
+def test_noyau_du_lexique_corrections_entieres_termes_nommes_exclus_listes():
+    illus = {a.cle("Gui"): [{"terme": "Gui", "chemin": "lexique/gui.png"}]}
+    bloc = a.bloc_noyau(_LIGNES_12_12, illus)
+    assert bloc.startswith(a.MONTRER_CADRE)
+    assert "**FAI (type de Gu)** : Correction de Patrick du 09.11.2026 : « FAI est un Gu de la famille »" in bloc
+    assert "logoïque" in bloc and "projection mentale" not in bloc            # nommé, pas défini
+    assert "Gui (illustration : ⟦Montrer : Gui⟧)" in bloc and "ancêtre non honoré" not in bloc
+    assert "Abo 349" in bloc and "TERME EXCLU" not in bloc
+    savoir = a.savoir_du_lexique(_LIGNES_12_12, illus)
+    entrees = {e["cle"]: e for e in savoir["versions"][0]["entrees"]}
+    assert set(entrees) == {"logoïque", "FAI (type de Gu)", "Gui"}             # l'exclu n'a rien à expliquer
+    assert entrees["Gui"]["illustration"] == "⟦Montrer : Gui⟧" and entrees["logoïque"]["appris_le"] == "2026-10-19"
+    assert savoir["versions"][0]["stade"] == 1
+
+
+def test_lexique_a_la_demande_devient_un_savoir_cherchable_des_st1():
+    from routers import digisha_savoirs as sv
+    a._cache.update(t=0.0, bloc="", noyau="")
+
+    async def rpc(nom, corps):
+        return _LIGNES_12_12 if nom == "digisha_lexique" else []
+    noyau = asyncio.run(a.lexique(rpc, ttl=0, a_la_demande=True))
+    entier = asyncio.run(a.lexique(rpc, ttl=0))
+    assert "projection mentale" in entier and "projection mentale" not in noyau and "logoïque" in noyau
+    assert "lexique" in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "projection mentale" in sv.chercher("lexique", "logoïque", 1)
+    assert "fermé" in sv.chercher("lexique", "logoïque", 0)
+    assert sv.deja_dans_un_savoir("logoïque") is None           # le lexique ne compte pas comme un savoir des apps
+
+    async def panne(nom, corps):
+        return None
+    assert asyncio.run(a.lexique(panne, ttl=0, a_la_demande=True)) == noyau     # panne : le dernier noyau connu

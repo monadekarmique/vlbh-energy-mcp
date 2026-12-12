@@ -69,6 +69,16 @@ def illustrations(termes, heure: str, stade: int, deja=()) -> list[dict]:
 
 
 MAX_TOURS_OUTIL = 2            # deux recherches au plus par réponse : la latence et le coût restent bornés
+# Savoirs vivants (12.12.2026, carte b20c087a) : tirés de la base par leur module et relus à son rythme — aujourd'hui le
+# lexique de Patrick (digisha_apprendre.lexique). L'outil les offre et les cherche comme les autres ; deja_dans_un_savoir et
+# les illustrations ne les lisent pas (le lexique a les siennes, et ses termes se règlent en base).
+VIVANTS: dict = {}
+
+
+def _tous() -> dict:
+    return {**SAVOIRS, **VIVANTS}
+
+
 MAX_CAR_RESULTAT = 7000        # ce que rend une recherche, au plus
 MAX_RESULTATS = 6
 
@@ -113,7 +123,7 @@ def versions_lisibles(savoir: dict, stade: int) -> list[dict]:
 
 def outil(stade: int) -> dict | None:
     """La définition de l'outil pour ce stade — None si aucune version ne lui est lisible."""
-    lisibles = {k: s for k, s in SAVOIRS.items() if versions_lisibles(s, stade)}
+    lisibles = {k: s for k, s in _tous().items() if versions_lisibles(s, stade)}
     if not lisibles:
         return None
     liste = "\n".join(f"- {k} : {s['titre']} — {s['description']}" for k, s in lisibles.items())
@@ -181,13 +191,19 @@ def chercher(savoir_id: str, requete: str, stade: int, deja: set | None = None) 
     la meilleure n'est plus rendue entière (elle reste nommée, à redemander par sa clé) ; et `deja` — les entrées déjà
     rendues dans CETTE réponse — ne sont pas renvoyées une seconde fois : elles sont nommées (20 à 43 % des caractères
     rendus étaient des répétitions)."""
-    savoir = SAVOIRS.get(savoir_id)
+    tous = _tous()
+    savoir = tous.get(savoir_id)
     if not savoir or not versions_lisibles(savoir, stade):
         return json.dumps({"erreur": f"savoir inconnu ou fermé à ce stade : {savoir_id}", "savoirs": [
-            k for k, s in SAVOIRS.items() if versions_lisibles(s, stade)]}, ensure_ascii=False)
+            k for k, s in tous.items() if versions_lisibles(s, stade)]}, ensure_ascii=False)
     paires = _entrees(savoir, stade)
     mots = _mots(requete)
-    if not mots:
+    # 12.12.2026 (carte b20c087a) : la clé entière demandée telle quelle passe devant tout. Le lexique se cherche par le nom
+    # de ses termes, nommés dans la consigne ; mesuré sur ses 124 définitions : 11 noms exacts n'arrivaient pas en premier
+    # (« a i a » n'a aucun mot de deux lettres, « Malachim Kaph (כ) » perdait contre la série entière).
+    rq = _plat(requete).strip()
+    exactes = {id(e) for _, e in paires if rq and _plat(str(e.get("cle") or "")).strip() == rq}
+    if not mots and not exactes:
         return _borne({"savoir": savoir["titre"], "versions": [
             {"nom": v["nom"], "stade": f"ST{v['stade']}", "app": v["app"],
              "cles": [e.get("cle") for e in v.get("entrees", [])]} for v in versions_lisibles(savoir, stade)]})
@@ -197,7 +213,7 @@ def chercher(savoir_id: str, requete: str, stade: int, deja: set | None = None) 
     for v, e in paires:
         texte = _plat(json.dumps(e, ensure_ascii=False))
         cle = _plat(str(e.get("cle") or ""))
-        note = 0.0
+        note = 100.0 if id(e) in exactes else 0.0
         for m in mots:
             if m in communs and m != cle:
                 pass
