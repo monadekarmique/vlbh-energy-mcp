@@ -7764,7 +7764,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "16 srotas · 149 données · 23 ponts",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "05f4d89 2026-12-12",
+     "commit": "e75ad34 2026-12-12",
      "entrees": [
       {
        "cle": "Srotas — qu'est-ce que les srotas ? (définition)",
@@ -12150,7 +12150,7 @@
      "app": "Décodeur des srotas (cockpit /srotas)",
      "nom": "Biblical Dark Entity — types",
      "source": "svlbh-cockpit-web/src/lib/srotas/decodeur-srotas-spec.json",
-     "commit": "05f4d89 2026-12-12",
+     "commit": "e75ad34 2026-12-12",
      "entrees": [
       {
        "cle": "Biblical Dark Entity",
@@ -16427,6 +16427,143 @@
     }
    ]
   },
+  "soin_vifa_entites_familiales": {
+   "titre": "Soin VIFA — répercussions spirituelles et médicales de la présence d'entités familiales (cockpit, Préparation Soins au Cabinet)",
+   "description": "La page de préparation du soin VIFA (cockpit, lancée le 06.08.2026) : deux sources vidéo citées entières, José Chouraqui (neuro-training : le vertical et l'horizontal, son tableau blanc) et la vidéo apache (@knowledge.for.you50 : la respiration par le nez, le verrou) ; la lecture VLBH posée par-dessus (le vertical = le canal des VIFA, les présences qui y circulent, la porte et le verrou, les 5 portes canoniques) ; les 6 points qui attendent leur mesure en séance.",
+   "versions": [
+    {
+     "stade": 6,
+     "app": "Soin VIFA entités familiales (cockpit, Préparation Soins au Cabinet)",
+     "nom": "La page : 2 sources vidéo, le relevé du tableau blanc, 2 lectures VLBH, 6 points à mesurer",
+     "source": "svlbh-cockpit-web/src/lib/cercle/soin-vifa-entites-familiales.ts",
+     "commit": "912fba1 2026-08-06",
+     "entrees": [
+      {
+       "cle": "Soin VIFA — Répercussions spirituelles et médicales de la présence d’entités familiales (la page)",
+       "genre": "page du cockpit",
+       "titre": "Soin VIFA — Répercussions spirituelles et médicales de la présence d’entités familiales",
+       "chapeau": "Deux sources vidéo, la lecture VLBH par-dessus (motif Monadic Medium : la trame de l’auteur citée entière, jamais résumée par prudence), et les points qui attendent leurs mesures.",
+       "statut": "PRÉPARATION — kickoff 2026-08-06. Les points doctrine ouverts attendent des MESURES en séance ; rien ici n'est câblé dans l'app VIFA.",
+       "ou": "cockpit.svlbh.com/soins-cabinet/vifa-entites-familiales — menu « Préparation Soins au Cabinet » du cockpit",
+       "plan": [
+        "Source A — José Chouraqui : « Chacun influence et révèle l'autre » — le vertical et l'horizontal",
+        "Source B — @knowledge.for.you50 : One Breath Change Apache Runners Used to Move All Day Without Tiring — Part 1",
+        "La lecture VLBH — le « vertical » de José = le canal des VIFA",
+        "Les deux cœurs apaches — la porte et le verrou",
+        "Points à MESURER en séance"
+       ]
+      },
+      {
+       "cle": "Source A — José Chouraqui : « Chacun influence et révèle l'autre » — le vertical et l'horizontal (vidéo FR, 1 min 32)",
+       "genre": "source vidéo de la page",
+       "titre": "« Chacun influence et révèle l'autre » — le vertical et l'horizontal",
+       "auteur": "José Chouraqui",
+       "createur": [
+        "TikTok @josechouraqui — https://www.tiktok.com/@josechouraqui",
+        "www.neuro-training.fr — https://www.neuro-training.fr"
+       ],
+       "langue": "FR",
+       "duree": "1 min 32",
+       "verbatim": {
+        "ce_que_c_est": "Verbatim intégral (FR, AssemblyAI, non retouché)",
+        "texte": "Ce relationnel, il est horizontal, mais il dépend du vertical. Donc, le vertical va influencer notre relationnel, et notre relationnel va venir révéler notre vertical. Ça veut dire que si, en fonction de ma perception, je n'arrive pas à exprimer mes valeurs, mon énergie s'inverse, je ne fonctionne pas, et que le cerveau a trouvé comme solution de me déséquilibrer au niveau structure, si je veux corriger la structure, il faut qu'en fonction du déséquilibre structurel que j'ai, je voie comment je ne fonctionne pas. Puisque je ne fonctionne pas, c'est que je n'ai pas pu m'adapter. C'est que j'ai pas trouvé, vous voyez là-bas, c'est que j'ai pas pu trouver la solution par rapport à cette situation. Donc de cette structure, je reviens sur comment j'aurais dû fonctionner. L'énergie, je vois comment elle est déséquilibrée. Je trouve l'émotion que j'aurais dû exprimer. Et du coup, je perçois la situation d'une autre façon. Comme je la perçois d'une autre façon, je n'ai plus besoin de ça. À chaque fois qu'on va avoir un déséquilibre de structure, dites-vous, j'en ai eu besoin. Pourquoi? Parce que tout ça."
+       }
+      },
+      {
+       "cle": "Relevé du tableau blanc de José Chouraqui — l'horizontal et la liste verticale (1 à 13)",
+       "genre": "relevé de la page (source A)",
+       "horizontal": "Conditionnement → Perception → Émotion → Événement (flèches dans les deux sens — « chacun influence et révèle l'autre »)",
+       "vertical": [
+        "1. Ancêtres",
+        "2. Projet-sens",
+        "3. Grossesse",
+        "4. Moi négatif / Étoile à 5 branches",
+        "5. Naissance",
+        "6. Vécu",
+        "7. Prénom",
+        "8. Numéro de fratrie",
+        "9. Cycles A/F",
+        "10. Signe astrologique",
+        "11. I Ching de naissance",
+        "12. Transfert",
+        "13. Autre"
+       ],
+       "partiel": "Partie droite du tableau (relevé partiel, moins lisible) : Intelligence · Perception/Vue · Solution · Adaptation · F. cérébrales · Habitudes · Proprioception ; triangle Mental/Physique — Actions · Fonctions · Survie."
+      },
+      {
+       "cle": "Source B — @knowledge.for.you50 : One Breath Change Apache Runners Used to Move All Day Without Tiring — Part 1 (vidéo EN, 4 min 04)",
+       "genre": "source vidéo de la page",
+       "titre": "One Breath Change Apache Runners Used to Move All Day Without Tiring — Part 1",
+       "auteur": "@knowledge.for.you50",
+       "createur": [
+        "TikTok @knowledge.for.you50 — https://www.tiktok.com/@knowledge.for.you50"
+       ],
+       "langue": "EN",
+       "duree": "4 min 04",
+       "note": "La vidéo se termine en plein milieu de phrase (« Your brainstem watches CO2— ») : c'est la fin réelle de la Part 1. La Part 2 (4 min) est hébergée avec le programme « Garder le cap » (programmes-media/garder-le-cap/video-respiration-nasale-en-2.mov).",
+       "attribution_de_la_serie_en": {
+        "etiquette": "⚡ DEC débloquée — attribution de la série vidéo EN",
+        "texte": "Cette vidéo apache est mot pour mot la source de la session 1 de « Garder le cap » (porte du nez, NO des sinus, alarme CO2, gorgée d'eau = verrou) et l'élément Apache Runner du raccord Apache. DEC FERMÉE (Patrick 06.08) : la série vidéo EN est de @knowledge.for.you50 — attribution reportée en légende de la session 1 sur /programmes/st2/garder-le-cap (priv-web 84dc6b3)."
+       },
+       "verbatim": {
+        "ce_que_c_est": "Verbatim intégral (EN, AssemblyAI, non retouché)",
+        "texte": "You saw 2 hearts on the way in, one burning bright, one barely lit. The only difference between them was the door each man breathed through. In 1886, a small Apache band, fewer than 40 people, Stayed ahead of an army across some of the driest country on this continent. Almost a year. They could not be caught. The trackers who finally questioned them kept landing on one detail. It had nothing to do with their legs. It was something they did with their breath. The same thing that decides which of those 2 hearts is yours. And most men reading this are breathing the wrong way at this exact moment. Not during sport, at the desk, in the car, asleep. The dim heart isn't a disease. It's a habit repeated a few thousand times a day for 40 years. Before any history, prove it to yourself. Close your mouth, breathe in slowly through the nose only, and notice where the air seems to land. Lower, Heavier, quieter. That single breath is the whole method in miniature. The Apache didn't invent it, they trained it. Stay, I'll show you the chemistry, then the way in. Right now, is your mouth open even slightly? Be honest. Most men sit with it parted and never notice. Hold that observation. We'll come back to what it costs. Before we go deeper, I want to know who's in the room. 2 things in the comments: your age and where you're watching from. This breath crossed a desert and more than a century to reach you. Let's see how far it's traveled now. The legend says they moved as much as 70 miles in a day, on foot, in heat that breaks horses. Take the number loosely. Take the reputation seriously— even their pursuers wrote about the endurance. These were people for whom efficiency wasn't a hobby— it was survival. Here's the part the trackers reported, and the part the Breath World later seized on. In training, the runners are said to have carried a mouthful of water, and kept it there, unswallowed, the entire run. You cannot breathe through your mouth with a mouthful of water, so the water was never the point. It was a lock. It forced every breath through the nose, mile after mile, until the nose became the only door the body knew. You don't need the water, you need the lock, and I'll give you a simpler one later. So what does the nose do that the mouth can't? Start with the bright heart. Inside the bones around your nose sit the paranasal sinuses. Their lining releases a gas continuously— nitric oxide. Breathe through the nose and you carry that gas into the lungs on every inhale. Breathe through the mouth and you bypass it completely. Nitric oxide widens blood vessels and matches airflow to blood flow inside the lung. Plain version: the same lungful of air gives up more of its oxygen when it arrives carrying nitric oxide. The bright heart isn't getting more air, it's getting more out of the air. The mouth breather throws that bonus away, every breath, every day, for decades. Now the part almost everyone has backwards. The urge to breathe, that pull to gasp, is not triggered by low oxygen. It's triggered by rising carbon dioxide. Your brainstem watches CO2—"
+       }
+      },
+      {
+       "cle": "La lecture VLBH — le « vertical » de José = le canal des VIFA",
+       "genre": "lecture VLBH de la page",
+       "correspondances": [
+        {
+         "José (neuro-training)": "Le vertical (ancêtres → transfert)",
+         "VLBH": "Canaux Lmasc (père→fils, Reins/Jing) et Lfem (mère→fille) — transmission depuis la Source, impossible d'y échapper"
+        },
+        {
+         "José (neuro-training)": "« Le vertical influence le relationnel »",
+         "VLBH": "Les pollutions lignagères s'expriment dans l'horizontal (couple, fratrie, travail)"
+        },
+        {
+         "José (neuro-training)": "« Le relationnel révèle le vertical »",
+         "VLBH": "Le symptôme relationnel est un instrument de MESURE du canal — c'est par lui qu'on remonte à la génération source (G−n)"
+        },
+        {
+         "José (neuro-training)": "« Déséquilibre de structure = solution du cerveau »",
+         "VLBH": "Répercussion MÉDICALE de la présence dans le canal : le corps porte ce que la lignée n'a pas résolu"
+        },
+        {
+         "José (neuro-training)": "« J'en ai eu besoin. Pourquoi ? Parce que tout ça. »",
+         "VLBH": "Le symptôme n'est pas une erreur : il est l'équilibre trouvé AVEC l'entité présente. Le soin VIFA ne combat pas le symptôme, il libère ce qui l'a rendu nécessaire"
+        }
+       ],
+       "presences_dans_le_vertical": "Dans le vertical ne circulent pas seulement des mémoires et des conditionnements — y circulent aussi des PRÉSENCES (entités familiales ; cf. Livre 3 : dark entities/attachments = permutations VIFA). D'où le titre du soin : répercussions SPIRITUELLES (inversion d'énergie, perception voilée, valeurs inexprimables — les mots mêmes de José) et MÉDICALES (déséquilibre de structure) de ces présences."
+      },
+      {
+       "cle": "Les deux cœurs apaches — la porte et le verrou",
+       "genre": "lecture VLBH de la page",
+       "image": "Deux cœurs, un ardent, un presque éteint — la seule différence est la porte. Et le geste : le VERROU (la gorgée d'eau qui force le nez), qui n'est pas la porte elle-même mais ce qui la tient.",
+       "echos": [
+        "La porte du nez est la session 1 de « Garder le cap » (NO des sinus, alarme CO2) — rapprochement déjà acté côté programme.",
+        "Les portes d'entrée des présences sont doctrine Phantom Matrix : GV16 Nuque · CV12 Plexus · GV4 Sacrum (porte canonique des canaux Lmasc/Lfem — LA porte lignagère) · CV17 Cœur · GV20 Sommet."
+       ],
+       "garde_fou": "La bouche ne fait PAS partie des 5 portes canoniques. Le pont « bouche ouverte = porte laissée ouverte aux présences » serait séduisant mais il n'est PAS en doctrine — ne pas l'écrire, le MESURER (point 1 ci-dessous)."
+      },
+      {
+       "cle": "Points à MESURER en séance — les 6 points ouverts de la préparation",
+       "genre": "points à mesurer",
+       "avertissement": "Rien de ce qui suit n’est affirmé — chaque point attend sa mesure radiesthésique.",
+       "points": [
+        "1. La respiration bouche ouverte constitue-t-elle une porte d'entrée (6e porte ?) ou seulement un affaiblissement du terrain (NO contourné, cœur « éteint ») qui rend les 5 portes canoniques plus franchissables ?",
+        "2. Pour une présence familiale donnée : quelle porte parmi les 5 (mesure), et GV4 Sacrum est-elle systématiquement impliquée quand la présence est lignagère (Lmasc/Lfem) ?",
+        "3. Génération source (G−n) de la présence, canal (Lmasc / Lfem / croisement), latéralité (D / G / bilatérale).",
+        "4. Répercussion médicale : le « déséquilibre de structure » de José se lit-il sur l'axe KI–HT (Eau–Feu Shao Yin, signature Lmasc hDOM) ?",
+        "5. Le verrou respiratoire (nez forcé, façon gorgée d'eau) modifie-t-il les scores pendant la libération — le verrou est-il un GESTE DE SOIN à intégrer au protocole VIFA, ou une simple hygiène de terrain ?",
+        "6. Homéostasie : quelles vibrations/fréquences pour la séquence de retour à l'équilibre (45 % du travail — la suite complète fait le soin, ne pas trier)."
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "gematrie_cartes_audit": {
    "titre": "Gématrie des cartes d'audit — le nombre visé, ses combinaisons possibles et les cinq alphabets sacrés",
    "description": "Dans les cartes d'audit (Audit Entités), le champ « Nombre visé » d'un alphabet sacré : la règle qui fait passer d'un total à son nombre de combinaisons possibles (lettres distinctes, au plus 6), le nombre nécessaire (celles qui matchent radiesthésiquement), la valeur de chaque lettre des cinq alphabets (hébreu, grec, syriaque, phénicien, araméen) et le niveau où chacun libère, et la table des combinaisons de chaque total de 1 à 999, calculée par la fonction de l'app.",
@@ -17857,7 +17994,7 @@
      "app": "Cartes d'audit (Audit Entités) — feuille « Teinte de Couleur de l'Âme »",
      "nom": "La feuille : la règle, les grilles 25 et 625, les 4 bulles ⓘ",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditSheets.swift",
-     "commit": "a0b8d07 2026-12-02",
+     "commit": "659e685 2026-12-12",
      "entrees": [
       {
        "cle": "Teinte de Couleur de l'Âme — le HSV d'une teinte donne la Hue, donc l'azimut (Audit)",
@@ -17867,7 +18004,8 @@
        "regle": "La clé se pose en HSV, par trois curseurs : Hue (0 à 360), Saturation et Valeur (0 à 100 %). La Hue se lit comme un azimut : le même nombre, ramené entre 0 et 360°, 0° au Nord, l'angle tournant dans le sens horaire. Sous le curseur Hue, l'écran écrit « Azimut N° · Quadrant X » ; sous Saturation « N % · pure » ou « parasitée » ; sous Valeur « N % · claire » ou « sombre ». Le quadrant suit l'azimut : I de 0 à 90° (N→E), II de 90 à 180° (E→S), III de 180 à 270° (S→O), IV de 270 à 360° (O→N) ; une borne appartient au quadrant qui commence (90° est en II, 180° en III, 270° en IV ; 360° est 0°, le Nord, en I).",
        "releve": "En haut de la feuille, quatre lignes décrivent la même couleur : HEX, RGB, HSL, HSV. La ligne HSV est celle des curseurs (« HSV: Hue, Saturation %, Valeur % ») ; HSL partage la Hue, donc l'azimut, mais pas ses deux autres nombres.",
        "exemple": "La clé d'une carte d'audit s'ouvre sur HSV 265, 45 %, 94 % (HEX #B184F0) ; l'écran lit « Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire ». C'est la clé telle que Patrick l'écrit le 13.08 : « la clé s'écrit Hue Azimut 265° Quadrant III Saturation 45% V 94% » (« Valeur » a remplacé « V » le même jour).",
-       "depuis_un_hex": "« Prendre cette teinte comme clé », sur la fiche d'une tuile, convertit son HEX en HSV : la Hue lue devient celle de la clé, donc son azimut. Calculé par l'app : #660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre » ; la clé par défaut, relue depuis son HEX #B184F0 → HSV 265, 45 %, 94 % → « Azimut 265° · Quadrant III »."
+       "depuis_une_tuile": "« Prendre cette teinte comme clé », sur la fiche d'une tuile de la grille, prend le HSV exact de la tuile, donné par la grille : sa Hue est celle de la clé, donc son azimut ne bouge pas, même pour une tuile grise ou noire (socle v0.2.33, 12.12.2026). La fiche ne relit le HEX en HSV qu'en repli, si la grille ne lui a pas donné la teinte. Une app construite sur un socle plus ancien relit toujours le HEX : une tuile grise ou noire y fait passer la clé à « Azimut 0° · Quadrant I ».",
+       "depuis_un_hex": "Un HEX relu en HSV donne sa Hue, donc son azimut. Calculé par l'app : #660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre » ; la clé par défaut, relue depuis son HEX #B184F0 → HSV 265, 45 %, 94 % → « Azimut 265° · Quadrant III »."
       },
       {
        "cle": "Teinte de la Sur-Âme · 25 et de la Monade · 625 — la grille garde la Hue de l'Âme, donc son azimut",
@@ -17879,7 +18017,7 @@
         "L'Âme 1 · 25 dégradés — l'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan."
        ],
        "regle": "Toutes les tuiles gardent la Hue de la clé : un seul azimut, un seul quadrant. De gauche à droite, la Saturation monte de 0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade (les paires ordonnées d'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.",
-       "calcul": "Calculé par les fonctions de l'app sur la clé par défaut (Hue 265) : les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265. Relue depuis son HEX, comme le fait « Prendre cette teinte comme clé », une tuile de la Monade rend « Azimut 265° » dans 366 cas sur 625. 49 n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) : prise comme clé, une telle tuile donne Hue 0, « Azimut 0° · Quadrant I » (exemple : #808080). Les autres s'écartent au plus de 35° (la tuile HSV 265, 4 %, 8 %, HEX #151415, relue HSV 300, 5 %, 8 %)."
+       "calcul": "Calculé par les fonctions de l'app sur la clé par défaut (Hue 265) : les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265 ; prise comme clé avec son HSV exact (socle v0.2.33), chacune donne « Azimut 265° · Quadrant III » (625 sur 625). Relue depuis son seul HEX (le repli de la fiche, et le chemin des apps construites sur un socle plus ancien), une tuile de la Monade rend « Azimut 265° » dans 366 cas sur 625 : 49 n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) et donnent Hue 0, « Azimut 0° · Quadrant I » (exemple : #808080) ; les autres s'écartent au plus de 35° (la tuile HSV 265, 4 %, 8 %, HEX #151415, relue HSV 300, 5 %, 8 %)."
       },
       {
        "cle": "La clé chromatique — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »",
@@ -17996,7 +18134,7 @@
         "HSV 265, 45 %, 94 % (HEX #B184F0) → « Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire »",
         "#660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre »",
         "Hue 360 → azimut 0°, quadrant I (le Nord)",
-        "Tuile grise #808080 de la Monade de la Hue 265 (HSV 265, 0 %, 50 %), relue depuis son HEX → HSV 0, 0 %, 50 % → « Azimut 0° · Quadrant I »"
+        "Tuile grise #808080 de la Monade de la Hue 265 (HSV 265, 0 %, 50 %) : prise comme clé avec son HSV exact → « Azimut 265° · Quadrant III » ; relue depuis son seul HEX → HSV 0, 0 %, 50 % → « Azimut 0° · Quadrant I »"
        ]
       }
      ]

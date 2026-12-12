@@ -16,20 +16,20 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 21 le 12.12.2026 : 20 tirés des apps, des pages et de la base (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 22 le 12.12.2026 : 21 tirés des apps, des pages et de la base (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "apres_liberation_bipolarite",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
-                               "benshen_chrono_acupuncture", "palette_de_lumiere", "gematrie_cartes_audit",
-                               "teinte_couleur_ame", "semaine_acceleration"}
+                               "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
+                               "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
-    # 09.12.2026 : le savoir en ST6 est celui de la page Benshen, qui ne vit que dans le cockpit (réservé à Patrick). La
-    # Palette de Lumière y était aussi depuis le 10.12 ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
+    # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
+    # familiales (12.12). La Palette de Lumière y était aussi depuis le 10.12 ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
     assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {
-        "benshen_chrono_acupuncture"}
+        "benshen_chrono_acupuncture", "soin_vifa_entites_familiales"}
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -528,6 +528,43 @@ def test_la_palette_de_lumiere():
     assert liens["pas_encore_inscrite"][0] == "Pas encore inscrite ?" and liens["ouvrir_la_palette"][-1].endswith("https://priv.svlbh.com/palette")
 
 
+def test_le_soin_vifa_des_entites_familiales():
+    """12.12.2026, Patrick : « sur cockpit.svlbh.com/soin-cabinet/vifa-entite-familiales je veux ajouter ce savoir à DiGiSha ».
+    La page (/soins-cabinet/vifa-entites-familiales) ne vit que dans le cockpit : ST6, tant que Patrick n'en dit pas un autre.
+    Ses textes viennent de son module, tels quels ; la page donne les titres et les étiquettes."""
+    S = "soin_vifa_entites_familiales"
+    assert S in sv.outil(6)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(5)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "José Chouraqui", 5))
+    v = sv.SAVOIRS[S]["versions"][0]
+    assert v["stade"] == 6 and len(v["entrees"]) == 7 and v["source"].endswith("src/lib/cercle/soin-vifa-entites-familiales.ts")
+    page = _premier(S, "Soin VIFA", 6)[1]
+    assert page["cle"] == "Soin VIFA — Répercussions spirituelles et médicales de la présence d’entités familiales (la page)"
+    assert page["statut"].startswith("PRÉPARATION — kickoff 2026-08-06") and page["plan"][-1] == "Points à MESURER en séance"
+    jose = _premier(S, "José Chouraqui", 6)[1]
+    assert jose["cle"].startswith("Source A — José Chouraqui : « Chacun influence et révèle l'autre »")
+    assert jose["verbatim"]["texte"].startswith("Ce relationnel, il est horizontal, mais il dépend du vertical.")
+    assert jose["verbatim"]["ce_que_c_est"] == "Verbatim intégral (FR, AssemblyAI, non retouché)"
+    assert "TikTok @josechouraqui — https://www.tiktok.com/@josechouraqui" in jose["createur"]
+    tableau = _premier(S, "tableau blanc", 6)[1]
+    assert tableau["vertical"][0] == "1. Ancêtres" and tableau["vertical"][-1] == "13. Autre" and len(tableau["vertical"]) == 13
+    apache = _premier(S, "Apache", 6)[1]
+    assert apache["cle"].startswith("Source B — @knowledge.for.you50 : One Breath Change Apache Runners")
+    assert apache["verbatim"]["texte"].endswith("Your brainstem watches CO2—") and "Part 2" in apache["note"]
+    assert apache["attribution_de_la_serie_en"]["etiquette"] == "⚡ DEC débloquée — attribution de la série vidéo EN"
+    assert "DEC FERMÉE (Patrick 06.08)" in apache["attribution_de_la_serie_en"]["texte"]
+    lecture = _premier(S, "canal des VIFA", 6)[1]
+    assert len(lecture["correspondances"]) == 5 and lecture["correspondances"][0]["VLBH"].startswith("Canaux Lmasc")
+    assert lecture["correspondances"][0]["José (neuro-training)"] == "Le vertical (ancêtres → transfert)"
+    assert lecture["presences_dans_le_vertical"].startswith("Dans le vertical ne circulent pas seulement")
+    coeurs = _premier(S, "porte et verrou", 6)[1]
+    assert coeurs["cle"] == "Les deux cœurs apaches — la porte et le verrou" and len(coeurs["echos"]) == 2
+    assert coeurs["garde_fou"].startswith("La bouche ne fait PAS partie des 5 portes canoniques.")
+    points = _premier(S, "points à mesurer", 6)[1]
+    assert len(points["points"]) == 6 and points["points"][0].startswith("1. La respiration bouche ouverte")
+    assert points["avertissement"] == "Rien de ce qui suit n’est affirmé — chaque point attend sa mesure radiesthésique."
+
+
 def test_la_gematrie_des_cartes_d_audit():
     """10.12.2026 — DiGiSha demandait « la règle qui fait passer d'un total (52, 91, 143) à son nombre de combinaisons
     possibles » ; Patrick : « la réponse est dans les cartes audit des app qui permettent d'afficher le nombre cible et qui
@@ -566,6 +603,14 @@ def test_la_teinte_de_couleur_de_l_ame_donne_l_azimut():
     assert "« Azimut 265° · Quadrant III » · « 45 % · parasitée » · « 94 % · claire »" in regle["exemple"]
     assert "« la clé s'écrit Hue Azimut 265° Quadrant III Saturation 45% V 94% »" in regle["exemple"]
     assert "#660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV »" in regle["depuis_un_hex"]
+    # 12.12.2026 (socle 659e685, v0.2.33) : la fiche d'une tuile prend son HSV exact ; le HEX relu n'est plus qu'un repli
+    assert regle["depuis_une_tuile"].startswith("« Prendre cette teinte comme clé », sur la fiche d'une tuile de la grille, prend "
+                                                "le HSV exact de la tuile")
+    assert "(socle v0.2.33, 12.12.2026)" in regle["depuis_une_tuile"] and "« Azimut 0° · Quadrant I »" in regle["depuis_une_tuile"]
+    exemples = _premier(S, "exemples tuile grise", 2)[1]
+    assert exemples["exemples"][-1] == ("Tuile grise #808080 de la Monade de la Hue 265 (HSV 265, 0 %, 50 %) : prise comme clé avec "
+                                        "son HSV exact → « Azimut 265° · Quadrant III » ; relue depuis son seul HEX → HSV 0, 0 %, "
+                                        "50 % → « Azimut 0° · Quadrant I »")
     lectures = _premier(S, "pureté taux de lumière", 2)[1]
     assert lectures["lignes"] == ["Teinte — l'azimut, qui donne le quadrant", "Saturation — la pureté de la couleur",
                                   "Valeur — le taux de lumière"]
@@ -578,6 +623,7 @@ def test_la_teinte_de_couleur_de_l_ame_donne_l_azimut():
     assert "azimut 0°, le Nord, quadrant I" in q4["borne"]
     grille = _premier(S, "Monade 625", 2)[1]
     assert "les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265" in grille["calcul"]
+    assert "chacune donne « Azimut 265° · Quadrant III » (625 sur 625)" in grille["calcul"]
     assert grille["les_mots_de_patrick_07_11"].startswith("« devrait en fait s'appeler Teinte de Couleur de l'Âme 1")
     azimut = _premier(S, "qu'est-ce qu'un azimut", 2)[1]
     assert azimut["genre"] == "texte de l'app" and azimut["ou"] == "à côté du curseur Hue"

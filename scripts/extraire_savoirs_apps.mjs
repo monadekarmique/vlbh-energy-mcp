@@ -116,6 +116,15 @@ const S = {
   // Benshen, parce que la page ne vit que dans le cockpit ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
   paletteLumiere: ['svlbh-cockpit-web', 'public/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
     'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 2],
+  // 12.12.2026, Patrick : « sur cockpit.svlbh.com/soin-cabinet/vifa-entite-familiales je veux ajouter ce savoir à DiGiSha ».
+  // La page est /soins-cabinet/vifa-entites-familiales (menu « Préparation Soins au Cabinet ») ; ce qu'elle montre vit dans
+  // src/lib/cercle/soin-vifa-entites-familiales.ts, la page le met en forme (titres, étiquettes). Sa garde vient de la base
+  // depuis le 15.10 (requireProgrammeMyShaman : le propriétaire et le programme myShaman) ; DiGiSha ne connaît que les
+  // stades : ST6, comme Benshen, tant que Patrick n'en dit pas un autre.
+  soinVifaEF: ['svlbh-cockpit-web', 'src/lib/cercle/soin-vifa-entites-familiales.ts',
+    'Soin VIFA entités familiales (cockpit, Préparation Soins au Cabinet)', 6],
+  soinVifaEFPage: ['svlbh-cockpit-web', 'src/app/(app)/soins-cabinet/vifa-entites-familiales/page.tsx',
+    'Soin VIFA entités familiales (cockpit, Préparation Soins au Cabinet)', 6],
   // 10.12.2026, Patrick : DiGiSha demandait « la règle qui fait passer d'un total (52, 91, 143) à son nombre de combinaisons
   // possibles » ; sa réponse : « la réponse est dans les cartes audit des app qui permettent d'afficher le nombre cible et qui
   // calculent le nombre de combinaisons possible pour créer ce nombre ». Le calcul est la fonction sousEnsembles de
@@ -1780,6 +1789,92 @@ function paletteDeLumiere() {
   };
 }
 
+// ── Soin VIFA — entités familiales : la page de préparation du cockpit (Préparation Soins au Cabinet) ─────────────────
+// Les textes viennent du module de la page, tels quels (les verbatims des deux auteurs entiers, avec leurs adresses) ; la
+// page donne les titres et les étiquettes. Les vidéos et la capture du tableau restent dans leur seau privé, derrière la
+// garde de la page : le savoir porte les verbatims et le relevé du tableau.
+async function soinVifaEntitesFamiliales() {
+  const quoi = 'soin VIFA entités familiales';
+  const page = lire('soinVifaEFPage');
+  const un = (texte, re, nom) => { const m = texte.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  // JSX → texte comme à l'écran : balises et {" "} retirés, blancs ramenés à un, puis les entités rendues
+  const jsx = (h) => h.replace(/\{" "\}/g, ' ').replace(/<[^>]+>/g, '').replace(/[ \t\r\n]+/g, ' ').trim()
+    .replace(/&rsquo;/g, '’').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  // la garde et l'ordre de la page : si l'une change, le stade ou le plan du savoir sont à revoir
+  exige(page, 'la page', ['await requireProgrammeMyShaman("vifa-entites-familiales");', '<SourceCard source={SOURCE_JOSE}',
+    '<SourceCard source={SOURCE_APACHE}', '{TABLEAU_JOSE.horizontal}', '{DEC_ATTRIBUTION_SERIE_EN}',
+    '{LECTURE_CE_QUE_JOSE_NE_DIT_PAS}', '{LECTURE_PORTES.gardeFou}', 'POINTS_A_MESURER.map(']);
+  const M = await module_('soinVifaEF');
+  const { SOIN_VIFA_EF: P, SOURCE_JOSE: J, SOURCE_APACHE: A, TABLEAU_JOSE: T } = M;
+  exige(page, 'la page', [`liste verticale 1-${T.listeVerticale.length}`]);
+
+  const titre = jsx(un(page, /<h1[^>]*>([\s\S]*?)<\/h1>/, 'le titre'));
+  const chapeau = jsx(un(page, /<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/, 'le chapeau'));
+  const titres = [...page.matchAll(/<h2[^>]*>([^{}]*?)<\/h2>/g)].map((m) => jsx(m[1]));
+  if (titres.length !== 3) throw new Error(`${quoi} : 3 titres de section attendus, ${titres.length} lus`);
+  const [titreLecture, titreCoeurs, titrePoints] = titres;
+  const releve = jsx(un(page, /<p[^>]*>\s*(Relevé du tableau blanc)\s*<\/p>/, 'l\'étiquette du relevé'));
+  const etiquetteDec = jsx(un(page, /<p[^>]*>\s*(⚡[^<]+?)\s*<\/p>/, 'l\'étiquette de la DEC'));
+  const etiquetteVerbatim = jsx(un(page, /<summary[^>]*>([\s\S]*?)<\/summary>/, 'l\'étiquette du verbatim'));
+  exige(etiquetteVerbatim, 'l\'étiquette du verbatim', ['{source.langue}']);
+  const avertissement = jsx(un(page, /Points à MESURER en séance\s*<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/, 'l\'avertissement des points'));
+  const colonnes = [...page.matchAll(/<th[^>]*>([^<]+)<\/th>/g)].map((m) => jsx(m[1]));
+  if (colonnes.length !== 2) throw new Error(`${quoi} : 2 colonnes attendues, ${colonnes.length} lues`);
+  const kickoff = un(P.statut, /kickoff (\d{4}-\d\d-\d\d)/, 'la date du kickoff').split('-').reverse().join('.');
+
+  const source = (lettre, s, extra = {}) => ({
+    cle: `Source ${lettre} — ${s.auteur} : ${s.titre} (vidéo ${s.langue}, ${s.duree})`,
+    genre: 'source vidéo de la page',
+    titre: s.titre, auteur: s.auteur, createur: s.adresses.map((a) => `${a.label} — ${a.url}`), langue: s.langue, duree: s.duree,
+    ...(s.note ? { note: s.note } : {}),
+    ...extra,
+    verbatim: { ce_que_c_est: etiquetteVerbatim.replace('{source.langue}', s.langue), texte: s.verbatim },
+  });
+  const entrees = [
+    {
+      cle: `${titre} (la page)`, genre: 'page du cockpit', titre, chapeau, statut: P.statut,
+      ou: 'cockpit.svlbh.com/soins-cabinet/vifa-entites-familiales — menu « Préparation Soins au Cabinet » du cockpit',
+      plan: [`Source A — ${J.auteur} : ${J.titre}`, `Source B — ${A.auteur} : ${A.titre}`, titreLecture, titreCoeurs, titrePoints],
+    },
+    source('A', J),
+    {
+      cle: `${releve} de ${J.auteur} — l'horizontal et la liste verticale (1 à ${T.listeVerticale.length})`,
+      genre: 'relevé de la page (source A)',
+      horizontal: T.horizontal, vertical: T.listeVerticale.map((x, i) => `${i + 1}. ${x}`), partiel: T.partiel,
+    },
+    source('B', A, { attribution_de_la_serie_en: { etiquette: etiquetteDec, texte: M.DEC_ATTRIBUTION_SERIE_EN } }),
+    {
+      cle: titreLecture, genre: 'lecture VLBH de la page',
+      correspondances: M.CORRESPONDANCES_JOSE_VLBH.map((r) => ({ [colonnes[0]]: r.jose, [colonnes[1]]: r.vlbh })),
+      presences_dans_le_vertical: M.LECTURE_CE_QUE_JOSE_NE_DIT_PAS,
+    },
+    {
+      cle: titreCoeurs, genre: 'lecture VLBH de la page',
+      image: M.LECTURE_PORTES.image, echos: [...M.LECTURE_PORTES.echos], garde_fou: M.LECTURE_PORTES.gardeFou,
+    },
+    {
+      cle: `${titrePoints} — les ${M.POINTS_A_MESURER.length} points ouverts de la préparation`, genre: 'points à mesurer',
+      avertissement, points: M.POINTS_A_MESURER.map((p, i) => `${i + 1}. ${p}`),
+    },
+  ];
+  // une entrée se rend entière : au-delà de la borne du serveur (7 000 car. par recherche), elle serait coupée
+  for (const e of entrees)
+    if (JSON.stringify(e).length > 6000) throw new Error(`${quoi} : « ${e.cle} » pèse ${JSON.stringify(e).length} car.`);
+  return {
+    titre: 'Soin VIFA — répercussions spirituelles et médicales de la présence d\'entités familiales (cockpit, Préparation Soins au Cabinet)',
+    description: `La page de préparation du soin VIFA (cockpit, lancée le ${kickoff}) : deux sources vidéo citées entières, `
+      + `${J.auteur} (neuro-training : le vertical et l'horizontal, son tableau blanc) et la vidéo apache (${A.auteur} : la `
+      + 'respiration par le nez, le verrou) ; la lecture VLBH posée par-dessus (le vertical = le canal des VIFA, les présences '
+      + `qui y circulent, la porte et le verrou, les 5 portes canoniques) ; les ${M.POINTS_A_MESURER.length} points qui attendent `
+      + 'leur mesure en séance.',
+    versions: [version('soinVifaEF', `La page : 2 sources vidéo, le relevé du tableau blanc, 2 lectures VLBH, `
+      + `${M.POINTS_A_MESURER.length} points à mesurer`, entrees)],
+  };
+}
+
 // ── Les cartes d'audit : du nombre visé au nombre de combinaisons (gématrie) ───────────────────────────────────────────
 // La fonction de l'app (sousEnsembles, inspecteur des cartes d'audit du socle) est COMPILÉE telle quelle, sur les alphabets
 // de l'app : elle compte elle-même les combinaisons de chaque total de 1 à 999. Rien n'est recalculé ici.
@@ -1915,10 +2010,21 @@ async function teinteCouleurAme() {
     'aide: Self.aideSaturation)', 'curseur("Valeur", valeur: $brightness, borne: 0...1,',
     'affichage: "\\(Int(round(brightness * 100))) % · \\(lecture.lectureLumiere)"', 'aide: Self.aideValeur)',
     'Text("HSV: \\(Int(round(hue))), \\(Int(round(saturation*100)))%, \\(Int(round(brightness*100)))%")',
-    'SVLBHSoinMatinal.gradients(hue: hue, n: pas)', 'Text(pas == 5 ? "Teinte de la Sur-Âme · 25" : "Teinte de la Monade · 625")',
+    'let grilleHSV = SVLBHSoinMatinal.grille(hue: hue, n: pas)', 'let tuiles = grilleHSV.map(\\.hex)',
+    'Text(pas == 5 ? "Teinte de la Sur-Âme · 25" : "Teinte de la Monade · 625")',
     'Text("Sur-Âme 25").tag(5)', 'Text("Monade 625").tag(25)',
     'Text("L\'Âme 1 · \\(tuiles.count) dégradés — l\'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan.")',
-    'Label("Prendre cette teinte comme clé"', 'let hsv = hsvDepuis(r: Double(r) / 255, g: Double(g) / 255, b: Double(b) / 255)']);
+    'Label("Prendre cette teinte comme clé"', 'let hsv = hsvDeLaTuile(r: r, g: g, b: b)',
+    'teinteInspectee = TeinteInspectee(index: idx, tuiles: tuiles, colonnes: pas, hsv: grilleHSV)',
+    'if let e = courante.hsvExact { return (e.hue, e.saturation, e.brightness) }',
+    'return hsvDepuis(r: Double(r) / 255, g: Double(g) / 255, b: Double(b) / 255)']);
+  // 12.12.2026 : la fiche d'une tuile prend son HSV exact (relire le HEX perdait la Hue d'une tuile grise) — depuis quel socle
+  const gitSocle = (...a) => execFileSync('git', ['-C', join(DEV, 'svlbh-socle'), ...a], { encoding: 'utf8' }).trim();
+  const [commitExact, jourExact] = gitSocle('log', '-S', 'hsvDeLaTuile', '--reverse', '--format=%h %cs', '--', S.teinteFeuille[1])
+    .split('\n')[0].split(' ');
+  if (!commitExact) throw new Error(`${quoi} : le commit du socle qui donne le HSV exact d'une tuile est introuvable`);
+  const tagExact = gitSocle('tag', '--contains', commitExact, '--sort=version:refname').split('\n')[0] || `le commit ${commitExact}`;
+  const jourExactFr = jourExact.split('-').reverse().join('.');
   exige(carte, 'la carte d\'audit', ['Button(card.favori == true ? "⭐" : "☆")', 'Button { showCleChromatique = true } label: {',
     'Image(systemName: "key")', '.help("Teinte de Couleur de l\'Âme")', 'sectionTitle("Teinte de Couleur de l\'Âme")',
     'Label("Enregistrer la clé de « \\(card.template.relation_type) »"']);
@@ -1964,7 +2070,7 @@ func lecture(_ c: HSVColor) -> [String: Any] {
   ["hue": c.hue, "saturation": c.saturation, "valeur": c.brightness, "hex": c.hex,
    "azimut": c.azimut, "quadrant": c.quadrant, "purete": c.lecturePurete, "lumiere": c.lectureLumiere]
 }
-// ce que fait « Prendre cette teinte comme clé » : HEX → octets → HSV
+// le repli de « Prendre cette teinte comme clé » (et tout son chemin sur un socle plus ancien) : HEX → octets → HSV
 func depuisHex(_ hex: String) -> HSVColor? {
   guard let (r, g, b) = rgb8(hex) else { return nil }
   let t = hsvDepuis(r: Double(r) / 255, g: Double(g) / 255, b: Double(b) / 255)
@@ -1997,6 +2103,7 @@ for n in [5, 25] {
   }
   let grise = g.cases[(n / 2) * n]   // première colonne : Saturation 0
   sortie["grille\\(n)"] = ["colonnes": g.colonnes, "cases": g.cases.count, "meme_hue": g.cases.filter { $0.hue == cle.hue }.count,
+    "meme_azimut_exact": g.cases.filter { Int(round($0.azimut)) == Int(round(cle.azimut)) }.count,
     "sans_teinte_dans_le_hex": sansTeinte, "meme_azimut_depuis_le_hex": memeAzimut, "ecart_max": ecartMax,
     "tuile_ecart": lecture(tuileEcart), "tuile_ecart_relue": relue(tuileEcart.hex), "grise": lecture(grise), "grise_relue": relue(grise.hex),
     "libelle": SVLBHSoinMatinal.sessionLabel(for: cle, count: g.cases.count)]
@@ -2021,7 +2128,8 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
   if (DIRS.some((d, i) => calcul.hues[i].azimut !== d.deg)) throw new Error(`${quoi} : une Hue n'est plus son azimut`);
   if (calcul.seuils.join() !== '0.85,0.85' || !calcul.lignes[1].includes('la pureté de la couleur') || !calcul.lignes[2].includes('le taux de lumière'))
     throw new Error(`${quoi} : les lectures ne disent plus pureté et taux de lumière à 85 %`);
-  for (const n of [5, 25]) if (calcul[`grille${n}`].meme_hue !== n * n) throw new Error(`${quoi} : la grille ${n * n} ne garde plus la Hue`);
+  for (const n of [5, 25]) if (calcul[`grille${n}`].meme_hue !== n * n || calcul[`grille${n}`].meme_azimut_exact !== n * n)
+    throw new Error(`${quoi} : la grille ${n * n} ne garde plus la Hue, ou son HSV exact ne rend plus l'azimut de la clé`);
   const fr = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
   const pc = (x) => `${Math.round(x * 100)} %`;
   const ecran = (l) => `« Azimut ${Math.round(l.azimut)}° · Quadrant ${l.quadrant} » · « ${pc(l.saturation)} · ${l.purete} » · « ${pc(l.valeur)} · ${l.lumiere} »`;
@@ -2045,8 +2153,13 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
       + 'curseurs (« HSV: Hue, Saturation %, Valeur % ») ; HSL partage la Hue, donc l\'azimut, mais pas ses deux autres nombres.',
     exemple: `La clé d'une carte d'audit s'ouvre sur ${hsv(c)} (HEX ${c.hex}) ; l'écran lit ${ecran(c)}. C'est la clé telle que `
       + `Patrick l'écrit le 13.08 : ${mots1308} (« Valeur » a remplacé « V » le même jour).`,
-    depuis_un_hex: '« Prendre cette teinte comme clé », sur la fiche d\'une tuile, convertit son HEX en HSV : la Hue lue devient celle '
-      + `de la clé, donc son azimut. Calculé par l'app : ${calcul.hexes.map((l) => `${l.lu} → ${hsv(l)} → ${ecran(l)}`).join(' ; ')} ; `
+    depuis_une_tuile: '« Prendre cette teinte comme clé », sur la fiche d\'une tuile de la grille, prend le HSV exact de la tuile, '
+      + 'donné par la grille : sa Hue est celle de la clé, donc son azimut ne bouge pas, même pour une tuile grise ou noire (socle '
+      + `${tagExact}, ${jourExactFr}). La fiche ne relit le HEX en HSV qu'en repli, si la grille ne lui a pas donné la teinte. Une app `
+      + 'construite sur un socle plus ancien relit toujours le HEX : une tuile grise ou noire y fait passer la clé à « Azimut '
+      + `${Math.round(g25.grise_relue.azimut)}° · Quadrant ${g25.grise_relue.quadrant} ».`,
+    depuis_un_hex: 'Un HEX relu en HSV donne sa Hue, donc son azimut. Calculé par l\'app : '
+      + `${calcul.hexes.map((l) => `${l.lu} → ${hsv(l)} → ${ecran(l)}`).join(' ; ')} ; `
       + `la clé par défaut, relue depuis son HEX ${c.hex} → ${hsv(calcul.cle_relue)} → « Azimut ${Math.round(calcul.cle_relue.azimut)}° · `
       + `Quadrant ${calcul.cle_relue.quadrant} ».`,
   };
@@ -2059,12 +2172,14 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
       + '0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade '
       + '(les paires ordonnées d\'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.',
     calcul: `Calculé par les fonctions de l'app sur la clé par défaut (Hue ${c.hue}) : les ${g5.cases} tuiles de la Sur-Âme et les `
-      + `${g25.cases} de la Monade portent toutes la Hue ${c.hue}. Relue depuis son HEX, comme le fait « Prendre cette teinte comme `
-      + `clé », une tuile de la Monade rend « Azimut ${Math.round(c.azimut)}° » dans ${g25.meme_azimut_depuis_le_hex} cas sur ${g25.cases}. `
-      + `${g25.sans_teinte_dans_le_hex} n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) : `
-      + `prise comme clé, une telle tuile donne Hue ${fr(g25.grise_relue.hue)}, « Azimut ${Math.round(g25.grise_relue.azimut)}° · Quadrant `
-      + `${g25.grise_relue.quadrant} » (exemple : ${g25.grise.hex}). Les autres s'écartent au plus de ${fr(g25.ecart_max)}° (la tuile `
-      + `${hsv(g25.tuile_ecart)}, HEX ${g25.tuile_ecart.hex}, relue ${hsv(g25.tuile_ecart_relue)}).`,
+      + `${g25.cases} de la Monade portent toutes la Hue ${c.hue} ; prise comme clé avec son HSV exact (socle ${tagExact}), chacune `
+      + `donne « Azimut ${Math.round(c.azimut)}° · Quadrant ${c.quadrant} » (${g25.meme_azimut_exact} sur ${g25.cases}). Relue depuis son `
+      + `seul HEX (le repli de la fiche, et le chemin des apps construites sur un socle plus ancien), une tuile de la Monade rend « Azimut `
+      + `${Math.round(c.azimut)}° » dans ${g25.meme_azimut_depuis_le_hex} cas sur ${g25.cases} : ${g25.sans_teinte_dans_le_hex} n'ont plus `
+      + 'de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) et donnent Hue '
+      + `${fr(g25.grise_relue.hue)}, « Azimut ${Math.round(g25.grise_relue.azimut)}° · Quadrant ${g25.grise_relue.quadrant} » (exemple : `
+      + `${g25.grise.hex}) ; les autres s'écartent au plus de ${fr(g25.ecart_max)}° (la tuile ${hsv(g25.tuile_ecart)}, HEX `
+      + `${g25.tuile_ecart.hex}, relue ${hsv(g25.tuile_ecart_relue)}).`,
   };
   const bulles = BULLES.map((b) => ({
     cle: `${b.titre} — bulle ⓘ de la feuille « Teinte de Couleur de l'Âme »`, genre: 'texte de l\'app', ou: b.ou, texte: b.paragraphes,
@@ -2086,7 +2201,8 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
     genre: 'exemple calculé par les fonctions de l\'app',
     exemples: [`${hsv(c)} (HEX ${c.hex}) → ${ecran(c)}`, ...calcul.hexes.map((l) => `${l.lu} → ${hsv(l)} → ${ecran(l)}`),
       `Hue 360 → azimut ${quadrantDe(360).azimut}°, quadrant ${quadrantDe(360).quadrant} (le Nord)`,
-      `Tuile grise ${g25.grise.hex} de la Monade de la Hue ${c.hue} (${hsv(g25.grise)}), relue depuis son HEX → ${hsv(g25.grise_relue)} → `
+      `Tuile grise ${g25.grise.hex} de la Monade de la Hue ${c.hue} (${hsv(g25.grise)}) : prise comme clé avec son HSV exact → `
+        + `« Azimut ${Math.round(g25.grise.azimut)}° · Quadrant ${g25.grise.quadrant} » ; relue depuis son seul HEX → ${hsv(g25.grise_relue)} → `
         + `« Azimut ${Math.round(g25.grise_relue.azimut)}° · Quadrant ${g25.grise_relue.quadrant} »`],
   };
   return {
@@ -2120,6 +2236,7 @@ const savoirs = {
   cle_electro_phase_4: cleElectroPhase4(),
   benshen_chrono_acupuncture: await benshen(),
   palette_de_lumiere: paletteDeLumiere(),
+  soin_vifa_entites_familiales: await soinVifaEntitesFamiliales(),
   gematrie_cartes_audit: gematrieAudit(),
   teinte_couleur_ame: await teinteCouleurAme(),
 };
