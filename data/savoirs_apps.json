@@ -202,7 +202,7 @@
      "app": "SVLBH Priv 4 VIFA — écran de la Rose des Vents (la résultante)",
      "nom": "La résultante vectorielle · azimuts, intensités, élimination successive, points porteurs, méridiens de nuit",
      "source": "SVLBH-VIFA-essentielles/SVLBH VIFA essentielles/Data/rose-des-vents-v0.5.2.html",
-     "commit": "97207df 2026-12-05",
+     "commit": "31f3cf5 2026-12-12",
      "entrees": [
       {
        "cle": "Résultante vectorielle de la Rose des Vents — des azimuts, une intensité chacun, puis ses points porteurs et les méridiens de nuit (VIFA)",
@@ -216,7 +216,7 @@
         "Chaque monade active qui a une direction et une intensité devient un vecteur : l'azimut de sa direction (0° au Nord, sens horaire) et son intensité.",
         "Élimination successive : VIFA additionne d'abord les deux vecteurs les plus opposés (le plus grand écart d'angle), puis recommence avec ce résultat (R1, R2…) et ceux qui restent, jusqu'au dernier : la résultante. Une étape s'affiche « ↯ Élimination » quand l'écart dépasse 100°, sinon « ⊕ Composition ».",
         "La résultante est la somme des vecteurs ; l'ordre des étapes ne la change pas (vérifié sur 300 tirages par les fonctions de VIFA) : x = Σ intensité × sin(azimut), y = Σ intensité × cos(azimut) ; azimut = atan2(x, y), ramené entre 0° et 360° ; intensité = √(x² + y²).",
-        "Le panneau « Resultante vectorielle » affiche l'azimut au dixième de degré, l'intensité arrondie à l'unité, et « ≈ » la plus proche des 16 directions avec son plan et son association ; dessous, « 🌙 Méridiens de nuit · Vaisseaux extraordinaires »."
+        "Le panneau « Résultante vectorielle » affiche l'azimut au dixième de degré, l'intensité arrondie à l'unité, et « ≈ » la plus proche des 16 directions avec son plan et son association ; dessous, « 🌙 Méridiens de nuit · Vaisseaux extraordinaires »."
        ],
        "exemple_de_patrick": "A1 : NE 45° · Coronal, intensité 25 ; A2 : NO 315° · Coronal, intensité 40 → « 347.0° » · intensité « 47 » · « ≈ NNO 337.5° · Transverse » (entrée « Résultante — l'exemple de Patrick »)."
       },
@@ -457,7 +457,7 @@
   "types_de_lmasc": {
    "titre": "Types de Décodage Énergétique de la Lignée masculine (Lmasc)",
    "memes_cles": true,
-   "description": "Les types DE Lmasc organe par organe (Reins KI, Foie LR, Rate SP) : conflits Hamer, Sabbah, Séphiroth et Lmasc, émotion MTC, élément, méridiens, points clés, heure, dimension et porte Phantom, chakras, Gu, gel couleur, direction et points de la Rose des Vents.",
+   "description": "Les types DE Lmasc organe par organe (Reins KI, Foie LR, Rate SP) : conflits Hamer, Sabbah, Séphiroth et Lmasc, émotion MTC, élément, méridiens, points clés, heure, dimension et porte Gu Zheng 蠱症 (ex-Phantom Matrix), chakras, Gu, gel couleur, direction et points de la Rose des Vents.",
    "versions": [
     {
      "stade": 2,
@@ -4524,7 +4524,7 @@
    ]
   },
   "hdom_phantom": {
-   "titre": "Chakras hDOM par dimension et portes Phantom",
+   "titre": "Chakras hDOM par dimension et portes Gu Zheng 蠱症 (ex-Phantom Matrix)",
    "description": "Les dimensions (D1 à D9, D22, D99) et leurs chakras numérotés avec leurs enjeux et codes CIM ; les programmes de protection Gui ; les portes énergétiques d'entrée, temporaires et permanentes (point, condition, statut).",
    "versions": [
     {

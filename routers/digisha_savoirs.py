@@ -139,7 +139,7 @@ SAVOIRS_CADRE = (
     "## Les savoirs des apps de Patrick — va les chercher\n"
     "Tu as un outil, `chercher_savoir`, qui ouvre les tables codées dans les apps de Patrick : la Rose des Vents du Hara, les "
     "types DE de la Lignée masculine, l'arbre des Séphiroth chromatique et les Tores de Lumière, les Wu Shen et la "
-    "DynaPathoMu, les chakras hDOM par dimension, les portes Phantom, les 120 programmes négatifs de défunts de l'onglet "
+    "DynaPathoMu, les chakras hDOM par dimension, les portes d'entrée du Gu Zheng 蠱症 (ex-Phantom Matrix), les 120 programmes négatifs de défunts de l'onglet "
     "Libération PN et les 7 FCD (fausses croyances directrices) de son menu voisin, les pages 110 Hz de svlbh.com (chambres résonantes, ondes cérébrales, instrument duo), et les "
     "67 énergies parasitaires de l'onglet Épuisement (48 permanentes, 19 temporaires), et l'auto-soin Intégration des "
     "héritages transgénérationnels (Comment savoir si vous avez une entité en vous, symptômes localisés), et les montagnes "

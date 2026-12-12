@@ -254,10 +254,13 @@ async function roseResultante(DIRS) {
     for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
   };
   exige(lire('roseVue'), 'la vue de la Rose', ['Bundle.main.url(forResource: "rose-des-vents-v0.5.2", withExtension: "html")']);
+  // le titre du panneau tel que l'écran lu le dit : VIFA 31f3cf5 (12.12.2026, carte b59b12e7) l'accentue, les apps sur
+  // un écran plus ancien disent encore « Resultante » ; ni l'un ni l'autre → le témoin s'arrête sur « Resultante »
+  const panneau = h.includes('Résultante vectorielle') ? 'Résultante vectorielle' : 'Resultante vectorielle';
   exige(h, 'l\'écran de la Rose', ['<div class="int-label">Intensité</div>', 'min="0" max="99999" step="1"',
     'let v=parseInt(document.getElementById(\'int-inp\').value)||0;', 'if(v<0)v=0;if(v>99999)v=99999;', 'result=null;draw();',
     'if(type===\'active\'&&activeMonades.length>=15) return;', 'if(type===\'passive\'&&passiveMonades.length>=125) return;',
-    '◎ Calculer résultante', 'Resultante vectorielle', '✕ Supprimer', '↗ Exporter', 'attachedMeridians: resultAttachedMeridians',
+    '◎ Calculer résultante', panneau, '✕ Supprimer', '↗ Exporter', 'attachedMeridians: resultAttachedMeridians',
     '🌙 Méridiens de nuit · Vaisseaux extraordinaires', '<div class="ph">Élimination successive</div>',
     'Points d\'acupressure porteurs', 'Direction alignée — aucun point perturbé', 'steps.push({vA,vB,res,df,isOpp:df>100});',
     'function clearResult(){\n  result=null;resultAttachedMeridians=[];', 'const MTC_NUIT=MTC.slice(12);']);
@@ -398,7 +401,8 @@ globalThis.ecran={DIRS,MTC_NUIT};`;
         `La résultante est la somme des vecteurs ; l'ordre des étapes ne la change pas (vérifié sur ${tirages} tirages par les `
           + 'fonctions de VIFA) : x = Σ intensité × sin(azimut), y = Σ intensité × cos(azimut) ; azimut = atan2(x, y), ramené '
           + 'entre 0° et 360° ; intensité = √(x² + y²).',
-        'Le panneau « Resultante vectorielle » affiche l\'azimut au dixième de degré, l\'intensité arrondie à l\'unité, et « ≈ » '
+        `Le panneau « ${panneau} » affiche l'azimut au dixième de degré,`
+          + ' l\'intensité arrondie à l\'unité, et « ≈ » '
           + 'la plus proche des 16 directions avec son plan et son association ; dessous, « 🌙 Méridiens de nuit · Vaisseaux '
           + 'extraordinaires ».',
       ],
@@ -482,7 +486,7 @@ async function lmasc() {
     titre: 'Types de Décodage Énergétique de la Lignée masculine (Lmasc)',
     memes_cles: true,      // un type porte la même clé dans VIFA et dans Chroma 2 : le stade le plus haut remplace
     description: 'Les types DE Lmasc organe par organe (Reins KI, Foie LR, Rate SP) : conflits Hamer, Sabbah, Séphiroth et '
-      + 'Lmasc, émotion MTC, élément, méridiens, points clés, heure, dimension et porte Phantom, chakras, Gu, gel couleur, '
+      + 'Lmasc, émotion MTC, élément, méridiens, points clés, heure, dimension et porte Gu Zheng 蠱症 (ex-Phantom Matrix), chakras, Gu, gel couleur, '
       + 'direction et points de la Rose des Vents.',
     versions: [
       version('lmascVifa', `${vifa.length} types renseignés`, vifa.map((t) => ({ cle: t.typeId, ...t }))),
@@ -555,7 +559,7 @@ async function hdom() {
       cim: c.cimCodes?.length ? c.cimCodes : undefined })),
   ]);
   return {
-    titre: 'Chakras hDOM par dimension et portes Phantom',
+    titre: 'Chakras hDOM par dimension et portes Gu Zheng 蠱症 (ex-Phantom Matrix)',
     description: 'Les dimensions (D1 à D9, D22, D99) et leurs chakras numérotés avec leurs enjeux et codes CIM ; les '
       + 'programmes de protection Gui ; les portes énergétiques d\'entrée, temporaires et permanentes (point, condition, statut).',
     versions: [
