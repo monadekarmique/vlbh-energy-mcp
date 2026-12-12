@@ -40,6 +40,7 @@ from routers.digisha_apprendre import APPRENDRE_CADRE, extraire as extraire_a_ap
 from routers.digisha_apprendre import apprendre_en_seance, extraire_appris, corriger_en_seance, extraire_corrige
 from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
 from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
+from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -1975,6 +1976,8 @@ async def _digisha_chat(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
+        await seances_srotas(_rpc_service)
     cible_imp = getattr(body, "proche_consultante_id", None) or (body.fil_consultante_id if body.mode == "fil" else None)
     proprio = await cadres_de_seance(payload, authorization, moi, cible_imp)
     model = passer_en_5_5(payload, moi)
@@ -2284,6 +2287,8 @@ async def _digisha_accompagnement(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
+        await seances_srotas(_rpc_service)
     proprio = await cadres_de_seance(payload, authorization, moi_acc, cible_acc)
     if proprio and not cible_acc:
         ajouter_du_tour(payload, SONDAGE_CADRE)
