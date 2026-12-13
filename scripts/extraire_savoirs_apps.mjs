@@ -145,6 +145,13 @@ const S = {
   // lus pour le calcul seulement : les paires ordonnées de la grille et la lecture d'un HEX en octets
   teinteVoie: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHVoie.swift', 'Grille de la clé (socle)', 2],
   teinteHex: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHOKHSL.swift', 'Lecture d\'un HEX (socle)', 2],
+  // 13.12.2026, Patrick (fenêtre digisha) : « j'aimerais ajouter le savoir Tecar à DiGiSha ». Le savoir TECAR est la fenêtre
+  // TECAR de la Clé électro Mac (menu Outils), construite le 13.12 sur ses mots (svlbh-cleelectro-ios, huit commits de 14h25
+  // à 15h23) ; le cours e-Learning de pwa.app.svlbh.com en reprend les textes. La Clé électro s'ouvre à partir de ST4
+  // (CleElectroApp.swift ; Patrick, 19.11.2026 : « App életro épuisement depuis ST4 ») → ST4.
+  tecarVue: ['svlbh-cleelectro-ios', 'CleElectroApp/Tecar/TecarVue.swift', 'Clé électro Mac — fenêtre TECAR (Outils)', 4],
+  tecarAbdomen: ['svlbh-cleelectro-ios', 'CleElectroApp/Tecar/AbdomenBobines.swift',
+    'Clé électro Mac — fenêtre TECAR, zone « Abdomen 3D · bobines »', 4],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -2015,9 +2022,9 @@ async function teinteCouleurAme() {
     'affichage: "\\(Int(round(brightness * 100))) % · \\(lecture.lectureLumiere)"', 'aide: Self.aideValeur)',
     'Text("HSV: \\(Int(round(hue))), \\(Int(round(saturation*100)))%, \\(Int(round(brightness*100)))%")',
     'let grilleHSV = SVLBHSoinMatinal.grille(hue: hue, n: pas)', 'let tuiles = grilleHSV.map(\\.hex)',
-    'Text(pas == 5 ? "Teinte de la Sur-Âme · 25" : "Teinte de la Monade · 625")',
-    'Text("Sur-Âme 25").tag(5)', 'Text("Monade 625").tag(25)',
-    'Text("L\'Âme 1 · \\(tuiles.count) dégradés — l\'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan.")',
+    // 13.12.2026 (socle 1954a41, QC Patrick sur iPhone) : le titre « Teinte de la Sur-Âme · 25 » disparaît ; au-dessus de la
+    // grille, les trois plans dans ses mots, puis ce que fait l'appui long
+    'Text("Sur-Âme 25").tag(5)', 'Text("Monade 625").tag(25)', 'Text(Self.lesTroisPlans)', 'Text(Self.phraseAppuiLong)',
     'Label("Prendre cette teinte comme clé"', 'let hsv = hsvDeLaTuile(r: r, g: g, b: b)',
     'teinteInspectee = TeinteInspectee(index: idx, tuiles: tuiles, colonnes: pas, hsv: grilleHSV)',
     'if let e = courante.hsvExact { return (e.hue, e.saturation, e.brightness) }',
@@ -2167,11 +2174,17 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
       + `la clé par défaut, relue depuis son HEX ${c.hex} → ${hsv(calcul.cle_relue)} → « Azimut ${Math.round(calcul.cle_relue.azimut)}° · `
       + `Quadrant ${calcul.cle_relue.quadrant} ».`,
   };
+  // les trois plans et l'appui long, tels que la feuille les affiche (socle 1954a41, 13.12.2026)
+  const troisPlans = un(feuille, /static let lesTroisPlans = """\n([\s\S]*?)\n\s*"""/, 'les trois plans')
+    .split('\n').map((l) => l.trim()).filter(Boolean);
+  const appuiLong = chaineSwift(un(feuille, /static let phraseAppuiLong = "((?:[^"\\]|\\.)*)"/, 'la phrase de l\'appui long'));
+  const motsTroisPlans = rejoint(un(feuille, /les mots de Patrick \(13\.12\.2026\), mis en trois lignes : (« l'Âme[^»]*»)/, 'les mots du 13.12'));
+  if (troisPlans.length !== 3) throw new Error(`${quoi} : les trois plans ne sont plus trois lignes`);
   const grilles = {
-    cle: 'Teinte de la Sur-Âme · 25 et de la Monade · 625 — la grille garde la Hue de l\'Âme, donc son azimut', genre: 'règle de l\'app',
+    cle: `Les trois plans — ${troisPlans.join(' · ')} — la grille garde la Hue de l'Âme, donc son azimut`, genre: 'règle de l\'app',
     les_mots_de_patrick_07_11: mots0711,
-    ecran: ['L\'ÂME · 1 — réglée en HSV', 'Teinte de la Sur-Âme · 25 ou Teinte de la Monade · 625 (sélecteur « Sur-Âme 25 » · « Monade 625 »)',
-      'L\'Âme 1 · 25 dégradés — l\'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan.'],
+    les_mots_de_patrick_13_12: motsTroisPlans,
+    ecran: ['L\'ÂME · 1 — réglée en HSV', 'sélecteur « Sur-Âme 25 » · « Monade 625 »', ...troisPlans, appuiLong],
     regle: 'Toutes les tuiles gardent la Hue de la clé : un seul azimut, un seul quadrant. De gauche à droite, la Saturation monte de '
       + '0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade '
       + '(les paires ordonnées d\'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.',
@@ -2221,6 +2234,170 @@ print(String(data: try! JSONSerialization.data(withJSONObject: sortie, options: 
   };
 }
 
+// ── TECAR post-partum et cicatrices (Clé électro Mac, 13.12.2026) ──────────────────────────────────────────────────
+// Les textes sont ceux que la fenêtre affiche, lus dans son code : les Text("…") littéraux, les noms des énumérations
+// (cibles, ligaments, vertèbres, muscles et leurs couches), les bornes des curseurs. Rien n'est recopié à la main ; si un
+// texte attendu disparaît de l'écran, l'extraction s'arrête et le dit.
+function tecar() {
+  const quoi = 'TECAR';
+  const vue = lire('tecarVue'), abdo = lire('tecarAbdomen');
+  const CH = String.raw`"((?:[^"\\]|\\.)*)"`;
+  const un = (code, re, nom) => { const m = code.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  const entre = (code, debut, fin, nom) => {
+    const d = code.indexOf(debut), f = d < 0 ? -1 : code.indexOf(fin, d + debut.length);
+    if (d < 0 || f < 0) throw new Error(`${quoi} : ${nom} introuvable`);
+    return code.slice(d, f);
+  };
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  const constante = (nom) => chaineSwift(un(vue, new RegExp(`static let ${nom} = ${CH}`), nom));
+  // les paragraphes affichés, dans l'ordre : Text("…") seul, ou (Text("gras").fontWeight(.semibold) + Text("suite"))
+  const RE_PARA = new RegExp(String.raw`Text\(${CH}\)\.fontWeight\(\.semibold\)\s*\+\s*Text\(${CH}\)|Text\(${CH}\)`, 'g');
+  const paragraphes = (bloc) => [...bloc.matchAll(RE_PARA)]
+    .filter((m) => !(m[1] ?? m[3]).includes('\\(') && !(m[2] ?? '').includes('\\('))
+    .map((m) => (m[1] !== undefined ? { gras: chaineSwift(m[1]).trim(), texte: chaineSwift(m[2]) } : { texte: chaineSwift(m[3]) }));
+  const textes = (bloc) => paragraphes(bloc).map((p) => (p.gras ? `${p.gras} ${p.texte}` : p.texte));
+  const casNoms = (bloc) => [...bloc.matchAll(new RegExp(String.raw`case \.(\w+): return ${CH}`, 'g'))]
+    .map((m) => ({ id: m[1], nom: chaineSwift(m[2]) }));
+
+  const titre = constante('titre'), zone = constante('zone'), zoneInd = constante('zoneInduction');
+  const corps = entre(vue, 'var body: some View {', '// MARK: Radiofréquences', 'le corps de la fenêtre');
+  const zones = [...corps.matchAll(new RegExp(String.raw`label: \{\s*Text\((Self\.\w+|${CH})\)`, 'g'))]
+    .map((m) => (m[1] === 'Self.zone' ? zone : m[1] === 'Self.zoneInduction' ? zoneInd : chaineSwift(m[2] ?? '')));
+  exige(corps, 'le corps de la fenêtre', ['AbdomenBobinesZone()', 'Text("Réglage : \\(Self.libelle(kHz: rfKHz)) · Hi-EMS']);
+  if (zones.length !== 4 || zones[2] !== 'Abdomen 3D · bobines' || zones[3] !== 'Cible')
+    throw new Error(`${quoi} : les zones de la fenêtre ont changé (${zones.join(' | ')})`);
+  const rejoint = (s) => s.replace(/\s*\n\s*\/\/\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const neFaitPas = rejoint(un(vue, /\/\/ (L'écran ne pilote aucun appareil[\s\S]*?\.)\n\n/, 'ce que l\'écran ne fait pas'));
+
+  // Zone 1 : radiofréquences et moyennes fréquences Hi-EMS
+  const rf = entre(vue, 'private var radiofrequences', 'private func poserSaisie()', 'les radiofréquences');
+  const mf = entre(vue, 'private var moyennesFrequences', '// MARK: Induction', 'les moyennes fréquences Hi-EMS');
+  const [rfMin, rfMax] = textes(rf).filter((t) => /Hz$/.test(t));
+  if (!rfMin || !rfMax) throw new Error(`${quoi} : les bornes des radiofréquences introuvables`);
+  const pasRF = Number(un(vue, /static let rfPas = ([\d.]+)/, 'le pas des radiofréquences'));
+  const [hiEMS, ...hiEMSTexte] = textes(mf);
+  // Zone 2 : induction du champ conducteur
+  const ind = entre(vue, 'private var zoneInductionVue', 'private func poserSaisieInduction()', 'la zone induction');
+  const indTextes = textes(ind);
+  const [indMin, indMax] = indTextes.filter((t) => /^[\d,]+ kHz$/.test(t));
+  const pasInd = Number(un(vue, /static let indPas = ([\d.]+)/, 'le pas de l\'induction'));
+  const indParas = paragraphes(ind).filter((p) => p.texte.length > 60);
+  if (!indMin || !indMax || indParas.length < 3) throw new Error(`${quoi} : la zone induction n'a plus ses bornes ou ses textes`);
+  // Zone 4 : la cible, la planche, les ligaments, les os
+  const cibleBloc = entre(vue, 'enum Cible', 'var id', 'les cibles');
+  const cibles = [...cibleBloc.matchAll(new RegExp(String.raw`case \w+ = ${CH}`, 'g'))].map((m) => chaineSwift(m[1]));
+  const zc = entre(vue, 'private var zoneCible', '/// La planche', 'la zone Cible');
+  const [lesions] = textes(zc).filter((t) => t.length > 20);
+  exige(zc, 'la zone Cible', ['Text("surface")', 'Text("profondeur ↓")', 'c == .ligaments && cible == .ligaments',
+    'c == .os && cible == .os']);
+  const plancheSource = constante('plancheSource');
+  const plancheImage = un(vue, new RegExp(String.raw`\.accessibilityLabel\(${CH}\)\s*\n\s*\.accessibilityIdentifier\("tecar\.planche"\)`),
+    'la planche');
+  const ligBloc = entre(vue, 'enum Ligament', 'enum Vertebre', 'les ligaments');
+  const ligNoms = casNoms(entre(ligBloc, 'var nom', 'var texte', 'les noms des ligaments'));
+  const ligTextes = {};
+  for (const m of entre(ligBloc, 'var texte', 'default:', 'les textes des ligaments').matchAll(/case \.(\w+):\s*return \[([\s\S]*?)\n\s*\]/g))
+    ligTextes[m[1]] = [...m[2].matchAll(new RegExp(String.raw`\((nil|${CH}),\s*${CH}\)`, 'g'))]
+      .map((t) => (t[1] === 'nil' ? { texte: chaineSwift(t[3]) } : { gras: chaineSwift(t[2]).trim(), texte: chaineSwift(t[3]) }));
+  const verBloc = entre(vue, 'enum Vertebre', 'static func decoderRF', 'les vertèbres');
+  const vertebres = casNoms(verBloc);
+  const sacrum = new Set([...un(verBloc, /var sacrum: Bool \{ ([^}]*)\}/, 'le sacrum').matchAll(/\.(\w+)/g)].map((m) => m[1]));
+  const osVue = entre(vue, 'private var osVue', '/// Une ligne', 'la vue des os');
+  const [titreSacrum, titreCoccyx] = textes(osVue);
+  if (ligNoms.length < 1 || vertebres.length < 1 || !titreSacrum || !titreCoccyx || cibles.length !== 4)
+    throw new Error(`${quoi} : les ligaments, les vertèbres ou les cibles ne se lisent plus`);
+  exige(vue, 'la ligne d\'un ligament ou d\'une vertèbre', ['ligneRF(ident: "tecar.ligament.\\(l.id)"', 'ligneRF(ident: "tecar.os.\\(v.id)"',
+    'in: Self.rfMin...Self.rfMax, step: Self.rfPas']);
+
+  // Abdomen 3D : les muscles par couche, l'intensité du champ par muscle
+  const coucheNoms = Object.fromEntries(casNoms(entre(abdo, 'enum Couche', 'let id: String', 'les couches')).map((c) => [c.id, c.nom]));
+  const paires = [...entre(abdo, 'let paires:', 'var l: [MuscleBobine]', 'les muscles')
+    .matchAll(new RegExp(String.raw`\(${CH}, ${CH}, \.(\w+)\)`, 'g'))].map((m) => ({ nom: chaineSwift(m[2]), couche: m[3] }));
+  const seuls = [...entre(abdo, 'var l: [MuscleBobine]', 'return l', 'les muscles seuls')
+    .matchAll(new RegExp(String.raw`l\.append\(MuscleBobine\(id: "\w+", nom: ${CH}, couche: \.(\w+)`, 'g'))]
+    .map((m) => ({ nom: chaineSwift(m[1]), couche: m[2] }));
+  exige(abdo, 'l\'abdomen 3D', ['nom: "\\(nom) · gauche"', 'nom: "\\(nom) · droit"', 'Toggle("Bobine"', 'in: 0...100, step: 1',
+    'b[m.id] = oui ? (b[m.id] ?? 50) : nil', 'Text("Intensité du champ magnétique")']);
+  if (!paires.length) throw new Error(`${quoi} : la liste des muscles ne se lit plus`);
+  const parCouche = Object.entries(coucheNoms).map(([id, nom]) => ({
+    couche: nom,
+    muscles: [...paires.filter((p) => p.couche === id).map((p) => `${p.nom} (gauche et droit)`),
+      ...seuls.filter((p) => p.couche === id).map((p) => p.nom)],
+  })).filter((c) => c.muscles.length);
+  const nMuscles = paires.length * 2 + seuls.length;
+  const modeEmploi = un(abdo, /Text\("(Clic sur un muscle[^"]*)"\)/, 'le mode d\'emploi de l\'abdomen');
+  const couchesMontrees = un(abdo, /Text\("(Couches montrées à partir de)"\)/, 'le choix des couches');
+  const credits = un(abdo, /Text\("(Modèle 3D : Z-Anatomy[^"]*)"\)/, 'les crédits du modèle');
+  const corpsMasculin = un(abdo, /\/\/ [^\n]*?(Le modèle est un corps masculin \(BodyParts3D\) : [^\n]*)/, 'la note du modèle');
+
+  const plage = (a, b, pas, unite) => `de ${a} à ${b}, par pas de ${String(pas).replace('.', ',')} ${unite}`;
+  const usage = {
+    cle: `${titre} — la fenêtre TECAR de la Clé électro Mac (comment lire)`, genre: 'usage',
+    texte: `Dans la Clé électro Mac, menu Outils, la fenêtre « ${titre} » montre ${zones.length} zones, dans cet ordre : `
+      + `${zones.map((z) => `« ${z} »`).join(', ')}. Sous les zones, une ligne « Réglage : » rappelle le réglage choisi : `
+      + 'radiofréquence, Hi-EMS activées ou non, fréquence de l\'induction, nombre de bobines posées, cible.',
+    ce_que_l_ecran_ne_fait_pas: neFaitPas,
+  };
+  const zone1 = {
+    cle: `${zone} — radiofréquences ${rfMin} à ${rfMax} et moyennes fréquences Hi-EMS (diathermie)`, genre: 'zone de la fenêtre',
+    zone, radiofrequences: { plage: plage(rfMin, rfMax, pasRF, 'kHz'), saisie: un(rf, new RegExp(`TextField\\(${CH}`), 'la saisie') },
+    moyennes_frequences: { interrupteur: hiEMS, texte: hiEMSTexte.join(' ') },
+  };
+  const zone2 = {
+    cle: `${zoneInd} — courant électrique alternatif ${indMin} à ${indMax}, Hi-EMS et loi de Faraday`, genre: 'zone de la fenêtre',
+    zone: zoneInd, courant: { nom: indTextes[0], plage: plage(indMin, indMax, pasInd, 'kHz'),
+      saisie: un(ind, new RegExp(`TextField\\(${CH}`), 'la saisie de l\'induction') },
+    paragraphes: indParas.map((p) => (p.gras ? `${p.gras} ${p.texte}` : p.texte)),
+  };
+  const zoneCible = {
+    cle: `Cible — ${cibles.join(', ')} : ${lesions.replace(/\.$/, '').toLowerCase()}`, genre: 'zone de la fenêtre',
+    texte: lesions, couches_de_la_surface_vers_la_profondeur: cibles,
+    planche: { image: chaineSwift(plancheImage), source: plancheSource },
+    sous_la_couche: { [cibles[1]]: `${ligNoms.length} ligaments, chacun avec sa radiofréquence (${plage(rfMin, rfMax, pasRF, 'kHz')}) réglée indépendamment`,
+      [cibles[3]]: `${vertebres.length} vertèbres, chacune avec sa radiofréquence (${plage(rfMin, rfMax, pasRF, 'kHz')}) réglée indépendamment` },
+  };
+  const ligaments = {
+    cle: `Ligaments — ${ligNoms.map((l) => l.nom).join(' · ')}`, genre: 'couche « Ligaments » de la cible',
+    regle: `Pour chaque ligament, sa radiofréquence ${plage(rfMin, rfMax, pasRF, 'kHz')}, réglée indépendamment (un ligament jamais réglé est à ${rfMin}).`,
+    ligaments: ligNoms.map((l) => l.nom),
+  };
+  const ligamentsTextes = ligNoms.filter((l) => ligTextes[l.id]?.length).map((l) => ({
+    cle: `Ligament ${l.nom.charAt(0).toLowerCase()}${l.nom.slice(1)} — le texte sous le ligament`, genre: 'texte d\'un ligament',
+    ligament: l.nom, paragraphes: ligTextes[l.id].map((p) => (p.gras ? `${p.gras} ${p.texte}` : p.texte)),
+  }));
+  const os = {
+    cle: `Os — ${titreSacrum} (${vertebres.filter((v) => sacrum.has(v.id)).map((v) => v.nom.split(' · ')[0]).join(', ')}) et `
+      + `${titreCoccyx.charAt(0).toLowerCase()}${titreCoccyx.slice(1)} (${vertebres.filter((v) => !sacrum.has(v.id)).map((v) => v.nom.split(' · ')[0]).join(', ')})`,
+    genre: 'couche « Os » de la cible',
+    regle: `Pour chaque vertèbre, sa radiofréquence ${plage(rfMin, rfMax, pasRF, 'kHz')}, réglée indépendamment comme les ligaments.`,
+    [titreSacrum]: vertebres.filter((v) => sacrum.has(v.id)).map((v) => v.nom),
+    [titreCoccyx]: vertebres.filter((v) => !sacrum.has(v.id)).map((v) => v.nom),
+  };
+  const abdomen = {
+    cle: `${zones[2]} — ${nMuscles} muscles à équiper d'une bobine Hi-EMS, l'intensité du champ magnétique par muscle`,
+    genre: 'zone de la fenêtre', zone: zones[2],
+    regle: 'Un clic sur un muscle le choisit ; l\'interrupteur « Bobine » l\'équipe d\'une bobine ; le curseur « Intensité du champ '
+      + 'magnétique » règle son intensité, de 0 à 100 %, à 50 % quand la bobine est posée.',
+    mode_d_emploi: chaineSwift(modeEmploi), choix_des_couches: couchesMontrees, muscles_par_couche: parCouche,
+    le_modele: corpsMasculin, credits: chaineSwift(credits),
+  };
+  return {
+    titre: `TECAR post-partum et cicatrices — troubles fonctionnels et urogynécologiques (Clé électro Mac)`,
+    description: `La fenêtre TECAR de la Clé électro Mac (Outils) : « ${zone} » (radiofréquences ${rfMin} à ${rfMax}, moyennes `
+      + `fréquences Hi-EMS) ; « ${zoneInd} » (${indMin} à ${indMax}, Hi-EMS, loi de Faraday) ; l'abdomen 3D et ses bobines `
+      + `(${nMuscles} muscles, intensité par muscle) ; la cible de la surface vers la profondeur (${cibles.join(', ')}), avec `
+      + `${ligNoms.length} ligaments et ${vertebres.length} vertèbres réglés chacun ; la planche de l'articulation sacro-iliaque. `
+      + 'L\'écran ne pilote aucun appareil.',
+    versions: [
+      version('tecarVue', `La fenêtre : ${zones.length} zones, ${ligNoms.length} ligaments, ${vertebres.length} vertèbres`,
+        [usage, zone1, zone2, zoneCible, ligaments, ...ligamentsTextes, os]),
+      version('tecarAbdomen', `Abdomen 3D · ${nMuscles} muscles à bobine`, [abdomen]),
+    ],
+  };
+}
+
 const savoirs = {
   rose_des_vents: await rose(),
   types_de_lmasc: await lmasc(),
@@ -2243,6 +2420,7 @@ const savoirs = {
   soin_vifa_entites_familiales: await soinVifaEntitesFamiliales(),
   gematrie_cartes_audit: gematrieAudit(),
   teinte_couleur_ame: await teinteCouleurAme(),
+  tecar_post_partum: tecar(),
 };
 const texte = JSON.stringify({ genere_par: 'scripts/extraire_savoirs_apps.mjs', savoirs }, null, 1) + '\n';
 if (process.argv.includes('--verifier')) {

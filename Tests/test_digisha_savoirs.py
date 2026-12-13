@@ -16,14 +16,15 @@ def _premier(savoir, requete, stade):
 
 
 def test_tous_les_savoirs_sont_charges():
-    # 22 le 12.12.2026 : 21 tirés des apps, des pages et de la base (data/savoirs_apps.json), 1 d'enseignement posé à côté
+    # 23 le 13.12.2026 : 22 tirés des apps, des pages et de la base (data/savoirs_apps.json), 1 d'enseignement posé à côté
     assert set(sv.SAVOIRS) == {"rose_des_vents", "types_de_lmasc", "sephiroth_chromatique", "wu_shen_dynapathomu",
                                "hdom_phantom", "dodecaedre_branches", "meridiens_vifa", "srotas", "programmes_negatifs",
                                "cent_dix_hz", "energies_parasitaires", "heritages_transgenerationnels",
                                "apres_liberation_bipolarite",
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
-                               "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration"}
+                               "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration",
+                               "tecar_post_partum"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
@@ -625,6 +626,12 @@ def test_la_teinte_de_couleur_de_l_ame_donne_l_azimut():
     assert "les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265" in grille["calcul"]
     assert "chacune donne « Azimut 265° · Quadrant III » (625 sur 625)" in grille["calcul"]
     assert grille["les_mots_de_patrick_07_11"].startswith("« devrait en fait s'appeler Teinte de Couleur de l'Âme 1")
+    # 13.12.2026 (socle 1954a41, QC Patrick sur iPhone) : plus de titre « Teinte de la Sur-Âme · 25 » ; les trois plans dans ses mots
+    assert grille["cle"].startswith("Les trois plans — L'Âme (5) : 1 Teinte · La Sur-Âme (5 puissance 2 = 25) : 25 dégradés · ")
+    assert "La Monade (5 puissance 4 = 625) : 625 dégradés" in grille["ecran"]
+    assert grille["ecran"][-1].startswith("Presser longuement sur une teinte de couleur ajoute cette couleur à la couleur de l'Âme")
+    assert grille["les_mots_de_patrick_13_12"].startswith("« l'Âme (5) : 1 Teinte , La Sur-Âme (5 puissance 2 = 25) 25 dégradés")
+    assert not any("Teinte de la Sur-Âme · 25" in e for e in grille["ecran"])
     azimut = _premier(S, "qu'est-ce qu'un azimut", 2)[1]
     assert azimut["genre"] == "texte de l'app" and azimut["ou"] == "à côté du curseur Hue"
     assert azimut["texte"][0] == "Une DIRECTION sur la Rose des Vents, mesurée sur le plan transverse (Hara) — de 0° à 360°."
@@ -686,3 +693,46 @@ def test_la_cle_entiere_demandee_passe_devant():
         {"cle": "Malachim Kaph (כ)", "explication": "la lettre"}]}]}
     assert json.loads(sv.chercher("essai", "a i a", 1))["resultats"][0]["entree"]["cle"] == "a i a"
     assert json.loads(sv.chercher("essai", "Malachim Kaph (כ)", 1))["resultats"][0]["entree"]["cle"] == "Malachim Kaph (כ)"
+
+
+def test_le_savoir_tecar_de_la_cle_electro_mac():
+    """13.12.2026, Patrick (fenêtre digisha) : « j'aimerais ajouter le savoir Tecar à DiGiSha ». La fenêtre TECAR de la Clé
+    électro Mac (Outils), lue dans son code : ses quatre zones, ses bornes, ses ligaments, ses vertèbres, ses muscles. La Clé
+    électro s'ouvre à partir de ST4 : le savoir aussi."""
+    S = "tecar_post_partum"
+    assert S in sv.outil(4)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(3)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "Hi-EMS", 3))
+    fenetre, abdomen = sv.SAVOIRS[S]["versions"]
+    assert fenetre["stade"] == abdomen["stade"] == 4
+    assert fenetre["source"] == "svlbh-cleelectro-ios/CleElectroApp/Tecar/TecarVue.swift"
+    assert abdomen["source"] == "svlbh-cleelectro-ios/CleElectroApp/Tecar/AbdomenBobines.swift"
+    usage = _premier(S, "comment lire", 4)[1]
+    assert "« Douleurs pelviennes chroniques et endomètre », « Induction du champ conducteur », « Abdomen 3D · bobines », « Cible »" \
+        in usage["texte"]
+    assert usage["ce_que_l_ecran_ne_fait_pas"].startswith("L'écran ne pilote aucun appareil et n'écrit rien en base")
+    rf = _premier(S, "Douleurs pelviennes chroniques et endomètre", 4)[1]
+    assert rf["radiofrequences"]["plage"] == "de 450 kHz à 1,5 MHz, par pas de 10 kHz"
+    assert rf["moyennes_frequences"]["texte"] == "Permettent de générer une haute fréquence qui se transforme en chaleur (diathermie)."
+    ind = _premier(S, "Induction du champ conducteur", 4)[1]
+    assert ind["courant"]["plage"] == "de 2,5 kHz à 7,5 kHz, par pas de 0,1 kHz" and len(ind["paragraphes"]) == 4
+    assert "loi de Faraday" in ind["paragraphes"][1]
+    assert ind["paragraphes"][3].startswith("Conséquences structurelles : cette activation intense et répétée")
+    cible = _premier(S, "lésions profondes", 4)[1]
+    assert cible["couches_de_la_surface_vers_la_profondeur"] == ["Zone épithéliale", "Ligaments", "Tendons", "Os"]
+    assert cible["planche"]["source"].startswith("Articulation sacro-iliaque. Vleeming A, Stoeckart R.")
+    ovaire = _premier(S, "suspenseur de l'ovaire", 4)[1]
+    assert ovaire["genre"] == "texte d'un ligament" and len(ovaire["paragraphes"]) == 3
+    assert ovaire["paragraphes"][2].startswith("Suspension vasculaire : en gainant les vaisseaux ovariens")
+    ligaments = next(e for e in fenetre["entrees"] if e["genre"] == "couche « Ligaments » de la cible")
+    assert ligaments["ligaments"][0] == "Sacro-iliaque gauche · court" and len(ligaments["ligaments"]) == 6
+    os_ = next(e for e in fenetre["entrees"] if e["genre"] == "couche « Os » de la cible")
+    assert os_["Sacrum"] == ["S2 · 2e vertèbre sacrée", "S3 · 3e vertèbre sacrée", "S4 · 4e vertèbre sacrée"]
+    assert os_["Coccyx · vertèbres soudées"][-1] == "Co5 · 5e vertèbre coccygienne sacrée"
+    muscles = _premier(S, "bobine", 4)[1]
+    assert muscles["zone"] == "Abdomen 3D · bobines" and "25 muscles" in muscles["cle"]
+    plancher = next(c for c in muscles["muscles_par_couche"] if c["couche"] == "Plancher pelvien")
+    assert "Pubo-coccygien (releveur de l'anus) (gauche et droit)" in plancher["muscles"]
+    assert plancher["muscles"][-1] == "Sphincter externe de l'anus"
+    assert muscles["le_modele"].startswith("Le modèle est un corps masculin (BodyParts3D)")
+    assert "CC BY-SA 4.0" in muscles["credits"]

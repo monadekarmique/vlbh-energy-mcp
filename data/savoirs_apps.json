@@ -7771,7 +7771,7 @@
        "genre": "définition",
        "texte": "Les srotas (sanskrit, « canaux » ; pluriel srotāṃsi) sont, en Ayurvéda, les canaux du corps : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Le décodeur en lit 16 (Prāna, Ambu, Anna, Rasa, Rakta, Mamsa, Meda, Asthi, Majjā, Shukra, Artava, Purisha, Mutra, Sveda, Mano, Stanya), chacun en 4 couches : ses fonctions, sa racine (Mūla), son chemin (Marga) et son ouverture (Mukha). Pour SVLBH, certains canaux ne s'arrêtent ni à la peau ni à la génération : les charges des lignées y descendent comme dans des « tuyaux ancestraux ». Lire un srotas, c'est nommer la donnée du tableau (son numéro) où le canal est bloqué dans la relation.",
        "mots_de_patrick": "La seconde idée : les srotas — les canaux. Le corps est un réseau de circulations : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Quand ce livre parle des « tuyaux ancestraux » dans lesquels descendent les charges des lignées, il parle en héritier direct de cette vision : j'ai simplement constaté que certains canaux ne s'arrêtent pas à la peau — ni à la génération.",
-       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (77442cc 2026-12-05)"
+       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (9de3e08 2026-12-13)"
       },
       {
        "cle": "Décodeur des srotas — lecture",
@@ -16573,7 +16573,7 @@
      "app": "Cartes d'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »",
      "nom": "La règle, 3 exemples, les combinaisons des totaux 1 à 999 (200 dizaines)",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift",
-     "commit": "5c29972 2026-12-07",
+     "commit": "1954a41 2026-12-13",
      "entrees": [
       {
        "cle": "Gématrie des cartes d'audit — du nombre visé au nombre de combinaisons (la règle de l'app)",
@@ -17994,7 +17994,7 @@
      "app": "Cartes d'audit (Audit Entités) — feuille « Teinte de Couleur de l'Âme »",
      "nom": "La feuille : la règle, les grilles 25 et 625, les 4 bulles ⓘ",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditSheets.swift",
-     "commit": "659e685 2026-12-12",
+     "commit": "1954a41 2026-12-13",
      "entrees": [
       {
        "cle": "Teinte de Couleur de l'Âme — le HSV d'une teinte donne la Hue, donc l'azimut (Audit)",
@@ -18008,13 +18008,17 @@
        "depuis_un_hex": "Un HEX relu en HSV donne sa Hue, donc son azimut. Calculé par l'app : #660033 → HSV 330, 100 %, 40 % → « Azimut 330° · Quadrant IV » · « 100 % · pure » · « 40 % · sombre » ; la clé par défaut, relue depuis son HEX #B184F0 → HSV 265, 45 %, 94 % → « Azimut 265° · Quadrant III »."
       },
       {
-       "cle": "Teinte de la Sur-Âme · 25 et de la Monade · 625 — la grille garde la Hue de l'Âme, donc son azimut",
+       "cle": "Les trois plans — L'Âme (5) : 1 Teinte · La Sur-Âme (5 puissance 2 = 25) : 25 dégradés · La Monade (5 puissance 4 = 625) : 625 dégradés — la grille garde la Hue de l'Âme, donc son azimut",
        "genre": "règle de l'app",
        "les_mots_de_patrick_07_11": "« devrait en fait s'appeler Teinte de Couleur de l'Âme 1, de la Sur-Âme 25 et de la Monade 625 »",
+       "les_mots_de_patrick_13_12": "« l'Âme (5) : 1 Teinte , La Sur-Âme (5 puissance 2 = 25) 25 dégradés , la Monade 5 puissance 4 = 625 625 dégradés »",
        "ecran": [
         "L'ÂME · 1 — réglée en HSV",
-        "Teinte de la Sur-Âme · 25 ou Teinte de la Monade · 625 (sélecteur « Sur-Âme 25 » · « Monade 625 »)",
-        "L'Âme 1 · 25 dégradés — l'Âme, puis la Sur-Âme, puis la Monade. Le carré fait changer de plan."
+        "sélecteur « Sur-Âme 25 » · « Monade 625 »",
+        "L'Âme (5) : 1 Teinte",
+        "La Sur-Âme (5 puissance 2 = 25) : 25 dégradés",
+        "La Monade (5 puissance 4 = 625) : 625 dégradés",
+        "Presser longuement sur une teinte de couleur ajoute cette couleur à la couleur de l'Âme et si besoin à l'Aura."
        ],
        "regle": "Toutes les tuiles gardent la Hue de la clé : un seul azimut, un seul quadrant. De gauche à droite, la Saturation monte de 0 à 100 % ; de haut en bas, la Valeur descend de 100 % à 0. 5 × 5 = 25 tuiles pour la Sur-Âme, 25 × 25 = 625 pour la Monade (les paires ordonnées d'une base de 5, puis de 25 valeurs). Chaque tuile se garde en HEX.",
        "calcul": "Calculé par les fonctions de l'app sur la clé par défaut (Hue 265) : les 25 tuiles de la Sur-Âme et les 625 de la Monade portent toutes la Hue 265 ; prise comme clé avec son HSV exact (socle v0.2.33), chacune donne « Azimut 265° · Quadrant III » (625 sur 625). Relue depuis son seul HEX (le repli de la fiche, et le chemin des apps construites sur un socle plus ancien), une tuile de la Monade rend « Azimut 265° » dans 366 cas sur 625 : 49 n'ont plus de Hue dans leur HEX (la colonne de gauche, Saturation 0, et la ligne du bas, Valeur 0) et donnent Hue 0, « Azimut 0° · Quadrant I » (exemple : #808080) ; les autres s'écartent au plus de 35° (la tuile HSV 265, 4 %, 8 %, HEX #151415, relue HSV 300, 5 %, 8 %)."
@@ -18136,6 +18140,167 @@
         "Hue 360 → azimut 0°, quadrant I (le Nord)",
         "Tuile grise #808080 de la Monade de la Hue 265 (HSV 265, 0 %, 50 %) : prise comme clé avec son HSV exact → « Azimut 265° · Quadrant III » ; relue depuis son seul HEX → HSV 0, 0 %, 50 % → « Azimut 0° · Quadrant I »"
        ]
+      }
+     ]
+    }
+   ]
+  },
+  "tecar_post_partum": {
+   "titre": "TECAR post-partum et cicatrices — troubles fonctionnels et urogynécologiques (Clé électro Mac)",
+   "description": "La fenêtre TECAR de la Clé électro Mac (Outils) : « Douleurs pelviennes chroniques et endomètre » (radiofréquences 450 kHz à 1,5 MHz, moyennes fréquences Hi-EMS) ; « Induction du champ conducteur » (2,5 kHz à 7,5 kHz, Hi-EMS, loi de Faraday) ; l'abdomen 3D et ses bobines (25 muscles, intensité par muscle) ; la cible de la surface vers la profondeur (Zone épithéliale, Ligaments, Tendons, Os), avec 6 ligaments et 6 vertèbres réglés chacun ; la planche de l'articulation sacro-iliaque. L'écran ne pilote aucun appareil.",
+   "versions": [
+    {
+     "stade": 4,
+     "app": "Clé électro Mac — fenêtre TECAR (Outils)",
+     "nom": "La fenêtre : 4 zones, 6 ligaments, 6 vertèbres",
+     "source": "svlbh-cleelectro-ios/CleElectroApp/Tecar/TecarVue.swift",
+     "commit": "27f440b 2026-12-13",
+     "entrees": [
+      {
+       "cle": "TECAR post-partum et cicatrices, troubles fonctionnels et urogynécologiques — la fenêtre TECAR de la Clé électro Mac (comment lire)",
+       "genre": "usage",
+       "texte": "Dans la Clé électro Mac, menu Outils, la fenêtre « TECAR post-partum et cicatrices, troubles fonctionnels et urogynécologiques » montre 4 zones, dans cet ordre : « Douleurs pelviennes chroniques et endomètre », « Induction du champ conducteur », « Abdomen 3D · bobines », « Cible ». Sous les zones, une ligne « Réglage : » rappelle le réglage choisi : radiofréquence, Hi-EMS activées ou non, fréquence de l'induction, nombre de bobines posées, cible.",
+       "ce_que_l_ecran_ne_fait_pas": "L'écran ne pilote aucun appareil et n'écrit rien en base : il pose le réglage choisi (fréquence, Hi-EMS, cible), gardé sur ce Mac d'une ouverture à l'autre."
+      },
+      {
+       "cle": "Douleurs pelviennes chroniques et endomètre — radiofréquences 450 kHz à 1,5 MHz et moyennes fréquences Hi-EMS (diathermie)",
+       "genre": "zone de la fenêtre",
+       "zone": "Douleurs pelviennes chroniques et endomètre",
+       "radiofrequences": {
+        "plage": "de 450 kHz à 1,5 MHz, par pas de 10 kHz",
+        "saisie": "Taper une fréquence (ex. 780 kHz ou 1,2 MHz)"
+       },
+       "moyennes_frequences": {
+        "interrupteur": "Moyennes fréquences Hi-EMS",
+        "texte": "Permettent de générer une haute fréquence qui se transforme en chaleur (diathermie)."
+       }
+      },
+      {
+       "cle": "Induction du champ conducteur — courant électrique alternatif 2,5 kHz à 7,5 kHz, Hi-EMS et loi de Faraday",
+       "genre": "zone de la fenêtre",
+       "zone": "Induction du champ conducteur",
+       "courant": {
+        "nom": "Courant électrique alternatif à haute fréquence",
+        "plage": "de 2,5 kHz à 7,5 kHz, par pas de 0,1 kHz",
+        "saisie": "Taper une fréquence (ex. 4,2 kHz)"
+       },
+       "paragraphes": [
+        "Ce courant crée un champ magnétique alternatif qui traverse les tissus vivants sans atténuation d'énergie en profondeur. Ce champ magnétique induit à son tour des micro-courants électriques dans les tissus exposés.",
+        "Génération et fonctionnement de l'Hi-EMS, basé sur la loi de Faraday sur l'induction électromagnétique — ces courants induits dépolarisent les membranes des motoneurones (les nerfs qui commandent ces muscles) du plancher pelvien. Cette dépolarisation génère un potentiel d'action qui voyage jusqu'aux fonctions neuromusculaires et déclenche la contraction.",
+        "La particularité de l'Hi-EMS est de générer des contractions d'une intensité radiesthésiquement possibles à atteindre volontairement. Ces contractions recrutent simultanément un pourcentage très élevé de fibres musculaires lentes (endurance) et rapides (force), ce qui n'est pas possible lors d'un effort volontaire.",
+        "Conséquences structurelles : cette activation intense et répétée favorise l'hypertrophie (augmentation du volume) et l'hyperplasie (multiplication) des fibres musculaires, ainsi qu'une meilleure vascularisation et une neuromodulation (meilleur contrôle nerveux)."
+       ]
+      },
+      {
+       "cle": "Cible — Zone épithéliale, Ligaments, Tendons, Os : pour apprendre à traiter les lésions profondes",
+       "genre": "zone de la fenêtre",
+       "texte": "Pour apprendre à traiter les lésions profondes.",
+       "couches_de_la_surface_vers_la_profondeur": [
+        "Zone épithéliale",
+        "Ligaments",
+        "Tendons",
+        "Os"
+       ],
+       "planche": {
+        "image": "Articulation sacro-iliaque, vue postérieure du bassin",
+        "source": "Articulation sacro-iliaque. Vleeming A, Stoeckart R. The role of the pelvic girdle in coupling the spine and legs: a clinical-anatomic perspective on pelvic stability. In : Vleeming A, Mooney V, Stoeckart R (éd.), Movement, stability and lumbopelvic pain. London : Elsevier, 2007, p. 115."
+       },
+       "sous_la_couche": {
+        "Ligaments": "6 ligaments, chacun avec sa radiofréquence (de 450 kHz à 1,5 MHz, par pas de 10 kHz) réglée indépendamment",
+        "Os": "6 vertèbres, chacune avec sa radiofréquence (de 450 kHz à 1,5 MHz, par pas de 10 kHz) réglée indépendamment"
+       }
+      },
+      {
+       "cle": "Ligaments — Sacro-iliaque gauche · court · Sacro-iliaque gauche · long · Symphyse pubienne · supérieur · Symphyse pubienne · inférieur arqué · Inguinal (arcade crurale) · Suspenseur de l'ovaire (lombo-ovarien)",
+       "genre": "couche « Ligaments » de la cible",
+       "regle": "Pour chaque ligament, sa radiofréquence de 450 kHz à 1,5 MHz, par pas de 10 kHz, réglée indépendamment (un ligament jamais réglé est à 450 kHz).",
+       "ligaments": [
+        "Sacro-iliaque gauche · court",
+        "Sacro-iliaque gauche · long",
+        "Symphyse pubienne · supérieur",
+        "Symphyse pubienne · inférieur arqué",
+        "Inguinal (arcade crurale)",
+        "Suspenseur de l'ovaire (lombo-ovarien)"
+       ]
+      },
+      {
+       "cle": "Ligament suspenseur de l'ovaire (lombo-ovarien) — le texte sous le ligament",
+       "genre": "texte d'un ligament",
+       "ligament": "Suspenseur de l'ovaire (lombo-ovarien)",
+       "paragraphes": [
+        "Tendue du pôle supérieur (tubaire) de l'ovaire jusqu'à la paroi pelvienne postérieure (région lombaire 2), cette structure constitue le principal moyen de fixité verticale.",
+        "Suspension antigravitaire : il supporte le poids de l'ovaire et résiste aux forces de gravité ainsi qu'aux hyperpressions abdominales (toux, compression des habits, station pliée) ; il absorbe les tensions mécaniques de l'ovaire jusqu'à la paroi pelvienne postérieure.",
+        "Suspension vasculaire : en gainant les vaisseaux ovariens de fibres conjonctives et musculaires, il absorbe les tensions tubaires de l'ovaire."
+       ]
+      },
+      {
+       "cle": "Os — Sacrum (S2, S3, S4) et coccyx · vertèbres soudées (Co2, Co4, Co5)",
+       "genre": "couche « Os » de la cible",
+       "regle": "Pour chaque vertèbre, sa radiofréquence de 450 kHz à 1,5 MHz, par pas de 10 kHz, réglée indépendamment comme les ligaments.",
+       "Sacrum": [
+        "S2 · 2e vertèbre sacrée",
+        "S3 · 3e vertèbre sacrée",
+        "S4 · 4e vertèbre sacrée"
+       ],
+       "Coccyx · vertèbres soudées": [
+        "Co2 · 2e vertèbre coccygienne",
+        "Co4 · 4e vertèbre coccygienne",
+        "Co5 · 5e vertèbre coccygienne sacrée"
+       ]
+      }
+     ]
+    },
+    {
+     "stade": 4,
+     "app": "Clé électro Mac — fenêtre TECAR, zone « Abdomen 3D · bobines »",
+     "nom": "Abdomen 3D · 25 muscles à bobine",
+     "source": "svlbh-cleelectro-ios/CleElectroApp/Tecar/AbdomenBobines.swift",
+     "commit": "8078183 2026-12-13",
+     "entrees": [
+      {
+       "cle": "Abdomen 3D · bobines — 25 muscles à équiper d'une bobine Hi-EMS, l'intensité du champ magnétique par muscle",
+       "genre": "zone de la fenêtre",
+       "zone": "Abdomen 3D · bobines",
+       "regle": "Un clic sur un muscle le choisit ; l'interrupteur « Bobine » l'équipe d'une bobine ; le curseur « Intensité du champ magnétique » règle son intensité, de 0 à 100 %, à 50 % quand la bobine est posée.",
+       "mode_d_emploi": "Clic sur un muscle pour le choisir · glisser pour tourner · ⌥ + molette ou pincement pour zoomer",
+       "choix_des_couches": "Couches montrées à partir de",
+       "muscles_par_couche": [
+        {
+         "couche": "Superficielle",
+         "muscles": [
+          "Oblique externe (gauche et droit)"
+         ]
+        },
+        {
+         "couche": "Moyenne",
+         "muscles": [
+          "Grand droit de l'abdomen (gauche et droit)",
+          "Pyramidal de l'abdomen (gauche et droit)",
+          "Oblique interne (gauche et droit)"
+         ]
+        },
+        {
+         "couche": "Profonde",
+         "muscles": [
+          "Transverse de l'abdomen (gauche et droit)",
+          "Carré des lombes (gauche et droit)",
+          "Grand psoas (gauche et droit)",
+          "Iliaque (gauche et droit)"
+         ]
+        },
+        {
+         "couche": "Plancher pelvien",
+         "muscles": [
+          "Pubo-coccygien (releveur de l'anus) (gauche et droit)",
+          "Ilio-coccygien (releveur de l'anus) (gauche et droit)",
+          "Coccygien (gauche et droit)",
+          "Obturateur interne (gauche et droit)",
+          "Sphincter externe de l'anus"
+         ]
+        }
+       ],
+       "le_modele": "Le modèle est un corps masculin (BodyParts3D) : les muscles du périnée féminin n'y sont pas.",
+       "credits": "Modèle 3D : Z-Anatomy (Gauthier Kervyn, Marcin Zielinski, Lluis Vinent), d'après BodyParts3D (DBCLS) · CC BY-SA 4.0"
       }
      ]
     }
