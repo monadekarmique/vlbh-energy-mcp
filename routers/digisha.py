@@ -40,6 +40,7 @@ from routers.digisha_apprendre import APPRENDRE_CADRE, extraire as extraire_a_ap
 from routers.digisha_apprendre import apprendre_en_seance, extraire_appris, corriger_en_seance, extraire_corrige
 from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
 from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
+from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
@@ -1338,6 +1339,45 @@ async def garder_pieces_et_illustrations(seance: str | None, body, illus: list[d
         suivi.noter("illustrations", digisha_non_garde.MOTIF_ILLUSTRATIONS)
 
 
+async def signer_service(seau: str, chemin: str, secondes: int) -> str | None:
+    """Un lien temporaire vers un fichier d'un seau privé, signé avec la clé de SERVICE. None sur panne (jamais bloquant)."""
+    supa_url = os.environ.get("DIGISHA_SUPABASE_URL", "")
+    supa_key = os.environ.get("DIGISHA_SUPABASE_SERVICE_KEY", "")
+    if not supa_url or not supa_key:
+        return None
+    try:
+        r = await _http().post(f"{supa_url}/storage/v1/object/sign/{seau}/{chemin}", json={"expiresIn": secondes},
+                               headers={"apikey": supa_key, "Authorization": f"Bearer {supa_key}"}, timeout=10)
+        if r.status_code != 200:
+            log.warning("digisha — lien %s/%s HTTP %s : %s", seau, chemin[:12], r.status_code, extrait_journal(r.text))
+            return None
+        lien = (r.json() or {}).get("signedURL") or ""
+        return f"{supa_url}/storage/v1{lien}" if lien.startswith("/") else (lien or None)
+    except Exception as exc:
+        log.warning("digisha — lien %s/%s en erreur : %r", seau, chemin[:12], exc)
+        return None
+
+
+def outils_video(videos: "digisha_videos.Recherche", stade: int) -> dict:
+    """L'outil chercher_video (13.12.2026, DEC Patrick : au plus 5 vidéos de la Vidéothèque par réponse), dès VIDEO_STADE."""
+    if stade < digisha_videos.VIDEO_STADE:
+        return {}
+
+    async def chercher(entree: dict) -> str:
+        return await videos.chercher(str((entree or {}).get("requete") or ""))
+    return {digisha_videos.OUTIL_NOM: (digisha_videos.OUTIL, chercher)}
+
+
+async def videos_du_tour(text: str, videos: "digisha_videos.Recherche") -> tuple[str, list[dict]]:
+    """Retire les lignes ⟦Vidéo : …⟧ et rend les vidéos désignées (parmi celles que la recherche a rendues) en pièces."""
+    text, choix = digisha_videos.extraire(text)
+    if not choix:
+        return text, []
+    vids = await digisha_videos.pieces(choix, videos, signer_service, heure_zurich())
+    log.info("digisha — vidéos %s (recherches %s) → %d pièce(s)", [c["code"] for c in choix], videos.requetes, len(vids))
+    return text, vids
+
+
 def heure_zurich() -> str:
     return datetime.now(ZoneInfo("Europe/Zurich")).strftime("%Hh%M")
 
@@ -1976,6 +2016,8 @@ async def _digisha_chat(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    ajouter_au_systeme(payload, digisha_videos.VIDEO_CADRE if stade >= digisha_videos.VIDEO_STADE else "")   # 13.12.2026
+    videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
         await seances_srotas(_rpc_service)
     cible_imp = getattr(body, "proche_consultante_id", None) or (body.fil_consultante_id if body.mode == "fil" else None)
@@ -1995,7 +2037,7 @@ async def _digisha_chat(
             raise erreur_du_modele(resp, "chat")
         return resp.json()
 
-    data, recherches = await appeler_avec_savoirs(poster, payload, stade)
+    data, recherches = await appeler_avec_savoirs(poster, payload, stade, autres=outils_video(videos, stade))
     if recherches:
         usage_extra += f" savoirs={len(recherches)}"
         log.info("digisha — savoirs %s", recherches)
@@ -2037,14 +2079,15 @@ async def _digisha_chat(
     illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
+    text, vids = await videos_du_tour(text, videos)
     if depot_fil is None and moi:
         cible = body.fil_consultante_id if body.mode == "fil" else None
         depot_fil = (cible, await canal_digisha(authorization, moi, sur_soi=(cible is None),
                                                 choisi=body.canal, stx=(ident or {}).get("stx")))
     if depot_fil and moi:
         seance = await fil_digisha_deposer(authorization, depot_fil[0], depot_fil[1], derniere_question(body),
-                                           text + ("\n" + marques_illustrations(illus) if illus else ""), body.mode)
-        await garder_pieces_et_illustrations(seance, body, illus, suivi)
+                                           text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), body.mode)
+        await garder_pieces_et_illustrations(seance, body, illus + vids, suivi)
     if journal_permis(body):
         await log_exchange(
             "render-tuteur",
@@ -2056,7 +2099,7 @@ async def _digisha_chat(
             svlbh_id=(str(ident["svlbh_id"]) if ident and ident.get("svlbh_id") else None),
             supabase_user_id=caller_uid,
         )
-    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=illus or None,
+    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None,
                         heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
                         **suivi.champs())
 
@@ -2287,6 +2330,8 @@ async def _digisha_accompagnement(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    ajouter_au_systeme(payload, digisha_videos.VIDEO_CADRE if stade >= digisha_videos.VIDEO_STADE else "")   # 13.12.2026
+    videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
         await seances_srotas(_rpc_service)
     proprio = await cadres_de_seance(payload, authorization, moi_acc, cible_acc)
@@ -2318,7 +2363,7 @@ async def _digisha_accompagnement(
 
     data, recherches = await appeler_avec_savoirs(
         poster, payload, stade,
-        autres={digisha_signalement.OUTIL_NOM: (digisha_signalement.OUTIL, signaler)})
+        autres={digisha_signalement.OUTIL_NOM: (digisha_signalement.OUTIL, signaler), **outils_video(videos, stade)})
     if recherches:
         mesure_fil += f" savoirs={len(recherches)}"
         log.info("digisha — savoirs %s", recherches)
@@ -2364,9 +2409,10 @@ async def _digisha_accompagnement(
     illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
+    text, vids = await videos_du_tour(text, videos)
     if moi_acc and canal_acc:
         seance = await fil_digisha_deposer(authorization, cible_acc, canal_acc, derniere_question(body),
-                                           text + ("\n" + marques_illustrations(illus) if illus else ""), "accompagnement",
+                                           text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), "accompagnement",
                                            pour_elle=decoder_pour_elle(body))
         if cible_acc and prenom_cible and not decoder_pour_elle(body):
             # 2026-10-18f : les consignes du bloc adressé à SON prénom deviennent lisibles par la mentorée (porte du dépôt, jeton
@@ -2385,7 +2431,7 @@ async def _digisha_accompagnement(
             # fils_lisibles() (une fiche neuve, avant sa première séance), ou la base n'a pas répondu : le bloc « Consignes
             # pour … » de la réponse ne peut pas être posé.
             suivi.noter("consignes", digisha_non_garde.MOTIF_CONSIGNES, "prenom")
-        await garder_pieces_et_illustrations(seance, body, illus, suivi)
+        await garder_pieces_et_illustrations(seance, body, illus + vids, suivi)
     # Un fil en contexte n'entre JAMAIS dans digisha_chat_log (carte b8d68119) : la réponse peut le citer.
     if journal_permis(body):
         await log_exchange(
@@ -2395,6 +2441,6 @@ async def _digisha_accompagnement(
             svlbh_id=(str(ident["svlbh_id"]) if ident and ident.get("svlbh_id") else None),
             supabase_user_id=(str(ident["uid"]) if ident and ident.get("uid") else None),
         )
-    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=illus or None,
+    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None,
                         heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
                         **suivi.champs())
