@@ -68,6 +68,18 @@ def mots(requete: str) -> list[str]:
     return sortie[:8]
 
 
+def mots_requete(requete: str) -> list[str]:
+    """Les mots tels qu'écrits (minuscules, ACCENTS GARDÉS) pour la recherche en base : la configuration « french » de
+    Postgres ne retire pas les accents — mesuré le 13.12.2026, « energie | ancetres » ne trouve rien là où « énergie |
+    ancêtres » trouve la vidéo (premier essai de Patrick, 15h23 : trois recherches, aucune vidéo)."""
+    vus, sortie = set(), []
+    for m in re.findall(r"[^\W_]+", (requete or "").lower()):
+        if len(m) >= 3 and _plat(m) not in _VIDES and m not in vus:
+            vus.add(m)
+            sortie.append(m)
+    return sortie[:8]
+
+
 def mmss(s) -> str:
     s = int(float(s or 0))
     return f"{s // 60}:{s % 60:02d}"
@@ -112,6 +124,7 @@ class Recherche:
         self.requetes: list[str] = []
 
     async def _gardees(self, ms: list[str]) -> list[dict]:
+        """`ms` : mots_requete (accents gardés)."""
         """B : les vidéos déjà choisies pour les savoirs proches de la requête (au plus 5)."""
         if not ms:
             return []
@@ -140,9 +153,10 @@ class Recherche:
         self.requetes.append(str(requete)[:60])
         if not ms:
             return "Requête vide : donne quelques mots (une vibration, une émotion, un thème)."
-        gardees = await self._gardees(ms)
+        mr = mots_requete(requete)
+        gardees = await self._gardees(mr)
         par_id = {v["video_id"]: v for v in await self._videos(ids=[g["video_id"] for g in gardees])} if gardees else {}
-        trouvees = await self._videos(ms=ms)
+        trouvees = await self._videos(ms=mr)
 
         def score(v):     # nombre de mots présents dans le résumé et la transcription minutée
             t = _plat((v.get("titre") or "") + " " + (v.get("resume") or "") + " "

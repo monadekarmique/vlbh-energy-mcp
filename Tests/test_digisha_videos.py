@@ -94,3 +94,11 @@ def test_requete_vide():
     lire, appels = lire_factice()
     assert "Requête vide" in asyncio.run(dv.Recherche(lire).chercher("le la"))
     assert appels == []
+
+
+def test_la_recherche_en_base_garde_les_accents():
+    lire, appels = lire_factice()
+    asyncio.run(dv.Recherche(lire).chercher("énergie des ancêtres"))
+    import urllib.parse
+    fts = [urllib.parse.unquote(a) for a in appels if "recherche=fts" in a][0]
+    assert "énergie | ancêtres" in fts
