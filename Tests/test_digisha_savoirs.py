@@ -24,7 +24,7 @@ def test_tous_les_savoirs_sont_charges():
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
                                "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration",
-                               "tecar_post_partum"}
+                               "tecar_post_partum", "enepar"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
@@ -783,3 +783,43 @@ def test_le_savoir_tecar_de_la_cle_electro_mac():
     assert plancher["muscles"][-1] == "Sphincter externe de l'anus"
     assert muscles["le_modele"].startswith("Le modèle est un corps masculin (BodyParts3D)")
     assert "CC BY-SA 4.0" in muscles["credits"]
+
+
+def test_le_savoir_enepar_de_digisha():
+    """14.12.2026, Patrick (fenêtre digisha) : « ajouter le savoir Enepar à DiGiSha que nous allons affiner ». Le bouton
+    « EnePar » sous la saisie de DiGiSha (Clé électro, dès ST4 comme l'app) : la feuille, la ligne ⟦EnePar : …⟧, son
+    exemple, et les codes du soin enregistré que DiGiSha poursuit."""
+    S = "enepar"
+    assert S in sv.outil(4)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(3)["input_schema"]["properties"]["savoir"]["enum"]
+    assert "erreur" in json.loads(sv.chercher(S, "EnePar", 3))
+    (v,) = sv.SAVOIRS[S]["versions"]
+    assert v["stade"] == 4 and v["source"] == "svlbh-socle/Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaEnePar.swift"
+    assert "⟦EnePar : …⟧" in sv.SAVOIRS[S]["description"]
+    usage = _premier(S, "EnePar ce que c'est", 4)[1]
+    assert usage["genre"] == "usage" and len(usage["mots_de_patrick"]) == 2
+    assert "un bouton EnePar qui me donne la liste des énergies parasitaires" in usage["mots_de_patrick"][0]
+    assert "le niveau de grabularité est largement inférieur à ce que j'ai coché" in usage["mots_de_patrick"][1]
+    feuille = next(e for e in v["entrees"] if e["genre"] == "la liste")
+    assert feuille["cle"] == "EnePar — la feuille « EnePar — énergies parasitaires »"
+    assert feuille["lit"] == "mes soins « Épuisement » enregistrés, venus de cle_electro et priv1_de_ch, de tous mes comptes, les 100 plus récents"
+    assert feuille["un_soin"][0] == "le jour et l'heure de Zurich : « lundi 14 décembre à 01h14 » (« soin sans date » sinon)"
+    geste = next(e for e in v["entrees"] if e["genre"] == "geste")
+    assert "« Tu poursuis : « Épuisement — Sarcasm Energy » du 14.12 »" in geste["texte"]
+    marque = next(e for e in v["entrees"] if e["genre"] == "la marque")
+    assert marque["forme"][2].endswith("Gu, Phases, Victime, Abuseur, Méridiens, Porte temporaire, Porte permanente, "
+                                       "Statut (Statuts quand il y en a plusieurs)")
+    assert "« G7 validée — Victime : Calme · Porte temporaire : n° 99 »" in marque["nommes_par"]
+    ex = next(e for e in v["entrees"] if e["genre"] == "exemple")["ligne"]
+    assert ex.startswith("⟦EnePar : Sarcasm Energy — temporaire n° 14 (Énergie de sarcasme reçue, D1-D6) · soin « Épuisement » "
+                         "du lundi 14 décembre à 01h14, 3 générations validées sur 5\nG1 validée — Gu : Black Magick")
+    assert ex.endswith("\n110 Hz · Duo : féminin 114.45 Hz, masculin 130 Hz, battement 15.55 Hz⟧") and len(ex.split("\n")) == 9
+    codes = next(e for e in v["entrees"] if e["genre"] == "lecture du soin poursuivi")
+    assert codes["phases"] == ["0 = Survie", "1 = Pouvoir", "2 = Expression", "3 = Déconnexion"]
+    assert codes["statuts"] == ["O = Origine", "A = Accumulation", "R = Réduction", "T = Transmission"]
+    assert codes["roue_des_besoins"][:2] == ["s = Sécurité / Paix", "a = Autonomie"]
+    assert "3. Porte de la Nuque (GV16)" in codes["portes_temporaires"]
+    assert codes["portes_permanentes"][:2] == ["1. Porte du Sacrum (GV4)", "2. Porte du Sommet (GV20)"]
+    assert "obsid = Obsidienne noire" in codes["ids_des_pierres"] and len(codes["ids_des_pierres"]) == 8
+    # une recherche sur la marque elle-même trouve le savoir
+    assert json.loads(sv.chercher(S, "⟦EnePar", 4)).get("resultats")

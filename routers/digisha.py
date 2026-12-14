@@ -1154,7 +1154,9 @@ def bloc_decodage(d: dict | None) -> str:
     return ("## Le soin décodé que la personne poursuit\n"
             f"« {d.get('menu') or 'Décodage'} » du {quand}" + (f" — {pour}" if pour else "")
             + (f" (outil : {d.get('provenance')})" if d.get("provenance") else "") + ".\n"
-            "Elle vient de scanner le QR de ce décodage pour le poursuivre avec toi. Pars de ce qu'il contient : nomme où il en "
+            # 14.12.2026 : le soin repris vient aussi du bouton « EnePar » de la Clé électro (carte 990fb745), pas seulement du QR.
+            "Elle reprend ce décodage pour le poursuivre avec toi (elle a scanné son QR, ou l'a touché dans « EnePar »). "
+            "Pars de ce qu'il contient : nomme où il en "
             "est, ne lui redemande pas ce qui y est déjà mesuré. Le contenu, tel qu'enregistré :\n\n" + donnees_de_tiers("decodage", contenu))
 
 

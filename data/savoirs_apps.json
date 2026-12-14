@@ -14712,6 +14712,124 @@
     }
    ]
   },
+  "enepar": {
+   "titre": "EnePar — les énergies parasitaires de mes soins Épuisement, reprises dans DiGiSha",
+   "description": "Le bouton « EnePar » sous la saisie de DiGiSha, après « Clé » (Clé électro, dès ST4) : la liste des énergies parasitaires de mes soins Épuisement enregistrés, et la ligne ⟦EnePar : …⟧ qui part en tête du message quand on touche un soin — l'énergie nommée, puis tout ce qui est coché, génération par génération (Gu, Phases, Victime, Abuseur, méridiens, portes, statuts), le Fork galactique, les pierres, le 110 Hz · Duo. Quand un message commence par ⟦EnePar : …⟧, cherche ici comment la lire, et les codes du soin enregistré que tu poursuis (phase 1, statut « A », « s|Écoute », porte 3).",
+   "versions": [
+    {
+     "stade": 4,
+     "app": "DiGiSha — le bouton « EnePar » sous la saisie (Clé électro)",
+     "nom": "EnePar — la feuille, la ligne ⟦EnePar : …⟧, les codes du soin enregistré",
+     "source": "svlbh-socle/Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaEnePar.swift",
+     "commit": "09b37e8 2026-12-14",
+     "entrees": [
+      {
+       "cle": "EnePar — ce que c'est",
+       "genre": "usage",
+       "texte": "« EnePar » est un bouton sous la saisie de DiGiSha, juste après « Clé ». Il ouvre la feuille « EnePar — énergies parasitaires » : les énergies parasitaires de mes soins Épuisement enregistrés. Toucher un soin : DiGiSha poursuit ce soin, et une ligne ⟦EnePar : …⟧ entre en tête de la saisie ; elle nomme l'énergie, puis tout ce qui est coché. Rien n'est écrit en base.",
+       "mots_de_patrick": [
+        "14.12.2026, peu avant 01h20 (Clé électro) : « je viens de valider 3 Générations d'énergie temporaire de sarcasme dur 3 Générations et de sauvagarder cette séance , à côté de la clé sous la partie de saisie de mon chat avec DiGiSha, j'aikmerais un bouton EnePar qui me donne la liste des énergies parasitaires dans laquelle je oeux réccupérer ce que je viens de sauvarder »",
+        "14.12.2026 vers 03h35, sur la Clé électro Mac 2026121308 : « ça affiche et je peux voir mais le niveau de grabularité est largement inférieur à ce que j'ai coché »"
+       ],
+       "ou": "la Clé électro, la seule app qui donne mes soins à DiGiSha (le bouton n'apparaît que là) ; elle s'ouvre à partir de ST4",
+       "a_lire": "Une ligne ⟦EnePar : …⟧ en tête d'un message, c'est ce que la personne a coché dans ce soin, nommé. Le soin que tu poursuis est le même soin, tel qu'enregistré : des numéros et des codes (voir « EnePar — les codes du soin enregistré »). Pars de ce qui est coché ; ne lui redemande pas ce qui y est déjà."
+      },
+      {
+       "cle": "EnePar — la feuille « EnePar — énergies parasitaires »",
+       "genre": "la liste",
+       "lit": "mes soins « Épuisement » enregistrés, venus de cle_electro et priv1_de_ch, de tous mes comptes, les 100 plus récents",
+       "range": "par énergie parasitaire du catalogue (les permanentes puis les temporaires de chaque soin). L'énergie soignée le plus récemment vient en tête, ouverte ; à date égale, l'ordre du catalogue. Un numéro inconnu est écarté.",
+       "une_energie": "« numéro · nom », puis « Temporaire » ou « Permanente » · sa description, et le nombre de soins qui la portent",
+       "un_soin": [
+        "le jour et l'heure de Zurich : « lundi 14 décembre à 01h14 » (« soin sans date » sinon)",
+        "le bilan : « 3 générations validées sur 5 » (« aucune génération » sinon)",
+        "« iPhone » quand le soin vient de Priv-1 de-CH (provenance priv1_de_ch)",
+        "puis tout ce qui est coché, les mêmes lignes que dans ⟦EnePar : …⟧ (sans la première)"
+       ],
+       "vide": "Aucun soin Épuisement enregistré avec une énergie parasitaire."
+      },
+      {
+       "cle": "EnePar — toucher un soin",
+       "genre": "geste",
+       "texte": "DiGiSha poursuit ce soin : c'est la reprise d'un décodage, le serveur lit le soin enregistré, et l'écran dit « Tu poursuis : « Épuisement — Sarcasm Energy » du 14.12 ». La ligne ⟦EnePar : …⟧ entre en tête de la saisie, une seule fois ; on écrit sa question après, puis on envoie. Rien n'est écrit en base."
+      },
+      {
+       "cle": "EnePar — la ligne ⟦EnePar : …⟧",
+       "genre": "la marque",
+       "forme": [
+        "1re ligne : « <énergie> — <permanente|temporaire> n° <numéro> (<description>, <niveau>) · soin « <menu> » du <jour et heure>, <bilan> »",
+        "puis une ligne par génération : « G<n> validée — … » ou « G<n> non validée — … » ; une génération non validée où rien n'est coché est tue",
+        "dans une génération, dans cet ordre, séparés par « · » : Gu, Phases, Victime, Abuseur, Méridiens, Porte temporaire, Porte permanente, Statut (Statuts quand il y en a plusieurs)",
+        "puis « Fork galactique : principal <code> · secondaires <codes> »",
+        "puis une ligne par pierre : « Pierre : <nom> — <volume> <unité>, <minutes> min, <jours> jours, validée|non validée »",
+        "puis « 110 Hz · Duo : féminin <Hz>, masculin <Hz>, battement <Hz> »"
+       ],
+       "nommes_par": "les catalogues du socle : énergies parasitaires, phases, statuts, roue des besoins (Victime et Abuseur : « besoin (catégorie) »), portes énergétiques (« numéro. nom (point) »), pierres. Un code inconnu reste tel quel : « G7 validée — Victime : Calme · Porte temporaire : n° 99 ».",
+       "pourquoi": "14.12.2026 vers 03h35, sur la Clé électro Mac 2026121308 : « ça affiche et je peux voir mais le niveau de grabularité est largement inférieur à ce que j'ai coché »",
+       "note": "les crochets ⟦ ⟧ sont retirés du contenu"
+      },
+      {
+       "cle": "EnePar — exemple de ligne",
+       "genre": "exemple",
+       "source": "le soin de référence des tests du socle (DiGiShaEneParTests.swift)",
+       "ligne": "⟦EnePar : Sarcasm Energy — temporaire n° 14 (Énergie de sarcasme reçue, D1-D6) · soin « Épuisement » du lundi 14 décembre à 01h14, 3 générations validées sur 5\nG1 validée — Gu : Black Magick · Phases : Pouvoir, Expression, Déconnexion · Victime : Écoute (Sécurité / Paix) · Porte temporaire : 3. Porte de la Nuque (GV16) · Porte permanente : 1. Porte du Sacrum (GV4) · Statut : Accumulation\nG2 validée — Gu : Spell · Phases : Pouvoir, Déconnexion · Victime : Amour (Sécurité / Paix) · Abuseur : Respect pour mes efforts (Respect) · Méridiens : KI · Porte permanente : 3. Multiples portes\nG3 validée — Gu : Abuse Energy, Archon/Reptilian, Biblical Dark Entity, Energetic Rope, Incubus/Succubus, Spell, Spiritual Bypassing, Stain · Phases : Expression, Déconnexion · Victime : Respect pour mes idées (Respect) · Abuseur : Intimité (Sécurité / Paix) · Méridiens : GB, HT, KI, LR, LU, PC, SP · Porte permanente : 1. Porte du Sacrum (GV4)\nG4 non validée — Phases : Pouvoir, Déconnexion · Porte permanente : 2. Porte du Sommet (GV20)\nG5 non validée — Gu : Spiritual Bypassing, Stain · Phases : Survie, Pouvoir · Statut : Origine\nFork galactique : secondaires 18, 19, 53, 119, 519\nPierre : Obsidienne noire — 4 t, 15 min, 25 jours, non validée\n110 Hz · Duo : féminin 114.45 Hz, masculin 130 Hz, battement 15.55 Hz⟧"
+      },
+      {
+       "cle": "EnePar — les codes du soin enregistré",
+       "genre": "lecture du soin poursuivi",
+       "texte": "Le soin que DiGiSha poursuit arrive tel qu'enregistré : des numéros et des codes. Les voici, nommés comme la ligne ⟦EnePar : …⟧ les nomme.",
+       "energies": "energies.permanentes, energies.temporaires : numéros du catalogue (savoir « energies_parasitaires » : « permanente 14 », « temporaire 14 »)",
+       "generations": "generations[] : id = numéro de la génération, validated, gu, phases, victime, abuseur, meridiens, porteTemp, portePerm, statuts",
+       "phases": [
+        "0 = Survie",
+        "1 = Pouvoir",
+        "2 = Expression",
+        "3 = Déconnexion"
+       ],
+       "statuts": [
+        "O = Origine",
+        "A = Accumulation",
+        "R = Réduction",
+        "T = Transmission"
+       ],
+       "victime_et_abuseur": "« catégorie|besoin » de la roue des besoins : « s|Écoute » = Écoute (Sécurité / Paix)",
+       "roue_des_besoins": [
+        "s = Sécurité / Paix",
+        "a = Autonomie",
+        "e = Expression",
+        "r = Respect",
+        "k = Acceptation / Groupe",
+        "j = Jeu / Créa",
+        "c = Corps"
+       ],
+       "portes_temporaires": [
+        "1. Porte du Plexus (CV12)",
+        "2. Porte du Cœur (CV17)",
+        "3. Porte de la Nuque (GV16)"
+       ],
+       "portes_permanentes": [
+        "1. Porte du Sacrum (GV4)",
+        "2. Porte du Sommet (GV20)",
+        "3. Multiples portes"
+       ],
+       "fork": "fork.principal, fork.secondaires : les codes du Fork galactique",
+       "pierres": "pierres[] : id, volume et unit, duration_min, duration_days, validated",
+       "ids_des_pierres": [
+        "tourm = Tourmaline noire",
+        "obsid = Obsidienne noire",
+        "nuum = Nuummite (3.5 Ga)",
+        "shung = Shungite élite I",
+        "aegir = Aegyrine",
+        "apache = Apache Tears",
+        "labra = Labradorite",
+        "kyani = Kyanite noire"
+       ],
+       "duo110": "duo110.feminin.hz, duo110.masculin.hz, duo110.battement"
+      }
+     ]
+    }
+   ]
+  },
   "heritages_transgenerationnels": {
    "titre": "Intégration des héritages transgénérationnels — Comment savoir si vous avez une entité en vous",
    "description": "Le modèle d'auto-soin « Intégration des héritages transgénérationnels » (T2 Palette de Lumière — endo) : la vidéo « Comment savoir si vous avez une entité en vous (9:27) », mot pour mot — ce qu'est une entité, les 3 catégories (parasites, petites entités, grosses entités), « nous en avons toutes », et les symptômes localisés (elles se nourrissent de la souffrance et aggravent les symptômes là où elles se posent : muscle, vésicule, utérus, vessie). Le texte transcrit s'arrête à 3:49 : la suite de la vidéo n'est pas dans la base.",
@@ -16849,7 +16967,7 @@
      "app": "Cartes d'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »",
      "nom": "La règle, 3 exemples, les combinaisons des totaux 1 à 999 (200 dizaines)",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift",
-     "commit": "13547b5 2026-12-13",
+     "commit": "af3307b 2026-12-14",
      "entrees": [
       {
        "cle": "Gématrie des cartes d'audit — du nombre visé au nombre de combinaisons (la règle de l'app)",

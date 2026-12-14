@@ -171,6 +171,18 @@ const S = {
     'Clé électro Mac — la séance Épuisement', 4],
   epuisementPayload: ['svlbh-cleelectro-ios', 'CleElectroApp/Epuisement/EpuisementPayloadComplet.swift',
     'Clé électro Mac — le soin Épuisement enregistré', 4],
+  // 14.12.2026, Patrick (fenêtre digisha) : « ajouter le savoir Enepar à DiGiSha que nous allons affiner ». « EnePar » est
+  // le bouton sous la saisie de DiGiSha, après « Clé » (socle 0.2.42 puis 0.2.44, carte 990fb745) : les énergies
+  // parasitaires de mes soins Épuisement, et la ligne ⟦EnePar : …⟧ qui part avec le message. Seule la Clé électro lui
+  // donne mes soins, et elle s'ouvre à partir de ST4 (Patrick, 19.11.2026 : « App életro épuisement depuis ST4 ») → ST4.
+  enepar: ['svlbh-socle', 'Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaEnePar.swift',
+    'DiGiSha — le bouton « EnePar » sous la saisie (Clé électro)', 4],
+  // lus pour EnePar : l'exemple (le soin de référence des tests du socle), la place du bouton, le bandeau de la reprise,
+  // et ce que la Clé électro lit en base
+  eneparTests: ['svlbh-socle', 'Tests/SVLBHSocleTests/DiGiShaEneParTests.swift', 'DiGiSha — EnePar, tests du socle', 4],
+  eneparVue: ['svlbh-socle', 'Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaVue.swift', 'DiGiSha — l\'écran', 4],
+  eneparReprise: ['svlbh-socle', 'Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaReprise.swift', 'DiGiSha — la reprise d\'un soin', 4],
+  eneparCle: ['svlbh-cleelectro-ios', 'CleElectroApp/DiGiSha/DiGiShaCleElectro.swift', 'Clé électro — DiGiSha et ses lectures', 4],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1275,6 +1287,176 @@ function ficheGenerationEpuisement() {
     { cle: 'Épuisement — Abuseur et Victime (roue des besoins)', genre: 'menu de la fiche de génération',
       choix: 'un besoin pour l\'Abuseur, un pour la Victime', roue },
   ];
+}
+
+// ── EnePar : le bouton de DiGiSha qui reprend un soin Épuisement enregistré (socle, carte 990fb745) ───────────────────
+// Tout est lu dans le code : les mots de Patrick (en-tête du fichier), la feuille, la ligne ⟦EnePar : …⟧ et son exemple
+// (le soin de référence des tests du socle), ce que la Clé électro lit en base, et les codes du soin enregistré nommés
+// par les catalogues du socle. Un texte qui change casse l'extraction : on relit le code avant de réécrire le savoir.
+function enepar() {
+  const quoi = 'EnePar';
+  const sw = lire('enepar'), tests = lire('eneparTests'), vue = lire('eneparVue'), reprise = lire('eneparReprise');
+  const cle = lire('eneparCle'), epu = lire('epuisement'), portes = lire('portes'), pierres = lire('pierres');
+  const un = (code, re, nom) => { const m = code.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  const entre = (code, debut, fin, nom) => {
+    const d = code.indexOf(debut), f = d < 0 ? -1 : code.indexOf(fin, d + debut.length);
+    if (d < 0 || f < 0) throw new Error(`${quoi} : ${nom} introuvable`);
+    return code.slice(d + debut.length, f);
+  };
+  // des littéraux Swift collés par « + » font une chaîne ; une virgule hors littéral sépare deux éléments
+  const litteraux = (bloc) => {
+    const sortie = [];
+    let cur = null;
+    for (const m of bloc.matchAll(/"((?:[^"\\]|\\.)*)"|(,)/g)) {
+      if (m[2]) { if (cur !== null) sortie.push(cur); cur = null; } else cur = (cur ?? '') + chaineSwift(m[1]);
+    }
+    if (cur !== null) sortie.push(cur);
+    return sortie;
+  };
+  const chaines = (bloc) => [...bloc.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+
+  // les mots de Patrick, tels que l'en-tête du fichier les cite
+  const entete = sw.slice(0, sw.indexOf('\nimport SwiftUI')).split('\n').map((l) => l.replace(/^\/\/ ?/, '')).join(' ')
+    .replace(/\s+/g, ' ');
+  const mots = [...entete.matchAll(/Patrick, (14\.12\.2026[^:«]*?) : « ([^»]+?) »/g)].map((m) => `${m[1].trim()} : « ${m[2].trim()} »`);
+  if (mots.length !== 2) throw new Error(`${quoi} : ${mots.length} paroles de Patrick dans l'en-tête au lieu de 2`);
+
+  const titre = un(sw, /static let titre = "([^"]+)"/, 'le nom du bouton');
+  const titreFeuille = un(sw, /static let titreFeuille = "([^"]+)"/, 'le titre de la feuille');
+  const vide = un(sw, /static let vide = "([^"]+)"/, 'le texte d\'une liste vide');
+  const iCle = vue.indexOf('etiquette("Clé", "paintpalette")'), iEne = vue.indexOf('etiquette(SVLBHEnePar.titre, "ant")');
+  if (iCle < 0 || iEne < iCle) throw new Error(`${quoi} : le bouton n'est plus après « Clé » sous la saisie`);
+  exige(vue, 'la reprise', ['if backend.offreEnePar {',
+    'if !input.contains(m) { input = input.isEmpty ? m + "\\n" : m + "\\n" + input }']);
+  exige(reprise, 'le bandeau', ['"Tu poursuis : « %@ » du %02d.%02d"']);
+
+  // ce que la Clé électro lit en base
+  const lecture = entre(cle, 'l.soinsEnePar = {', 'l.blocagesSuppressionFiches', 'la lecture de mes soins');
+  exige(lecture, 'la lecture de mes soins', ['rpc("mes_alias")', 'from("decodages_v0")', '.order("created_at", ascending: false)']);
+  const menu = un(lecture, /\.eq\("menu", value: "([^"]+)"\)/, 'le menu lu');
+  const provenances = chaines(un(lecture, /\.in\("provenance", values: \[([^\]]+)\]\)/, 'les provenances lues'));
+  const limite = Number(un(lecture, /\.limit\((\d+)\)/, 'le nombre de soins lus'));
+  const iphone = un(sw, /case "priv1_de_ch": return "([^"]+)"/, 'l\'origine iPhone');
+
+  // la feuille et la ligne
+  exige(sw, 'la feuille', ['if let premier = g.first { ouvertes = [premier.id] }', 'Button("Annuler")',
+    'Text("\\(g.soins.count)")', '"soin sans date"', '"aucune génération"', 'TimeZone(identifier: "Europe/Zurich")']);
+  exige(sw, 'la ligne', ['let tete = "\\(e.nom) — \\(famille) n° \\(e.numero) (\\(e.description), \\(e.niveau)) · soin « \\(menu) » du \\(quand), \\(bilan)"',
+    '"⟦EnePar : \\(texte', 'gens.filter { !$0.detail.isEmpty || $0.validee }', '"G\\(numero) \\(validee ? "validée" : "non validée")"',
+    '"Fork galactique : "', '"Pierre : "', '"110 Hz · Duo : "', 'separator: " · "']);
+  const ordre = chaines(entre(sw, 'public var detail: String {', 'public var ligne: String', 'le détail d\'une génération'))
+    .filter((t) => / : $/.test(t)).map((t) => t.replace(/ : $/, ''));
+  const champs = ordre.filter((t) => t !== 'Statuts').map((t) => (t === 'Statut' ? 'Statut (Statuts quand il y en a plusieurs)' : t));
+  if (champs.length !== 8) throw new Error(`${quoi} : ${champs.length} champs dans une génération au lieu de 8`);
+
+  // l'exemple : le soin de référence des tests du socle, recomposé et vérifié contre ce que les tests attendent
+  const lignes = litteraux(entre(tests, 'XCTAssertEqual(s.lignesDetail, [', '])', 'les lignes de l\'exemple'));
+  const prefixe = litteraux(entre(tests, 'm.hasPrefix(', '))', 'le début de l\'exemple')).join('');
+  const suffixe = litteraux(entre(tests, 'm.hasSuffix(', '))', 'la fin de l\'exemple')).join('');
+  const nb = Number(un(tests, /m\.components\(separatedBy: "\\n"\)\.count, (\d+)\)/, 'le nombre de lignes de l\'exemple'));
+  const exemple = `${prefixe.split('\n')[0]}\n${lignes.join('\n')}⟧`;
+  if (!exemple.startsWith(prefixe) || !exemple.endsWith(suffixe) || exemple.split('\n').length !== nb)
+    throw new Error(`${quoi} : l'exemple des tests ne se recompose plus`);
+  const quandEx = un(tests, /XCTAssertEqual\(s\.quand, "([^"]+)"\)/, 'la date de l\'exemple');
+  const bilanEx = un(tests, /XCTAssertEqual\(s\.bilan, "([^"]+)"\)/, 'le bilan de l\'exemple');
+  const bandeauEx = un(tests, /XCTAssertEqual\(r\.bandeau, "([^"]+)"\)/, 'le bandeau de l\'exemple');
+  const inconnu = un(tests, /XCTAssertEqual\(g\.ligne, "([^"]+)"\)/, 'la ligne d\'un code inconnu');
+
+  // les codes du soin enregistré, nommés par les catalogues du socle
+  exige(sw, 'la lecture du soin', ['p["generations"]', 'g["validated"]', 'g["gu"]', 'g["phases"]', 'g["victime"]',
+    'g["abuseur"]', 'g["meridiens"]', 'g["porteTemp"]', 'g["portePerm"]', 'g["statuts"]', 'p["fork"]', 'f["principal"]',
+    'f["secondaires"]', 'p["pierres"]', 'x["unit"]', 'x["duration_min"]', 'x["duration_days"]', 'p["duo110"]',
+    'd["battement"]', 'p["energies"]']);
+  const phase = un(epu, /enum Phase\b[^{]*\{([^]*?)\n\}/, 'enum Phase');
+  const phases = chaines(un(phase, /var label: String \{ \[([^\]]+)\]/, 'les phases')).map((p, i) => `${i} = ${p}`);
+  const statut = un(epu, /enum Statut\b[^{]*\{([^]*?)\n\}/, 'enum Statut');
+  const libStatuts = chaines(un(statut, /var label: String \{ \[([^\]]+)\]/, 'les statuts'));
+  const codesStatuts = chaines(un(statut, /\]\[\[([^\]]+)\]\.firstIndex/, 'les codes de statut'));
+  const roue = [...epu.matchAll(/RoueCategory\(id: "(\w+)", label: "([^"]+)"/g)].map((m) => `${m[1]} = ${m[2]}`);
+  const iT = portes.indexOf('static let temporaires'), iP = portes.indexOf('static let permanentes');
+  if (iT < 0 || iP < iT) throw new Error(`${quoi} : portes temporaires et permanentes introuvables`);
+  const nommer = (p) => `${p.numero}. ${p.nom}${p.point ? ` (${p.point})` : ''}`;
+  const portesT = appelsSwift(portes, 'PorteEnergetique', iT, iP).filter((p) => p.nom).map(nommer);
+  const portesP = appelsSwift(portes, 'PorteEnergetique', iP).filter((p) => p.nom).map(nommer);
+  const idsPierres = [...pierres.matchAll(/PierreSpec\(id:"(\w+)", nom:"([^"]+)"/g)].map((m) => `${m[1]} = ${m[2]}`);
+  if (phases.length !== 4 || libStatuts.length !== codesStatuts.length || roue.length < 5 || !portesT.length
+      || !portesP.length || idsPierres.length !== 8) throw new Error(`${quoi} : un catalogue du socle est illisible`);
+  for (const t of ['3. Porte de la Nuque (GV16)', '1. Porte du Sacrum (GV4)']) {
+    if (!portesT.concat(portesP).includes(t)) throw new Error(`${quoi} : la porte « ${t} » de l'exemple n'est plus au catalogue`);
+  }
+
+  const entrees = [
+    { cle: 'EnePar — ce que c\'est', genre: 'usage',
+      texte: `« ${titre} » est un bouton sous la saisie de DiGiSha, juste après « Clé ». Il ouvre la feuille « ${titreFeuille} » : `
+        + 'les énergies parasitaires de mes soins Épuisement enregistrés. Toucher un soin : DiGiSha poursuit ce soin, et une '
+        + 'ligne ⟦EnePar : …⟧ entre en tête de la saisie ; elle nomme l\'énergie, puis tout ce qui est coché. Rien n\'est '
+        + 'écrit en base.',
+      mots_de_patrick: mots,
+      ou: 'la Clé électro, la seule app qui donne mes soins à DiGiSha (le bouton n\'apparaît que là) ; elle s\'ouvre à partir de ST4',
+      a_lire: 'Une ligne ⟦EnePar : …⟧ en tête d\'un message, c\'est ce que la personne a coché dans ce soin, nommé. Le soin '
+        + 'que tu poursuis est le même soin, tel qu\'enregistré : des numéros et des codes (voir « EnePar — les codes du soin '
+        + 'enregistré »). Pars de ce qui est coché ; ne lui redemande pas ce qui y est déjà.' },
+    { cle: `EnePar — la feuille « ${titreFeuille} »`, genre: 'la liste',
+      lit: `mes soins « ${menu} » enregistrés, venus de ${provenances.join(' et ')}, de tous mes comptes, les ${limite} plus récents`,
+      range: 'par énergie parasitaire du catalogue (les permanentes puis les temporaires de chaque soin). L\'énergie soignée '
+        + 'le plus récemment vient en tête, ouverte ; à date égale, l\'ordre du catalogue. Un numéro inconnu est écarté.',
+      une_energie: '« numéro · nom », puis « Temporaire » ou « Permanente » · sa description, et le nombre de soins qui la portent',
+      un_soin: [`le jour et l'heure de Zurich : « ${quandEx} » (« soin sans date » sinon)`,
+        `le bilan : « ${bilanEx} » (« aucune génération » sinon)`,
+        `« ${iphone} » quand le soin vient de Priv-1 de-CH (provenance priv1_de_ch)`,
+        'puis tout ce qui est coché, les mêmes lignes que dans ⟦EnePar : …⟧ (sans la première)'],
+      vide },
+    { cle: 'EnePar — toucher un soin', genre: 'geste',
+      texte: 'DiGiSha poursuit ce soin : c\'est la reprise d\'un décodage, le serveur lit le soin enregistré, et l\'écran dit '
+        + `« ${bandeauEx} ». La ligne ⟦EnePar : …⟧ entre en tête de la saisie, une seule fois ; on écrit sa question `
+        + 'après, puis on envoie. Rien n\'est écrit en base.' },
+    { cle: 'EnePar — la ligne ⟦EnePar : …⟧', genre: 'la marque',
+      forme: ['1re ligne : « <énergie> — <permanente|temporaire> n° <numéro> (<description>, <niveau>) · soin « <menu> » du '
+        + '<jour et heure>, <bilan> »',
+      'puis une ligne par génération : « G<n> validée — … » ou « G<n> non validée — … » ; une génération non validée où '
+        + 'rien n\'est coché est tue',
+      `dans une génération, dans cet ordre, séparés par « · » : ${champs.join(', ')}`,
+      'puis « Fork galactique : principal <code> · secondaires <codes> »',
+      'puis une ligne par pierre : « Pierre : <nom> — <volume> <unité>, <minutes> min, <jours> jours, validée|non validée »',
+      'puis « 110 Hz · Duo : féminin <Hz>, masculin <Hz>, battement <Hz> »'],
+      nommes_par: 'les catalogues du socle : énergies parasitaires, phases, statuts, roue des besoins (Victime et Abuseur : '
+        + '« besoin (catégorie) »), portes énergétiques (« numéro. nom (point) »), pierres. Un code inconnu reste tel quel : '
+        + `« ${inconnu} ».`,
+      pourquoi: mots[1],
+      note: 'les crochets ⟦ ⟧ sont retirés du contenu' },
+    { cle: 'EnePar — exemple de ligne', genre: 'exemple',
+      source: 'le soin de référence des tests du socle (DiGiShaEneParTests.swift)', ligne: exemple },
+    { cle: 'EnePar — les codes du soin enregistré', genre: 'lecture du soin poursuivi',
+      texte: 'Le soin que DiGiSha poursuit arrive tel qu\'enregistré : des numéros et des codes. Les voici, nommés comme la '
+        + 'ligne ⟦EnePar : …⟧ les nomme.',
+      energies: 'energies.permanentes, energies.temporaires : numéros du catalogue (savoir « energies_parasitaires » : '
+        + '« permanente 14 », « temporaire 14 »)',
+      generations: 'generations[] : id = numéro de la génération, validated, gu, phases, victime, abuseur, meridiens, porteTemp, '
+        + 'portePerm, statuts',
+      phases,
+      statuts: codesStatuts.map((c, i) => `${c} = ${libStatuts[i]}`),
+      victime_et_abuseur: '« catégorie|besoin » de la roue des besoins : « s|Écoute » = Écoute (Sécurité / Paix)',
+      roue_des_besoins: roue,
+      portes_temporaires: portesT,
+      portes_permanentes: portesP,
+      fork: 'fork.principal, fork.secondaires : les codes du Fork galactique',
+      pierres: 'pierres[] : id, volume et unit, duration_min, duration_days, validated',
+      ids_des_pierres: idsPierres,
+      duo110: 'duo110.feminin.hz, duo110.masculin.hz, duo110.battement' },
+  ];
+  return {
+    titre: 'EnePar — les énergies parasitaires de mes soins Épuisement, reprises dans DiGiSha',
+    description: 'Le bouton « EnePar » sous la saisie de DiGiSha, après « Clé » (Clé électro, dès ST4) : la liste des énergies '
+      + 'parasitaires de mes soins Épuisement enregistrés, et la ligne ⟦EnePar : …⟧ qui part en tête du message quand on '
+      + 'touche un soin — l\'énergie nommée, puis tout ce qui est coché, génération par génération (Gu, Phases, Victime, '
+      + 'Abuseur, méridiens, portes, statuts), le Fork galactique, les pierres, le 110 Hz · Duo. Quand un message commence '
+      + 'par ⟦EnePar : …⟧, cherche ici comment la lire, et les codes du soin enregistré que tu poursuis (phase 1, statut '
+      + '« A », « s|Écoute », porte 3).',
+    versions: [version('enepar', 'EnePar — la feuille, la ligne ⟦EnePar : …⟧, les codes du soin enregistré', entrees)],
+  };
 }
 
 // ── Libération PN : les 120 programmes négatifs de défunts, 12 catégories de 10 ─────────────────────────────────────
@@ -2670,6 +2852,7 @@ const savoirs = {
   programmes_negatifs: programmesNegatifs(),
   cent_dix_hz: centDixHz(),
   energies_parasitaires: energiesParasitaires(),
+  enepar: enepar(),
   heritages_transgenerationnels: await heritages(),
   apres_liberation_bipolarite: await apresBipolarite(),
   montagnes_chateaux_d_eau: montagnes(),
