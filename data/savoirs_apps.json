@@ -17076,6 +17076,97 @@
     }
    ]
   },
+  "livre_t5": {
+   "titre": "Livre T5 · Pathologies transgénérationnelles — Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+   "description": "Le tome 5 tel que priv.svlbh.com/livres/t5 le publie, mot pour mot : Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre. Le test du chapitre : « Ce cas serait-il explicable par le sang ? » — le sang (le tome 3, les lignées, les générations) ou la monade (la famille d'âmes, les incarnations, sans lien de sang) ; les trois signes ; les trois cordes (verticale, diagonale, horizontale) ; le réveil et le tracé.",
+   "versions": [
+    {
+     "stade": 1,
+     "app": "Livre T5 (priv.svlbh.com/livres/t5)",
+     "nom": "6 entrées · 1 chapitre(s)",
+     "source": "svlbh-priv-web/src/lib/livres/tomes.ts",
+     "commit": "af87d2f 2026-12-13",
+     "entrees": [
+      {
+       "cle": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "genre": "chapitre du livre T5",
+       "tome": "T5 · Pathologies transgénérationnelles",
+       "ou": "priv.svlbh.com/livres/t5/le-sang-ou-la-monade",
+       "promesse": "À la fin de ce chapitre, tu sauras poser devant n'importe quel cas — le tien compris — la question qui dit s'il appartient à ce livre : le sang suffit-il à l'expliquer ?",
+       "sections": [
+        "Le sang ou la monade · 1 · Deux livres, deux chemins de transmission",
+        "Le sang ou la monade · 2 · Le test",
+        "Le sang ou la monade · 3 · Quand le sang et la monade sont là tous les deux",
+        "Le sang ou la monade · 4 · Dans ton app",
+        "Le sang ou la monade · 5 · Ton réveil et ton tracé"
+       ],
+       "dans_le_prochain_chapitre": "Dans le prochain chapitre : mesurer la monade — le score qui dit combien de lumière elle porte, et pourquoi l'on ne sort jamais d'un soin sans être revenu à 300 %."
+      },
+      {
+       "cle": "Le sang ou la monade · 1 · Deux livres, deux chemins de transmission",
+       "genre": "section d'un chapitre du livre T5",
+       "chapitre": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "contenu": [
+        "Le tome 3 de cette collection suit les lignées : ce qui passe par le sang. Ce tome-ci suit la monade : ce qui passe par la famille d'âmes et par toutes les âmes qu'elle a rencontrées (chapitre 1). Les deux livres parlent de ce qui se transmet. C'est précisément pour cela qu'il faut savoir, devant chaque cas, de quel côté il tombe.",
+        "Ce qui porte — Le sang — tome 3 : tes lignées ; La monade — ce tome : ta famille d'âmes et ta monade",
+        "Comment ça passe — Le sang — tome 3 : de haut en bas : du père au fils, de la mère à la fille ; La monade — ce tome : à travers les incarnations et les alliances, sans lien de sang",
+        "Ce qui le montre — Le sang — tome 3 : un arbre généalogique, une patiente zéro datée ; La monade — ce tome : le même verrou qui revient chez au moins deux personnes que rien ne relie par le sang"
+       ]
+      },
+      {
+       "cle": "Le sang ou la monade · 2 · Le test",
+       "genre": "section d'un chapitre du livre T5",
+       "chapitre": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "contenu": [
+        "Devant chaque cas de ce livre, nous posons une seule question :",
+        "« Ce cas serait-il explicable par le sang ? »",
+        "Si oui, il appartient au tome 3. S'il faut la monade pour que le cas tienne, il appartient à ce livre.",
+        "Regarde bien la forme de la question. Elle ne demande pas si le sang est présent : il l'est presque toujours, parce que les personnes qui comptent le plus pour nous sont souvent de notre famille. Elle demande si le sang suffit.",
+        "Le cas qui a ouvert ce livre répond au test d'un seul coup. Une femme entrée dans une famille par alliance — l'épouse du fils — porte au thorax le même verrou que cette famille, sans en avoir une goutte de sang : un pectus carinatum, et le même verrou dans douze de ses quatorze incarnations. Génétiquement impossible ; cohérent pour la monade. Tu le liras en entier dans la Partie II."
+       ]
+      },
+      {
+       "cle": "Le sang ou la monade · 3 · Quand le sang et la monade sont là tous les deux",
+       "genre": "section d'un chapitre du livre T5",
+       "chapitre": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "contenu": [
+        "La plupart du temps, le test ne tranche pas aussi vite. Le sang et la monade travaillent ensemble, et il faut apprendre à les voir l'un à côté de l'autre. Voici comment je le dis à propos de ce qu'on appelle la bipolarité :",
+        "« On est bipolaire sur plusieurs incarnations. C'est pour cela qu'il n'existe pas de libération rapide : les chaînes qui tiennent sont multidimensionnelles. »",
+        "« Et c'est précisément là le problème de ce qu'ils appellent la bipolarité : il y a des moments où c'est le corps mental, le corps atmique — donc la Monade — qui prend le dessus. »",
+        "Et dans le même souffle : « Quinze lignées en jeu, c'est une chance dans le malheur : cela veut dire que le travail a un bord. On remonte en général sur vingt-cinq générations pour être sûr d'avoir tout pris. »",
+        "Des générations d'un côté, des incarnations de l'autre. Les générations, c'est le sang. Les incarnations, c'est la monade. Le même cas parle les deux langues.",
+        "[encart « La leçon, sur priv » : le programme « bipolarite-transgenerationnelle » — priv.svlbh.com/programmes/bipolarite-transgenerationnelle]",
+        "Les deux cas de la Partie III t'apprendront à reconnaître le moment où le sang ne suffit plus. Garde dès maintenant trois signes :",
+        "1. L'adresse se compte en incarnations, pas en générations. Une tante cherche à se venger. Contre qui ? « Non sa mère dans 3 incarnations. » Cette adresse n'existe sur aucun arbre généalogique. « Le sang a porté la maladie ; la monade porte le mobile. »",
+        "2. La forme est une cohorte, pas un arbre. Une mère, un père, un frère : trois personnes du même sang. Mais ce qui les unit, « ce n'est pas d'être parents : c'est de partager le même pattern ». Et le nœud le plus ancien n'est pas chez quelqu'un, il est quelque part. « Le sang fournit l'occasion ; la cohorte fournit la structure. »",
+        "3. Le même verrou revient chez quelqu'un qui n'a pas le sang : c'est le cas fondateur."
+       ]
+      },
+      {
+       "cle": "Le sang ou la monade · 4 · Dans ton app",
+       "genre": "section d'un chapitre du livre T5",
+       "chapitre": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "contenu": [
+        "Dans Chroma 2, onglet Enseignement, section La semaine, le module 10 de la Semaine d'accélération, « Les cordes et les cohortes énergétiques », enseigne trois cordes : « Corde verticale (ma lignée), diagonale (oncles et tantes), horizontale (collègues, copines, même maternité, même nasse). Une corde = des âmes qui partagent la même fréquence ; elles repolluent les chroniques. » Et il porte ce geste :",
+        "« Dessiner ses trois cordes et la couleur de chacune. »",
+        "[encart : l'app chroma2, écran « Enseignement › La semaine › Semaine d'accélération › Module 10 », geste « Dessiner ses trois cordes et la couleur de chacune. »]",
+        "Fais-le avec le test de ce chapitre en tête. La corde verticale et la corde diagonale passent par le sang. La corde horizontale, non : les collègues, les copines, la même maternité, la même nasse n'ont pas ton sang. Ce qui vit sur elle, le sang ne suffit pas à l'expliquer."
+       ]
+      },
+      {
+       "cle": "Le sang ou la monade · 5 · Ton réveil et ton tracé",
+       "genre": "section d'un chapitre du livre T5",
+       "chapitre": "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre",
+       "contenu": [
+        "Demain matin, à ton réveil, lis ta clé chromatique. Pose ensuite ton tracé dessus : ton ressenti dessiné en suivant les teintes de couleur qui te ramènent au blanc, ce que nous appelons une clé chromatique.",
+        "[encart : l'outil cle-chromatique, mode reveil]",
+        "Puis prends ce qui te pèse le plus ce matin, et pose devant ton tracé la question de ce chapitre : le sang suffirait-il à l'expliquer ? Si oui, regarde tes cordes verticale et diagonale. Si non, regarde ta corde horizontale : c'est là que ta monade commence à se montrer."
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "soin_vifa_entites_familiales": {
    "titre": "Soin VIFA — répercussions spirituelles et médicales de la présence d'entités familiales (cockpit, Préparation Soins au Cabinet)",
    "description": "La page de préparation du soin VIFA (cockpit, lancée le 06.08.2026) : deux sources vidéo citées entières, José Chouraqui (neuro-training : le vertical et l'horizontal, son tableau blanc) et la vidéo apache (@knowledge.for.you50 : la respiration par le nez, le verrou) ; la lecture VLBH posée par-dessus (le vertical = le canal des VIFA, les présences qui y circulent, la porte et le verrou, les 5 portes canoniques) ; les 6 points qui attendent leur mesure en séance.",

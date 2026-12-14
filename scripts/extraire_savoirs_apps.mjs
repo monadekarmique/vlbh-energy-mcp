@@ -126,6 +126,12 @@ const S = {
   // sur son mot du 12.12).
   sp4Gongsun: ['svlbh-cockpit-web', 'contenus/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html',
     'SP4 Gongsun et les huit points confluents (cockpit, Articles AkaKarm)', 6],
+  // 14.12.2026, Patrick (fenêtre digisha) : « je veux ajouter à diGiSha  Partie I chapitre 3 du tome 5 : le sang et / ou la
+  // Monade sur priv.svlbh.com/livres/t5/le-sang-ou-la-monade ». Le chapitre tel que priv le publie (tomes.ts, généré depuis
+  // l'original par scripts/livres.py) ; son stade est celui que la garde du site exige pour son adresse
+  // (gardes-de-lecture.ts, niveauExige) : ST1 le 14.12 — l'extraction échoue si la garde change, au lieu de la deviner.
+  livreT5: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T5 (priv.svlbh.com/livres/t5)', 1],
+  livreGardes: ['svlbh-priv-web', 'src/lib/gardes-de-lecture.ts', 'priv.svlbh.com — qui lit quoi', 1],
   // 12.12.2026, Patrick : « sur cockpit.svlbh.com/soin-cabinet/vifa-entite-familiales je veux ajouter ce savoir à DiGiSha ».
   // La page est /soins-cabinet/vifa-entites-familiales (menu « Préparation Soins au Cabinet ») ; ce qu'elle montre vit dans
   // src/lib/cercle/soin-vifa-entites-familiales.ts, la page le met en forme (titres, étiquettes). Sa garde vient de la base
@@ -2454,6 +2460,83 @@ function sp4Gongsun() {
   };
 }
 
+// ── Livre T5 · Pathologies transgénérationnelles : les chapitres que Patrick a donnés à DiGiSha, tels que priv les publie ──
+// Un chapitre = une entrée (sa promesse, ses sections, la suite) + une entrée par section, mot pour mot.
+const CHAPITRES_T5 = ['le-sang-ou-la-monade'];   // Partie I · Chapitre 3 (Patrick, 14.12.2026)
+async function livreT5() {
+  const quoi = 'livre T5';
+  const { TOMES } = await module_('livreT5');
+  const { niveauExige } = await module_('livreGardes');
+  const tome = TOMES.t5;
+  if (!tome) throw new Error(`${quoi} : le tome t5 est absent de tomes.ts`);
+  const un = (h, re, nom) => { const m = h.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  const ent = (h) => h.replace(/&quot;/g, '"').replace(/&#x27;|&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const txt = (h) => ent((h ?? '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  // ce que le chapitre montre de l'app ou d'un outil, à l'endroit où il le montre
+  const encart = (json) => {
+    const e = JSON.parse(ent(json));
+    // sur priv, l'encart « La leçon, sur priv » mène au programme (texte-de-livre.tsx) ; son nom vient de la base
+    if (e.type === 'programme') return `[encart « La leçon, sur priv » : le programme « ${e.slug} » — priv.svlbh.com/programmes/${e.slug}]`;
+    if (e.type === 'app') return `[encart : l'app ${e.nom}${e.params?.ecran ? `, écran « ${e.params.ecran} »` : ''}`
+      + `${e.params?.geste ? `, geste « ${e.params.geste} »` : ''}]`;
+    if (e.type === 'outil') return `[encart : l'outil ${e.nom}${e.params?.mode ? `, mode ${e.params.mode}` : ''}]`;
+    if (e.type === 'image') return `[image : ${e.legende ?? e.objet}]`;
+    throw new Error(`${quoi} : encart de type inconnu « ${e.type} »`);
+  };
+  const blocs = (h) => [...h.matchAll(/<(p|ol|ul|blockquote|table|div)\b([^>]*)>([\s\S]*?)<\/\1>/g)].flatMap(([, b, attr, d]) => {
+    if (b === 'div') { const j = attr.match(/data-embed="([^"]+)"/); return j ? [encart(j[1])] : []; }
+    if (b === 'blockquote') return [`« ${txt(d)} »`];
+    if (b === 'ol') return [...d.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m, i) => `${i + 1}. ${txt(m[1])}`);
+    if (b === 'ul') return [...d.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => `• ${txt(m[1])}`);
+    if (b === 'table') {
+      const lignes = [...d.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd]>([\s\S]*?)<\/t[hd]>/g)].map((c) => txt(c[1])));
+      const [tete, ...corps] = lignes;
+      return corps.map((l) => `${l[0]} — ${tete.slice(1).map((t, i) => `${t} : ${l[i + 1]}`).join(' ; ')}`);
+    }
+    return [txt(d)];
+  }).filter(Boolean);
+
+  const entrees = [];
+  const niveaux = new Set();
+  for (const slug of CHAPITRES_T5) {
+    const c = tome.chapitres.find((x) => x.slug === slug);
+    if (!c) throw new Error(`${quoi} : le chapitre « ${slug} » n'est plus publié`);
+    const adresse = `/livres/t5/${slug}`;
+    niveaux.add(niveauExige(adresse) ?? 1);
+    const [avant, ...secs] = c.html.split(/(?=<h2\b)/);
+    const promesse = txt(un(avant, /<p><em>([\s\S]*?)<\/em><\/p>/, `la promesse de « ${slug} »`));
+    const sections = secs.map((sec) => {
+      const nom = txt(un(sec, /<h2\b[^>]*>([\s\S]*?)<\/h2>/, `un titre de section de « ${slug} »`));
+      const corps = sec.replace(/<h2\b[^>]*>[\s\S]*?<\/h2>/, '');
+      const fin = corps.lastIndexOf('<hr/>');
+      return { nom, contenu: blocs(fin >= 0 ? corps.slice(0, fin) : corps), reste: fin >= 0 ? corps.slice(fin) : '' };
+    });
+    if (!sections.length || sections.some((x) => !x.contenu.length)) throw new Error(`${quoi} : une section vide dans « ${slug} »`);
+    const suite = sections.at(-1).reste.match(/<p><em>([\s\S]*?)<\/em><\/p>/);
+    const court = c.titre.replace(/^Partie [IVX]+ · Chapitre \d+ — /, '').replace(/ : .*$/, '');
+    entrees.push({
+      cle: `T5 · ${c.titre}`, genre: 'chapitre du livre T5', tome: tome.titre,
+      ou: `priv.svlbh.com${adresse}`, promesse,
+      sections: sections.map((x) => `${court} · ${x.nom}`),
+      ...(suite ? { dans_le_prochain_chapitre: txt(suite[1]) } : {}),
+    }, ...sections.map((x) => ({ cle: `${court} · ${x.nom}`, genre: 'section d\'un chapitre du livre T5',
+      chapitre: `T5 · ${c.titre}`, contenu: x.contenu })));
+  }
+  if (niveaux.size !== 1 || [...niveaux][0] !== S.livreT5[3]) {
+    throw new Error(`${quoi} : la garde du site exige ST${[...niveaux].join('/ST')} ; le stade écrit ici est ST${S.livreT5[3]}`);
+  }
+  const titres = CHAPITRES_T5.map((s) => tome.chapitres.find((x) => x.slug === s).titre);
+  return {
+    titre: `Livre T5 · ${tome.titre.replace(/^T5 · /, '')} — ${titres.join(' ; ')}`,
+    description: `Le tome 5 tel que priv.svlbh.com/livres/t5 le publie, mot pour mot : ${titres.join(' ; ')}. `
+      + 'Le test du chapitre : « Ce cas serait-il explicable par le sang ? » — le sang (le tome 3, les lignées, les '
+      + 'générations) ou la monade (la famille d\'âmes, les incarnations, sans lien de sang) ; les trois signes ; les trois '
+      + 'cordes (verticale, diagonale, horizontale) ; le réveil et le tracé.',
+    versions: [version('livreT5', `${entrees.length} entrées · ${titres.length} chapitre(s)`, entrees)],
+  };
+}
+
 // ── Soin VIFA — entités familiales : la page de préparation du cockpit (Préparation Soins au Cabinet) ─────────────────
 // Les textes viennent du module de la page, tels quels (les verbatims des deux auteurs entiers, avec leurs adresses) ; la
 // page donne les titres et les étiquettes. Les vidéos et la capture du tableau restent dans leur seau privé, derrière la
@@ -3074,6 +3157,7 @@ const savoirs = {
   benshen_chrono_acupuncture: await benshen(),
   palette_de_lumiere: paletteDeLumiere(),
   sp4_gongsun: sp4Gongsun(),
+  livre_t5: await livreT5(),
   soin_vifa_entites_familiales: await soinVifaEntitesFamiliales(),
   gematrie_cartes_audit: gematrieAudit(),
   teinte_couleur_ame: await teinteCouleurAme(),

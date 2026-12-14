@@ -24,7 +24,7 @@ def test_tous_les_savoirs_sont_charges():
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
                                "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration",
-                               "tecar_post_partum", "enepar", "liberation_pn", "sp4_gongsun"}
+                               "tecar_post_partum", "enepar", "liberation_pn", "sp4_gongsun", "livre_t5"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
@@ -75,8 +75,10 @@ def test_le_stade_ferme_ce_qui_est_au_dessus():
 def test_sans_stade_pas_d_outil_et_en_st1_les_pages_publiques_seules():
     # 04.12.2026 : les pages 110 Hz de svlbh.com sont publiques → ST1. 08.12.2026 : la Semaine d'accélération aussi (une seule
     # version, stade 1 : Patrick, 21.11 « elle peut aller sur tous les modules », puis 08.12 « les 36 Modules sont ok pour
-    # DiGiSha 300% ») ; rien d'autre n'y descend.
-    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz", "semaine_acceleration"]
+    # DiGiSha 300% »). 14.12.2026 : le chapitre 3 du T5 (« le sang ou la monade »), que priv publie dès ST1 (garde du site) ;
+    # rien d'autre n'y descend.
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == [
+        "cent_dix_hz", "livre_t5", "semaine_acceleration"]
     assert sv.stade_de("ST4") == 4 and sv.stade_de(None) == 0 and sv.stade_de("ST6") == 6
 
 
@@ -256,9 +258,11 @@ def test_l_onglet_meridiens_mtc_de_vifa_entier():
 
 def test_les_pages_110_hz_de_svlbh_com():
     """04.12.2026 — Patrick : « je veux que DiGiSha possède le savoir de svlbh.com/110hz et svlbh.com/110hz/duo ». Pages
-    publiques : dès ST1 — et rien d'autre ne s'ouvre à ST1."""
-    assert [k for k, s in sv.SAVOIRS.items() if sv.versions_lisibles(s, 1)] == ["cent_dix_hz", "semaine_acceleration"]
-    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == ["cent_dix_hz", "semaine_acceleration"]
+    publiques : dès ST1 — avec la Semaine d'accélération (08.12) et le chapitre 3 du T5 (14.12), et rien d'autre."""
+    assert sorted(k for k, s in sv.SAVOIRS.items() if sv.versions_lisibles(s, 1)) == [
+        "cent_dix_hz", "livre_t5", "semaine_acceleration"]
+    assert sv.outil(0) is None and sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"] == [
+        "cent_dix_hz", "livre_t5", "semaine_acceleration"]
     cook = _premier("cent_dix_hz", "bascule des hémisphères Cook", 1)[1]
     assert "Effet spécifique : 110 Hz uniquement" in cook["faits"]
     assert _premier("cent_dix_hz", "Newgrange", 1)[1]["chambres"][0] == "Newgrange 110 Hz"
@@ -873,3 +877,21 @@ def test_la_palette_suit_le_rangement_des_articles_du_cockpit():
     # 14.12.2026 : le cockpit a rangé ses articles AkaKarm dans contenus/ (13042f3) ; le savoir suit, à ST2 comme avant
     (v,) = sv.SAVOIRS["palette_de_lumiere"]["versions"]
     assert v["stade"] == 2 and v["source"].endswith("contenus/dettes-akakarm-docs/palette-de-lumiere-presentation.html")
+
+
+def test_le_livre_t5_le_sang_ou_la_monade():
+    """Patrick, 14.12.2026 : « je veux ajouter à diGiSha  Partie I chapitre 3 du tome 5 : le sang et / ou la Monade sur
+    priv.svlbh.com/livres/t5/le-sang-ou-la-monade ». Le chapitre tel que priv le publie, au stade de la garde du site (ST1)."""
+    S = "livre_t5"
+    assert S in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    (v,) = sv.SAVOIRS[S]["versions"]
+    assert v["stade"] == 1 and v["source"] == "svlbh-priv-web/src/lib/livres/tomes.ts"
+    chapitre = v["entrees"][0]
+    assert chapitre["cle"] == "T5 · Partie I · Chapitre 3 — Le sang ou la monade : le test de chapitre"
+    assert chapitre["ou"] == "priv.svlbh.com/livres/t5/le-sang-ou-la-monade" and len(chapitre["sections"]) == 5
+    test = _premier(S, "le test explicable par le sang", 1)[1]
+    assert "« Ce cas serait-il explicable par le sang ? »" in test["contenu"]
+    signes = _premier(S, "trois signes cohorte incarnations", 1)[1]
+    assert [x[:2] for x in signes["contenu"] if x[:1].isdigit()] == ["1.", "2.", "3."]
+    cordes = _premier(S, "corde horizontale", 1)[1]
+    assert any("Corde verticale (ma lignée), diagonale (oncles et tantes)" in x for x in cordes["contenu"])
