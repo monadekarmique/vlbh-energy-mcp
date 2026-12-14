@@ -42,6 +42,7 @@ from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appe
 from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
 from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
+from routers import digisha_suites
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -1836,6 +1837,93 @@ async def savoirs_de_digisha(authorization: str | None = Header(None)):
     return {"commit": (os.environ.get("RENDER_GIT_COMMIT") or "")[:7] or None, "savoirs": SAVOIRS_APPS}
 
 
+# ── Des bulles du chat deviennent un savoir (14.12.2026, carte f8629bdf ; pose 2026-12-14e) ─────────────────────────────
+# Patrick choisit des bulles dans DiGiSha (Clé électro), DiGiSha propose un titre et un résumé, Patrick les corrige, choisit
+# le stade, enregistre : la suite devient le savoir vivant « suites_de_chat » (routers/digisha_suites.py). Patrick seul.
+class SuiteBulle(BaseModel):
+    role: Literal["user", "assistant"]
+    texte: str = Field(min_length=1, max_length=60_000)
+    heure: str | None = Field(default=None, max_length=20)
+
+
+class SuiteResumerRequest(BaseModel):
+    bulles: list[SuiteBulle] = Field(min_length=1, max_length=digisha_suites.MAX_BULLES)
+
+
+class SuiteEnregistrerRequest(BaseModel):
+    titre: str = Field(min_length=1, max_length=200)
+    stade: int = Field(ge=1, le=6)
+    resume: str = Field(min_length=1, max_length=20_000)
+    bulles: list[SuiteBulle] = Field(min_length=1, max_length=digisha_suites.MAX_BULLES)
+    app: str | None = Field(default=None, max_length=60)
+
+
+class SuiteRetirerRequest(BaseModel):
+    suite_id: str = Field(min_length=36, max_length=36)
+
+
+async def _proprietaire_seul(authorization: str | None) -> None:
+    if await _rpc_personne(authorization, "is_owner_st6", {}) is not True:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="réservé au propriétaire")
+
+
+@router.post("/suite/resumer")
+async def suite_resumer(body: SuiteResumerRequest, authorization: str | None = Header(None)):
+    """Les bulles choisies → {titre, resume, bulles} : ce que DiGiSha propose ; Patrick le corrige avant d'enregistrer."""
+    await _proprietaire_seul(authorization)
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not api_key:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="ANTHROPIC_API_KEY not configured")
+    bulles = digisha_suites.bulles_lisibles([b.model_dump() for b in body.bulles])
+    if not bulles:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="aucune bulle lisible")
+    modele = digisha_suites.SUITE_RESUME_MODEL
+    resp = await _http().post(
+        ANTHROPIC_URL,
+        json={"model": modele, "max_tokens": 4000, "output_config": {"effort": "low"},
+              "system": digisha_suites.SUITE_RESUME_SYSTEM,
+              "messages": [{"role": "user",
+                            "content": "Les bulles choisies :\n\n" + digisha_suites.texte_pour_resume(bulles)}]},
+        headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+        timeout=120,
+    )
+    if resp.status_code != 200:
+        raise erreur_du_modele(resp, "suite_resumer")
+    data = resp.json()
+    texte = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    journaliser_usage("suite_resumer", "suite", modele, data, len(bulles), 1)
+    await journaliser_cout("render-suite-resumer", "suite", modele, data)
+    return digisha_suites.lire_proposition(texte) | {"bulles": len(bulles)}
+
+
+@router.post("/suite/enregistrer")
+async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | None = Header(None)):
+    """Le titre, le stade, le résumé validé et les bulles → digisha_suite_savoir_enregistrer ; le savoir est relu aussitôt."""
+    await _proprietaire_seul(authorization)
+    bulles = digisha_suites.bulles_lisibles([b.model_dump() for b in body.bulles])
+    if not bulles:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="aucune bulle lisible")
+    suite = await _rpc_personne(authorization, "digisha_suite_savoir_enregistrer",
+                                {"p_titre": body.titre.strip(), "p_stade": body.stade, "p_resume": body.resume.strip(),
+                                 "p_bulles": bulles, "p_app": body.app}, timeout=15)
+    if not isinstance(suite, str):
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas gardé la suite")
+    await digisha_suites.suites(_rpc_service, force=True)
+    log.info("digisha — suite enregistrée %s ST%s %d bulles", suite[:8], body.stade, len(bulles))
+    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles)}
+
+
+@router.post("/suite/retirer")
+async def suite_retirer(body: SuiteRetirerRequest, authorization: str | None = Header(None)):
+    """La suite sort du savoir (la ligne reste en base, retiree_le)."""
+    await _proprietaire_seul(authorization)
+    r = await _rpc_personne(authorization, "digisha_suite_savoir_retirer", {"p_suite": body.suite_id})
+    if r is None:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas répondu")
+    await digisha_suites.suites(_rpc_service, force=True)
+    return {"retiree": r is True}
+
+
 @router.post("/chat", response_model=ChatResponse)
 async def digisha_chat(
     request: Request,
@@ -2022,6 +2110,7 @@ async def _digisha_chat(
     videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
         await seances_srotas(_rpc_service)
+    await digisha_suites.suites(_rpc_service)   # 14.12.2026 (carte f8629bdf) : les suites de chat choisies par Patrick
     cible_imp = getattr(body, "proche_consultante_id", None) or (body.fil_consultante_id if body.mode == "fil" else None)
     proprio = await cadres_de_seance(payload, authorization, moi, cible_imp)
     model = passer_en_5_5(payload, moi)
@@ -2336,6 +2425,7 @@ async def _digisha_accompagnement(
     videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
         await seances_srotas(_rpc_service)
+    await digisha_suites.suites(_rpc_service)   # 14.12.2026 (carte f8629bdf) : les suites de chat choisies par Patrick
     proprio = await cadres_de_seance(payload, authorization, moi_acc, cible_acc)
     if proprio and not cible_acc:
         ajouter_du_tour(payload, SONDAGE_CADRE)
