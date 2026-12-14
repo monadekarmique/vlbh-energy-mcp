@@ -12167,7 +12167,7 @@
   },
   "programmes_negatifs": {
    "titre": "Programmes négatifs de défunts — Libération PN",
-   "description": "Les 120 programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en 12 catégories (1. SUREXTENSION YANG, 2. DÉFICIENCE YIN, 3. STAGNATION QI FOIE, 4. VIDE DE RATE, 5. PEUR RÉNALE, 6. FEU DU CŒUR PERTURBÉ, 7. VIDE DE POUMON, 8. PARASITISME ÉNERGÉTIQUE, 9. HONTE ET CULPABILITÉ, 10. ABANDON ET REJET, 11. TRANSGÉNÉRATIONNEL, 12. CORPS ET SEXUALITÉ). Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». À côté, le menu FCD : les 7 fausses croyances directrices (« L'amour n'est pas sûr »…) — cherche « FCD 3 ».",
+   "description": "Les 120 programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en 12 catégories (1. SUREXTENSION YANG, 2. DÉFICIENCE YIN, 3. STAGNATION QI FOIE, 4. VIDE DE RATE, 5. PEUR RÉNALE, 6. FEU DU CŒUR PERTURBÉ, 7. VIDE DE POUMON, 8. PARASITISME ÉNERGÉTIQUE, 9. HONTE ET CULPABILITÉ, 10. ABANDON ET REJET, 11. TRANSGÉNÉRATIONNEL, 12. CORPS ET SEXUALITÉ). Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». Et les 7 fausses croyances directrices du menu FCD (« L'amour n'est pas sûr »…) — cherche « FCD 3 ». L'écran de l'onglet (trois niveaux, dodécaèdre ou icosaèdre au niveau 2) est le savoir « liberation_pn ».",
    "versions": [
     {
      "stade": 2,
@@ -12179,7 +12179,7 @@
       {
        "cle": "Libération PN — comment lire",
        "genre": "usage",
-       "texte": "Phase I — Libération hermétique des PN (programmes négatifs) de défunts. Le numéro « N.M » est le programme M de la catégorie N (12 catégories de 10, de 1.1 à 12.10) : « PN 3.4 » se cherche par sa clé « 3.4 ». Certains programmes portent la croyance de leur FCB Tronc. Dans l'onglet, le menu « Programmes Négatifs » se choisit avec le menu « FCD »."
+       "texte": "Phase I — Libération hermétique des PN (programmes négatifs) de défunts. Le numéro « N.M » est le programme M de la catégorie N (12 catégories de 10, de 1.1 à 12.10) : « PN 3.4 » se cherche par sa clé « 3.4 ». Certains programmes portent la croyance de leur FCB Tronc. Dans l'onglet Libération PN de Priv-1, Priv 2 de-CH et Priv 1 Mac, cette liste se choisit à trois niveaux, et le niveau 2 peut aussi être un dodécaèdre ou un icosaèdre : savoir « liberation_pn ». ChronoFu garde l'ancienne page : la liste et, à côté, le menu « FCD »."
       },
       {
        "cle": "1. SUREXTENSION YANG - Épuisement par l'action",
@@ -13251,7 +13251,7 @@
     },
     {
      "stade": 2,
-     "app": "Onglet Libération PN, menu FCD (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)",
+     "app": "Menu FCD de la page Libération NP (ChronoFu ; retiré de Priv-1, Priv 2 de-CH et Priv 1 Mac le 13.12.2026)",
      "nom": "FCD — 7 fausses croyances directrices",
      "source": "svlbh-core/Sources/SVLBHCore/Resources/fcd_select.json",
      "commit": "c20a535 2026-08-09",
@@ -13260,7 +13260,7 @@
        "cle": "FCD — les 7 fausses croyances directrices",
        "genre": "menu de l'onglet Libération PN",
        "sens": "FCD = fausses croyances directrices (svlbh-core, SVLBHPhaseIDatasets : « FCD — 7 fausses croyances directrices »)",
-       "dans_l_app": "onglet Libération PN : le menu « FCD », à côté du menu « Programmes Négatifs » ; un choix gardé par personne",
+       "dans_l_app": "retiré de l'onglet Libération PN de Priv-1, Priv 2 de-CH et Priv 1 Mac le 13.12.2026 (savoir « liberation_pn ») ; ChronoFu le garde, à côté du menu « Programmes Négatifs »",
        "items": [
         "1. « L'amour n'est pas sûr »",
         "2. « Je ne suis pas digne d'amour »",
@@ -14825,6 +14825,74 @@
         "kyani = Kyanite noire"
        ],
        "duo110": "duo110.feminin.hz, duo110.masculin.hz, duo110.battement"
+      }
+     ]
+    }
+   ]
+  },
+  "liberation_pn": {
+   "titre": "Libération PN — l'écran : trois niveaux de programmes négatifs, le niveau 2 en dodécaèdre ou icosaèdre",
+   "description": "L'écran de l'onglet Libération PN (« Libérations hermétiques · PN de défunts ») dans Priv-1, Priv 2 de-CH et Priv 1 Mac : trois niveaux de programmes négatifs légèrement imbriqués ; au niveau 2, programme négatif (la liste des 120), dodécaèdre ou icosaèdre ; la phrase du fond (« La libération s'opère toujours d'abord par le fond ») ; ce qui a été retiré le 13.12.2026 (le menu FCD). Les 120 programmes eux-mêmes sont dans le savoir « programmes_negatifs ».",
+   "versions": [
+    {
+     "stade": 2,
+     "app": "Onglet Libération PN (Priv 2 de-CH ; même vue dans Priv-1 et Priv 1 Mac)",
+     "nom": "Libération PN — l'écran, ses trois niveaux et la forme du niveau 2",
+     "source": "svlbh-demandes/Sources/SVLBHPriv1/Views/LiberationNPDeChView.swift",
+     "commit": "ab6fbc3 2026-12-14",
+     "entrees": [
+      {
+       "cle": "Libération PN — l'écran",
+       "genre": "écran de l'onglet Libération PN",
+       "titre_de_l_ecran": "Libérations hermétiques · PN de défunts",
+       "onglet": "Libération PN",
+       "demande_de_patrick": "13.12.2026, sur l'iPhone (Priv 2 de-CH) : « on construit sur cette vue 3 niveaux de Programmes négatifs que j'aimerais légèrement imbriqués visuellement »",
+       "texte": "L'onglet « Libération PN » ouvre l'écran « Libérations hermétiques · PN de défunts » : trois zones de programmes négatifs l'une sous l'autre, chacune un peu moins large que la précédente (légèrement imbriquées), puis la phrase du fond. Les trois zones lisent le même catalogue des 120 programmes négatifs (savoir « programmes_negatifs ») ; le niveau 2 peut aussi être un dodécaèdre ou un icosaèdre.",
+       "qui_le_voit": "toutes (DEC Patrick 04.11.2026 : « on supprime cette condition pour tous »), dans Priv-1, Priv 2 de-CH et Priv 1 Mac ; une consultante sans programme actif ne le voit pas (DEC Patrick 07.12 : « NON cette consultante sans programme actif ne doit pas voir cet onglet ») ; Patrick le voit toujours"
+      },
+      {
+       "cle": "Libération PN — les trois niveaux",
+       "genre": "écran de l'onglet Libération PN",
+       "niveaux": [
+        "Niveau 1 : un programme négatif de la liste des 120 — retrait 0 pt de chaque côté ; choix gardé sous « sel_programme_negatif »",
+        "Niveau 2 : Programme négatif (la liste des 120), Dodécaèdre ou Icosaèdre — retrait 16 pt de chaque côté ; choix gardé sous « sel_programme_negatif_n2 »",
+        "Niveau 3 : un programme négatif de la liste des 120 — retrait 32 pt de chaque côté ; choix gardé sous « sel_programme_negatif_n3 »"
+       ],
+       "texte": "Chaque niveau garde son propre choix. Le niveau 1 garde la clé d'avant les niveaux (« sel_programme_negatif ») : le programme déjà choisi avant le 13.12.2026 y reste. Une zone sans choix dit « Choisir… » ; dans la liste, « — Aucun — » retire le choix. Le numéro du programme choisi s'affiche dans un carré vert, devant son texte."
+      },
+      {
+       "cle": "Libération PN — niveau 2 : programme négatif, dodécaèdre ou icosaèdre",
+       "genre": "écran de l'onglet Libération PN",
+       "demande_de_patrick": "14.12.2026, sur l'iPhone (Priv 2 de-CH) : « pour le programme négatif niveau 2 - je peux avoir soit un programme négatifs 02 avec liste déroulante comme ici soi un dodécaèdre soit un icosaèdre »",
+       "formes": [
+        "0 = Programme négatif",
+        "1 = Dodécaèdre",
+        "2 = Icosaèdre"
+       ],
+       "texte": "La zone du niveau 2 choisit d'abord sa forme, dans un menu à droite de « Niveau 2 » : Programme négatif, Dodécaèdre ou Icosaèdre. Programme négatif : la liste des 120, comme aux niveaux 1 et 3. Dodécaèdre ou Icosaèdre : le nom de la forme, dans un cadre doré. Le programme choisi au niveau 2 reste gardé quand la forme change : revenir à « Programme négatif » le retrouve. La forme suit la personne d'un appareil à l'autre (« sel_programme_negatif_n2_forme » : 0, 1 ou 2) ; une valeur inconnue revient à « Programme négatif ».",
+       "android": "même menu et mêmes trois formes dans le code de Priv-1 Android (Programme négatif, Dodécaèdre, Icosaèdre)"
+      },
+      {
+       "cle": "Libération PN — la phrase du fond",
+       "genre": "texte de l'écran Libération PN",
+       "remarque": "La libération s'opère toujours d'abord par le fond",
+       "reference": "Contractures musculaires localisées et douloureuses (trigger points ou nœuds énergétiques situés près de l'accumulation d'ondes de choc radiales).",
+       "texte": "Sous les trois niveaux, les mots de Patrick (13.12.2026), tels quels : « La libération s'opère toujours d'abord par le fond », puis la référence aux contractures."
+      },
+      {
+       "cle": "Libération PN — le choix suit la personne",
+       "genre": "écran de l'onglet Libération PN",
+       "texte": "Chaque choix (les trois listes et la forme du niveau 2) est gardé sur l'appareil et en base : la base dit ce qui a été choisi sur un autre appareil de la même personne. En « voir comme », l'écran montre les choix de la personne observée sans les recopier, et rien ne part en base. Une liste qui ne se charge pas le dit dans son titre (« — liste non chargée »)."
+      },
+      {
+       "cle": "Libération PN — ce qui a été retiré le 13.12.2026",
+       "genre": "écran de l'onglet Libération PN",
+       "retire": [
+        "le menu « FCD » (« ce menu qui n'apporte rien »)",
+        "les remarques « FCB Tronc » sous le programme choisi (« n'apportent rien »)"
+       ],
+       "change": "le texte du programme choisi prend la police du titre (« trop petit »)",
+       "ailleurs": "ChronoFu garde sa propre copie, plus ancienne, de la page : un seul menu « Programmes Négatifs » et le menu « FCD », sans les trois niveaux. Les 7 FCD restent dans le savoir « programmes_negatifs » (cherche « FCD 3 »)."
       }
      ]
     }

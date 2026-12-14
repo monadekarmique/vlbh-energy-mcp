@@ -90,8 +90,9 @@ const S = {
   guRegistre: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift', 'Registre des Gu (socle)', 3],
   // 06.12.2026, Patrick : « je veux que le savoir FCD - le menu adjacent des programmes négatifs soit ajouté à DiGiSha ».
   // Le menu « FCD » de l'onglet Libération PN, à côté de « Programmes Négatifs », lit ce fichier du cœur (fcdSelect).
+  // 14.12.2026 : le menu a quitté l'onglet de Priv-1, Priv 2 de-CH et Priv 1 Mac le 13.12 (savoir « liberation_pn »).
   fcd: ['svlbh-core', 'Sources/SVLBHCore/Resources/fcd_select.json',
-    'Onglet Libération PN, menu FCD (Priv-1, Priv 2 de-CH, Priv 1 Mac, ChronoFu)', 2],
+    'Menu FCD de la page Libération NP (ChronoFu ; retiré de Priv-1, Priv 2 de-CH et Priv 1 Mac le 13.12.2026)', 2],
   livreSrotas: ['svlbh-priv-web', 'src/lib/livres/tomes.ts', 'Livre T1 (priv), Interlude — Les six racines de la méthode', 1],
   // 08.12.2026, Patrick : « je veux ajouter à DigoSha le Savoir priv.svlbh.com/cle-electro Phase I et phase II - Scores de
   // lumière du Corps Astral ». La page lit guide_pages.json (copié de l'app iOS SVLBH-CleElectroEpuisement, b23b025) et, pour
@@ -183,6 +184,16 @@ const S = {
   eneparVue: ['svlbh-socle', 'Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaVue.swift', 'DiGiSha — l\'écran', 4],
   eneparReprise: ['svlbh-socle', 'Sources/SVLBHSocle/UI/DiGiSha/SVLBHDiGiShaReprise.swift', 'DiGiSha — la reprise d\'un soin', 4],
   eneparCle: ['svlbh-cleelectro-ios', 'CleElectroApp/DiGiSha/DiGiShaCleElectro.swift', 'Clé électro — DiGiSha et ses lectures', 4],
+  // 14.12.2026, Patrick (carte 9f3f3fc5) : « pour le programme négatif niveau 2 - je peux avoir soit un programme négatifs 02
+  // avec liste déroulante comme ici soi un dodécaèdre soit un icosaèdre », puis « c'est l'app svlbh-priv-2 ». L'écran de
+  // l'onglet Libération PN (trois niveaux, la forme du niveau 2, la phrase du fond), lu dans le code de svlbh-demandes, et ce
+  // qu'Android et ChronoFu en ont. Onglet pour toutes (DEC 04.11), apps Priv → ST2, comme les 120 PN qu'il lit.
+  libPN: ['svlbh-demandes', 'Sources/SVLBHPriv1/Views/LiberationNPDeChView.swift',
+    'Onglet Libération PN (Priv 2 de-CH ; même vue dans Priv-1 et Priv 1 Mac)', 2],
+  libPNOnglets: ['svlbh-demandes', 'Sources/SVLBHPriv1/Views/MainTabView.swift', 'Onglet Libération PN — qui le voit', 2],
+  libPNAndroid: ['svlbh-priv1-android', 'src/lib/niveauDeuxPN.ts', 'Priv-1 Android — onglet Libération PN, niveau 2', 2],
+  libPNAndroidOnglet: ['svlbh-priv1-android', 'src/screens/LiberationNPOnglet.tsx', 'Priv-1 Android — onglet Libération PN', 2],
+  libPNChronoFu: ['ChronoFu', 'ChronoFu/Views/Portage/LiberationNPDeChView.swift', 'ChronoFu — page Libération NP', 2],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -1459,9 +1470,120 @@ function enepar() {
   };
 }
 
+// ── Libération PN : l'écran de l'onglet — trois niveaux, la forme du niveau 2, la phrase du fond (carte 9f3f3fc5) ──────
+// Tout est lu dans le code ; un texte qui change ou disparaît fait échouer l'extraction au lieu d'être deviné.
+function liberationPN() {
+  const quoi = 'Libération PN';
+  const sw = lire('libPN'), onglets = lire('libPNOnglets'), android = lire('libPNAndroid');
+  const androidOnglet = lire('libPNAndroidOnglet'), chrono = lire('libPNChronoFu');
+  const un = (code, re, nom) => { const m = code.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  // les commentaires du fichier, en une ligne : c'est là que les mots de Patrick sont cités
+  const commentaires = (code) => code.split('\n').filter((l) => /^\s*\/\/\/? ?/.test(l))
+    .map((l) => l.replace(/^\s*\/\/\/? ?/, '')).join(' ').replace(/\s+/g, ' ');
+  const notes = commentaires(sw), notesOnglets = commentaires(onglets);
+  const motsTrois = un(notes, /« (on construit sur cette vue 3 niveaux[^»]+?) »/, 'la demande des trois niveaux (13.12)');
+  const motsN2 = un(notes, /« (pour le programme négatif niveau 2[^»]+?) »/, 'la demande du niveau 2 (14.12)');
+  const motsFcd = un(notes, /le menu FCD \(« ([^»]+?) »\)/, 'le retrait du menu FCD');
+  const motsFcb = un(notes, /sous le programme choisi \(« ([^»]+?) »\)/, 'le retrait des remarques FCB Tronc');
+  const motsPolice = un(notes, /prend la police du titre \(« ([^»]+?) »\)/, 'la police du texte choisi');
+
+  const titre = un(sw, /\.navigationTitle\("([^"]+)"\)/, 'le titre de l\'écran');
+  const niveaux = [...sw.matchAll(/Niveau\(numero: (\d+), cle: "([^"]+)", retrait: (\d+), fond: "([^"]+)"\)/g)]
+    .map((m) => ({ numero: Number(m[1]), cle: m[2], retrait: Number(m[3]) }));
+  if (niveaux.map((n) => n.numero).join() !== '1,2,3') throw new Error(`${quoi} : ${niveaux.length} niveaux au lieu de 1, 2, 3`);
+  const remarque = chaineSwift(un(sw, /static let remarque = "((?:[^"\\]|\\.)+)"/, 'la remarque'));
+  const reference = chaineSwift(un(sw, /static let reference = "((?:[^"\\]|\\.)+)"/, 'la référence'));
+  exige(sw, 'la vue', ['DatasetPicker(title: "Programmes négatifs · niveau \\(n.numero)", resource: "programme_negatif"',
+    'if n.numero == 2 {', 'NiveauDeuxPN(niveau: n)', 'Text("Niveau 2")', 'case .programme:',
+    'DatasetPicker(title: "Programmes négatifs · niveau 2", resource: "programme_negatif"', 'case .dodecaedre, .icosaedre:',
+    'Text("Choisir…")', 'Text("— Aucun —")', '— liste non chargée', 'Button("Fermer")',
+    'case programme = 0, dodecaedre = 1, icosaedre = 2', '?? .programme', 'SVLBHSelectionsSuivies.ouvrir',
+    'SVLBHSelectionsSuivies.choisi', 'positionBadge(selectedPos)', 'SANS le recopier ici', 'jamais en « voir comme »']);
+  if (sw.includes('resource: "fcd_select"')) throw new Error(`${quoi} : le menu FCD est revenu dans l'écran`);
+  const formes = ['programme', 'dodecaedre', 'icosaedre']
+    .map((c, i) => ({ position: i, libelle: un(sw, new RegExp(`case \\.${c}: return "([^"]+)"`), `la forme ${c}`) }));
+  const cleForme = un(sw, /static let cleSuivie = "([^"]+)"/, 'la clé de la forme');
+
+  // qui voit l'onglet
+  const pourToutes = un(notesOnglets, /« (on supprime cette condition pour tous) »/, 'la DEC du 04.11');
+  const sansProgramme = un(notesOnglets, /« (NON cette consultante sans programme actif ne doit pas voir cet onglet) »/, 'la DEC du 07.12');
+  exige(onglets, 'les onglets', ['private var showsLiberationNP: Bool { true }', 'showsLiberationNP && !socleSeul',
+    'private var socleSeul: Bool { !isOwner && programmeActif != true }', 'label: "Libération PN"',
+    'Valable pour Priv-1, Priv 2 de-CH et Priv 1 Mac']);
+
+  // Android : la même forme du niveau 2, si son code la porte
+  const formesAndroid = JSON.parse(un(android, /FORMES_NIVEAU_DEUX = (\[[^\]]+\])/, 'les formes Android').replace(/'/g, '"'));
+  const androidPareil = formesAndroid.join() === formes.map((f) => f.libelle).join()
+    && android.includes(`CLE_FORME_N2 = '${cleForme}'`) && androidOnglet.includes('FORMES_NIVEAU_DEUX')
+    && !androidOnglet.includes('fcd_select');
+  if (!androidPareil) throw new Error(`${quoi} : Android ne porte plus les mêmes trois formes — relire avant d'écrire le savoir`);
+  // ChronoFu : sa propre copie de la page, plus ancienne
+  const chronoFcd = chrono.includes('DatasetPicker(title: "FCD", resource: "fcd_select")');
+  const chronoNiveaux = chrono.includes('programme_negatif_n2');
+
+  const [f0, f1, f2] = formes.map((f) => f.libelle);
+  const entrees = [
+    { cle: 'Libération PN — l\'écran', genre: 'écran de l\'onglet Libération PN',
+      titre_de_l_ecran: titre, onglet: 'Libération PN',
+      demande_de_patrick: `13.12.2026, sur l'iPhone (Priv 2 de-CH) : « ${motsTrois} »`,
+      texte: `L'onglet « Libération PN » ouvre l'écran « ${titre} » : trois zones de programmes négatifs l'une sous l'autre, `
+        + 'chacune un peu moins large que la précédente (légèrement imbriquées), puis la phrase du fond. Les trois zones '
+        + 'lisent le même catalogue des 120 programmes négatifs (savoir « programmes_negatifs ») ; le niveau 2 peut aussi '
+        + `être un ${f1.toLowerCase()} ou un ${f2.toLowerCase()}.`,
+      qui_le_voit: `toutes (DEC Patrick 04.11.2026 : « ${pourToutes} »), dans Priv-1, Priv 2 de-CH et Priv 1 Mac ; une `
+        + `consultante sans programme actif ne le voit pas (DEC Patrick 07.12 : « ${sansProgramme} ») ; Patrick le voit toujours` },
+    { cle: 'Libération PN — les trois niveaux', genre: 'écran de l\'onglet Libération PN',
+      niveaux: niveaux.map((n) => `Niveau ${n.numero} : ${n.numero === 2
+        ? `${f0} (la liste des 120), ${f1} ou ${f2}` : 'un programme négatif de la liste des 120'} — retrait ${n.retrait} pt `
+        + `de chaque côté ; choix gardé sous « sel_${n.cle} »`),
+      texte: 'Chaque niveau garde son propre choix. Le niveau 1 garde la clé d\'avant les niveaux (« sel_programme_negatif ») : '
+        + 'le programme déjà choisi avant le 13.12.2026 y reste. Une zone sans choix dit « Choisir… » ; dans la liste, '
+        + '« — Aucun — » retire le choix. Le numéro du programme choisi s\'affiche dans un carré vert, devant son texte.' },
+    { cle: `Libération PN — niveau 2 : ${f0.toLowerCase()}, ${f1.toLowerCase()} ou ${f2.toLowerCase()}`,
+      genre: 'écran de l\'onglet Libération PN',
+      demande_de_patrick: `14.12.2026, sur l'iPhone (Priv 2 de-CH) : « ${motsN2} »`,
+      formes: formes.map((f) => `${f.position} = ${f.libelle}`),
+      texte: `La zone du niveau 2 choisit d'abord sa forme, dans un menu à droite de « Niveau 2 » : ${f0}, ${f1} ou ${f2}. `
+        + `${f0} : la liste des 120, comme aux niveaux 1 et 3. ${f1} ou ${f2} : le nom de la forme, dans un cadre doré. `
+        + `Le programme choisi au niveau 2 reste gardé quand la forme change : revenir à « ${f0} » le retrouve. La forme `
+        + `suit la personne d'un appareil à l'autre (« sel_${cleForme} » : 0, 1 ou 2) ; une valeur inconnue revient à « ${f0} ».`,
+      android: `même menu et mêmes trois formes dans le code de Priv-1 Android (${formesAndroid.join(', ')})` },
+    { cle: 'Libération PN — la phrase du fond', genre: 'texte de l\'écran Libération PN',
+      remarque, reference,
+      texte: `Sous les trois niveaux, les mots de Patrick (13.12.2026), tels quels : « ${remarque} », puis la référence aux `
+        + 'contractures.' },
+    { cle: 'Libération PN — le choix suit la personne', genre: 'écran de l\'onglet Libération PN',
+      texte: 'Chaque choix (les trois listes et la forme du niveau 2) est gardé sur l\'appareil et en base : la base dit ce '
+        + 'qui a été choisi sur un autre appareil de la même personne. En « voir comme », l\'écran montre les choix de la '
+        + 'personne observée sans les recopier, et rien ne part en base. Une liste qui ne se charge pas le dit dans son titre '
+        + '(« — liste non chargée »).' },
+    { cle: 'Libération PN — ce qui a été retiré le 13.12.2026', genre: 'écran de l\'onglet Libération PN',
+      retire: [`le menu « FCD » (« ${motsFcd} »)`, `les remarques « FCB Tronc » sous le programme choisi (« ${motsFcb} »)`],
+      change: `le texte du programme choisi prend la police du titre (« ${motsPolice} »)`,
+      ailleurs: chronoFcd && !chronoNiveaux
+        ? 'ChronoFu garde sa propre copie, plus ancienne, de la page : un seul menu « Programmes Négatifs » et le menu « FCD », '
+          + 'sans les trois niveaux. Les 7 FCD restent dans le savoir « programmes_negatifs » (cherche « FCD 3 »).'
+        : 'Les 7 FCD restent dans le savoir « programmes_negatifs » (cherche « FCD 3 »).' },
+  ];
+  return {
+    titre: 'Libération PN — l\'écran : trois niveaux de programmes négatifs, le niveau 2 en dodécaèdre ou icosaèdre',
+    description: `L'écran de l'onglet Libération PN (« ${titre} ») dans Priv-1, Priv 2 de-CH et Priv 1 Mac : trois niveaux `
+      + `de programmes négatifs légèrement imbriqués ; au niveau 2, ${f0.toLowerCase()} (la liste des 120), ${f1.toLowerCase()} `
+      + `ou ${f2.toLowerCase()} ; la phrase du fond (« ${remarque} ») ; ce qui a été retiré le 13.12.2026 (le menu FCD). `
+      + 'Les 120 programmes eux-mêmes sont dans le savoir « programmes_negatifs ».',
+    versions: [version('libPN', 'Libération PN — l\'écran, ses trois niveaux et la forme du niveau 2', entrees)],
+  };
+}
+
 // ── Libération PN : les 120 programmes négatifs de défunts, 12 catégories de 10 ─────────────────────────────────────
 function programmesNegatifs() {
   const d = JSON.parse(lire('pn'));
+  // 13.12.2026 : le menu FCD a quitté l'onglet Libération PN de svlbh-demandes (savoir « liberation_pn ») ; ChronoFu le garde
+  const fcdOnglet = lire('libPN').includes('resource: "fcd_select"');
+  const fcdChrono = lire('libPNChronoFu').includes('DatasetPicker(title: "FCD", resource: "fcd_select")');
   const sans = (label, value) => label.replace(new RegExp(`^${value.replace('.', '\\.')}\\s+`), '');
   const fcb = (t) => (t ? t.replace(/^🌳\s*/, '') : undefined);
   const categories = [...new Map(d.map((p) => [p.categoryNum, p.category])).entries()];
@@ -1469,8 +1591,9 @@ function programmesNegatifs() {
     cle: 'Libération PN — comment lire', genre: 'usage',
     texte: 'Phase I — Libération hermétique des PN (programmes négatifs) de défunts. Le numéro « N.M » est le programme M '
       + 'de la catégorie N (12 catégories de 10, de 1.1 à 12.10) : « PN 3.4 » se cherche par sa clé « 3.4 ». Certains '
-      + 'programmes portent la croyance de leur FCB Tronc. Dans l\'onglet, le menu « Programmes Négatifs » se choisit avec '
-      + 'le menu « FCD ».',
+      + 'programmes portent la croyance de leur FCB Tronc. Dans l\'onglet Libération PN de Priv-1, Priv 2 de-CH et Priv 1 '
+      + 'Mac, cette liste se choisit à trois niveaux, et le niveau 2 peut aussi être un dodécaèdre ou un icosaèdre : savoir '
+      + '« liberation_pn ».' + (fcdChrono ? ' ChronoFu garde l\'ancienne page : la liste et, à côté, le menu « FCD ».' : ''),
   }];
   const parCategorie = categories.map(([n, c]) => ({
     cle: c, genre: 'catégorie de programmes négatifs',
@@ -1486,14 +1609,18 @@ function programmesNegatifs() {
     titre: 'Programmes négatifs de défunts — Libération PN',
     description: `Les ${d.length} programmes négatifs (PN) de défunts du menu de l'onglet Libération PN, en `
       + `${categories.length} catégories (${categories.map(([, c]) => c.replace(/ - .*/, '')).join(', ')}). `
-      + 'Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». À côté, le menu FCD : les '
-      + `${fcd.length} fausses croyances directrices (« L'amour n'est pas sûr »…) — cherche « FCD 3 ».`,
+      + 'Numéro « N.M » = programme M de la catégorie N : cherche « 3.4 ». Et les '
+      + `${fcd.length} fausses croyances directrices du menu FCD (« L'amour n'est pas sûr »…) — cherche « FCD 3 ». `
+      + 'L\'écran de l\'onglet (trois niveaux, dodécaèdre ou icosaèdre au niveau 2) est le savoir « liberation_pn ».',
     versions: [version('pn', `${d.length} programmes · ${categories.length} catégories`,
       [...usage, ...parCategorie, ...programmes]),
       version('fcd', `FCD — ${fcd.length} fausses croyances directrices`, [
         { cle: `FCD — les ${fcd.length} fausses croyances directrices`, genre: 'menu de l\'onglet Libération PN',
           sens: 'FCD = fausses croyances directrices (svlbh-core, SVLBHPhaseIDatasets : « FCD — 7 fausses croyances directrices »)',
-          dans_l_app: 'onglet Libération PN : le menu « FCD », à côté du menu « Programmes Négatifs » ; un choix gardé par personne',
+          dans_l_app: fcdOnglet
+            ? 'onglet Libération PN : le menu « FCD », à côté du menu « Programmes Négatifs » ; un choix gardé par personne'
+            : 'retiré de l\'onglet Libération PN de Priv-1, Priv 2 de-CH et Priv 1 Mac le 13.12.2026 (savoir « liberation_pn »)'
+              + (fcdChrono ? ' ; ChronoFu le garde, à côté du menu « Programmes Négatifs »' : ''),
           items: fcd.map((f) => `${f.numero}. ${f.croyance}`) },
         ...fcd.map((f) => ({ cle: `FCD ${f.numero} ${f.croyance}`, genre: 'fausse croyance directrice', numero: f.numero,
           croyance: f.croyance, valeur: f.value })),
@@ -2853,6 +2980,7 @@ const savoirs = {
   cent_dix_hz: centDixHz(),
   energies_parasitaires: energiesParasitaires(),
   enepar: enepar(),
+  liberation_pn: liberationPN(),
   heritages_transgenerationnels: await heritages(),
   apres_liberation_bipolarite: await apresBipolarite(),
   montagnes_chateaux_d_eau: montagnes(),

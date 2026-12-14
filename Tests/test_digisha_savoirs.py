@@ -24,7 +24,7 @@ def test_tous_les_savoirs_sont_charges():
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
                                "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration",
-                               "tecar_post_partum", "enepar"}
+                               "tecar_post_partum", "enepar", "liberation_pn"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
@@ -823,3 +823,27 @@ def test_le_savoir_enepar_de_digisha():
     assert "obsid = Obsidienne noire" in codes["ids_des_pierres"] and len(codes["ids_des_pierres"]) == 8
     # une recherche sur la marque elle-même trouve le savoir
     assert json.loads(sv.chercher(S, "⟦EnePar", 4)).get("resultats")
+
+
+def test_le_savoir_de_l_ecran_liberation_pn():
+    """Carte 9f3f3fc5. Patrick, 14.12.2026 : « pour le programme négatif niveau 2 - je peux avoir soit un programme
+    négatifs 02 avec liste déroulante comme ici soi un dodécaèdre soit un icosaèdre ». L'écran de l'onglet Libération PN,
+    lu dans le code de svlbh-demandes : trois niveaux, la forme du niveau 2, la phrase du fond — dès ST2, comme les 120 PN."""
+    S = "liberation_pn"
+    assert S in sv.outil(2)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(1)["input_schema"]["properties"]["savoir"]["enum"]
+    (v,) = sv.SAVOIRS[S]["versions"]
+    assert v["stade"] == 2 and v["source"] == "svlbh-demandes/Sources/SVLBHPriv1/Views/LiberationNPDeChView.swift"
+    n2 = json.loads(sv.chercher(S, "niveau 2 dodécaèdre icosaèdre", 2))["resultats"][0]["entree"]
+    assert n2["formes"] == ["0 = Programme négatif", "1 = Dodécaèdre", "2 = Icosaèdre"]
+    assert "soi un dodécaèdre soit un icosaèdre" in n2["demande_de_patrick"]
+    assert "reste gardé quand la forme change" in n2["texte"] and "sel_programme_negatif_n2_forme" in n2["texte"]
+    niveaux = next(e for e in v["entrees"] if e["cle"] == "Libération PN — les trois niveaux")["niveaux"]
+    assert [x.split(" :")[0] for x in niveaux] == ["Niveau 1", "Niveau 2", "Niveau 3"]
+    fond = next(e for e in v["entrees"] if e["cle"] == "Libération PN — la phrase du fond")
+    assert fond["remarque"] == "La libération s'opère toujours d'abord par le fond"
+    retire = next(e for e in v["entrees"] if e["cle"].startswith("Libération PN — ce qui a été retiré"))
+    assert retire["retire"][0] == "le menu « FCD » (« ce menu qui n'apporte rien »)"
+    # le savoir des 120 PN ne dit plus que le menu FCD est à côté dans l'onglet : il renvoie à l'écran
+    usage = json.loads(sv.chercher("programmes_negatifs", "Libération PN comment lire", 2))["resultats"][0]["entree"]
+    assert "« liberation_pn »" in usage["texte"] and "se choisit avec le menu « FCD »" not in usage["texte"]
