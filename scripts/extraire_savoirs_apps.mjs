@@ -152,6 +152,25 @@ const S = {
   tecarVue: ['svlbh-cleelectro-ios', 'CleElectroApp/Tecar/TecarVue.swift', 'Clé électro Mac — fenêtre TECAR (Outils)', 4],
   tecarAbdomen: ['svlbh-cleelectro-ios', 'CleElectroApp/Tecar/AbdomenBobines.swift',
     'Clé électro Mac — fenêtre TECAR, zone « Abdomen 3D · bobines »', 4],
+  // 14.12.2026, Patrick (fenêtre digisha) : « je veux que le savoir de la fenêtre épuisement / énergies parasitaire y compris
+  // les Generations soit ajouté à DiGiSha ». La fenêtre « Énergies parasites qui m'épuisent » est l'outil « Épuisement » de la
+  // colonne de droite de la Clé électro Mac (carte 98b90b5a, 03.12) : l'écran Épuisement de l'iPhone porté sur Mac. Le savoir
+  // du 06.12 portait déjà les énergies (ST2) et la fiche d'une génération (ST3). S'y ajoutent :
+  // · les 8 pierres de la séance et leurs fiches d'enseignement (socle), que montre aussi l'onglet Épuisement de Priv-1 —
+  //   même règle que la fiche d'une génération (Patrick, 06.12 : « ce sera lu au stade ST3 ») → ST3 ;
+  // · la fenêtre elle-même : ses parties, la suite des générations G1, G2…, le Fork galactique, les soins enregistrés —
+  //   la Clé électro s'ouvre à partir de ST4 (Patrick, 19.11.2026 : « App életro épuisement depuis ST4 ») → ST4.
+  pierres: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift',
+    'Pierres de la séance Épuisement (onglet Épuisement de Priv-1, fenêtre Épuisement de la Clé électro Mac)', 3],
+  pierresFiches: ['svlbh-socle', 'Sources/SVLBHSocle/Models/SVLBHPierreEnseignement.swift',
+    'Pierres de la séance Épuisement — fiches d\'enseignement', 3],
+  epuisementVue: ['svlbh-cleelectro-ios', 'CleElectroApp/Epuisement/EpuisementVueMac.swift',
+    'Clé électro Mac — fenêtre « Énergies parasites qui m\'épuisent » (outil Épuisement)', 4],
+  // lus pour la fenêtre : la séance (générations, méridien dominant, enregistrement) et la règle « génération remplie »
+  epuisementSeance: ['svlbh-cleelectro-ios', 'CleElectroApp/Epuisement/EpuisementSeanceMac.swift',
+    'Clé électro Mac — la séance Épuisement', 4],
+  epuisementPayload: ['svlbh-cleelectro-ios', 'CleElectroApp/Epuisement/EpuisementPayloadComplet.swift',
+    'Clé électro Mac — le soin Épuisement enregistré', 4],
 };
 
 const chemin = (k) => join(DEV, S[k][0], S[k][1]);
@@ -964,11 +983,250 @@ function energiesParasitaires() {
       + `${temp.length} temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). `
       + 'Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par '
       + 'famille et numéro (« permanente 14 »). Dès ST3, la fiche d\'une génération de l\'onglet : Phases (Survie, Pouvoir, '
-      + 'Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime.',
+      + 'Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime ; et les '
+      + '8 pierres de la séance avec leur fiche d\'enseignement (Tourmaline noire, Obsidienne noire, Nuummite, Shungite, '
+      + 'Aegyrine, Apache Tears, Labradorite, Kyanite noire), la charge qui dit combien en poser. Dès ST4, la fenêtre « Énergies '
+      + 'parasites qui m\'épuisent » de la Clé électro Mac : ses parties, la suite des générations G1, G2… (validées, méridien '
+      + 'dominant), le Fork galactique, le dosage des pierres, les soins enregistrés et leur rappel.',
     versions: [version('parasites', `${perm.length} permanentes · ${temp.length} temporaires`, [...usage, ...perm, ...temp]),
       version('epuisement', 'Fiche d\'une génération : Phases, Statut, ouvertures, Gu, méridiens, Abuseur / Victime',
-        ficheGenerationEpuisement())],
+        ficheGenerationEpuisement()),
+      pierresEpuisement(),
+      fenetreEpuisementMac()],
   };
+}
+
+// Les chaînes « clé: "valeur" » d'un bloc Swift (les tableaux et les appels imbriqués sont lus à part).
+const champsSwift = (bloc) => Object.fromEntries([...bloc.matchAll(/(\w+):\s*"((?:[^"\\]|\\.)*)"/g)]
+  .map((m) => [m[1], chaineSwift(m[2])]));
+const tableauDeChaines = (bloc, nom) => {
+  const m = bloc.match(new RegExp(`${nom}:\\s*\\[([^\\]]*)\\]`));
+  return m ? [...m[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((x) => chaineSwift(x[1])) : null;
+};
+
+// 14.12.2026 : les 8 pierres de la séance Épuisement (socle) — rôle, placement, purification — et leur fiche
+// d'enseignement ; la charge qui dit combien en poser. ST3, comme la fiche d'une génération.
+function pierresEpuisement() {
+  const quoi = 'Pierres d\'Épuisement';
+  const sw = lire('pierres'), fi = lire('pierresFiches');
+  const d = sw.indexOf('public let pierresReference'), f = sw.indexOf('public enum ChargeAudit');
+  if (d < 0 || f < 0) throw new Error(`${quoi} : pierresReference ou ChargeAudit introuvable`);
+  const specs = sw.slice(d, f).split('PierreSpec(').slice(1).map(champsSwift);
+  const fiches = Object.fromEntries(fi.split(/d\["\w+"\] = PierreEnseignement\(/).slice(1)
+    .map((b) => ({ ...champsSwift(b), absorbe: tableauDeChaines(b, 'absorbe') })).map((x) => [x.id, x]));
+  const CHAMPS_SPEC = ['id', 'nom', 'latin', 'role', 'placement', 'purification'];
+  const CHAMPS_FICHE = ['formule', 'signature', 'contexte', 'usage'];
+  if (specs.length !== 8 || Object.keys(fiches).length !== 8) throw new Error(`${quoi} : ${specs.length} pierres, ${Object.keys(fiches).length} fiches`);
+  for (const p of specs) {
+    for (const c of CHAMPS_SPEC) if (!p[c]) throw new Error(`${quoi} : ${p.id ?? '?'} sans ${c}`);
+    const fiche = fiches[p.id];
+    if (!fiche) throw new Error(`${quoi} : ${p.id} sans fiche d'enseignement`);
+    for (const c of CHAMPS_FICHE) if (!fiche[c]) throw new Error(`${quoi} : fiche ${p.id} sans ${c}`);
+    if (!fiche.absorbe?.length) throw new Error(`${quoi} : fiche ${p.id} sans « absorbe »`);
+  }
+  // la durée par défaut : `id == "obsid" ? 5 : 7`
+  const jours = sw.match(/var defaultDays: Int \{ id == "(\w+)" \? (\d+) : (\d+) \}/);
+  if (!jours) throw new Error(`${quoi} : la durée par défaut a changé de forme`);
+  const joursDe = (id) => Number(id === jours[1] ? jours[2] : jours[3]);
+  const charge = sw.slice(f, sw.indexOf('// MARK:', f));
+  const seuils = [...charge.matchAll(/if n >= (\d+)\s*\{ return \("([^"]+)"/g)].map((m) => ({ n: Number(m[1]), texte: m[2] }));
+  const modere = charge.match(/\n\s*return \("([^"]+)", "#[0-9A-Fa-f]{6}"\)\n/)?.[1];
+  const idsProt = charge.match(/idsProtection = \[([^\]]+)\]/)?.[1].match(/"(\w+)"/g)?.map((x) => x.slice(1, -1));
+  if (seuils.length !== 2 || !modere || !idsProt?.length) throw new Error(`${quoi} : la charge de la séance a changé de forme`);
+  const nomDe = (id) => specs.find((p) => p.id === id)?.nom ?? id;
+  const [severe, critique] = [...seuils].sort((a, b) => a.n - b.n);
+  const usage = {
+    cle: 'Pierres de la séance Épuisement — comment lire', genre: 'usage',
+    texte: `Dans l'onglet Épuisement (et dans la fenêtre Épuisement de la Clé électro Mac), « Pierres » ouvre les ${specs.length} `
+      + 'pierres de protection de la séance. Chacune porte son rôle, son placement et sa purification. Une pierre posée '
+      + 'montre son dosage, et son nom ouvre sa fiche d\'enseignement : formule, signature, ce qu\'elle absorbe, « Contexte '
+      + 'SVLBH » et « Usage en accompagnement ».',
+    charge: [`moins de ${severe.n} phrases auditées non libérées : « ${modere} »`,
+      `${severe.n} et plus : « ${severe.texte} »`, `${critique.n} et plus : « ${critique.texte} »`],
+    la_charge_se_compte: 'sur les phrases auditées NON libérées de l\'Audit en cours : libérer n\'est pas effacer, la séance '
+      + 'garde sa trace',
+    pierres_qui_protegent_les_phrases_auditees: idsProt.map(nomDe),
+    duree_par_defaut: `${jours[3]} jours ; ${nomDe(jours[1])} : ${jours[2]} jours`,
+    fiches_source: `${S.pierresFiches[0]}/${S.pierresFiches[1]} (${commit('pierresFiches')})`,
+  };
+  const liste = { cle: `Les ${specs.length} pierres de protection de la séance Épuisement`, genre: 'liste',
+    items: specs.map((p) => `${p.nom} · ${p.latin}`) };
+  const pierres = specs.map((p) => {
+    const fiche = fiches[p.id];
+    return { cle: `Pierre de protection — ${p.nom} · ${p.latin}`, genre: 'pierre de la séance Épuisement',
+      nom: p.nom, latin: p.latin, role: p.role, placement: p.placement, purification: p.purification,
+      jours_par_defaut: joursDe(p.id), formule: fiche.formule, signature: fiche.signature, absorbe: fiche.absorbe,
+      contexte_svlbh: fiche.contexte, usage_en_accompagnement: fiche.usage };
+  });
+  return version('pierres', `Les ${specs.length} pierres de la séance et leurs fiches d'enseignement`, [usage, liste, ...pierres]);
+}
+
+// 14.12.2026 : la fenêtre « Énergies parasites qui m'épuisent » de la Clé électro Mac, lue dans son code — ses parties dans
+// l'ordre, la suite des générations, le Fork galactique, la feuille des pierres, les soins enregistrés. ST4.
+function fenetreEpuisementMac() {
+  const quoi = 'Fenêtre Épuisement (Clé électro Mac)';
+  const vue = lire('epuisementVue'), seance = lire('epuisementSeance'), payload = lire('epuisementPayload');
+  const CH = String.raw`"((?:[^"\\]|\\.)*)"`;
+  const un = (code, re, nom) => { const m = code.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  const exige = (code, ou, textes) => {
+    for (const t of textes) if (!code.includes(t)) throw new Error(`${quoi} : ${ou} ne dit plus « ${t} »`);
+  };
+  const entre = (code, debut, fin, nom) => {
+    const d = code.indexOf(debut), f = d < 0 ? -1 : code.indexOf(fin, d + debut.length);
+    if (d < 0 || f < 0) throw new Error(`${quoi} : ${nom} introuvable`);
+    return code.slice(d, f);
+  };
+  // une interpolation Swift \(…) se lit « … »
+  const lisible = (s) => chaineSwift(s).replace(/\\\([^)]*\)+/g, '…');
+
+  const corps = entre(vue, 'struct EpuisementVueMac: View', '/// Le bandeau du soin rappelé', 'le corps de la fenêtre');
+  const titre = chaineSwift(un(corps, new RegExp(String.raw`Text\(${CH}\)\s*\n\s*\.font\(\.title3\.bold\(\)\)`), 'le titre'));
+  const lignes = [...corps.matchAll(new RegExp(String.raw`ligne\(${CH}, systemImage`, 'g'))].map((m) => chaineSwift(m[1]));
+  if (lignes.length !== 3) throw new Error(`${quoi} : ${lignes.length} lignes en tête au lieu de 3`);
+  // l'ordre des parties, tel que le corps les empile
+  const ordre = [['ProvocationDeCh(session: session)', 'le bloc « Énergies Parasitaires »'],
+    ['méridien dominant', '« méridien dominant »'], ['ForkGalactiqueDeCh()', 'le Fork galactique'],
+    ['ForEach(session.generations)', 'les générations G1, G2…'], ['Text("+ Génération")', '« + Génération »'],
+    ['"Enregistrer la séance"', '« Enregistrer la séance » / « Mettre à jour le soin »']];
+  const positions = ordre.map(([t]) => corps.indexOf(t));
+  if (positions.some((p) => p < 0) || positions.some((p, i) => i && p < positions[i - 1]))
+    throw new Error(`${quoi} : les parties de la fenêtre ont changé d'ordre ou de nom`);
+  const bandeau = lisible(un(vue, new RegExp(String.raw`Text\((${'"'}Soin du [^\n]*)\)\s*\n\s*\.font\(\.callout\)`), 'le bandeau')
+    .slice(1, -1));
+  const nouveau = chaineSwift(un(vue, new RegExp(String.raw`Button\(${CH}\) \{ session\.detacher\(\) \}`), 'le bouton « nouveau soin »'));
+  const [enregistrer, mettreAJour] = [...corps.matchAll(new RegExp(String.raw`decodageEnCours == nil \? ${CH} : ${CH}`, 'g'))]
+    .map((m) => [chaineSwift(m[1]), chaineSwift(m[2])])[0] ?? [];
+  if (!enregistrer) throw new Error(`${quoi} : le bouton d'enregistrement introuvable`);
+
+  // Énergies parasitaires : deux colonnes, une pile
+  const prov = entre(vue, 'private struct ProvocationDeCh', '// MARK: - GenerationRow', 'le bloc des énergies');
+  const blocTitre = chaineSwift(un(prov, new RegExp(String.raw`Text\(${CH}\)\s*\n\s*\.font\(\.title3\.bold\(\)\)`), 'le titre du bloc'));
+  exige(prov, 'le bloc des énergies', ['titre: "PERMANENTES (', 'titre: "TEMPORAIRES (', 'Text("Ajouter une énergie")',
+    'Text("validées")', 'indices.reversed()']);
+  const pile = un(prov, /Patrick, 10\.11 : « ([^»]+) »/, 'les mots de Patrick sur la pile').replace(/\s*\n\s*\/\/\s*/g, ' ');
+
+  // Les générations
+  exige(seance, 'la séance', ['generations: [EpGenerationMac] = [EpGenerationMac(n: 1)]',
+    'EpGenerationMac(n: (generations.map(\\.id).max() ?? 0) + 1)',
+    'for g in generations where g.validated { for m in g.meridiens', 'generations.filter(\\.validated).count']);
+  const row = entre(vue, 'private struct EpGenerationRow', '// MARK: - BesoinsMenu', 'la ligne d\'une génération');
+  exige(row, 'la ligne d\'une génération', ['Text("G\\(g.id)")', 'Text("Ab: \\(g.abLabel)")', 'Text("Vi: \\(g.viLabel)")',
+    'Text("Gu ×\\(g.gu.count)")', 'g.statuts.insert(s)', 'guTypes(pourStage: stage)']);
+  const fiche = [...row.matchAll(new RegExp(String.raw`(?:label: |Text\()${CH}`, 'g'))].map((m) => chaineSwift(m[1]))
+    .filter((t) => !t.includes('\\(') && t !== '—');
+  const portes = entre(vue, 'private struct PorteSelectorDeCh', '// MARK: - Fork', 'les ouvertures');
+  const ouvertures = [...portes.matchAll(new RegExp(String.raw`porteMenu\(label: ${CH}`, 'g'))].map((m) => chaineSwift(m[1]));
+  exige(portes, 'les ouvertures', ['Text("Réinitialiser")', 'Button("— Aucune —")', 'Text("— Sélectionner —")']);
+  const champsFiche = ['Abuseur', 'Victime', ...ouvertures, ...fiche.filter((t) => t !== 'Abuseur' && t !== 'Victime')];
+  if (!['Phases', 'Gui 鬼', 'Méridiens', 'Statut', 'Validée ✓'].every((t) => champsFiche.includes(t)) || ouvertures.length !== 2)
+    throw new Error(`${quoi} : la fiche d'une génération a changé (${champsFiche.join(' | ')})`);
+  const guInconnu = un(vue, /rangDuStade \?\? (\d+)/, 'le stade par défaut des Gu');
+  const guCommentaire = un(vue, /\/\/\/ Le Gu offert suit le parcours[^\n]*\((on montre moins, jamais plus)\)/, 'la règle des Gu offerts');
+  const remplieBloc = un(payload, /var remplie: Bool \{([^}]*)\}/, 'la règle « génération remplie »');
+  const NOMS_CHAMPS = { abuseur: 'Abuseur', victime: 'Victime', phases: 'Phases', gu: 'Gu', meridiens: 'Méridiens',
+    statuts: 'Statut', porteTemp: 'ouverture temporaire', portePerm: 'ouverture permanente', validated: 'Validée ✓' };
+  const remplie = [...remplieBloc.matchAll(/!?(\w+)(?:\.isEmpty| != nil)?/g)].map((m) => m[1]).filter((c) => NOMS_CHAMPS[c])
+    .map((c) => NOMS_CHAMPS[c]);
+  if (remplie.length !== Object.keys(NOMS_CHAMPS).length) throw new Error(`${quoi} : la règle « génération remplie » a changé`);
+
+  // Fork galactique
+  const fork = entre(vue, 'private struct ForkGalactiqueDeCh', '#endif', 'le Fork galactique');
+  const forkTextes = [...fork.matchAll(new RegExp(String.raw`(?:Text|TextField|DisclosureGroup)\(${CH}`, 'g'))]
+    .map((m) => lisible(m[1]));
+  exige(fork, 'le Fork galactique', ['Text("Fork galactique")', 'Text("Code séphirothique principal")',
+    'DisclosureGroup("5 codes secondaires"', '(0..<5)', '@AppStorage']);
+  const exemple = forkTextes.find((t) => t.startsWith('Ex:'));
+  if (!exemple) throw new Error(`${quoi} : l'exemple du code séphirothique introuvable`);
+
+  // La feuille des pierres : dosage
+  const dosage = entre(vue, 'private struct EpPierreDosageMac', 'private struct ChampNombreMac', 'le dosage');
+  const borne = (cle) => { const m = dosage.match(new RegExp(String.raw`value: \$p\.${cle}, in: (\d+)\.\.\.(\d+)(?:, step: (\d+))?`));
+    if (!m) throw new Error(`${quoi} : les bornes de ${cle} introuvables`); return m; };
+  const [vol, min, jrs] = [borne('volume'), borne('durationMin'), borne('durationDays')];
+  exige(dosage, 'le dosage', ['Text("kg").tag("kg"); Text("t").tag("t")', 'Text("Volume")', 'Text("Minutes")', 'Text("Jours")']);
+  exige(seance, 'la séance', ['@Published var volume: Int = 1', '@Published var unit: String = "kg"',
+    '@Published var durationMin: Int = 30', 'self.durationDays = spec.defaultDays']);
+  const minDefaut = un(seance, /@Published var durationMin: Int = (\d+)/, 'la durée par défaut');
+  exige(vue, 'la feuille des pierres', ['Text("Pierres posées")', 'p.validated.toggle()', 'Text(p.spec.purification)',
+    'Text("Contexte SVLBH")', 'Text("Usage en accompagnement")', 'ChargeAudit.niveau(chargeAuditee)']);
+  const sansPrescription = un(seance, /\/\/ (Pas de prescription de pierre depuis le Mac[^\n]*)/, 'la phrase sur la prescription');
+
+  // Mes soins enregistrés
+  const soins = entre(vue, 'struct MesSoinsEpuisementMac', '// MARK: - Pierres', 'Mes soins enregistrés');
+  const vide = chaineSwift(un(soins, new RegExp(String.raw`Text\(${CH}\)\.foregroundStyle\(\.secondary\)`), 'la liste vide'));
+  exige(soins, 'le résumé d\'un soin', ['pierre\\(p.pierres.count > 1 ? "s" : "") · \\(p.energies.permanentes.count) + '
+    + '\\(p.energies.temporaires.count) énergies · \\(remplies.isEmpty ? "aucune génération remplie"']);
+  const resume = '2 pierres · 3 + 1 énergies · G1, G3';
+  const rappeler = chaineSwift(un(soins, new RegExp(String.raw`confirmationDialog\(${CH}`), 'la question de rappel'));
+  const boutonRappel = chaineSwift(un(soins, new RegExp(String.raw`Button\(${CH}\) \{\s*\n\s*session\.restaurer`), 'le bouton de rappel'));
+  const messageRappel = chaineSwift(un(soins, new RegExp(String.raw`message: \{ _ in\s*\n\s*Text\(${CH}\)`), 'le message de rappel'));
+  exige(soins, 'Mes soins enregistrés', ['Text("à l\'écran")', '"aucune génération remplie"']);
+  const relit = un(seance, /\/\/\/ (Ce que « Mes soins enregistrés » relit[^\n]*)/, 'ce que la liste relit');
+  const libelleSoin = un(seance, /consultante_label: "([^"]+)"/, 'le libellé du soin');
+  const enregistre = chaineSwift(un(seance, /transferStatus = "(✓ Séance enregistrée[^"]*)"/, 'le message d\'enregistrement'))
+    .replace(/\\\(bilan\)/, 'N générations validées');
+  const misAJour = chaineSwift(un(seance, /transferStatus = "(✓ Soin mis à jour[^"]*)"/, 'le message de mise à jour'))
+    .replace(/\\\(bilan\)/, 'N générations validées');
+  const sansSession = chaineSwift(un(seance, /transferStatus = "(⚠ Session absente[^"]*)"/, 'le message sans session'));
+  const uneSeule = un(seance, /\/\/\/ (Une seule séance pour la vie de l'app[^\n]*)/, 'la séance unique');
+
+  const entrees = [
+    { cle: `La fenêtre « ${titre} » (Clé électro Mac, outil Épuisement) — comment lire`, genre: 'usage',
+      texte: `Dans la Clé électro Mac, l'outil « Épuisement » de la colonne de droite ouvre la fenêtre « ${titre} » : l'écran `
+        + 'Épuisement de l\'iPhone porté sur Mac. De haut en bas : les trois lignes '
+        + `${lignes.map((l) => `« ${l} »`).join(', ')} ; le bandeau du soin rappelé ; le bloc « ${blocTitre} » `
+        + '(colonnes PERMANENTES et TEMPORAIRES, compteur « validées ») ; le « méridien dominant » ; le Fork galactique ; '
+        + `les générations G1, G2… et « + Génération » ; enfin « ${enregistrer} » (ou « ${mettreAJour} » quand un soin `
+        + 'rappelé est à l\'écran).',
+      parties: [...lignes.map((l) => `« ${l} »`), ...ordre.map(([, nom]) => nom)],
+      la_seance: uneSeule,
+      voir_aussi: 'dans ce savoir, la fiche d\'une génération (ST3) et les pierres de la séance (ST3) ; le savoir cent_dix_hz '
+        + `pour « ${lignes[1]} »` },
+    { cle: `Énergies parasitaires dans la fenêtre — « ${blocTitre} »`, genre: 'bloc de la fenêtre',
+      texte: 'Deux colonnes, PERMANENTES et TEMPORAIRES (avec leur nombre). « Ajouter une énergie » ouvre la liste de la '
+        + 'colonne ; chaque énergie choisie s\'empile : la dernière ajoutée en haut, sous le bouton, toutes visibles. À '
+        + 'droite du titre, « validées » compte les générations validées sur toutes les générations (« 2/3 »).',
+      la_pile_selon_patrick: `Patrick, 10.11 : « ${pile} »` },
+    { cle: 'Les générations G1, G2… de la fenêtre Épuisement', genre: 'les générations',
+      texte: 'La séance commence avec G1 ; « + Génération » ajoute la suivante (le plus grand numéro + 1). Fermée, la ligne '
+        + 'd\'une génération montre G<n> (pastille verte quand elle est validée), « Ab: <besoin> » et « Vi: <besoin> », les '
+        + 'méridiens posés et « Gu ×<nombre> ». Dépliée, elle ouvre sa fiche. « Validée ✓ » la compte dans « validées », et '
+        + 'seules les générations validées font le méridien dominant.',
+      fiche_depliee: champsFiche,
+      choix: 'un besoin pour l\'Abuseur et un pour la Victime (roue des besoins, « — Effacer ») ; une ouverture temporaire et '
+        + 'une permanente (« — Aucune — », « Réinitialiser ») ; plusieurs Phases, Gu, Méridiens et Statuts',
+      gu_offerts: `Les Gu offerts suivent le stade de la personne connectée (voir « Épuisement — Gu de la génération ») ; `
+        + `stade illisible → ceux de ST${guInconnu} (« ${guCommentaire} »).`,
+      meridien_dominant: 'le méridien qui revient le plus souvent dans les générations validées, affiché « SP ×3 » avec '
+        + '« méridien dominant » dessous',
+      generation_remplie: `une génération compte comme remplie dès qu'un de ces champs est posé : ${remplie.join(', ')}` },
+    { cle: 'Fork galactique (fenêtre Épuisement)', genre: 'bloc de la fenêtre',
+      texte: 'Un cadre crème : « Code séphirothique principal » (champ, exemple « ' + exemple.replace(/^Ex:\s*/, '')
+        + ' ») et « 5 codes secondaires » à déplier (« Code 1 » à « Code 5 »). Les codes restent mémorisés sur l\'appareil.',
+      champs: forkTextes.filter((t) => !t.startsWith('Ex:')).map((t) => (t === 'Code …' ? 'Code 1 à Code 5' : t)) },
+    { cle: 'Feuille « Pierres » de la fenêtre — dosage et pierres posées', genre: 'feuille de la fenêtre',
+      texte: 'En tête, la charge de la séance (« Charge modérée », sévère ou critique) et le nombre de pierres sélectionnées ; '
+        + 'puis les 8 pierres en grille. « + » pose une pierre ; son nom, souligné, déplie sa fiche (« Contexte SVLBH », '
+        + '« Usage en accompagnement »). Une pierre posée montre « volume unité · minutes + jours » et son dosage. Sous la '
+        + 'grille, « Pierres posées » : une case à cocher par pierre, avec sa purification.',
+      dosage: {
+        Volume: `${vol[1]} à ${vol[2]}, en kg ou en t (par défaut 1 kg)`,
+        Minutes: `${min[1]} à ${min[2]} min, par pas de ${min[3]} (par défaut ${minDefaut} min)`,
+        Jours: `+${jrs[1]} à +${jrs[2]} j (par défaut la durée de la pierre)` },
+      prescription: sansPrescription.replace(/ : l'hôte des rappels vit dans le cœur Priv, pas dans le socle\.?$/,
+        ' : les rappels de pierre vivent dans les apps Priv.') },
+    { cle: `« ${lignes[2]} » et l'enregistrement de la séance`, genre: 'soins enregistrés',
+      texte: `« ${enregistrer} » enregistre la séance comme un soin « ${libelleSoin} » sur le compte de la personne `
+        + `(« ${enregistre} ») ; sans connexion : « ${sansSession} ». « ${lignes[2]} » liste ses soins, le plus récent `
+        + `d'abord — ${relit.replace(/^Ce que « Mes soins enregistrés » relit : /, '').replace(/\.$/, '')}. Chaque ligne `
+        + `dit la date du soin en toutes lettres et ce qu'il contient (par exemple « ${resume} », ou « aucune génération remplie ») ; « à l'écran » marque `
+        + `le soin affiché. Un clic demande « ${rappeler} » ; « ${boutonRappel} » le rappelle (« ${messageRappel} »).`,
+      liste_vide: vide,
+      bandeau_du_soin_rappele: bandeau, bouton_du_bandeau: nouveau,
+      mise_a_jour: `« ${mettreAJour} » → « ${misAJour} » ; « ${nouveau} » détache l'écran : l'enregistrement suivant crée un `
+        + 'nouveau soin.' },
+  ];
+  return version('epuisementVue', `La fenêtre « ${titre} » : ses parties, les générations, le Fork, les pierres, les soins`, entrees);
 }
 
 // La fiche d'une génération, dans l'onglet Épuisement : ce qu'on y pose à côté des énergies parasitaires.
@@ -1003,7 +1261,9 @@ function ficheGenerationEpuisement() {
       champs: ['Abuseur', 'Victime', 'Ouvertures Temporaires', 'Ouvertures Permanentes', 'Phases', 'Gu (bloc titré « Gui 鬼 » dans l\'onglet)', 'Méridiens', 'Statut'] },
     { cle: 'Épuisement — Phases', genre: 'menu de la fiche de génération', choix: 'plusieurs',
       phases: phases.map((p, i) => `${p} (${couleursPh[i]})`) },
-    { cle: 'Épuisement — Statut de la génération', genre: 'menu de la fiche de génération', choix: 'un',
+    // « plusieurs » : l'iPhone (EpuisementDeChView) et la Clé électro Mac posent et retirent chaque statut à part
+    // (g.statuts est un ensemble) — le savoir du 06.12 disait « un » (corrigé le 14.12).
+    { cle: 'Épuisement — Statut de la génération', genre: 'menu de la fiche de génération', choix: 'plusieurs',
       statuts: codes.map((c, i) => `${c} = ${libelles[i]}`) },
     { cle: 'Épuisement — Ouvertures temporaires et permanentes', genre: 'menu de la fiche de génération',
       choix: 'une ouverture temporaire et une permanente', ouvertures,

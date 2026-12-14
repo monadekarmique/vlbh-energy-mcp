@@ -342,6 +342,53 @@ def test_la_fiche_de_generation_epuisement_en_st3():
     ouv = json.loads(sv.chercher("energies_parasitaires", "ouvertures temporaires", 3))["resultats"][0]["entree"]
     assert len(ouv["ouvertures"]) == 6
     assert json.loads(sv.chercher("energies_parasitaires", "Phases", 2))["trouves"] == 0
+    # l'iPhone et la Clé électro Mac posent plusieurs statuts par génération (corrigé le 14.12 : le savoir disait « un »)
+    statut = _premier("energies_parasitaires", "Statut de la génération", 3)[1]
+    assert statut["choix"] == "plusieurs" and statut["statuts"][0] == "O = Origine"
+
+
+def test_la_fenetre_epuisement_de_la_cle_electro_mac_et_ses_pierres():
+    """14.12.2026, Patrick (fenêtre digisha) : « je veux que le savoir de la fenêtre épuisement / énergies parasitaire y
+    compris les Generations soit ajouté à DiGiSha ». Les 8 pierres et leurs fiches (onglet Épuisement de Priv-1 aussi) dès
+    ST3 ; la fenêtre de la Clé électro Mac — parties, générations, Fork, dosage, soins — dès ST4, comme l'app."""
+    S = "energies_parasitaires"
+    _, _, pierres, fenetre = sv.SAVOIRS[S]["versions"]
+    assert pierres["stade"] == 3 and pierres["source"] == "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift"
+    assert fenetre["stade"] == 4
+    assert fenetre["source"] == "svlbh-cleelectro-ios/CleElectroApp/Epuisement/EpuisementVueMac.swift"
+    usage = _premier(S, "Pierres de la séance Épuisement comment lire", 3)[1]
+    assert usage["charge"] == ["moins de 6 phrases auditées non libérées : « Charge modérée »",
+                               "6 et plus : « ⚡️ Charge sévère — sélectionner 3+ pierres »",
+                               "10 et plus : « ⚠️ Charge critique — protection maximale »"]
+    assert usage["pierres_qui_protegent_les_phrases_auditees"] == ["Shungite élite I", "Aegyrine"]
+    assert usage["duree_par_defaut"] == "7 jours ; Obsidienne noire : 5 jours"
+    fiches = [e for e in pierres["entrees"] if e["genre"] == "pierre de la séance Épuisement"]
+    assert len(fiches) == 8 and all(e["signature"] and e["contexte_svlbh"] and e["usage_en_accompagnement"] for e in fiches)
+    tourm = _premier(S, "Tourmaline noire", 3)[1]
+    assert tourm["placement"] == "Périmètre cabinet + sous la table" and tourm["purification"] == "Eau salée 12 h · Soleil 4 h"
+    assert tourm["absorbe"] == ["Champs denses", "Empreintes vibratoires", "Liens ancestraux"] and tourm["jours_par_defaut"] == 7
+    kyanite = _premier(S, "Kyanite noire", 3)[1]
+    assert kyanite["usage_en_accompagnement"].endswith("Seule pierre de la collection ne nécessitant aucune purification.")
+    assert "erreur" not in json.loads(sv.chercher(S, "Tourmaline noire", 3))
+    assert json.loads(sv.chercher(S, "Tourmaline noire", 2))["trouves"] == 0
+    # la fenêtre : ST4 seulement (en ST3, « Fork galactique » ne trouve que la Nuummite, « Fork guerres galactiques C12 »)
+    en_st3 = json.loads(sv.chercher(S, "Fork galactique", 3)).get("resultats", [])
+    assert [r["entree"]["cle"] for r in en_st3] == ["Pierre de protection — Nuummite (3.5 Ga) · Amphibolite"]
+    lire = _premier(S, "fenêtre Énergies parasites qui m'épuisent comment lire", 4)[1]
+    assert lire["parties"][:3] == ["« Pierres »", "« 110 Hz · Duo »", "« Mes soins enregistrés »"]
+    assert lire["parties"][-1] == "« Enregistrer la séance » / « Mettre à jour le soin »"
+    gens = _premier(S, "générations G1, G2", 4)[1]
+    assert gens["texte"].startswith("La séance commence avec G1 ; « + Génération » ajoute la suivante")
+    assert gens["fiche_depliee"] == ["Abuseur", "Victime", "Ouvertures Temporaires", "Ouvertures Permanentes", "Phases",
+                                     "Gui 鬼", "Méridiens", "Statut", "Validée ✓"]
+    assert gens["generation_remplie"].endswith("ouverture temporaire, ouverture permanente, Validée ✓")
+    fork = _premier(S, "Fork galactique", 4)[1]
+    assert "« TIF-3-KET »" in fork["texte"] and "5 codes secondaires" in fork["champs"]
+    dosage = _premier(S, "dosage et pierres posées", 4)[1]["dosage"]
+    assert dosage["Minutes"] == "5 à 120 min, par pas de 5 (par défaut 30 min)" and dosage["Jours"].startswith("+1 à +30 j")
+    soins = _premier(S, "Mes soins enregistrés", 4)[1]
+    assert soins["liste_vide"] == "Aucun soin enregistré pour l'instant." and soins["bouton_du_bandeau"] == "En faire un nouveau soin"
+    assert "« Rappeler ce soin ? »" in soins["texte"] and "« Auto-soin »" in soins["texte"]
 
 
 def test_les_fcd_a_cote_des_programmes_negatifs():

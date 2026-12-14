@@ -7771,7 +7771,7 @@
        "genre": "définition",
        "texte": "Les srotas (sanskrit, « canaux » ; pluriel srotāṃsi) sont, en Ayurvéda, les canaux du corps : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Le décodeur en lit 16 (Prāna, Ambu, Anna, Rasa, Rakta, Mamsa, Meda, Asthi, Majjā, Shukra, Artava, Purisha, Mutra, Sveda, Mano, Stanya), chacun en 4 couches : ses fonctions, sa racine (Mūla), son chemin (Marga) et son ouverture (Mukha). Pour SVLBH, certains canaux ne s'arrêtent ni à la peau ni à la génération : les charges des lignées y descendent comme dans des « tuyaux ancestraux ». Lire un srotas, c'est nommer la donnée du tableau (son numéro) où le canal est bloqué dans la relation.",
        "mots_de_patrick": "La seconde idée : les srotas — les canaux. Le corps est un réseau de circulations : ce qui nourrit, ce qui respire, ce qui pense, tout circule dans des canaux qui peuvent se boucher, fuir ou refluer. Quand ce livre parle des « tuyaux ancestraux » dans lesquels descendent les charges des lignées, il parle en héritier direct de cette vision : j'ai simplement constaté que certains canaux ne s'arrêtent pas à la peau — ni à la génération.",
-       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (9de3e08 2026-12-13)"
+       "source_des_mots": "Livre T1 (priv), Interlude — Les six racines de la méthode — svlbh-priv-web/src/lib/livres/tomes.ts (af87d2f 2026-12-13)"
       },
       {
        "cle": "Décodeur des srotas — lecture",
@@ -13474,7 +13474,7 @@
   },
   "energies_parasitaires": {
    "titre": "Énergies parasitaires — 48 permanentes, 19 temporaires",
-   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 48 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 19 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par famille et numéro (« permanente 14 »). Dès ST3, la fiche d'une génération de l'onglet : Phases (Survie, Pouvoir, Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime.",
+   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 48 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 19 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par famille et numéro (« permanente 14 »). Dès ST3, la fiche d'une génération de l'onglet : Phases (Survie, Pouvoir, Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime ; et les 8 pierres de la séance avec leur fiche d'enseignement (Tourmaline noire, Obsidienne noire, Nuummite, Shungite, Aegyrine, Apache Tears, Labradorite, Kyanite noire), la charge qui dit combien en poser. Dès ST4, la fenêtre « Énergies parasites qui m'épuisent » de la Clé électro Mac : ses parties, la suite des générations G1, G2… (validées, méridien dominant), le Fork galactique, le dosage des pierres, les soins enregistrés et leur rappel.",
    "versions": [
     {
      "stade": 2,
@@ -14281,7 +14281,7 @@
       {
        "cle": "Épuisement — Statut de la génération",
        "genre": "menu de la fiche de génération",
-       "choix": "un",
+       "choix": "plusieurs",
        "statuts": [
         "O = Origine",
         "A = Accumulation",
@@ -14431,6 +14431,282 @@
          ]
         }
        ]
+      }
+     ]
+    },
+    {
+     "stade": 3,
+     "app": "Pierres de la séance Épuisement (onglet Épuisement de Priv-1, fenêtre Épuisement de la Clé électro Mac)",
+     "nom": "Les 8 pierres de la séance et leurs fiches d'enseignement",
+     "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHAuditEntites.swift",
+     "commit": "13547b5 2026-12-13",
+     "entrees": [
+      {
+       "cle": "Pierres de la séance Épuisement — comment lire",
+       "genre": "usage",
+       "texte": "Dans l'onglet Épuisement (et dans la fenêtre Épuisement de la Clé électro Mac), « Pierres » ouvre les 8 pierres de protection de la séance. Chacune porte son rôle, son placement et sa purification. Une pierre posée montre son dosage, et son nom ouvre sa fiche d'enseignement : formule, signature, ce qu'elle absorbe, « Contexte SVLBH » et « Usage en accompagnement ».",
+       "charge": [
+        "moins de 6 phrases auditées non libérées : « Charge modérée »",
+        "6 et plus : « ⚡️ Charge sévère — sélectionner 3+ pierres »",
+        "10 et plus : « ⚠️ Charge critique — protection maximale »"
+       ],
+       "la_charge_se_compte": "sur les phrases auditées NON libérées de l'Audit en cours : libérer n'est pas effacer, la séance garde sa trace",
+       "pierres_qui_protegent_les_phrases_auditees": [
+        "Shungite élite I",
+        "Aegyrine"
+       ],
+       "duree_par_defaut": "7 jours ; Obsidienne noire : 5 jours",
+       "fiches_source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHPierreEnseignement.swift (c06a083 2026-11-20)"
+      },
+      {
+       "cle": "Les 8 pierres de protection de la séance Épuisement",
+       "genre": "liste",
+       "items": [
+        "Tourmaline noire · Schorl",
+        "Obsidienne noire · SiO₂",
+        "Nuummite (3.5 Ga) · Amphibolite",
+        "Shungite élite I · C>98%",
+        "Aegyrine · NaFe³⁺Si₂O₆",
+        "Apache Tears · Perlite volcanique",
+        "Labradorite · (Ca,Na)(Si,Al)₄O₈",
+        "Kyanite noire · Al₂SiO₅"
+       ]
+      },
+      {
+       "cle": "Pierre de protection — Tourmaline noire · Schorl",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Tourmaline noire",
+       "latin": "Schorl",
+       "role": "Bouclier n°1 · Gui 鬼 et Abuse Energy · 15 générations.",
+       "placement": "Périmètre cabinet + sous la table",
+       "purification": "Eau salée 12 h · Soleil 4 h",
+       "jours_par_defaut": 7,
+       "formule": "Schorl — NaFe₃Al₆(BO₃)₃Si₆O₁₈(OH)₄",
+       "signature": "Bouclier vibratoire de première ligne — absorbe et neutralise les champs denses sur 15 niveaux de résonance ancestrale.",
+       "absorbe": [
+        "Champs denses",
+        "Empreintes vibratoires",
+        "Liens ancestraux"
+       ],
+       "contexte_svlbh": "La Tourmaline noire est la gardienne principale de l’espace d’accompagnement SVLBH. Sa structure cristalline pyroélectrique génère un champ électromagnétique naturel qui entre en résonance avec les couches denses du champ aurique. Elle harmonise les empreintes vibratoires lourdes transmises sur de nombreuses générations — ces héritages fréquentiels qui circulent dans les tuyaux ancestraux sans que la personne en soit consciente. Dans la pratique SVLBH, elle est active à tous les niveaux du corps de lumière et constitue la fondation de tout espace d’accompagnement.",
+       "usage_en_accompagnement": "Disposée en périmètre de l’espace de soin et sous la table. Indispensable avant toute session pour créer un conteneur vibratoire cohérent. L’accompagnant peut en porter une en poche pour maintenir son propre champ lumineux stable."
+      },
+      {
+       "cle": "Pierre de protection — Obsidienne noire · SiO₂",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Obsidienne noire",
+       "latin": "SiO₂",
+       "role": "Cordages Abuseur→Consultant.e · Black Magick.",
+       "placement": "Mains du consultant.e ou CV1",
+       "purification": "Eau froide 1 h · Pleine lune",
+       "jours_par_defaut": 5,
+       "formule": "Verre volcanique — SiO₂ amorphe",
+       "signature": "Miroir vibratoire — révèle et dissout les liens énergétiques parasitaires transmis sur 25 niveaux générationnels.",
+       "absorbe": [
+        "Liens vibratoires parasitaires",
+        "Empreintes ancestrales",
+        "Champs transgénérationnels"
+       ],
+       "contexte_svlbh": "L’Obsidienne noire est un verre volcanique né de la solidification ultra-rapide de la lave. Elle n’a pas de structure cristalline, ce qui en fait un miroir vibratoire parfait. Dans la pratique SVLBH, elle agit sur les liens vibratoires qui relient deux personnes dans une dynamique déséquilibrée : l’une capte l’énergie de l’autre sans que ni l’une ni l’autre n’en soit consciente. Ces liens peuvent traverser 25 niveaux générationnels et s’ancrer dès la conception.",
+       "usage_en_accompagnement": "Posée dans les mains du consultant.e ou placée sur le centre CV1 (périnée) pour ancrer la dissolution des liens dans le corps physique. L’accompagnant ne la touche pas directement durant la session."
+      },
+      {
+       "cle": "Pierre de protection — Nuummite (3.5 Ga) · Amphibolite",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Nuummite (3.5 Ga)",
+       "latin": "Amphibolite",
+       "role": "Fork guerres galactiques C12 · Jing pré-biologique.",
+       "placement": "GV4 Mingmen ou KI1",
+       "purification": "Pleine lune uniquement. Pas d'eau.",
+       "jours_par_defaut": 7,
+       "formule": "Amphibolite métamorphique — 3,5 milliards d’années",
+       "signature": "Pierre la plus ancienne de la collection — accède aux empreintes vibratoires antérieures à la naissance biologique et aux mémoires de l’énergie vitale originelle.",
+       "absorbe": [
+        "Empreintes pré-biologiques",
+        "Énergie vitale ancestrale",
+        "Mémoires profondes"
+       ],
+       "contexte_svlbh": "La Nuummite du Groenland est l’une des roches les plus anciennes de la planète (3,5 milliards d’années). Cette antiquité en fait un vecteur vibratoire unique : elle résonne avec des couches de mémoire qui précèdent toute forme de vie terrestre. Dans la pratique SVLBH, elle accède aux empreintes vibratoires stockées dans l’énergie vitale (Jing) — cette réserve ancestrale reçue de nos parents, de leurs parents, jusqu’à l’origine. Elle est associée au chakra 12 dans le protocole SVLBH.",
+       "usage_en_accompagnement": "Placée sur le GV4 (Mingmen, bas du dos) ou sur le KI1 (plante du pied). Utilisation uniquement par l’accompagnant formé — jamais laissée seule sur le consultant.e."
+      },
+      {
+       "cle": "Pierre de protection — Shungite élite I · C>98%",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Shungite élite I",
+       "latin": "C>98%",
+       "role": "Incubus/Succubus G-1 · Spell G-8 · Protection praticien.",
+       "placement": "Poche praticien + coins cabinet",
+       "purification": "Eau froide 30 min hebdo",
+       "jours_par_defaut": 7,
+       "formule": "Carbone natif amorphe — C > 98%",
+       "signature": "Pierre de protection de l’accompagnant — bouclier fréquentiel stable face aux champs vibratoires parasitaires intimes et aux émissions électromagnétiques.",
+       "absorbe": [
+        "Protection praticien",
+        "Harmonisation électromagnétique",
+        "Champs parasitaires intimes"
+       ],
+       "contexte_svlbh": "La Shungite élite est une forme rare de carbone quasi-pur originaire de Carélie, Russie. Sa structure en fullerènes lui confère des propriétés de résonance électromagnétique uniques. Dans la pratique SVLBH, elle est la pierre de protection personnelle de l’accompagnant : elle maintient la cohérence de son champ lumineux face aux résonances intimes denses et aux perturbations des appareils électroniques présents dans l’espace de soin.",
+       "usage_en_accompagnement": "Portée en poche par l’accompagnant pendant toute la durée de la session. Placée aux coins du cabinet à côté des prises et appareils connectés. Ne doit pas être partagée entre praticiens."
+      },
+      {
+       "cle": "Pierre de protection — Aegyrine · NaFe³⁺Si₂O₆",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Aegyrine",
+       "latin": "NaFe³⁺Si₂O₆",
+       "role": "Archon/Reptilian G-10 · CUBE non-hermétique.",
+       "placement": "Grille 4 pointes autour de la table",
+       "purification": "Salvia 10 min · Pleine lune. Fragile.",
+       "jours_par_defaut": 7,
+       "formule": "Pyroxène sodique — NaFe³⁺Si₂O₆",
+       "signature": "Bouclier vibratoire de haute intensité — harmonise les champs vibratoires extérieurs très denses qui résistent aux autres pierres de la collection.",
+       "absorbe": [
+        "Champs non-harmoniques denses",
+        "Influences extérieures intenses",
+        "Résonances collectives"
+       ],
+       "contexte_svlbh": "L’Aegyrine est un pyroxène sodique de teinte noire à reflets verts, formé dans des environnements géologiques extrêmes. Cette origine dans l’extrême en fait un outil vibratoire pour les situations où d’autres pierres ne suffisent plus — quand le champ aurique est soumis à des résonances extérieures particulièrement intenses, opérant hors des systèmes hermétiques habituels. Elle est fragile — à manipuler avec soin.",
+       "usage_en_accompagnement": "Disposée en grille de 4 points autour de la table pour créer un conteneur vibratoire renforcé. Utilisée uniquement lorsque le champ de la personne présente des résistances inhabituelles aux autres pierres."
+      },
+      {
+       "cle": "Pierre de protection — Apache Tears · Perlite volcanique",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Apache Tears",
+       "latin": "Perlite volcanique",
+       "role": "In Limbo ×3 · Psychopompe · Deuil femmes victimes.",
+       "placement": "Cercle autour du consultant.e",
+       "purification": "Enterrer 48 h dans la terre après usage",
+       "jours_par_defaut": 7,
+       "formule": "Perlite obsidienne volcanique — SiO₂",
+       "signature": "Pierre du passage et du deuil — dissout les empreintes vibratoires liées aux pertes non intégrées, particulièrement dans les lignées féminines.",
+       "absorbe": [
+        "Accompagnement du deuil",
+        "Âmes en transition",
+        "Empreintes traumatisme féminin"
+       ],
+       "contexte_svlbh": "Les Apache Tears sont de petites nodules d’obsidienne perlitique translucides. Dans la pratique SVLBH, elles résonnent avec les mémoires vibratoires des âmes qui n’ont pas terminé leur passage — ces présences en transition liées à leurs proches par des liens d’amour non résolu. Elles sont particulièrement associées aux traumatismes féminins transmis de mère en fille et aux deuils périnataux (fausses couches, enfants perdus) qui laissent une empreinte dans la lignée.",
+       "usage_en_accompagnement": "Disposées en cercle autour du consultant.e pour créer un espace sacré de passage. Le cercle symbolise la complétude du cycle. À utiliser avec une intention d’accompagnement bienveillant."
+      },
+      {
+       "cle": "Pierre de protection — Labradorite · (Ca,Na)(Si,Al)₄O₈",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Labradorite",
+       "latin": "(Ca,Na)(Si,Al)₄O₈",
+       "role": "Aura praticien · Stern-Tetraeder · Pemphigus 15 G.",
+       "placement": "Portée praticien (cou ou poche)",
+       "purification": "Pleine lune mensuelle · Eau froide brève",
+       "jours_par_defaut": 7,
+       "formule": "Feldspath plagioclase — (Ca,Na)(Si,Al)₄O₈",
+       "signature": "Pierre maîtresse de l’accompagnant SVLBH — maintient la cohérence de l’aura du praticien et évite l’absorption des résonances du consultant.e.",
+       "absorbe": [
+        "Protection aura praticien",
+        "Miroir vibratoire",
+        "Cohérence du champ personnel"
+       ],
+       "contexte_svlbh": "La Labradorite agit comme un miroir qui réfléchit vers l’extérieur les fréquences qui ne lui appartiennent pas, tout en laissant passer la lumière propre. Dans la pratique SVLBH, elle est la pierre personnelle de l’accompagnant. Elle est également utilisée dans le protocole du Stern-Tetraeder (miroir praticien/patient) pour créer une séparation vibratoire claire entre les deux champs.",
+       "usage_en_accompagnement": "Portée par l’accompagnant en continu (autour du cou ou en poche). Jamais retirée pendant une session. L’accompagnant doit avoir sa propre Labradorite — non partagée."
+      },
+      {
+       "cle": "Pierre de protection — Kyanite noire · Al₂SiO₅",
+       "genre": "pierre de la séance Épuisement",
+       "nom": "Kyanite noire",
+       "latin": "Al₂SiO₅",
+       "role": "Tuyau masculin Adam→Consultant.e · Zéro rétention.",
+       "placement": "Tuyau Jing GV4↔KI3",
+       "purification": "Aucune purification nécessaire.",
+       "jours_par_defaut": 7,
+       "formule": "Silicate d’aluminium — Al₂SiO₅",
+       "signature": "Pierre du flux libre — harmonise le canal de l’énergie vitale ancestrale (lignée masculine) sans aucune accumulation.",
+       "absorbe": [
+        "Flux d’énergie vitale",
+        "Tuyau masculin ancestral",
+        "Ancrage sans rétention"
+       ],
+       "contexte_svlbh": "La Kyanite noire se forme en lames allongées dans les roches métamorphiques sous haute pression. Sa particularité unique : elle ne retient pas les énergies qu’elle traverse — elle est auto-purifiante. Dans la pratique SVLBH, elle est utilisée sur le canal de transmission de l’énergie vitale de la lignée masculine, qui peut se bloquer ou porter des empreintes d’interruption (trauma, rupture de transmission). La Kyanite noire harmonise ce flux sans jamais accumuler elle-même.",
+       "usage_en_accompagnement": "Posée sur l’axe GV4 (Mingmen, bas du dos) ↔ KI3 (cheville interne). Seule pierre de la collection ne nécessitant aucune purification."
+      }
+     ]
+    },
+    {
+     "stade": 4,
+     "app": "Clé électro Mac — fenêtre « Énergies parasites qui m'épuisent » (outil Épuisement)",
+     "nom": "La fenêtre « Énergies parasites qui m'épuisent » : ses parties, les générations, le Fork, les pierres, les soins",
+     "source": "svlbh-cleelectro-ios/CleElectroApp/Epuisement/EpuisementVueMac.swift",
+     "commit": "0fb4be2 2026-12-03",
+     "entrees": [
+      {
+       "cle": "La fenêtre « Énergies parasites qui m'épuisent » (Clé électro Mac, outil Épuisement) — comment lire",
+       "genre": "usage",
+       "texte": "Dans la Clé électro Mac, l'outil « Épuisement » de la colonne de droite ouvre la fenêtre « Énergies parasites qui m'épuisent » : l'écran Épuisement de l'iPhone porté sur Mac. De haut en bas : les trois lignes « Pierres », « 110 Hz · Duo », « Mes soins enregistrés » ; le bandeau du soin rappelé ; le bloc « Énergies Parasitaires » (colonnes PERMANENTES et TEMPORAIRES, compteur « validées ») ; le « méridien dominant » ; le Fork galactique ; les générations G1, G2… et « + Génération » ; enfin « Enregistrer la séance » (ou « Mettre à jour le soin » quand un soin rappelé est à l'écran).",
+       "parties": [
+        "« Pierres »",
+        "« 110 Hz · Duo »",
+        "« Mes soins enregistrés »",
+        "le bloc « Énergies Parasitaires »",
+        "« méridien dominant »",
+        "le Fork galactique",
+        "les générations G1, G2…",
+        "« + Génération »",
+        "« Enregistrer la séance » / « Mettre à jour le soin »"
+       ],
+       "la_seance": "Une seule séance pour la vie de l'app : changer d'outil et revenir la retrouve telle quelle.",
+       "voir_aussi": "dans ce savoir, la fiche d'une génération (ST3) et les pierres de la séance (ST3) ; le savoir cent_dix_hz pour « 110 Hz · Duo »"
+      },
+      {
+       "cle": "Énergies parasitaires dans la fenêtre — « Énergies Parasitaires »",
+       "genre": "bloc de la fenêtre",
+       "texte": "Deux colonnes, PERMANENTES et TEMPORAIRES (avec leur nombre). « Ajouter une énergie » ouvre la liste de la colonne ; chaque énergie choisie s'empile : la dernière ajoutée en haut, sous le bouton, toutes visibles. À droite du titre, « validées » compte les générations validées sur toutes les générations (« 2/3 »).",
+       "la_pile_selon_patrick": "Patrick, 10.11 : « la dernière sur le sommet que je puisse ensuite prendre la première pour supprimer, puis celle de dessous »"
+      },
+      {
+       "cle": "Les générations G1, G2… de la fenêtre Épuisement",
+       "genre": "les générations",
+       "texte": "La séance commence avec G1 ; « + Génération » ajoute la suivante (le plus grand numéro + 1). Fermée, la ligne d'une génération montre G<n> (pastille verte quand elle est validée), « Ab: <besoin> » et « Vi: <besoin> », les méridiens posés et « Gu ×<nombre> ». Dépliée, elle ouvre sa fiche. « Validée ✓ » la compte dans « validées », et seules les générations validées font le méridien dominant.",
+       "fiche_depliee": [
+        "Abuseur",
+        "Victime",
+        "Ouvertures Temporaires",
+        "Ouvertures Permanentes",
+        "Phases",
+        "Gui 鬼",
+        "Méridiens",
+        "Statut",
+        "Validée ✓"
+       ],
+       "choix": "un besoin pour l'Abuseur et un pour la Victime (roue des besoins, « — Effacer ») ; une ouverture temporaire et une permanente (« — Aucune — », « Réinitialiser ») ; plusieurs Phases, Gu, Méridiens et Statuts",
+       "gu_offerts": "Les Gu offerts suivent le stade de la personne connectée (voir « Épuisement — Gu de la génération ») ; stade illisible → ceux de ST2 (« on montre moins, jamais plus »).",
+       "meridien_dominant": "le méridien qui revient le plus souvent dans les générations validées, affiché « SP ×3 » avec « méridien dominant » dessous",
+       "generation_remplie": "une génération compte comme remplie dès qu'un de ces champs est posé : Abuseur, Victime, Phases, Gu, Méridiens, Statut, ouverture temporaire, ouverture permanente, Validée ✓"
+      },
+      {
+       "cle": "Fork galactique (fenêtre Épuisement)",
+       "genre": "bloc de la fenêtre",
+       "texte": "Un cadre crème : « Code séphirothique principal » (champ, exemple « TIF-3-KET ») et « 5 codes secondaires » à déplier (« Code 1 » à « Code 5 »). Les codes restent mémorisés sur l'appareil.",
+       "champs": [
+        "Fork galactique",
+        "Code séphirothique principal",
+        "5 codes secondaires",
+        "Code 1 à Code 5"
+       ]
+      },
+      {
+       "cle": "Feuille « Pierres » de la fenêtre — dosage et pierres posées",
+       "genre": "feuille de la fenêtre",
+       "texte": "En tête, la charge de la séance (« Charge modérée », sévère ou critique) et le nombre de pierres sélectionnées ; puis les 8 pierres en grille. « + » pose une pierre ; son nom, souligné, déplie sa fiche (« Contexte SVLBH », « Usage en accompagnement »). Une pierre posée montre « volume unité · minutes + jours » et son dosage. Sous la grille, « Pierres posées » : une case à cocher par pierre, avec sa purification.",
+       "dosage": {
+        "Volume": "1 à 9999, en kg ou en t (par défaut 1 kg)",
+        "Minutes": "5 à 120 min, par pas de 5 (par défaut 30 min)",
+        "Jours": "+1 à +30 j (par défaut la durée de la pierre)"
+       },
+       "prescription": "Pas de prescription de pierre depuis le Mac : les rappels de pierre vivent dans les apps Priv."
+      },
+      {
+       "cle": "« Mes soins enregistrés » et l'enregistrement de la séance",
+       "genre": "soins enregistrés",
+       "texte": "« Enregistrer la séance » enregistre la séance comme un soin « Auto-soin » sur le compte de la personne (« ✓ Séance enregistrée (N générations validées) ») ; sans connexion : « ⚠ Session absente — reconnecte-toi pour enregistrer. ». « Mes soins enregistrés » liste ses soins, le plus récent d'abord — les soins de la Clé électro ET ceux de l'iPhone et d'Android. Chaque ligne dit la date du soin en toutes lettres et ce qu'il contient (par exemple « 2 pierres · 3 + 1 énergies · G1, G3 », ou « aucune génération remplie ») ; « à l'écran » marque le soin affiché. Un clic demande « Rappeler ce soin ? » ; « Rappeler et modifier » le rappelle (« La séance à l'écran est remplacée par ce soin. « Mettre à jour le soin » enregistrera tes changements sur lui. »).",
+       "liste_vide": "Aucun soin enregistré pour l'instant.",
+       "bandeau_du_soin_rappele": "Soin du … à l'écran — « Mettre à jour le soin » enregistre tes changements sur ce soin.",
+       "bouton_du_bandeau": "En faire un nouveau soin",
+       "mise_a_jour": "« Mettre à jour le soin » → « ✓ Soin mis à jour (N générations validées) » ; « En faire un nouveau soin » détache l'écran : l'enregistrement suivant crée un nouveau soin."
       }
      ]
     }
@@ -16573,7 +16849,7 @@
      "app": "Cartes d'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »",
      "nom": "La règle, 3 exemples, les combinaisons des totaux 1 à 999 (200 dizaines)",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift",
-     "commit": "1954a41 2026-12-13",
+     "commit": "13547b5 2026-12-13",
      "entrees": [
       {
        "cle": "Gématrie des cartes d'audit — du nombre visé au nombre de combinaisons (la règle de l'app)",
@@ -18154,7 +18430,7 @@
      "app": "Clé électro Mac — fenêtre TECAR (Outils)",
      "nom": "La fenêtre : 4 zones, 6 ligaments, 6 vertèbres",
      "source": "svlbh-cleelectro-ios/CleElectroApp/Tecar/TecarVue.swift",
-     "commit": "27f440b 2026-12-13",
+     "commit": "0e59584 2026-12-13",
      "entrees": [
       {
        "cle": "TECAR post-partum et cicatrices, troubles fonctionnels et urogynécologiques — la fenêtre TECAR de la Clé électro Mac (comment lire)",
