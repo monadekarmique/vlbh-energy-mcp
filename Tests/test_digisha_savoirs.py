@@ -24,13 +24,14 @@ def test_tous_les_savoirs_sont_charges():
                                "montagnes_chateaux_d_eau", "cle_electro_phases_1_2", "cle_electro_phase_4",
                                "benshen_chrono_acupuncture", "palette_de_lumiere", "soin_vifa_entites_familiales",
                                "gematrie_cartes_audit", "teinte_couleur_ame", "semaine_acceleration",
-                               "tecar_post_partum", "enepar", "liberation_pn"}
+                               "tecar_post_partum", "enepar", "liberation_pn", "sp4_gongsun"}
     for s in sv.SAVOIRS.values():
         assert s["versions"] and all(v["entrees"] and v["source"] and v["stade"] in (1, 2, 3, 4, 5, 6) for v in s["versions"])
     # Les savoirs en ST6 sont ceux des pages qui ne vivent que dans le cockpit : Benshen (09.12) et le Soin VIFA des entités
-    # familiales (12.12). La Palette de Lumière y était aussi depuis le 10.12 ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
+    # familiales (12.12), l'article SP4 Gongsun et les huit points confluents (14.12). La Palette de Lumière y était aussi
+    # depuis le 10.12 ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
     assert {k for k, s in sv.SAVOIRS.items() if any(v["stade"] == 6 for v in s["versions"])} == {
-        "benshen_chrono_acupuncture", "soin_vifa_entites_familiales"}
+        "benshen_chrono_acupuncture", "soin_vifa_entites_familiales", "sp4_gongsun"}
 
 
 def test_la_table_des_meridiens_porte_chong_mai():
@@ -847,3 +848,28 @@ def test_le_savoir_de_l_ecran_liberation_pn():
     # le savoir des 120 PN ne dit plus que le menu FCD est à côté dans l'onglet : il renvoie à l'écran
     usage = json.loads(sv.chercher("programmes_negatifs", "Libération PN comment lire", 2))["resultats"][0]["entree"]
     assert "« liberation_pn »" in usage["texte"] and "se choisit avec le menu « FCD »" not in usage["texte"]
+
+
+def test_le_savoir_sp4_gongsun_et_les_huit_points_confluents():
+    """Patrick, 14.12.2026 : « Est ce que SP4 Gosum est dans DiGiSha comme savoir? », puis « sur
+    cockpit.svlbh.com/dettes-akakarm-articles SP4 Gongsun et les 8 confluents ». L'article du cockpit, ST6 comme Benshen."""
+    S = "sp4_gongsun"
+    assert S in sv.outil(6)["input_schema"]["properties"]["savoir"]["enum"]
+    assert S not in sv.outil(5)["input_schema"]["properties"]["savoir"]["enum"]
+    (v,) = sv.SAVOIRS[S]["versions"]
+    assert v["stade"] == 6 and v["source"].endswith("contenus/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html")
+    huit = [e for e in v["entrees"] if e["genre"] == "point confluent (les huit)"]
+    assert [e["cle"].split(" ")[0] for e in huit] == ["SP4", "PC6", "SI3", "BL62", "TE5", "GB41", "LU7", "KI6"]
+    assert huit[0]["ouvre"] == "Chong Mai 衝脈" and huit[0]["couple"] == "SP4 ↔ PC6"
+    ki6 = json.loads(sv.chercher(S, "KI6", 6))["resultats"][0]["entree"]
+    assert ki6["ouvre"] == "Yin Qiao Mai 陰蹻脈" and ki6["couple"] == "LU7 ↔ KI6"
+    # l'orthographe tapée par Patrick trouve quand même l'article, par le numéro du point
+    assert json.loads(sv.chercher(S, "SP4 Gosum", 6))["resultats"][0]["entree"]["genre"] == "article du cockpit"
+    syndromes = _premier(S, "Ben Tun Qi rébellion du Qi", 6)[1]
+    assert any("« mer des sangs »" in x for x in syndromes["contenu"])
+
+
+def test_la_palette_suit_le_rangement_des_articles_du_cockpit():
+    # 14.12.2026 : le cockpit a rangé ses articles AkaKarm dans contenus/ (13042f3) ; le savoir suit, à ST2 comme avant
+    (v,) = sv.SAVOIRS["palette_de_lumiere"]["versions"]
+    assert v["stade"] == 2 and v["source"].endswith("contenus/dettes-akakarm-docs/palette-de-lumiere-presentation.html")

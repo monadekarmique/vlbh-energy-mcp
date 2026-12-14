@@ -115,8 +115,17 @@ const S = {
   // cockpit qui porte ce nom est public/dettes-akakarm-docs/palette-de-lumiere-presentation.html — le seul fichier « palette
   // de lumière » du dépôt (cherché le 10.12), relié depuis la page /dettes-akakarm-articles. Posé d'abord en ST6, comme
   // Benshen, parce que la page ne vit que dans le cockpit ; 12.12.2026, Patrick : « dès ST2 et on pousse ».
-  paletteLumiere: ['svlbh-cockpit-web', 'public/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
+  // 14.12.2026 : le cockpit a rangé ses articles AkaKarm de public/ dans contenus/ (13042f3, « the AkaKarm HTML articles pass
+  // the cockpit entry guard ») ; le fichier est identique, son adresse en ligne aussi.
+  paletteLumiere: ['svlbh-cockpit-web', 'contenus/dettes-akakarm-docs/palette-de-lumiere-presentation.html',
     'La Palette de Lumière — présentation (cockpit, Articles AkaKarm)', 2],
+  // 14.12.2026, Patrick (fenêtre digisha) : « Est ce que SP4 Gosum est dans DiGiSha comme savoir? », puis « sur
+  // cockpit.svlbh.com/dettes-akakarm-articles SP4 Gongsun et les 8 confluents » : l'article du cockpit « SP4 Gongsun et les
+  // huit points confluents » (écrit le 12.12 par bee srotas), relié depuis la page Articles AkaKarm. La page ne vit que
+  // dans le cockpit : ST6, comme Benshen, tant que Patrick n'en dit pas un autre (la Palette, sa voisine, est passée à ST2
+  // sur son mot du 12.12).
+  sp4Gongsun: ['svlbh-cockpit-web', 'contenus/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html',
+    'SP4 Gongsun et les huit points confluents (cockpit, Articles AkaKarm)', 6],
   // 12.12.2026, Patrick : « sur cockpit.svlbh.com/soin-cabinet/vifa-entite-familiales je veux ajouter ce savoir à DiGiSha ».
   // La page est /soins-cabinet/vifa-entites-familiales (menu « Préparation Soins au Cabinet ») ; ce qu'elle montre vit dans
   // src/lib/cercle/soin-vifa-entites-familiales.ts, la page le met en forme (titres, étiquettes). Sa garde vient de la base
@@ -2369,6 +2378,82 @@ function paletteDeLumiere() {
   };
 }
 
+// ── cockpit : « SP4 Gongsun et les huit points confluents », l'article, section par section, et le tableau des huit ─────
+function sp4Gongsun() {
+  const quoi = 'SP4 Gongsun';
+  const html = lire('sp4Gongsun');
+  const un = (h, re, nom) => { const m = h.match(re); if (!m) throw new Error(`${quoi} : ${nom} introuvable`); return m[1]; };
+  // le texte reste mot pour mot : les balises disparaissent, les entités sont rendues
+  const txt = (h) => (h ?? '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  const corps = html.split('<body')[1].replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const titre = txt(un(corps, /<h1>([\s\S]*?)<\/h1>/, 'le titre'));
+  const blocs = (h) => [...h.matchAll(/<(p|ul)\b[^>]*>([\s\S]*?)<\/\1>/g)].flatMap(([, balise, dedans]) => (balise === 'ul'
+    ? [...dedans.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => `• ${txt(m[1])}`) : [txt(dedans)])).filter(Boolean);
+  const entrees = [];
+  let huit = null;
+  const sections = [...corps.matchAll(/<section>([\s\S]*?)<\/section>/g)].map(([, sec]) => {
+    const numero = txt(un(sec, /<span class="num">([\s\S]*?)<\/span>/, 'le numéro d\'une section'));
+    const nom = txt(un(sec, /<h2>([\s\S]*?)<\/h2>/, 'le titre d\'une section').replace(/<span class="num">[\s\S]*?<\/span>/, ''));
+    const carte = un(sec, /<div class="card">([\s\S]*)<\/div>/, `le texte de la section ${numero}`);
+    const cle = `SP4 Gongsun · ${numero} ${nom}`;
+    const table = carte.match(/<table class="huit">([\s\S]*?)<\/table>/);
+    if (table) {
+      // le tableau des huit points : une ligne = point, vaisseau, rôle ; le couple couvre deux lignes
+      let couple = '';
+      const points = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].slice(1).map(([, tr]) => {
+        const cases = [...tr.matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/g)].map((m) => ({ attr: m[1], texte: txt(m[2]) }));
+        if (cases.length === 4) couple = cases[3].texte;
+        if (cases.length < 3) throw new Error(`${quoi} : une ligne du tableau a ${cases.length} cases`);
+        return { point: cases[0].texte, vaisseau: cases[1].texte, role: cases[2].texte, couple };
+      });
+      if (points.length !== 8 || new Set(points.map((p) => p.couple)).size !== 4) {
+        throw new Error(`${quoi} : ${points.length} points et ${new Set(points.map((p) => p.couple)).size} couples au lieu de 8 et 4`);
+      }
+      const autour = carte.replace(/<div class="tablewrap">[\s\S]*?<\/table>\s*<\/div>/, '');
+      huit = { cle, points };
+      entrees.push({ cle, genre: 'section de l\'article', contenu: blocs(autour),
+        les_huit: points.map((p) => `${p.point} — ouvre ${p.vaisseau} — ${p.role} — couple ${p.couple}`) },
+      ...points.map((p) => ({ cle: `${p.point} — point confluent de ${p.vaisseau}`, genre: 'point confluent (les huit)',
+        ouvre: p.vaisseau, role: p.role, couple: p.couple, section: `${numero} ${nom}` })));
+      return cle;
+    }
+    // une section à sous-titres : une entrée par sous-titre, en plus de la section
+    const parties = carte.split(/<h3>/).slice(1).map((m) => {
+      const sous = txt(m.slice(0, m.indexOf('</h3>')));
+      return { cle: `${cle} · ${sous}`, genre: 'partie d\'une section', section: `${numero} ${nom}`,
+        contenu: blocs(m.slice(m.indexOf('</h3>') + 5)) };
+    });
+    const tete = blocs(carte.split(/<h3>/)[0]);
+    entrees.push({ cle, genre: 'section de l\'article', ...(tete.length ? { contenu: tete } : {}),
+      ...(parties.length ? { parties: parties.map((x) => x.cle) } : {}) }, ...parties);
+    return cle;
+  });
+  if (sections.length !== 3 || !huit) throw new Error(`${quoi} : ${sections.length} sections (3 attendues, dont le tableau des huit)`);
+  if (entrees.some((e) => !e.contenu?.length && !e.parties?.length && !e.ouvre)) throw new Error(`${quoi} : une entrée est vide`);
+  const sp4 = huit.points[0];
+  if (!/^SP4 Gongsun/.test(sp4.point) || !/Chong Mai/.test(sp4.vaisseau)) throw new Error(`${quoi} : la première ligne n'est plus SP4 / Chong Mai`);
+  const page = {
+    cle: 'SP4 Gongsun et les huit points confluents (l\'article)', genre: 'article du cockpit',
+    titre, chapeau: txt(un(corps, /<p class="lede">([\s\S]*?)<\/p>/, 'le chapeau')),
+    ou: 'cockpit.svlbh.com/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html, relié depuis la page '
+      + '« Dettes AkaKarm — Articles » du cockpit',
+    sources: 'sections 1 et 3 : le texte des volets du décodeur des srotas (cockpit /srotas) ; section 2 : les vaisseaux '
+      + 'extraordinaires de la page Benshen (le point ouvert à une heure donnée se lit sur la page Linggui Bafa du cockpit)',
+    sections,
+    signature: txt(un(corps, /<p class="brand">([\s\S]*?)<\/p>/, 'la signature')),
+  };
+  return {
+    titre: 'SP4 Gongsun et les huit points confluents (article du cockpit)',
+    description: 'L\'article du cockpit (Articles AkaKarm) sur SP4 Gongsun (公孫), point Luo de la Rate et point confluent qui '
+      + 'ouvre Chong Mai : ses syndromes selon la MTC (Rate et Estomac, Chong Mai, plénitude de la Rate), ses applications '
+      + 'cliniques (dyspepsie fonctionnelle, intestin irritable, avec PC6, ST36, SP9) ; et le tableau des huit points '
+      + `confluents des vaisseaux extraordinaires, par couples (${[...new Set(huit.points.map((p) => p.couple))].join(', ')}). `
+      + 'Cherche « SP4 », « confluents », un point (« KI6 ») ou un vaisseau (« Dai Mai »).',
+    versions: [version('sp4Gongsun', `${sections.length} sections · ${huit.points.length} points confluents`, [page, ...entrees])],
+  };
+}
+
 // ── Soin VIFA — entités familiales : la page de préparation du cockpit (Préparation Soins au Cabinet) ─────────────────
 // Les textes viennent du module de la page, tels quels (les verbatims des deux auteurs entiers, avec leurs adresses) ; la
 // page donne les titres et les étiquettes. Les vidéos et la capture du tableau restent dans leur seau privé, derrière la
@@ -2988,6 +3073,7 @@ const savoirs = {
   cle_electro_phase_4: cleElectroPhase4(),
   benshen_chrono_acupuncture: await benshen(),
   palette_de_lumiere: paletteDeLumiere(),
+  sp4_gongsun: sp4Gongsun(),
   soin_vifa_entites_familiales: await soinVifaEntitesFamiliales(),
   gematrie_cartes_audit: gematrieAudit(),
   teinte_couleur_ame: await teinteCouleurAme(),

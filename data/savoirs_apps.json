@@ -16755,8 +16755,8 @@
      "stade": 2,
      "app": "La Palette de Lumière — présentation (cockpit, Articles AkaKarm)",
      "nom": "5 sections · 4 parties du mode d'emploi",
-     "source": "svlbh-cockpit-web/public/dettes-akakarm-docs/palette-de-lumiere-presentation.html",
-     "commit": "e3ed070 2026-06-03",
+     "source": "svlbh-cockpit-web/contenus/dettes-akakarm-docs/palette-de-lumiere-presentation.html",
+     "commit": "13042f3 2026-12-14",
      "entrees": [
       {
        "cle": "La Palette de Lumière — présentation, symbolique et mode d'emploi (l'article)",
@@ -16884,6 +16884,193 @@
         "Rejoindre une cohorte de Visiteuses ↗ https://svlbh.com/st1"
        ],
        "signature": "Digital Shaman Lab — VLBH · « Seul ce qui est radiesthésiquement vérifiable est vrai » v0.1.0"
+      }
+     ]
+    }
+   ]
+  },
+  "sp4_gongsun": {
+   "titre": "SP4 Gongsun et les huit points confluents (article du cockpit)",
+   "description": "L'article du cockpit (Articles AkaKarm) sur SP4 Gongsun (公孫), point Luo de la Rate et point confluent qui ouvre Chong Mai : ses syndromes selon la MTC (Rate et Estomac, Chong Mai, plénitude de la Rate), ses applications cliniques (dyspepsie fonctionnelle, intestin irritable, avec PC6, ST36, SP9) ; et le tableau des huit points confluents des vaisseaux extraordinaires, par couples (SP4 ↔ PC6, SI3 ↔ BL62, TE5 ↔ GB41, LU7 ↔ KI6). Cherche « SP4 », « confluents », un point (« KI6 ») ou un vaisseau (« Dai Mai »).",
+   "versions": [
+    {
+     "stade": 6,
+     "app": "SP4 Gongsun et les huit points confluents (cockpit, Articles AkaKarm)",
+     "nom": "3 sections · 8 points confluents",
+     "source": "svlbh-cockpit-web/contenus/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html",
+     "commit": "13042f3 2026-12-14",
+     "entrees": [
+      {
+       "cle": "SP4 Gongsun et les huit points confluents (l'article)",
+       "genre": "article du cockpit",
+       "titre": "SP4 Gongsun et les huit points confluents",
+       "chapeau": "Le point Luo de la Rate qui ouvre le vaisseau Chong, ses syndromes, ses applications cliniques, et les sept autres points qui ouvrent les vaisseaux extraordinaires.",
+       "ou": "cockpit.svlbh.com/dettes-akakarm-docs/sp4-gongsun-et-les-huit-points-confluents.html, relié depuis la page « Dettes AkaKarm — Articles » du cockpit",
+       "sources": "sections 1 et 3 : le texte des volets du décodeur des srotas (cockpit /srotas) ; section 2 : les vaisseaux extraordinaires de la page Benshen (le point ouvert à une heure donnée se lit sur la page Linggui Bafa du cockpit)",
+       "sections": [
+        "SP4 Gongsun · 1 Les syndromes selon MTC",
+        "SP4 Gongsun · 2 Les huit points confluents",
+        "SP4 Gongsun · 3 Applications cliniques"
+       ],
+       "signature": "Digital Shaman Lab — SVLBH · décodeur des srotas, 12.12.2026"
+      },
+      {
+       "cle": "SP4 Gongsun · 1 Les syndromes selon MTC",
+       "genre": "section de l'article",
+       "contenu": [
+        "Le point SP4 (Gongsun), situé sur le méridien de la Rate, est traditionnellement associé à plusieurs « syndromes » en médecine chinoise. Ces syndromes décrivent des tableaux cliniques que le point permet de traiter, et qui dépassent largement le simple cadre du pancréas."
+       ],
+       "parties": [
+        "SP4 Gongsun · 1 Les syndromes selon MTC · 🩺 Les syndromes selon la Médecine Traditionnelle Chinoise (MTC)",
+        "SP4 Gongsun · 1 Les syndromes selon MTC · 🔬 Applications cliniques et syndromes médicaux occidentaux",
+        "SP4 Gongsun · 1 Les syndromes selon MTC · 💎 En résumé"
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 1 Les syndromes selon MTC · 🩺 Les syndromes selon la Médecine Traditionnelle Chinoise (MTC)",
+       "genre": "partie d'une section",
+       "section": "1 Les syndromes selon MTC",
+       "contenu": [
+        "En MTC, le point SP4 est le point Luo du méridien de la Rate et l'un des huit points de communication (confluents), spécifiquement relié au vaisseau Chong (ou Thoroughfare Vessel).",
+        "• Syndromes de la Rate et de l'Estomac : C'est son application la plus courante, radiesthésiquement dans 93 % des cas. Le point harmonise la Rate et l'Estomac, et traite les tableaux de vide ou de stagnation énergétique. On l'utilise pour des symptômes comme les douleurs gastriques, les vomissements, la perte d'appétit, les digestions difficiles, les diarrhées ou les douleurs abdominales.",
+        "• Syndromes du Vaisseau Chong (Chong Mai) : En tant que point confluent, SP4 régule le vaisseau Chong, souvent appelé « mer des sangs ». Il est indiqué dans les troubles gynécologiques (règles irrégulières, douleurs menstruelles) et les syndromes de « rébellion du Qi », comme une sensation de ballonnement ou de douleur remontant de l'abdomen vers la poitrine (appelée Ben Tun Qi).",
+        "• Syndrome de « Plénitude de la Rate » (Spleen Excess) : Ce tableau moins fréquent peut se manifester par des maux de tête, de la fièvre, des vomissements et diarrhées aiguës (surtout en été), ou encore une certaine confusion mentale."
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 1 Les syndromes selon MTC · 🔬 Applications cliniques et syndromes médicaux occidentaux",
+       "genre": "partie d'une section",
+       "section": "1 Les syndromes selon MTC",
+       "contenu": [
+        "Les recherches modernes et les compilations cliniques élargissent les indications du SP4 à d'autres syndromes et symptômes, souvent en association avec d'autres points :",
+        "• Troubles digestifs variés : Gastrite, ulcère gastrique, entérocolite, dysenterie, et même des cas de surcharge pondérale ou d'obésité traités par acupuncture sur ce point.",
+        "• Douleurs et spasmes : Le point est utilisé pour les douleurs abdominales et les spasmes intestinaux, ainsi que pour des douleurs locales au pied.",
+        "• Autres atteintes : Certaines sources mentionnent son usage dans des syndromes comme la neurasthénie (fatigue nerveuse), l'anémie, ou encore des douleurs thoraciques et des palpitations (en lien avec le méridien de la Rate)."
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 1 Les syndromes selon MTC · 💎 En résumé",
+       "genre": "partie d'une section",
+       "section": "1 Les syndromes selon MTC",
+       "contenu": [
+        "Le point SP4 est principalement lié aux syndromes digestifs (Rate/Estomac) et aux syndromes gynécologiques via la régulation du vaisseau Chong. Ses applications modernes confirment son rôle dans la prise en charge de divers troubles fonctionnels digestifs et douloureux."
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 2 Les huit points confluents",
+       "genre": "section de l'article",
+       "contenu": [
+        "Chacun des huit vaisseaux extraordinaires s'ouvre par un point des méridiens d'organes. Les huit points fonctionnent par couples : SP4 avec PC6, SI3 avec BL62, TE5 avec GB41, LU7 avec KI6.",
+        "« Luo » et « confluent » sont deux rôles distincts. SP4, PC6 et LU7 portent les deux. TE5 est aussi le point Luo du Triple Réchauffeur en MTC classique. SI3, BL62, GB41 et KI6 sont des points confluents sans être des points Luo.",
+        "Le point ouvert à une heure donnée se lit sur la page Linggui Bafa du cockpit."
+       ],
+       "les_huit": [
+        "SP4 Gongsun (公孫) — ouvre Chong Mai 衝脈 — Luo + point clé Chong Mai — couple SP4 ↔ PC6",
+        "PC6 Neiguan (內關) — ouvre Yin Wei Mai 陰維脈 — Luo + point clé Yin Wei Mai — couple SP4 ↔ PC6",
+        "SI3 Houxi (後谿) — ouvre Du Mai 督脈 — Shu-stream + point clé Du Mai — couple SI3 ↔ BL62",
+        "BL62 Shenmai (申脈) — ouvre Yang Qiao Mai 陽蹻脈 — Point clé Yang Qiao Mai — couple SI3 ↔ BL62",
+        "TE5 Waiguan (外關) — ouvre Yang Wei Mai 陽維脈 — Point clé Yang Wei Mai — couple TE5 ↔ GB41",
+        "GB41 Zulinqi (足臨泣) — ouvre Dai Mai 帶脈 — Shu-stream + point clé Dai Mai — couple TE5 ↔ GB41",
+        "LU7 Lieque (列缺) — ouvre Ren Mai 任脈 — Luo + point clé Ren Mai — couple LU7 ↔ KI6",
+        "KI6 Zhaohai (照海) — ouvre Yin Qiao Mai 陰蹻脈 — Point clé Yin Qiao Mai — couple LU7 ↔ KI6"
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun (公孫) — point confluent de Chong Mai 衝脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Chong Mai 衝脈",
+       "role": "Luo + point clé Chong Mai",
+       "couple": "SP4 ↔ PC6",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "PC6 Neiguan (內關) — point confluent de Yin Wei Mai 陰維脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Yin Wei Mai 陰維脈",
+       "role": "Luo + point clé Yin Wei Mai",
+       "couple": "SP4 ↔ PC6",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "SI3 Houxi (後谿) — point confluent de Du Mai 督脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Du Mai 督脈",
+       "role": "Shu-stream + point clé Du Mai",
+       "couple": "SI3 ↔ BL62",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "BL62 Shenmai (申脈) — point confluent de Yang Qiao Mai 陽蹻脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Yang Qiao Mai 陽蹻脈",
+       "role": "Point clé Yang Qiao Mai",
+       "couple": "SI3 ↔ BL62",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "TE5 Waiguan (外關) — point confluent de Yang Wei Mai 陽維脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Yang Wei Mai 陽維脈",
+       "role": "Point clé Yang Wei Mai",
+       "couple": "TE5 ↔ GB41",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "GB41 Zulinqi (足臨泣) — point confluent de Dai Mai 帶脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Dai Mai 帶脈",
+       "role": "Shu-stream + point clé Dai Mai",
+       "couple": "TE5 ↔ GB41",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "LU7 Lieque (列缺) — point confluent de Ren Mai 任脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Ren Mai 任脈",
+       "role": "Luo + point clé Ren Mai",
+       "couple": "LU7 ↔ KI6",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "KI6 Zhaohai (照海) — point confluent de Yin Qiao Mai 陰蹻脈",
+       "genre": "point confluent (les huit)",
+       "ouvre": "Yin Qiao Mai 陰蹻脈",
+       "role": "Point clé Yin Qiao Mai",
+       "couple": "LU7 ↔ KI6",
+       "section": "2 Les huit points confluents"
+      },
+      {
+       "cle": "SP4 Gongsun · 3 Applications cliniques",
+       "genre": "section de l'article",
+       "contenu": [
+        "Le point SP4 (Gongsun) est effectivement au cœur de la prise en charge de plusieurs troubles fonctionnels digestifs (TFG), en particulier la dyspepsie fonctionnelle (DF) et le syndrome de l'intestin irritable (SII). Les recherches modernes, tant cliniques que fondamentales, commencent à mieux comprendre son mode d'action."
+       ],
+       "parties": [
+        "SP4 Gongsun · 3 Applications cliniques · 🩺 Indications cliniques principales",
+        "SP4 Gongsun · 3 Applications cliniques · ⚙️ Mécanismes d'action étudiés"
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 3 Applications cliniques · 🩺 Indications cliniques principales",
+       "genre": "partie d'une section",
+       "section": "3 Applications cliniques",
+       "contenu": [
+        "Les TFG se caractérisent par des symptômes digestifs (douleurs, ballonnements, troubles du transit) sans lésion organique visible. Le SP4 est particulièrement étudié dans deux d'entre eux :",
+        "• La dyspepsie fonctionnelle (DF) : Elle se manifeste par une gêne ou une douleur dans la partie haute de l'abdomen, une satiété précoce ou une sensation de plénitude après les repas. Une étude clinique récente a montré que l'acupuncture incluant le point SP4, en association avec les points ST36 (Zusanli), PC6 (Neiguan) et SP9 (Yinlingquan), améliorait significativement ces symptômes chez des patients souffrant de DF de type « vide de la Rate et de l'Estomac ».",
+        "• Le syndrome de l'intestin irritable (SII) : Il associe des douleurs abdominales à des troubles du transit (diarrhée, constipation ou alternance). En médecine chinoise, le SP4 est utilisé pour traiter les tableaux de stagnation du Qi du Foie affectant les intestins, un déséquilibre fréquemment retrouvé dans le SII. Il est souvent associé au point PC6 (Neiguan) pour harmoniser le haut et le bas du corps."
+       ]
+      },
+      {
+       "cle": "SP4 Gongsun · 3 Applications cliniques · ⚙️ Mécanismes d'action étudiés",
+       "genre": "partie d'une section",
+       "section": "3 Applications cliniques",
+       "contenu": [
+        "Les études scientifiques, principalement sur des modèles animaux, suggèrent que l'acupuncture au point SP4 agit à plusieurs niveaux :",
+        "• Régulation de la motilité gastro-intestinale : Des études sur des rats avec une DF induite ont montré que l'électroacupuncture aux points PC6 et SP4 améliorait la vitesse de vidange gastrique, qui était ralentie dans le groupe malade.",
+        "• Modulation de l'axe du stress (axe HPA) : Le stress est un facteur majeur dans les TFG. L'acupuncture sur PC6-SP4 semble réguler l'axe hypothalamo-hypophyso-surrénalien (HPA), en diminuant notamment les niveaux de corticostérone (l'hormone du stress) chez les rats.",
+        "• Action sur les neurotransmetteurs et hormones digestives : Chez l'humain, l'acupuncture au point SP4 (dans un protocole incluant ST36, PC6, SP9) a été associée à une diminution des taux sériques de sérotonine (5-HT) et de peptide intestinal vasoactif (VIP), deux substances impliquées dans la motilité et la sensibilité digestives.",
+        "• Réduction de l'hypersensibilité viscérale : Des études animales explorent la capacité de l'électroacupuncture sur PC6-SP4 à réduire la sensibilité de l'intestin à la distension, un mécanisme clé de la douleur dans le SII."
+       ]
       }
      ]
     }
