@@ -158,13 +158,25 @@ def outil(stade: int) -> dict | None:
     }
 
 
+def _familles_energies() -> tuple[int, int]:
+    """Le nombre d'énergies parasitaires permanentes et temporaires du catalogue extrait du socle (le cadre suit le socle
+    quand Patrick en ajoute : 15.12.2026, carte 3113f4bd)."""
+    try:
+        entrees = SAVOIRS["energies_parasitaires"]["versions"][0]["entrees"]
+    except (KeyError, IndexError, TypeError):
+        return 0, 0
+    return (sum(e.get("famille") == "permanente" for e in entrees), sum(e.get("famille") == "temporaire" for e in entrees))
+
+
+_PERM, _TEMP = _familles_energies()
+
 SAVOIRS_CADRE = (
     "## Les savoirs des apps de Patrick — va les chercher\n"
     "Tu as un outil, `chercher_savoir`, qui ouvre les tables codées dans les apps de Patrick : la Rose des Vents du Hara, les "
     "types DE de la Lignée masculine, l'arbre des Séphiroth chromatique et les Tores de Lumière, les Wu Shen et la "
     "DynaPathoMu, les chakras hDOM par dimension, les portes d'entrée du Gu Zheng 蠱症 (ex-Phantom Matrix), les 120 programmes négatifs de défunts de l'onglet "
     "Libération PN et les 7 FCD (fausses croyances directrices) de son menu voisin, les pages 110 Hz de svlbh.com (chambres résonantes, ondes cérébrales, instrument duo), et les "
-    "67 énergies parasitaires de l'onglet Épuisement (48 permanentes, 19 temporaires), et l'auto-soin Intégration des "
+    f"{_PERM + _TEMP} énergies parasitaires de l'onglet Épuisement ({_PERM} permanentes, {_TEMP} temporaires), et l'auto-soin Intégration des "
     "héritages transgénérationnels (Comment savoir si vous avez une entité en vous, symptômes localisés), et les montagnes "
     "château d'eau (le Kailash et ses quatre fleuves, l'Himalaya, le Gothard, les Andes, les Rocheuses), et les Phases I et II de la Clé électro (priv.svlbh.com/cle-electro : Scores de Lumière du Corps Astral, SLCorA, Ratio de Traumatisme Cosmique) et sa Phase IV (Libération des Musculus Deltoidus transgénérationnels hérités : CBS transgénérationnel hérité, lignée, générations, énergies temporaires et permanentes), et ce que Patrick a enseigné pendant la Semaine "
     "d'accélération (36 modules, M01–M36, avec le jour et l'heure dans le fil). Dès qu'une question touche l'un de ces savoirs — une "

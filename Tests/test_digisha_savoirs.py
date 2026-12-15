@@ -330,11 +330,43 @@ def test_les_energies_parasitaires_du_socle():
     # Patrick, 06.12.2026 : « je veux ajouter le savoir de énergies parasitaires à DiGiSha ».
     v = sv.SAVOIRS["energies_parasitaires"]["versions"][0]
     assert v["stade"] == 2
-    assert sum(e.get("famille") == "permanente" for e in v["entrees"]) == 48
-    assert sum(e.get("famille") == "temporaire" for e in v["entrees"]) == 19
+    # 15.12.2026 (carte 3113f4bd) : 49e permanente « DNA Consciousness », temporaires insérées en 14, 15 et 18.
+    assert sum(e.get("famille") == "permanente" for e in v["entrees"]) == 49
+    assert sum(e.get("famille") == "temporaire" for e in v["entrees"]) == 22
     evil = json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 2))["resultats"][0]["entree"]
     assert evil["numero"] == 14 and evil["niveau"] == "D6-D4" and "VB37" in evil["liberation"]
     assert "erreur" in json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 1))
+
+
+def test_une_energie_inseree_decale_le_rang_mais_garde_la_cle_des_soins_enregistres():
+    # Patrick, 15.12.2026 : « Quand je dis ajouter sur la place 15 ça veut dire que 15 devient 16 et tous se décalent ».
+    # Les soins enregistrés portent la clé (« temporary-14 » = Sarcasm) : elle ne bouge pas, seul le rang suit sa liste.
+    v = sv.SAVOIRS["energies_parasitaires"]["versions"][0]["entrees"]
+    for famille, type_ in (("permanente", "permanent"), ("temporaire", "temporary")):
+        liste = [e for e in v if e.get("famille") == famille]
+        assert [e["numero"] for e in liste] == list(range(1, len(liste) + 1))
+        ids = [e["id_enregistre"] for e in liste]
+        assert len(set(ids)) == len(ids)
+        assert all(e["id_enregistre"] == f"{type_}-{e.get('cle_enregistree', e['numero'])}" for e in liste)
+    temp = [e["nom"] for e in v if e.get("famille") == "temporaire"]
+    assert temp[12:22] == ["Psychic Attack", "Other Consciousness", "Narcissist Consciousness", "Sarcasm Energy", "Self-Doubt",
+                           "Relationship Consciousness", "Suppression Energy", "Vampire Energy", "Vex Energy", "Verbal Curse"]
+    sarcasm = _premier("energies_parasitaires", "Sarcasm", 2)[1]
+    assert (sarcasm["numero"], sarcasm["cle_enregistree"], sarcasm["id_enregistre"]) == (16, 14, "temporary-14")
+    assert _premier("energies_parasitaires", "temporaire 14", 2)[1]["nom"] == "Other Consciousness"
+    assert _premier("energies_parasitaires", "temporaire 18", 2)[1]["nom"] == "Relationship Consciousness"
+    dna = _premier("energies_parasitaires", "permanente 49", 2)[1]
+    assert (dna["nom"], dna["id_enregistre"], "cle_enregistree" in dna) == ("DNA Consciousness", "permanent-49", False)
+    # un soin enregistré se lit par son identifiant : la table des clés déplacées le nomme
+    usage = _premier("energies_parasitaires", "comment lire", 2)[1]
+    assert "temporary-14 = Sarcasm Energy (temporaire 16)" in usage["cles_qui_different_du_rang"]
+    assert "temporary-20 = Other Consciousness (temporaire 14)" in usage["cles_qui_different_du_rang"]
+    # la ligne ⟦EnePar⟧ de la Clé électro porte le rang ; les codes d'un soin enregistré, la clé
+    enepar = {e["cle"]: e for e in sv.SAVOIRS["enepar"]["versions"][0]["entrees"]}
+    assert "n° <rang dans sa famille" in enepar["EnePar — la ligne ⟦EnePar : …⟧"]["forme"][0]
+    codes = enepar["EnePar — les codes du soin enregistré"]["energies"]
+    assert "jamais le rang" in codes and "temporary-14 = Sarcasm Energy (temporaire 16)" in codes
+    assert "(49 permanentes, 22 temporaires)" in sv.SAVOIRS_CADRE
 
 
 def test_la_fiche_de_generation_epuisement_en_st3():

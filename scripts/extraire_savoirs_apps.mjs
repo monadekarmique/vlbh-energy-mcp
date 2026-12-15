@@ -17,8 +17,10 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const DEV = join(homedir(), 'Developer');
-const SORTIE = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'savoirs_apps.json');
+// SAVOIRS_DEV et SAVOIRS_SORTIE ne servent qu'à rejouer l'extraction sur une copie modifiée d'une source (une version d'app
+// pas encore publiée) sans toucher au catalogue livré.
+const DEV = process.env.SAVOIRS_DEV ?? join(homedir(), 'Developer');
+const SORTIE = process.env.SAVOIRS_SORTIE ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'savoirs_apps.json');
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 
 // ── Les sources : dépôt, chemin, app qui la montre, stade ─────────────────────────────────────────────────────────
@@ -992,35 +994,71 @@ function srotas() {
   };
 }
 
-// ── Énergies parasitaires : 48 permanentes, 19 temporaires (socle, Provocation v4.8.0) ───────────────────────────────
-function energiesParasitaires() {
+// ── Énergies parasitaires : permanentes et temporaires (socle, Provocation v4.8.0) ───────────────────────────────────
+// 15.12.2026 (carte 3113f4bd) : Patrick insère des énergies à une PLACE de la liste (« 15 devient 16 et tous se décalent »),
+// mais les soins enregistrés portent déjà les numéros d'avant (« temporary-14 » = Sarcasm). Le socle garde donc le numéro
+// comme CLÉ et range son tableau dans l'ordre de Patrick : le RANG est la place dans le tableau. Une énergie ajoutée prend
+// une clé neuve. DiGiSha lit le rang (ce que la praticienne voit) et la clé quand elle diffère (ce que le soin enregistre).
+let catalogueLu = null;
+function catalogueEnergies() {
+  if (catalogueLu) return catalogueLu;
   const sw = lire('parasites');
-  const famille = (nom, type, libelle) => {
+  // l'identifiant que les soins enregistrent (« temporary-14 ») : le type puis la CLÉ, jamais le rang
+  if (!sw.includes('public var id: String { "\\(type.rawValue)-\\(numero)" }'))
+    throw new Error('énergies parasitaires : l\'identifiant enregistré n\'est plus « <type>-<numero> »');
+  const famille = (nom, libelle, type) => {
     const l = tableauSwift(sw, nom, 'ParasiteEnergy');
     if (!l.length) throw new Error(`énergies parasitaires : tableau ${nom} illisible`);
-    return l.map((e) => ({ cle: `${e.nom} (${libelle} ${e.numero})`, genre: `énergie parasitaire ${libelle}`, numero: e.numero,
-      nom: e.nom, description: e.description, niveau: e.niveau, liberation: e.liberation, famille: libelle }));
+    const cles = l.map((e) => Number(e.numero));
+    if (cles.some((c) => !Number.isInteger(c) || c < 1) || new Set(cles).size !== cles.length)
+      throw new Error(`énergies parasitaires : les clés des ${libelle}s ne sont plus des numéros distincts`);
+    return l.map((e, i) => {
+      const rang = i + 1, cle = Number(e.numero), autre = cle !== rang;
+      // la clé de l'entrée ne porte que le rang : « temporaire 14 » doit ouvrir la 14e de la liste, pas celle de clé 14
+      return { cle: `${e.nom} (${libelle} ${rang})`, genre: `énergie parasitaire ${libelle}`,
+        numero: rang, ...(autre ? { cle_enregistree: cle } : {}), id_enregistre: `${type}-${cle}`,
+        nom: e.nom, description: e.description, niveau: e.niveau, liberation: e.liberation, famille: libelle };
+    });
   };
-  const perm = famille('permanentes', 'permanent', 'permanente');
-  const temp = famille('temporaires', 'temporary', 'temporaire');
+  const perm = famille('permanentes', 'permanente', 'permanent');
+  const temp = famille('temporaires', 'temporaire', 'temporary');
+  const deplacees = [...perm, ...temp].filter((e) => e.cle_enregistree)
+    .map((e) => `${e.id_enregistre} = ${e.nom} (${e.famille} ${e.numero})`);
+  catalogueLu = { sw, perm, temp, deplacees };
+  return catalogueLu;
+}
+
+function energiesParasitaires() {
+  const { sw, perm, temp, deplacees } = catalogueEnergies();
   const tete = sw.split('\n').filter((l) => l.startsWith('//')).slice(0, 3).map((l) => l.replace(/^\/\/\s?/, '')).join(' ');
   const usage = [
     { cle: 'Énergies parasitaires — comment lire', genre: 'usage', classification: tete,
       familles: {
         [`permanentes (${perm.length})`]: 'l\'héritage lignager — niveaux D7-D11 pour l\'essentiel ; couleur #8B5CF6',
         [`temporaires (${temp.length})`]: 'le situationnel — niveaux D1-D6 ; couleur #10B981' },
-      champs: 'numéro dans sa famille, nom, description, niveau (dimensions hDOM), libération',
+      champs: 'numéro = le rang dans sa famille (la place dans la liste de Patrick, ce que la praticienne voit), nom, '
+        + 'description, niveau (dimensions hDOM), libération ; id_enregistre, l\'identifiant que les soins enregistrent '
+        + '(« temporary-14 ») ; cle_enregistree quand la clé diffère du rang',
+      rang_et_cle: 'Patrick insère une énergie à une place de la liste : celles qui suivent descendent d\'un rang. La CLÉ, '
+        + 'elle, ne bouge jamais : c\'est le numéro que les soins enregistrent (« temporary-14 », energies.temporaires). '
+        + 'Une énergie ajoutée prend une clé neuve. Un numéro venu d\'un soin enregistré est donc une clé : cherche son '
+        + 'identifiant tel quel (« temporary-14 »). Un numéro dit par la praticienne ou lu dans l\'app est un rang '
+        + '(« temporaire 16 »).',
+      cles_qui_different_du_rang: deplacees.length ? deplacees : 'aucune : chaque clé est égale à son rang',
       dans_l_app: 'onglet Épuisement : deux colonnes PERMANENTES et TEMPORAIRES, une énergie choisie par case' },
-    { cle: `Énergies parasitaires permanentes (${perm.length})`, genre: 'liste', items: perm.map((e) => `${e.numero}. ${e.nom}`) },
-    { cle: `Énergies parasitaires temporaires (${temp.length})`, genre: 'liste', items: temp.map((e) => `${e.numero}. ${e.nom}`) },
+    { cle: `Énergies parasitaires permanentes (${perm.length})`, genre: 'liste',
+      items: perm.map((e) => `${e.numero}. ${e.nom}${e.cle_enregistree ? ` (clé ${e.cle_enregistree})` : ''}`) },
+    { cle: `Énergies parasitaires temporaires (${temp.length})`, genre: 'liste',
+      items: temp.map((e) => `${e.numero}. ${e.nom}${e.cle_enregistree ? ` (clé ${e.cle_enregistree})` : ''}`) },
   ];
   return {
     titre: `Énergies parasitaires — ${perm.length} permanentes, ${temp.length} temporaires`,
     description: `La classification des énergies parasitaires du socle des apps (onglet Épuisement) : ${perm.length} permanentes `
       + `(l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et `
       + `${temp.length} temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). `
-      + 'Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye ») ou par '
-      + 'famille et numéro (« permanente 14 »). Dès ST3, la fiche d\'une génération de l\'onglet : Phases (Survie, Pouvoir, '
+      + 'Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye »), par '
+      + 'famille et rang, la place que la praticienne voit dans la liste (« permanente 14 »), ou par la clé qu\'un soin '
+      + 'enregistré porte quand elle diffère du rang (« clé 14 »). Dès ST3, la fiche d\'une génération de l\'onglet : Phases (Survie, Pouvoir, '
       + 'Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime ; et les '
       + '8 pierres de la séance avec leur fiche d\'enseignement (Tourmaline noire, Obsidienne noire, Nuummite, Shungite, '
       + 'Aegyrine, Apache Tears, Labradorite, Kyanite noire), la charge qui dit combien en poser. Dès ST4, la fenêtre « Énergies '
@@ -1370,7 +1408,18 @@ function enepar() {
   // la feuille et la ligne
   exige(sw, 'la feuille', ['if let premier = g.first { ouvertes = [premier.id] }', 'Button("Annuler")',
     'Text("\\(g.soins.count)")', '"soin sans date"', '"aucune génération"', 'TimeZone(identifier: "Europe/Zurich")']);
-  exige(sw, 'la ligne', ['let tete = "\\(e.nom) — \\(famille) n° \\(e.numero) (\\(e.description), \\(e.niveau)) · soin « \\(menu) » du \\(quand), \\(bilan)"',
+  // 15.12.2026 (carte 3113f4bd) : le numéro de la ligne et de la feuille était la clé ; il devient le rang, ce que la
+  // praticienne voit dans la liste. Les deux formes se lisent, et le savoir dit laquelle l'app écrit.
+  const numeroEcrit = (quoiLu, gabarit) => {
+    const forme = ['numero', 'rang'].filter((f) => sw.includes(gabarit(f)));
+    if (forme.length !== 1) throw new Error(`${quoi} : ${quoiLu} ne porte plus ni la clé ni le rang de l'énergie`);
+    return forme[0] === 'rang' ? 'rang' : 'clé';
+  };
+  const nLigne = numeroEcrit('la ligne', (f) => `let tete = "\\(e.nom) — \\(famille) n° \\(e.${f}) (\\(e.description), `
+    + '\\(e.niveau)) · soin « \\(menu) » du \\(quand), \\(bilan)"');
+  const nFeuille = numeroEcrit('la rangée de la feuille', (f) => `Text("\\(g.energie.${f}) · \\(g.energie.nom)")`);
+  const dit = (n) => (n === 'rang' ? 'rang dans sa famille, la place que la praticienne voit dans la liste' : 'clé du catalogue');
+  exige(sw, 'la ligne', [
     '"⟦EnePar : \\(texte', 'gens.filter { !$0.detail.isEmpty || $0.validee }', '"G\\(numero) \\(validee ? "validée" : "non validée")"',
     '"Fork galactique : "', '"Pierre : "', '"110 Hz · Duo : "', 'separator: " · "']);
   const ordre = chaines(entre(sw, 'public var detail: String {', 'public var ligne: String', 'le détail d\'une génération'))
@@ -1429,7 +1478,8 @@ function enepar() {
       lit: `mes soins « ${menu} » enregistrés, venus de ${provenances.join(' et ')}, de tous mes comptes, les ${limite} plus récents`,
       range: 'par énergie parasitaire du catalogue (les permanentes puis les temporaires de chaque soin). L\'énergie soignée '
         + 'le plus récemment vient en tête, ouverte ; à date égale, l\'ordre du catalogue. Un numéro inconnu est écarté.',
-      une_energie: '« numéro · nom », puis « Temporaire » ou « Permanente » · sa description, et le nombre de soins qui la portent',
+      une_energie: `« numéro · nom » (le numéro : ${dit(nFeuille)}), puis « Temporaire » ou « Permanente » · sa description, `
+        + 'et le nombre de soins qui la portent',
       un_soin: [`le jour et l'heure de Zurich : « ${quandEx} » (« soin sans date » sinon)`,
         `le bilan : « ${bilanEx} » (« aucune génération » sinon)`,
         `« ${iphone} » quand le soin vient de Priv-1 de-CH (provenance priv1_de_ch)`,
@@ -1440,8 +1490,8 @@ function enepar() {
         + `« ${bandeauEx} ». La ligne ⟦EnePar : …⟧ entre en tête de la saisie, une seule fois ; on écrit sa question `
         + 'après, puis on envoie. Rien n\'est écrit en base.' },
     { cle: 'EnePar — la ligne ⟦EnePar : …⟧', genre: 'la marque',
-      forme: ['1re ligne : « <énergie> — <permanente|temporaire> n° <numéro> (<description>, <niveau>) · soin « <menu> » du '
-        + '<jour et heure>, <bilan> »',
+      forme: [`1re ligne : « <énergie> — <permanente|temporaire> n° <${dit(nLigne)}> (<description>, <niveau>) · soin `
+        + '« <menu> » du <jour et heure>, <bilan> »',
       'puis une ligne par génération : « G<n> validée — … » ou « G<n> non validée — … » ; une génération non validée où '
         + 'rien n\'est coché est tue',
       `dans une génération, dans cet ordre, séparés par « · » : ${champs.join(', ')}`,
@@ -1458,8 +1508,10 @@ function enepar() {
     { cle: 'EnePar — les codes du soin enregistré', genre: 'lecture du soin poursuivi',
       texte: 'Le soin que DiGiSha poursuit arrive tel qu\'enregistré : des numéros et des codes. Les voici, nommés comme la '
         + 'ligne ⟦EnePar : …⟧ les nomme.',
-      energies: 'energies.permanentes, energies.temporaires : numéros du catalogue (savoir « energies_parasitaires » : '
-        + '« permanente 14 », « temporaire 14 »)',
+      energies: 'energies.permanentes, energies.temporaires : les CLÉS du catalogue, jamais le rang ; dans le savoir '
+        + '« energies_parasitaires », cherche l\'identifiant « permanent-<clé> » ou « temporary-<clé> ». Une clé est égale '
+        + 'au rang de son énergie, sauf : '
+        + (catalogueEnergies().deplacees.length ? catalogueEnergies().deplacees.join(' ; ') : 'aucune aujourd\'hui'),
       generations: 'generations[] : id = numéro de la génération, validated, gu, phases, victime, abuseur, meridiens, porteTemp, '
         + 'portePerm, statuts',
       phases,
@@ -1856,7 +1908,7 @@ async function apresBipolarite() {
 // sa source est data/sources/montagnes_chateaux_d_eau.json — ses mots tels quels, et chaque valeur avec sa source web.
 function montagnes() {
   const chemin = 'data/sources/montagnes_chateaux_d_eau.json';
-  const d = JSON.parse(readFileSync(join(dirname(SORTIE), '..', chemin), 'utf8'));
+  const d = JSON.parse(readFileSync(join(DATA, '..', chemin), 'utf8'));
   if (!d.mots_de_patrick?.length || !d.massifs?.length) throw new Error(`${chemin} illisible`);
   const mots = d.mots_de_patrick.map((m) => `« ${m.texte} » (Patrick, ${m.quand})`);
   const asie = d.massifs.find((m) => m.continent === 'Asie');
