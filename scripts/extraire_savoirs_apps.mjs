@@ -37,7 +37,9 @@ const S = {
   lmascVifa: ['SVLBH-VIFA-essentielles', 'SVLBH VIFA essentielles/Data/typesDE_Lmasc.js', 'SVLBH Priv 4 VIFA', 2],
   lmascChroma2: ['vlbh-chroma2-thyro', 'App/Data/typesDE_Lmasc.json', 'VLBH Chroma 2 Thyro', 3],
   sephArbre: ['svlbh-core-android', 'src/palette-chromatique/sephirothModel.ts', 'Palette Chromatique (Priv 3 Palette et socle)', 2],
-  sephNoms: ['svlbh-core-android', 'src/components/HotlineSidebar.tsx', 'Hotline (socle)', 2],
+  // 15.12.2026 : la Hotline refaite (svlbh-core-android v1.95.0, 78cb612, carte 37a7222f) ne porte plus SEPH_NAMES ; la même
+  // table, mot pour mot (les 10 séphiroth comparées ce jour-là), vit dans les données du Décodeur, générées du Swift.
+  sephNoms: ['svlbh-core-android', 'src/decodeur/donnees.ts', 'Décodeur (socle)', 2],
   tores: ['svlbh-demandes', 'Sources/SVLBHPriv1/Models/SephiraModel.swift', 'SVLBH Priv-1 (Tores de Lumière)', 2],
   wuShen: ['svlbh-vifa-android', 'src/data/wuShen.ts', 'SVLBH Priv 4 VIFA', 2],
   dpmVifa: ['svlbh-vifa-android', 'src/data/dpm.ts', 'SVLBH Priv 4 VIFA', 2],
@@ -564,7 +566,9 @@ async function lmasc() {
 async function sephiroth() {
   const arbre = await module_('sephArbre');
   const tsx = lire('sephNoms');
-  const bloc = tsx.slice(tsx.indexOf('const SEPH_NAMES'));
+  const debut = tsx.indexOf('export const SEPH_NOMS');
+  if (debut < 0) throw new Error('séphiroth : la table SEPH_NOMS du Décodeur est introuvable');
+  const bloc = tsx.slice(debut);
   const objet = bloc.slice(bloc.indexOf('= {') + 2, bloc.indexOf('\n};') + 2);
   const noms = Function(`"use strict"; return (${objet});`)();
   const swift = lire('tores');

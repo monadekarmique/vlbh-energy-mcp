@@ -848,7 +848,8 @@ def test_le_savoir_enepar_de_digisha():
                                        "Statut (Statuts quand il y en a plusieurs)")
     assert "« G7 validée — Victime : Calme · Porte temporaire : n° 99 »" in marque["nommes_par"]
     ex = next(e for e in v["entrees"] if e["genre"] == "exemple")["ligne"]
-    assert ex.startswith("⟦EnePar : Sarcasm Energy — temporaire n° 14 (Énergie de sarcasme reçue, D1-D6) · soin « Épuisement » "
+    # 15.12.2026 (carte 3113f4bd, socle 0.2.55) : la ligne porte le RANG de Sarcasm (16), plus sa clé enregistrée (14)
+    assert ex.startswith("⟦EnePar : Sarcasm Energy — temporaire n° 16 (Énergie de sarcasme reçue, D1-D6) · soin « Épuisement » "
                          "du lundi 14 décembre à 01h14, 3 générations validées sur 5\nG1 validée — Gu : Black Magick")
     assert ex.endswith("\n110 Hz · Duo : féminin 114.45 Hz, masculin 130 Hz, battement 15.55 Hz⟧") and len(ex.split("\n")) == 9
     codes = next(e for e in v["entrees"] if e["genre"] == "lecture du soin poursuivi")
