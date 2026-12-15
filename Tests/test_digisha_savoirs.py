@@ -357,6 +357,12 @@ def test_une_energie_inseree_decale_le_rang_mais_garde_la_cle_des_soins_enregist
     assert _premier("energies_parasitaires", "temporaire 18", 2)[1]["nom"] == "Relationship Consciousness"
     dna = _premier("energies_parasitaires", "permanente 49", 2)[1]
     assert (dna["nom"], dna["id_enregistre"], "cle_enregistree" in dna) == ("DNA Consciousness", "permanent-49", False)
+    # socle v0.2.56 : les libérations des trois nouvelles, dans les mots de Patrick
+    assert dna["liberation"] == "Réalignement du Hara et de la Monade pour transmuter le plomb"
+    par_nom = {e.get("nom"): e for e in v if e.get("famille") == "temporaire"}
+    assert par_nom["Narcissist Consciousness"]["liberation"] == ("Protocole 3600% - définir la Valeur sur 10 et le nombre "
+                                                                 "d'apprenantes à aider")
+    assert par_nom["Relationship Consciousness"]["liberation"] == "Recentrer le positionnement de l'Âme en X"
     # un soin enregistré se lit par son identifiant : la table des clés déplacées le nomme
     usage = _premier("energies_parasitaires", "comment lire", 2)[1]
     assert "temporary-14 = Sarcasm Energy (temporaire 16)" in usage["cles_qui_different_du_rang"]

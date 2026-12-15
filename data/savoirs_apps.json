@@ -13481,7 +13481,7 @@
      "app": "Énergies parasitaires (onglet Épuisement : Priv-1, ChronoFu, Clé électro, Pro 1)",
      "nom": "49 permanentes · 22 temporaires",
      "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHParasiteEnergies.swift",
-     "commit": "3cf80e8 2026-12-15",
+     "commit": "e9e5f5d 2026-12-15",
      "entrees": [
       {
        "cle": "Énergies parasitaires — comment lire",
@@ -14125,7 +14125,7 @@
        "nom": "DNA Consciousness",
        "description": "Aspect permanent de sa conscience, relié à l'ADN d'un ancêtre",
        "niveau": "D7-D11",
-       "liberation": "",
+       "liberation": "Réalignement du Hara et de la Monade pour transmuter le plomb",
        "famille": "permanente"
       },
       {
@@ -14292,7 +14292,7 @@
        "nom": "Narcissist Consciousness",
        "description": "Aspect impermanent de sa conscience, qui montre des tendances narcissiques",
        "niveau": "D1-D6",
-       "liberation": "",
+       "liberation": "Protocole 3600% - définir la Valeur sur 10 et le nombre d'apprenantes à aider",
        "famille": "temporaire"
       },
       {
@@ -14328,7 +14328,7 @@
        "nom": "Relationship Consciousness",
        "description": "Aspect impermanent de sa conscience, engagé dans une relation, présente ou future",
        "niveau": "D1-D6",
-       "liberation": "",
+       "liberation": "Recentrer le positionnement de l'Âme en X",
        "famille": "temporaire"
       },
       {
