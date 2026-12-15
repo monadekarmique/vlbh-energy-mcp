@@ -43,6 +43,7 @@ from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
 from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers import digisha_suites
+from routers import digisha_approfondir
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -1842,8 +1843,20 @@ async def savoirs_de_digisha(authorization: str | None = Header(None)):
 # le stade, enregistre : la suite devient le savoir vivant « suites_de_chat » (routers/digisha_suites.py). Patrick seul.
 class SuiteBulle(BaseModel):
     role: Literal["user", "assistant"]
-    texte: str = Field(min_length=1, max_length=60_000)
+    # 15.12.2026 : vide permis — une bulle qui ne porte qu'une photo reste une bulle (« [photo] ») ; sans photo, elle est écartée.
+    texte: str = Field(default="", max_length=60_000)
     heure: str | None = Field(default=None, max_length=20)
+
+
+class SuitePhoto(BaseModel):
+    """Une photo du savoir (15.12.2026, pose 2026-12-15b) : celle d'une bulle choisie (`bulle` = son numéro dans `bulles`)
+    ou une photo ajoutée depuis la photothèque (`bulle` absent). Soit `chemin` (une pièce déjà gardée : <séance>/<uuid>.<ext>,
+    ou une illustration sous lexique/), soit `data` (l'image en base64, avec `media_type`)."""
+    bulle: int | None = Field(default=None, ge=0)
+    chemin: str | None = Field(default=None, max_length=300)
+    media_type: str | None = Field(default=None, max_length=40)
+    data: str | None = Field(default=None, max_length=14_000_000)
+    legende: str | None = Field(default=None, max_length=300)
 
 
 class SuiteResumerRequest(BaseModel):
@@ -1856,6 +1869,7 @@ class SuiteEnregistrerRequest(BaseModel):
     resume: str = Field(min_length=1, max_length=20_000)
     bulles: list[SuiteBulle] = Field(min_length=1, max_length=digisha_suites.MAX_BULLES)
     app: str | None = Field(default=None, max_length=60)
+    photos: list[SuitePhoto] = Field(default_factory=list, max_length=digisha_suites.MAX_PHOTOS)
 
 
 class SuiteRetirerRequest(BaseModel):
@@ -1896,21 +1910,109 @@ async def suite_resumer(body: SuiteResumerRequest, authorization: str | None = H
     return digisha_suites.lire_proposition(texte) | {"bulles": len(bulles)}
 
 
+def _refus_photo(n: int, raison: str) -> HTTPException:
+    return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=f"photo {n} : {raison}")
+
+
+def photos_a_ranger(photos: list[SuitePhoto], position: dict[int, int]) -> list[dict]:
+    """Ce que chaque photo deviendra, vérifié AVANT tout envoi au seau : {n, source (data | copie | garde), media_type,
+    chemin d'origine, octets, bulle (numéro dans les bulles gardées), legende}. Une photo illisible refuse tout l'envoi (422) :
+    rien n'est rangé à moitié."""
+    sortie = []
+    for n, ph in enumerate(photos, 1):
+        if ph.bulle is not None and ph.bulle not in position:
+            raise _refus_photo(n, "elle désigne une bulle qui n'est pas dans le savoir")
+        legende = (ph.legende or "").strip() or None
+        bulle = position.get(ph.bulle) if ph.bulle is not None else None
+        if ph.data and ph.chemin:
+            raise _refus_photo(n, "soit chemin, soit data, pas les deux")
+        if ph.data:
+            if ph.media_type not in digisha_suites.PHOTO_TYPES:
+                raise _refus_photo(n, "une image png, jpeg, webp ou gif")
+            try:
+                octets = base64.b64decode(ph.data, validate=True)
+            except (ValueError, TypeError):
+                raise _refus_photo(n, "data n'est pas du base64")
+            if not octets or len(octets) > digisha_suites.MAX_OCTETS_PHOTO:
+                raise _refus_photo(n, "vide, ou plus de 10 Mo")
+            sortie.append({"n": n, "source": "data", "media_type": ph.media_type, "octets": octets, "bulle": bulle,
+                           "legende": legende})
+            continue
+        chemin = (ph.chemin or "").strip()
+        mt = digisha_suites.type_de_chemin(chemin)
+        if ".." in chemin or mt is None:
+            raise _refus_photo(n, "chemin illisible")
+        if digisha_suites.CHEMIN_LEXIQUE.match(chemin):
+            source = "garde"
+        elif digisha_suites.CHEMIN_PIECE.match(chemin):
+            source = "copie"
+        else:
+            raise _refus_photo(n, "une pièce du chat (<séance>/<uuid>.<ext>) ou une illustration (lexique/…)")
+        sortie.append({"n": n, "source": source, "media_type": mt, "chemin": chemin, "bulle": bulle, "legende": legende})
+    return sortie
+
+
+async def ranger_photos_de_suite(a_ranger: list[dict]) -> list[dict]:
+    """Chaque photo rejoint lexique/suites/<uuid>.<ext> du seau digisha-pieces (clé de service) : envoyée (data), recopiée
+    depuis la séance (copie) ou gardée où elle est (déjà sous lexique/). → [{chemin, media_type, bulle?, legende?}] pour la
+    base. Une photo qui n'arrive pas refuse l'enregistrement (502) ; celles déjà rangées restent dans le seau, et le journal
+    le dit."""
+    supa_url = os.environ.get("DIGISHA_SUPABASE_URL", "")
+    supa_key = os.environ.get("DIGISHA_SUPABASE_SERVICE_KEY", "")
+    if a_ranger and (not supa_url or not supa_key):
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="seau des photos non configuré")
+    entetes = {"apikey": supa_key, "Authorization": f"Bearer {supa_key}"}
+    sortie, rangees = [], []
+    for p in a_ranger:
+        chemin = p.get("chemin")
+        if p["source"] != "garde":
+            chemin = f"lexique/suites/{uuid.uuid4()}.{digisha_suites.PHOTO_TYPES[p['media_type']]}"
+            try:
+                if p["source"] == "data":
+                    r = await _http().post(f"{supa_url}/storage/v1/object/{PIECES_SEAU}/{chemin}", content=p["octets"],
+                                           headers=entetes | {"Content-Type": p["media_type"]}, timeout=60)
+                else:
+                    r = await _http().post(f"{supa_url}/storage/v1/object/copy", timeout=30, headers=entetes,
+                                           json={"bucketId": PIECES_SEAU, "sourceKey": p["chemin"], "destinationKey": chemin})
+                ok = r.status_code in (200, 201)
+                motif = "" if ok else f"HTTP {r.status_code} {extrait_journal(r.text)}"
+            except Exception as exc:
+                ok, motif = False, repr(exc)
+            if not ok:
+                log.warning("digisha — photo %d de la suite non rangée (%s) ; déjà rangées, restées dans le seau : %s",
+                            p["n"], motif, rangees or "aucune")
+                raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"la photo {p['n']} n'a pas été rangée")
+            rangees.append(chemin)
+        sortie.append({"chemin": chemin, "media_type": p["media_type"]}
+                      | ({"bulle": p["bulle"]} if p.get("bulle") is not None else {})
+                      | ({"legende": p["legende"]} if p.get("legende") else {}))
+    return sortie
+
+
 @router.post("/suite/enregistrer")
 async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | None = Header(None)):
-    """Le titre, le stade, le résumé validé et les bulles → digisha_suite_savoir_enregistrer ; le savoir est relu aussitôt."""
+    """Le titre, le stade, le résumé validé, les bulles et leurs photos → digisha_suite_savoir_enregistrer ; le savoir est
+    relu aussitôt."""
     await _proprietaire_seul(authorization)
-    bulles = digisha_suites.bulles_lisibles([b.model_dump() for b in body.bulles])
+    avec_photo = {ph.bulle for ph in body.photos if ph.bulle is not None}
+    numerotees = digisha_suites.bulles_numerotees([b.model_dump() for b in body.bulles], avec_photo)
+    bulles = [b for _, b in numerotees]
     if not bulles:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="aucune bulle lisible")
-    suite = await _rpc_personne(authorization, "digisha_suite_savoir_enregistrer",
-                                {"p_titre": body.titre.strip(), "p_stade": body.stade, "p_resume": body.resume.strip(),
-                                 "p_bulles": bulles, "p_app": body.app}, timeout=15)
+    a_ranger = photos_a_ranger(body.photos, {i: k for k, (i, _) in enumerate(numerotees)})
+    photos = await ranger_photos_de_suite(a_ranger)
+    corps = {"p_titre": body.titre.strip(), "p_stade": body.stade, "p_resume": body.resume.strip(),
+             "p_bulles": bulles, "p_app": body.app}
+    if photos:           # sans photo, l'appel d'avant la pose 2026-12-15b : il marche avant comme après elle
+        corps["p_photos"] = photos
+    suite = await _rpc_personne(authorization, "digisha_suite_savoir_enregistrer", corps, timeout=15)
     if not isinstance(suite, str):
+        if photos:
+            log.warning("digisha — suite refusée par la base ; photos restées dans le seau : %s", [p["chemin"] for p in photos])
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas gardé la suite")
     await digisha_suites.suites(_rpc_service, force=True)
-    log.info("digisha — suite enregistrée %s ST%s %d bulles", suite[:8], body.stade, len(bulles))
-    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles)}
+    log.info("digisha — suite enregistrée %s ST%s %d bulles %d photos", suite[:8], body.stade, len(bulles), len(photos))
+    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos)}
 
 
 @router.post("/suite/retirer")
@@ -2113,6 +2215,10 @@ async def _digisha_chat(
     await digisha_suites.suites(_rpc_service)   # 14.12.2026 (carte f8629bdf) : les suites de chat choisies par Patrick
     cible_imp = getattr(body, "proche_consultante_id", None) or (body.fil_consultante_id if body.mode == "fil" else None)
     proprio = await cadres_de_seance(payload, authorization, moi, cible_imp)
+    # 15.12.2026 : « Approfondir » comme WhatsApp — la bulle citée par ses deux premières lignes, donnée en entier.
+    if bloc_app := digisha_approfondir.bloc(body.messages):
+        ajouter_du_tour(payload, bloc_app)
+        usage_extra += " approfondit=1"
     model = passer_en_5_5(payload, moi)
     ranger_pour_cache(payload)
     client = _http()
@@ -2429,6 +2535,10 @@ async def _digisha_accompagnement(
     proprio = await cadres_de_seance(payload, authorization, moi_acc, cible_acc)
     if proprio and not cible_acc:
         ajouter_du_tour(payload, SONDAGE_CADRE)
+    # 15.12.2026 : « Approfondir » comme WhatsApp — la bulle citée par ses deux premières lignes, donnée en entier.
+    if bloc_app := digisha_approfondir.bloc(body.messages):
+        ajouter_du_tour(payload, bloc_app)
+        mesure_fil += " approfondit=1"
     profondeur = payload["model"] == ACCOMPAGNEMENT_MODEL_PROFONDEUR
     model = passer_en_5_5(payload, str((ident or {}).get("svlbh_id") or "") or None)
     # Cache d'une heure, et un point sur le message du tour quand l'outil des savoirs sert souvent. Mesuré le 13.11.2026 dans

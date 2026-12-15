@@ -57,7 +57,7 @@ def illustrations(termes, heure: str, stade: int, deja=()) -> list[dict]:
     pièce gardée (heure, genre, chemin, media_type, titre) ; `deja` : les chemins déjà rendus (le lexique passe avant)."""
     sortie, vus = [], set(deja or ())
     for t in termes or []:
-        for st, pieces in _ILLUS_SAVOIRS.get(_cle_large(t), []):
+        for st, pieces in _ILLUS_SAVOIRS.get(_cle_large(t), []) + _illustrations_vivantes(_cle_large(t)):
             if st > stade:
                 continue
             for p in pieces:
@@ -68,10 +68,23 @@ def illustrations(termes, heure: str, stade: int, deja=()) -> list[dict]:
     return sortie
 
 
+def _illustrations_vivantes(cle: str) -> list[tuple[int, list[dict]]]:
+    """Les images d'une entrée d'un savoir vivant (15.12.2026 : les photos des suites de chat) — relues à chaque appel, car
+    ces savoirs changent sans redémarrage ; le lexique, lui, a les siennes (digisha_apprendre)."""
+    sortie = []
+    for s in list(VIVANTS.values()):
+        for v in s.get("versions", []) if isinstance(s, dict) else []:
+            for e in v.get("entrees", []):
+                if e.get("illustrations") and e.get("cle") and _cle_large(e["cle"]) == cle:
+                    sortie.append((int(v.get("stade") or 99), e["illustrations"]))
+    return sortie
+
+
 MAX_TOURS_OUTIL = 2            # deux recherches au plus par réponse : la latence et le coût restent bornés
 # Savoirs vivants (12.12.2026, carte b20c087a) : tirés de la base par leur module et relus à son rythme — aujourd'hui le
-# lexique de Patrick (digisha_apprendre.lexique). L'outil les offre et les cherche comme les autres ; deja_dans_un_savoir et
-# les illustrations ne les lisent pas (le lexique a les siennes, et ses termes se règlent en base).
+# lexique de Patrick (digisha_apprendre.lexique). L'outil les offre et les cherche comme les autres ; deja_dans_un_savoir ne
+# les lit pas (le lexique a ses illustrations, et ses termes se règlent en base). 15.12.2026 : les illustrations, si — une
+# suite de chat peut porter des photos (_illustrations_vivantes).
 VIVANTS: dict = {}
 
 

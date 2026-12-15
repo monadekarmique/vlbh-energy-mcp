@@ -3,6 +3,7 @@
 Patrick, 14.12.2026 : « j'aimerais qu'il soit possible de définir sur Clé électro une suite de chat comme le savoir à ajouter
 à DiGiSha » ; « je touche les bulles qui doivent être ajoutées ? », « Les deux », « Choisi à l'enregistrement »."""
 import asyncio
+import base64
 import json
 
 import pytest
@@ -129,7 +130,7 @@ def test_enregistrer_est_reserve_a_patrick_et_relit_le_savoir(monkeypatch):
     corps = dg.SuiteEnregistrerRequest(titre=" Sarcasme ", stade=4, resume=" Le résumé. ", app="cle_electro",
                                        bulles=[{"role": "user", "texte": "oui", "heure": "10h31"}])
     r = asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
-    assert r == {"suite_id": "55555555-5555-5555-5555-555555555555", "stade": 4, "bulles": 1}
+    assert r == {"suite_id": "55555555-5555-5555-5555-555555555555", "stade": 4, "bulles": 1, "photos": 0}
     nom, envoye = appels[-1]
     assert nom == "digisha_suite_savoir_enregistrer"
     assert envoye == {"p_titre": "Sarcasme", "p_stade": 4, "p_resume": "Le résumé.", "p_app": "cle_electro",
@@ -155,3 +156,138 @@ def test_le_stade_va_de_1_a_6():
     for stade in (0, 7):
         with pytest.raises(Exception):
             dg.SuiteEnregistrerRequest(titre="t", stade=stade, resume="r", bulles=[{"role": "user", "texte": "b"}])
+
+
+# ── 15.12.2026 (pose 2026-12-15b) — Patrick : « est ce que je peux instruire DiGiSha au moyen du texte SAVOIR : d'ajouter une
+# Photo ? », puis « Les deux » : les photos des bulles choisies, et celles ajoutées depuis la feuille Savoir. ────────────────
+P1 = "lexique/suites/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa.jpg"
+P2 = "lexique/suites/bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb.png"
+AVEC_PHOTOS = {"suite_id": "66666666-6666-6666-6666-666666666666", "titre": "La planche du Rein", "stade": 3,
+               "resume": "Trois couleurs éteintes sur KI3.",
+               "bulles": [{"role": "user", "texte": "[photo]", "heure": "10h31"},
+                          {"role": "assistant", "texte": "Je vois trois couleurs.", "heure": "10h32"}],
+               "photos": [{"chemin": P1, "media_type": "image/jpeg", "bulle": 0},
+                          {"chemin": P2, "media_type": "image/png", "legende": "la planche entière"},
+                          {"chemin": "a1b2/x.jpg", "media_type": "image/jpeg"},                     # hors lexique/ : écartée
+                          {"chemin": P1, "media_type": "image/jpeg", "bulle": 7}],                  # bulle absente : écartée
+               "app": "cle_electro", "cree_le": "2026-12-15T09:40:00+00:00"}
+
+
+def test_les_photos_d_une_suite_entrent_dans_son_savoir():
+    st3 = {e["cle"]: e for e in su.savoir_des_suites([AVEC_PHOTOS])["versions"][0]["entrees"]}
+    r, b = st3["La planche du Rein"], st3["La planche du Rein › bulles"]
+    assert r["photos"] == ["photo 1 (dans la bulle 1)", "photo 2 : la planche entière (ajoutée par Patrick)"]
+    assert b["bulles"] == ["[10h31] Patrick : [photo 1]", "[10h32] DiGiSha : Je vois trois couleurs."]
+    assert r["montrer"] == "⟦Montrer : La planche du Rein⟧" and b["montrer"] == "⟦Montrer : La planche du Rein › bulles⟧"
+    assert [i["chemin"] for i in r["illustrations"]] == [P1, P2]
+    assert [i["titre"] for i in r["illustrations"]] == ["La planche du Rein — photo 1", "la planche entière"]
+    sans = {e["cle"]: e for e in su.savoir_des_suites(SUITES[1:2])["versions"][0]["entrees"]}
+    assert not any("montrer" in e or "illustrations" in e or "photos" in e for e in sans.values())
+
+
+def test_digisha_montre_les_photos_quand_elle_cite_la_suite_a_son_stade():
+    sv.VIVANTS[su.SUITES_ID] = su.savoir_des_suites([AVEC_PHOTOS])
+    vues = sv.illustrations(["La planche du Rein"], "10h40", stade=3)
+    assert [(v["chemin"], v["genre"], v["heure"]) for v in vues] == [(P1, "photo", "10h40"), (P2, "photo", "10h40")]
+    assert sv.illustrations(["la planche du rein › bulles"], "10h40", stade=4, deja={P1}) == [vues[1]]
+    assert sv.illustrations(["La planche du Rein"], "10h40", stade=2) == []          # suite ST3 : pas lue en ST2
+
+
+class _Rep:
+    def __init__(self, code, texte="{}"):
+        self.status_code, self.text = code, texte
+
+
+class _FauxSeau:
+    def __init__(self, codes=None):
+        self.appels, self.codes = [], list(codes or [])
+
+    async def post(self, url, **kw):
+        self.appels.append((url, kw))
+        return _Rep(self.codes.pop(0) if self.codes else 200)
+
+
+def _seau(monkeypatch, codes=None):
+    seau = _FauxSeau(codes)
+    monkeypatch.setattr(dg, "_http", lambda: seau)
+    monkeypatch.setenv("DIGISHA_SUPABASE_URL", "https://base.test")
+    monkeypatch.setenv("DIGISHA_SUPABASE_SERVICE_KEY", "cle-service")
+    return seau
+
+
+PIECE = "0d3c1e2f-0000-4000-8000-000000000001/1f2e3d4c-0000-4000-8000-000000000002.jpg"
+
+
+def test_enregistrer_range_les_photos_envoyees_recopiees_et_gardees(monkeypatch):
+    appels = []
+    monkeypatch.setattr(dg, "_rpc_personne", _faux_rpc(appels))
+
+    async def service(nom, corps, timeout=10):
+        return [AVEC_PHOTOS]
+    monkeypatch.setattr(dg, "_rpc_service", service)
+    seau = _seau(monkeypatch)
+    corps = dg.SuiteEnregistrerRequest(
+        titre="La planche", stade=3, resume="r", app="cle_electro",
+        bulles=[{"role": "user", "texte": "", "heure": "10h31"},          # une photo seule : la bulle reste
+                {"role": "assistant", "texte": ""},                        # vide, sans photo : écartée
+                {"role": "assistant", "texte": "Je vois trois couleurs."}],
+        photos=[{"bulle": 0, "chemin": PIECE},
+                {"bulle": 2, "chemin": "lexique/gu/0e1f2a3b-0000-4000-8000-000000000003.png", "legende": " le Gu "},
+                {"data": "iVBORw0KGgo=", "media_type": "image/png", "legende": "photothèque"}])
+    r = asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
+    assert r["bulles"] == 2 and r["photos"] == 3
+    copie, envoi = seau.appels
+    assert copie[0] == "https://base.test/storage/v1/object/copy" and copie[1]["json"]["sourceKey"] == PIECE
+    assert copie[1]["json"]["bucketId"] == "digisha-pieces"
+    assert envoi[0].startswith("https://base.test/storage/v1/object/digisha-pieces/lexique/suites/")
+    assert envoi[1]["content"] == base64.b64decode("iVBORw0KGgo=") and envoi[1]["headers"]["Content-Type"] == "image/png"
+    nom, envoye = appels[-1]
+    assert envoye["p_bulles"] == [{"role": "user", "texte": "[photo]", "heure": "10h31"},
+                                  {"role": "assistant", "texte": "Je vois trois couleurs."}]
+    p1, p2, p3 = envoye["p_photos"]
+    assert p1["chemin"] == copie[1]["json"]["destinationKey"] and p1["bulle"] == 0 and p1["media_type"] == "image/jpeg"
+    assert p2 == {"chemin": "lexique/gu/0e1f2a3b-0000-4000-8000-000000000003.png", "media_type": "image/png",
+                  "bulle": 1, "legende": "le Gu"}                          # gardée où elle est ; bulle 2 → 1 (une écartée)
+    assert p3["chemin"] == envoi[0].split("/digisha-pieces/", 1)[1] and "bulle" not in p3
+    assert all(su.CHEMIN_LEXIQUE.match(p["chemin"]) for p in envoye["p_photos"])
+
+
+def test_une_photo_illisible_refuse_tout_avant_le_seau(monkeypatch):
+    monkeypatch.setattr(dg, "_rpc_personne", _faux_rpc([]))
+    seau = _seau(monkeypatch)
+    bulles = [{"role": "user", "texte": "x"}]
+    for photo, motif in [({"chemin": "../secret.jpg"}, "chemin illisible"),
+                         ({"chemin": "autre/dossier.jpg"}, "une pièce du chat"),
+                         ({"chemin": PIECE, "bulle": 3}, "bulle qui n'est pas"),
+                         ({"data": "pas du base64 !", "media_type": "image/png"}, "base64"),
+                         ({"data": "iVBORw0KGgo=", "media_type": "application/pdf"}, "png, jpeg, webp ou gif"),
+                         ({"data": "iVBORw0KGgo=", "media_type": "image/png", "chemin": PIECE}, "pas les deux")]:
+        corps = dg.SuiteEnregistrerRequest(titre="t", stade=3, resume="r", bulles=bulles, photos=[photo])
+        with pytest.raises(HTTPException) as e:
+            asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
+        assert e.value.status_code == 422 and motif in e.value.detail, (photo, e.value.detail)
+    assert seau.appels == []
+
+
+def test_une_photo_qui_n_arrive_pas_au_seau_refuse_l_enregistrement(monkeypatch):
+    appels = []
+    monkeypatch.setattr(dg, "_rpc_personne", _faux_rpc(appels))
+    _seau(monkeypatch, codes=[200, 500])
+    corps = dg.SuiteEnregistrerRequest(titre="t", stade=3, resume="r", bulles=[{"role": "user", "texte": "x"}],
+                                       photos=[{"chemin": PIECE}, {"data": "iVBORw0KGgo=", "media_type": "image/png"}])
+    with pytest.raises(HTTPException) as e:
+        asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
+    assert e.value.status_code == 502 and "photo 2" in e.value.detail
+    assert [n for n, _ in appels] == ["is_owner_st6"]                         # la base n'a rien reçu
+
+
+def test_sans_photo_l_appel_reste_celui_d_avant_la_pose(monkeypatch):
+    appels = []
+    monkeypatch.setattr(dg, "_rpc_personne", _faux_rpc(appels))
+
+    async def service(nom, corps, timeout=10):
+        return []
+    monkeypatch.setattr(dg, "_rpc_service", service)
+    corps = dg.SuiteEnregistrerRequest(titre="t", stade=3, resume="r", bulles=[{"role": "user", "texte": "x"}])
+    asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
+    assert "p_photos" not in appels[-1][1]

@@ -12,13 +12,30 @@ Trois temps :
   3. le serveur relit les suites (digisha_suites_savoir, clé de service) et en fait le savoir vivant « suites_de_chat » :
      chaque suite lue à partir de son stade — le résumé pour chercher, les bulles mot pour mot pour citer.
 Sans suite en base (ou avant la pose), pas de savoir : rien ne change.
+
+15.12.2026 (digisha, pose 2026-12-15b) — Patrick : « est ce que je peux instruire DiGiSha au moyen du texte SAVOIR : d'ajouter
+une Photo ? », puis « Les deux » : les photos des bulles choisies entrent dans le savoir, et la feuille Savoir peut en ajouter
+d'autres (photothèque). Chaque photo est rangée sous lexique/suites/ du seau digisha-pieces, que toute app connectée lit déjà
+(les illustrations du lexique et des savoirs y sont) ; l'entrée « <titre> » porte alors ses images et la ligne
+⟦Montrer : <titre>⟧, que DiGiSha écrit pour les afficher sous sa réponse quand elle cite ce savoir. Une bulle qui ne porte
+qu'une photo, sans texte, reste une bulle (« [photo] »).
 """
+import re
 import time
 from datetime import datetime
 
 from routers.digisha_savoirs import VIVANTS
 
 SUITES_ID = "suites_de_chat"
+MAX_PHOTOS = 20
+MAX_OCTETS_PHOTO = 10 * 1024 * 1024
+PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
+_EXT_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp", "gif": "image/gif"}
+# Une pièce du chat (ranger_pieces) : <séance>/<uuid>.<ext>, lisible par qui lit la séance → recopiée sous lexique/suites/.
+CHEMIN_PIECE = re.compile(r"^[0-9a-fA-F-]{36}/[0-9a-fA-F-]{36}\.(jpg|png|gif|webp)$")
+# Déjà sous lexique/ (une illustration que DiGiSha a montrée) : lisible par toutes, gardée telle quelle.
+CHEMIN_LEXIQUE = re.compile(r"^lexique/[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\.(png|jpg|jpeg|webp|gif)$")
+MARQUE_PHOTO = "[photo]"
 MAX_BULLES = 200
 MAX_CAR_BULLES = 120_000          # ce qu'on donne au modèle pour le résumé, au plus
 _cache: dict = {"t": 0.0}
@@ -37,19 +54,50 @@ SUITE_RESUME_SYSTEM = (
 )
 
 
-def bulles_lisibles(bulles) -> list[dict]:
+def bulles_lisibles(bulles, avec_photo=()) -> list[dict]:
     """Les bulles telles que l'app les envoie, [{role: user|assistant, texte, heure?}] → les mêmes, nettoyées ; une bulle
-    vide ou d'un rôle inconnu est écartée, 200 au plus."""
+    vide ou d'un rôle inconnu est écartée, 200 au plus. `avec_photo` : les numéros (dans l'envoi) des bulles qui portent une
+    photo — vides de texte, elles restent, avec « [photo] » pour texte (15.12.2026)."""
+    return [b for _, b in bulles_numerotees(bulles, avec_photo)]
+
+
+def bulles_numerotees(bulles, avec_photo=()) -> list[tuple[int, dict]]:
+    """[(numéro dans l'envoi, bulle nettoyée)] — ce que bulles_lisibles garde, avec d'où vient chaque bulle."""
     sortie = []
-    for b in bulles if isinstance(bulles, list) else []:
+    for i, b in enumerate(bulles if isinstance(bulles, list) else []):
         if not isinstance(b, dict):
             continue
         role, texte = b.get("role"), str(b.get("texte") or "").strip()
+        if not texte and i in set(avec_photo or ()):
+            texte = MARQUE_PHOTO
         if role not in ("user", "assistant") or not texte:
             continue
         heure = str(b.get("heure") or "").strip() or None
-        sortie.append({"role": role, "texte": texte} | ({"heure": heure} if heure else {}))
+        sortie.append((i, {"role": role, "texte": texte} | ({"heure": heure} if heure else {})))
     return sortie[:MAX_BULLES]
+
+
+def type_de_chemin(chemin: str) -> str | None:
+    return _EXT_TYPES.get(chemin.rsplit(".", 1)[-1].lower()) if "." in chemin else None
+
+
+def photos_lisibles(photos, n_bulles: int) -> list[dict]:
+    """Les photos d'une suite telles que la base les rend → [{chemin, media_type, legende?, bulle?}] ; une photo hors
+    lexique/, d'un type inconnu ou d'une bulle qui n'existe pas est écartée."""
+    sortie = []
+    for p in photos if isinstance(photos, list) else []:
+        if not isinstance(p, dict):
+            continue
+        chemin, mt = str(p.get("chemin") or ""), p.get("media_type")
+        if not CHEMIN_LEXIQUE.match(chemin) or ".." in chemin or mt not in PHOTO_TYPES:
+            continue
+        bulle = p.get("bulle")
+        if bulle is not None and (not isinstance(bulle, int) or isinstance(bulle, bool) or not 0 <= bulle < n_bulles):
+            continue
+        legende = str(p.get("legende") or "").strip()[:300] or None
+        sortie.append({"chemin": chemin, "media_type": mt} | ({"legende": legende} if legende else {})
+                      | ({"bulle": bulle} if bulle is not None else {}))
+    return sortie[:MAX_PHOTOS]
 
 
 def _qui(role: str) -> str:
@@ -110,25 +158,50 @@ def savoir_des_suites(lignes) -> dict | None:
             continue
         if not 1 <= stade <= 6:
             continue
-        bulles = bulles_lisibles(l.get("bulles"))
+        envoyees = l.get("bulles") if isinstance(l.get("bulles"), list) else []
+        numerotees = bulles_numerotees(envoyees)
+        bulles = [b for _, b in numerotees]
         jour = _jour(l.get("cree_le"))
         cle = str(l["titre"]).strip()
         if cle in vues:
             cle = f"{cle} ({jour or str(l.get('suite_id') or '')[:8]})"
         vues.add(cle)
-        par_stade.setdefault(stade, []).extend([
-            {"cle": cle, "genre": "suite de chat — résumé validé par Patrick", "resume": str(l["resume"]).strip(),
-             "enregistree_le": jour, "app": l.get("app") or None, "bulles": len(bulles),
-             "mot_pour_mot": f"cherche « {cle} › bulles »"},
-            {"cle": f"{cle} › bulles", "genre": "suite de chat — les bulles mot pour mot",
-             "bulles": [ligne_de_bulle(b) for b in bulles]},
-        ])
+        # 15.12.2026 : ses photos — « [photo n] » dans la bulle qui la portait, ses images et la ligne ⟦Montrer⟧ sur les deux
+        # entrées (DiGiSha peut citer l'une ou l'autre).
+        position = {i: k for k, (i, _) in enumerate(numerotees)}
+        photos = photos_lisibles(l.get("photos"), len(envoyees))
+        par_bulle: dict[int, list[int]] = {}
+        for n, ph in enumerate(photos, 1):
+            if ph.get("bulle") in position:
+                par_bulle.setdefault(position[ph["bulle"]], []).append(n)
+        lignes = []
+        for k, b in enumerate(bulles):
+            marques = " ".join(f"[photo {n}]" for n in par_bulle.get(k, []))
+            if marques and b["texte"] == MARQUE_PHOTO:
+                lignes.append(ligne_de_bulle(b | {"texte": marques}))
+            else:
+                lignes.append(ligne_de_bulle(b) + (f" {marques}" if marques else ""))
+        resume = {"cle": cle, "genre": "suite de chat — résumé validé par Patrick", "resume": str(l["resume"]).strip(),
+                  "enregistree_le": jour, "app": l.get("app") or None, "bulles": len(bulles),
+                  "mot_pour_mot": f"cherche « {cle} › bulles »"}
+        mot_pour_mot = {"cle": f"{cle} › bulles", "genre": "suite de chat — les bulles mot pour mot", "bulles": lignes}
+        if photos:
+            resume["photos"] = [
+                f"photo {n}" + (f" : {ph['legende']}" if ph.get("legende") else "")
+                + (f" (dans la bulle {position[ph['bulle']] + 1})" if ph.get("bulle") in position else " (ajoutée par Patrick)")
+                for n, ph in enumerate(photos, 1)]
+            for e in (resume, mot_pour_mot):
+                e["montrer"] = f"⟦Montrer : {e['cle']}⟧"
+                e["illustrations"] = [{"chemin": ph["chemin"], "media_type": ph["media_type"],
+                                       "titre": ph.get("legende") or f"{cle} — photo {n}"}
+                                      for n, ph in enumerate(photos, 1)]
+        par_stade.setdefault(stade, []).extend([resume, mot_pour_mot])
     if not par_stade:
         return None
     return {"titre": "Suites de chat que Patrick a choisies",
             "description": "des passages de conversations avec DiGiSha que Patrick a choisis bulle par bulle et validés comme "
-                           "savoir : pour chacun, le résumé validé (fait foi) et les bulles mot pour mot (« <titre> › bulles ») ; "
-                           "cherche par le sujet, un terme, une mesure, ou le titre.",
+                           "savoir : pour chacun, le résumé validé (fait foi) et les bulles mot pour mot (« <titre> › bulles »), "
+                           "avec ses photos quand il en a ; cherche par le sujet, un terme, une mesure, ou le titre.",
             "versions": [{"nom": f"suites ST{s}", "stade": s, "app": "DiGiSha (suites de chat choisies par Patrick)",
                           "entrees": par_stade[s]} for s in sorted(par_stade)]}
 
