@@ -25,7 +25,7 @@ import re
 import time
 import uuid
 from zoneinfo import ZoneInfo
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 
@@ -731,6 +731,25 @@ class MemberState(BaseModel):
     capsule_courante: str | None = None
 
 
+class VideoJointe(BaseModel):
+    """Une vidéo de la Vidéothèque jointe par la personne à son dernier message (16.12.2026, carte e812f1cb ; Patrick à
+    14:08 : « Chaque personne de DiGiSha », dès ST3) : son uuid ou son code à 8 caractères, et un extrait facultatif."""
+    video_id: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    code: str | None = Field(default=None, pattern=r"^[0-9a-fA-F]{8}$")
+    debut_s: float | None = Field(default=None, ge=0)
+    fin_s: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def _forme(self):
+        if not self.video_id and not self.code:
+            raise ValueError("video_jointe : video_id ou code")
+        if (self.debut_s is None) != (self.fin_s is None):
+            raise ValueError("extrait : le début et la fin, ou aucun des deux (la vidéo entière)")
+        if self.debut_s is not None and self.fin_s <= self.debut_s:
+            raise ValueError("extrait : la fin après le début")
+        return self
+
+
 class ChatRequest(BaseModel):
     parcours: Literal["membre", "praticien", "st1", "st2", "st3", "st4", "st3-st4", "st5", "st6-st7"] = "st2"
     etat: MemberState = Field(default_factory=MemberState)
@@ -758,6 +777,8 @@ class ChatRequest(BaseModel):
     # smart » ; « les deux avec le même QR » — l'autrice, l'apprenante, la consultante). Réclamé d'abord par
     # decodage_reprendre(jeton) (migration 2026-10-17j) ; le serveur le relit avec le jeton de la personne (RLS).
     decodage_id: str | None = None
+    # 16.12.2026 (carte e812f1cb) : une vidéo de la Vidéothèque jointe au dernier message, dès ST3.
+    video_jointe: VideoJointe | None = None
 
 
 def journal_permis(body) -> bool:
@@ -880,6 +901,8 @@ class ChatResponse(BaseModel):
     # 04.11.2026 (migration 2026-11-04c, carte 0eceae35) : les images des termes que DiGiSha a désignés (⟦Montrer : terme⟧),
     # forme exacte d'une pièce gardée {heure, genre, chemin, media_type, titre} ; seau « digisha-pieces », dossier lexique/.
     illustrations: list[dict] | None = None
+    # 16.12.2026 (carte e812f1cb) : la vidéo de la Vidéothèque jointe par la personne, en pièce « video » (lien 7 jours).
+    video_jointe: dict | None = None
     heure: str | None = None        # 07.11.2026 : l'heure de la réponse (« 21h36 »), que l'app affiche et renvoie avec l'historique
     # 15.11.2026 (carte ac79ce6b, digisha_non_garde) : ce que ce tour n'a pas pu garder se dit à l'écran. Le 09.11, 14 dépôts
     # d'Anne refusés par la base n'avaient laissé qu'un WARNING au journal. `non_garde` vrai = le tour, une pièce jointe ou
@@ -1395,6 +1418,81 @@ async def videos_montrees(text: str, montrer: list[str], stade: int, videos: "di
     des_savoirs = await digisha_videos.pieces_choisies(choisies, videos, signer_service, heure_zurich())
     log.info("digisha — vidéos des savoirs %s → %d pièce(s)", montrer, len(des_savoirs))
     return text, digisha_videos.fusion(des_savoirs, vids)
+
+
+CHAMPS_JOINTE = "select=video_id,titre,nom_origine,resume,duree_s,langue_detectee,segments,chemin_video"
+
+
+async def joindre_video(body, ident: dict | None, raw_messages: list[dict]) -> dict | None:
+    """La vidéo jointe par la personne à son dernier message (16.12.2026, carte e812f1cb ; dès ST3) : vérifiée AVANT tout
+    appel au modèle (403 sous ST3, 422 inconnue, pas déposée ou extrait hors de la vidéo), puis son titre, son résumé et ce
+    qui s'y dit, minuté, rejoignent le dernier tour envoyé au modèle — pas la question gardée dans la page, qui reçoit
+    seulement « [vidéo : <titre>] ». None sans vidéo jointe."""
+    vj = getattr(body, "video_jointe", None)
+    if vj is None:
+        return None
+    def refus(code: int, detail: str):
+        raise HTTPException(status_code=code, detail=detail)
+    if stade_de((ident or {}).get("stx")) < digisha_videos.STADE_JOINTE:
+        refus(status.HTTP_403_FORBIDDEN, "joindre une vidéo de la Vidéothèque s'ouvre dès ST3")
+    if not raw_messages or raw_messages[-1].get("role") != "user":
+        refus(status.HTTP_422_UNPROCESSABLE_ENTITY, "la vidéo accompagne le dernier message de la personne")
+    if vj.video_id:
+        lues = await _lire_service(f"video_index?{CHAMPS_JOINTE}&video_id=eq.{vj.video_id.lower()}&limit=1")
+    else:      # le code = les 8 premiers caractères de l'uuid
+        c = vj.code.lower()
+        lues = await _lire_service(f"video_index?{CHAMPS_JOINTE}&video_id=gte.{c}-0000-0000-0000-000000000000"
+                                   f"&video_id=lte.{c}-ffff-ffff-ffff-ffffffffffff&limit=2")
+    if not isinstance(lues, list):
+        refus(status.HTTP_502_BAD_GATEWAY, "la Vidéothèque n'a pas répondu")
+    if not lues:
+        refus(status.HTTP_422_UNPROCESSABLE_ENTITY, f"vidéo inconnue de la Vidéothèque : {vj.video_id or vj.code}")
+    if len(lues) > 1:
+        refus(status.HTTP_422_UNPROCESSABLE_ENTITY, f"le code {vj.code} désigne plusieurs vidéos : envoie son video_id")
+    v = lues[0]
+    if not v.get("chemin_video"):
+        refus(status.HTTP_422_UNPROCESSABLE_ENTITY,
+              f"vidéo pas encore déposée : {v.get('titre') or v.get('video_id')} (le dépôt se fait la nuit)")
+    duree = v.get("duree_s")
+    if vj.fin_s is not None and isinstance(duree, (int, float)) and vj.fin_s > math.ceil(duree):
+        refus(status.HTTP_422_UNPROCESSABLE_ENTITY,
+              f"extrait hors de la vidéo : fin à {digisha_videos.mmss(vj.fin_s)} pour une vidéo de {digisha_videos.mmss(duree)}")
+    raw_messages[-1]["content"] = digisha_videos.avec_jointe(raw_messages[-1].get("content"),
+                                                             digisha_videos.texte_jointe(v, vj.debut_s, vj.fin_s))
+    log.info("digisha — vidéo jointe %s extrait %s-%s", digisha_videos.code(v["video_id"]), vj.debut_s, vj.fin_s)
+    return {"video": v, "debut_s": vj.debut_s, "fin_s": vj.fin_s}
+
+
+def titre_jointe(jointe: dict) -> str:
+    v = jointe["video"]
+    return v.get("titre") or v.get("nom_origine") or "Vidéo"
+
+
+def question_du_tour(body, jointe: dict | None) -> str:
+    """La question gardée dans la page : son texte, et « [vidéo : <titre>] » en dernière ligne quand elle joint une vidéo —
+    l'app y rattache la pièce à la relecture."""
+    q = derniere_question(body)
+    return q if not jointe else (q.rstrip() + "\n" if q.strip() else "") + f"[vidéo : {titre_jointe(jointe)}]"
+
+
+async def piece_de_jointe(jointe: dict | None) -> dict | None:
+    """La pièce « video » de la vidéo jointe, de la forme de celles de chercher_video (lien signé 7 jours), sans vibration ;
+    l'app la montre dans la bulle de la personne."""
+    if not jointe:
+        return None
+    v = jointe["video"]
+    url = await signer_service(digisha_videos.SEAU, v["chemin_video"], digisha_videos.DUREE_LIEN)
+    return {"heure": heure_zurich(), "genre": "video", "seau": digisha_videos.SEAU, "chemin": v["chemin_video"],
+            "media_type": "video/mp4", "titre": titre_jointe(jointe), "url": url, "video_id": v["video_id"],
+            "debut_s": jointe["debut_s"], "fin_s": jointe["fin_s"]}
+
+
+async def garder_jointe(seance: str | None, piece: dict | None, suivi: digisha_non_garde.Suivi) -> None:
+    """La vidéo jointe rejoint la page du jour SANS role : du côté de la personne, comme ses photos."""
+    if not seance or not piece:
+        return
+    if not await _rpc_service("digisha_page_pieces_ajouter", {"p_session": seance, "p_pieces": [piece]}):
+        suivi.noter("pieces", digisha_non_garde.motif_pieces(1, 1))
 
 
 def heure_zurich() -> str:
@@ -2111,24 +2209,133 @@ async def suite_videos(body: SuiteVideosRequest, authorization: str | None = Hea
     qui est dit), les vidéos DÉPOSÉES seulement (les seules que DiGiSha peut montrer), 20 au plus, avec leurs passages
     minutés et un lien d'une heure pour l'aperçu ; `non_deposees` compte celles qui répondent mais attendent le dépôt."""
     await _proprietaire_seul(authorization)
-    mr, ms = digisha_videos.mots_requete(body.q), digisha_videos.mots(body.q)
-    if not mr:
+    return await chercher_videotheque(body.q)
+
+
+class VideothequeRequest(BaseModel):
+    q: str | None = Field(default=None, max_length=200)
+
+
+@router.post("/videotheque")
+async def videotheque(body: VideothequeRequest, authorization: str | None = Header(None)):
+    """La Vidéothèque pour joindre soi-même une vidéo à son message (16.12.2026, carte e812f1cb ; Patrick à 14:08 :
+    « Chaque personne de DiGiSha », dès ST3). Même forme que /suite/videos ; sans mots, les 20 dernières déposées."""
+    ident = await gate_subscription(authorization)
+    if stade_de((ident or {}).get("stx")) < digisha_videos.STADE_JOINTE:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="la Vidéothèque de DiGiSha s'ouvre dès ST3")
+    return await chercher_videotheque(body.q, sans_mots_permis=True)
+
+
+# ── L'étude « clé personnalisée contre clé tirée au hasard » : la devinette du jour 5 (16.12.2026, carte eac6b984) ───────
+# Protocole v3 (carte 3d3b2200, ~/svlbh-exports/protocoles/cle-personnalisee-contre-cle-au-hasard-v3.md), point 6 : « Jour 5
+# — elle note … et répond : « la clé tapée pour toi ou une clé au hasard ? ». La mentor répond à la même question. » Pose
+# 2026-12-13d : « Les écritures dans les tables de l'étude passent par le service (DiGiSha, fable) : aucun droit d'écriture
+# aux comptes » ; plan de fable validé par Patrick le 13.12 (« ok go ») : « l'écriture de la devinette passera par le
+# service (DiGiSha) ». Le jour 0 est `debut`, fixé par etude_cle.py transmettre le jour où la clé est transmise : la
+# devinette s'ouvre à debut + nb_jours, heure de Zurich.
+DEVINETTES = {"mentee": ("pour_moi", "hasard", "ne_sait_pas"), "mentor": ("pour_elle", "hasard", "ne_sait_pas")}
+
+
+class DevinetteRequest(BaseModel):
+    periode_id: str = Field(pattern=r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    devinette: str = Field(min_length=1, max_length=20)
+
+
+def ouverture_devinette(debut: str, nb_jours) -> date:
+    return date.fromisoformat(str(debut)[:10]) + timedelta(days=int(nb_jours or 5))
+
+
+@router.post("/etude-cle/devinette")
+async def etude_cle_devinette(body: DevinetteRequest, authorization: str | None = Header(None)):
+    """La devinette de la mentee (devinette_mentee) ou de la mentor (devinette_mentor) pour SA période : une fois, à partir
+    du jour 5 ; écrite par le service, la ligne ne bouge plus ensuite."""
+    ident = await gate_subscription(authorization)
+    if not ident or not ident.get("svlbh_id"):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="connexion requise")
+    if ident.get("voir_comme"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="en « voir comme », on regarde, on ne répond pas")
+    moi, pid = str(ident["svlbh_id"]).lower(), body.periode_id.lower()
+    lues = await _lire_service("etude_cle_periode?select=id,debut,nb_jours,devinette_mentee,devinette_mentor,"
+                               f"etude_cle_participation(mentor_svlbh_id,mentee_svlbh_id)&id=eq.{pid}&limit=1")
+    if not isinstance(lues, list):
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas répondu")
+    part = (lues[0].get("etude_cle_participation") or {}) if lues else {}
+    role = ("mentee" if moi == str(part.get("mentee_svlbh_id") or "").lower()
+            else "mentor" if moi == str(part.get("mentor_svlbh_id") or "").lower() else None)
+    if not role:          # inconnue ou pas la sienne : la même réponse, l'existence d'une période ne se dit pas
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="période inconnue")
+    p = lues[0]
+    if body.devinette not in DEVINETTES[role]:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                            detail="donne quelques mots (trois lettres au moins)")
-    q = urllib.parse.quote(" | ".join(mr))
-    champs = "select=video_id,titre,nom_origine,resume,duree_s,date_prise,segments,chemin_video"
-    trouvees = await _lire_service(f"video_index?{champs}&chemin_video=not.is.null&recherche=fts(french).{q}&limit=60")
-    attente = await _lire_service(f"video_index?select=video_id&chemin_video=is.null&recherche=fts(french).{q}&limit=100")
+                            detail=f"devinette : {' | '.join(DEVINETTES[role])}")
+    if not p.get("debut"):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="la clé n'est pas encore transmise")
+    ouverture = ouverture_devinette(p["debut"], p.get("nb_jours"))
+    if datetime.now(ZoneInfo("Europe/Zurich")).date() < ouverture:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail=f"trop tôt : la devinette s'ouvre le {ouverture.strftime('%d.%m.%Y')}")
+    colonne = f"devinette_{role}"
+    if p.get(colonne):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="déjà répondu")
+    ecrites = await _modifier_service(f"etude_cle_periode?id=eq.{pid}&{colonne}=is.null", {colonne: body.devinette})
+    if ecrites is None:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas gardé la devinette")
+    if not ecrites:       # une autre écriture est passée entre la lecture et celle-ci
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="déjà répondu")
+    log.info("digisha — étude clé : devinette %s posée, période %s", role, pid[:8])
+    return {"periode_id": pid, "role": role, "devinette": body.devinette}
+
+
+async def _modifier_service(chemin: str, champs: dict, timeout: int = 10) -> list | None:
+    """Un PATCH avec la clé de SERVICE (`chemin` = « table?filtres »), qui rend les lignes changées ; None sur panne."""
+    supa_url = os.environ.get("DIGISHA_SUPABASE_URL", "")
+    supa_key = os.environ.get("DIGISHA_SUPABASE_SERVICE_KEY", "")
+    if not supa_url or not supa_key:
+        return None
+    try:
+        r = await _http().patch(f"{supa_url}/rest/v1/{chemin}", json=champs,
+                                headers={"apikey": supa_key, "Authorization": f"Bearer {supa_key}",
+                                         "Content-Type": "application/json", "Prefer": "return=representation"},
+                                timeout=timeout)
+        if r.status_code >= 300:
+            log.warning("digisha — écriture service %s HTTP %s : %s", chemin.split("?")[0], r.status_code, extrait_journal(r.text))
+            return None
+        lignes = r.json()
+        return lignes if isinstance(lignes, list) else None
+    except Exception as exc:
+        log.warning("digisha — écriture service %s en erreur : %r", chemin.split("?")[0], exc)
+        return None
+
+
+async def chercher_videotheque(q: str | None, sans_mots_permis: bool = False) -> dict:
+    """Les vidéos déposées qui répondent aux mots (la plus proche d'abord), ou, sans mots et si permis, les plus récentes ;
+    20 au plus, avec passages minutés, langue et lien d'une heure ; `non_deposees` : celles qui attendent le dépôt."""
+    mr, ms = digisha_videos.mots_requete(q or ""), digisha_videos.mots(q or "")
+    champs = "select=video_id,titre,nom_origine,resume,duree_s,date_prise,langue_detectee,segments,chemin_video"
+    if not mr:
+        if (q or "").strip() or not sans_mots_permis:
+            raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                                detail="donne quelques mots (trois lettres au moins)")
+        trouvees = await _lire_service(f"video_index?{champs}&chemin_video=not.is.null&order=deposee_le.desc.nullslast"
+                                       f"&limit={SUITE_VIDEOS_MAX}")
+        attente = []
+    else:
+        fts = urllib.parse.quote(" | ".join(mr))
+        trouvees = await _lire_service(f"video_index?{champs}&chemin_video=not.is.null&recherche=fts(french).{fts}&limit=60")
+        attente = await _lire_service(f"video_index?select=video_id&chemin_video=is.null&recherche=fts(french).{fts}&limit=100")
     if not isinstance(trouvees, list):
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la Vidéothèque n'a pas répondu")
-    rangees = sorted((v for v in trouvees if isinstance(v, dict) and v.get("chemin_video")),
-                     key=lambda v: digisha_videos.score(v, ms), reverse=True)[:SUITE_VIDEOS_MAX]
+    rangees = [v for v in trouvees if isinstance(v, dict) and v.get("chemin_video")]
+    if ms:
+        rangees.sort(key=lambda v: digisha_videos.score(v, ms), reverse=True)
+    rangees = rangees[:SUITE_VIDEOS_MAX]
     liens = await asyncio.gather(*(signer_service(digisha_videos.SEAU, v["chemin_video"], SUITE_VIDEOS_LIEN) for v in rangees))
     videos = [{"video_id": v["video_id"], "code": digisha_videos.code(v["video_id"]),
                "titre": v.get("titre") or v.get("nom_origine") or "Vidéo", "duree_s": v.get("duree_s"),
-               "date_prise": v.get("date_prise"), "resume": (v.get("resume") or "").strip()[:digisha_videos._MAX_RESUME],
-               "passages": [{"d": p.get("d"), "f": p.get("f"), "t": p.get("t")}
-                            for p in digisha_videos.passages(v.get("segments"), ms)],
+               "langue": v.get("langue_detectee"), "date_prise": v.get("date_prise"),
+               "resume": (v.get("resume") or "").strip()[:digisha_videos._MAX_RESUME],
+               "passages": ([{"d": p.get("d"), "f": p.get("f"), "t": p.get("t")}
+                             for p in digisha_videos.passages(v.get("segments"), ms)] if ms else []),
                "url": url}
               for v, url in zip(rangees, liens)]
     return {"videos": videos, "non_deposees": len(attente) if isinstance(attente, list) else 0}
@@ -2204,6 +2411,7 @@ async def _digisha_chat(
     # Historique : au-delà de 20 messages, les tours anciens sont résumés par
     # blocs (cache) et seuls les derniers restent bruts — voir digisha_memoire.
     raw_messages = avec_heures([t.model_dump(exclude_none=True) for t in body.messages])
+    jointe = await joindre_video(body, ident, raw_messages)      # 16.12.2026 (carte e812f1cb) : avant le modèle
 
     async def cout_resume(data: dict) -> None:
         # 15.11.2026 (carte 5142f03a) : les résumés de l'historique sont des appels au modèle, comptés comme le tour.
@@ -2396,14 +2604,16 @@ async def _digisha_chat(
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
     text, vids = await videos_montrees(text, montrer, stade, videos)
+    piece_jointe = await piece_de_jointe(jointe)
     if depot_fil is None and moi:
         cible = body.fil_consultante_id if body.mode == "fil" else None
         depot_fil = (cible, await canal_digisha(authorization, moi, sur_soi=(cible is None),
                                                 choisi=body.canal, stx=(ident or {}).get("stx")))
     if depot_fil and moi:
-        seance = await fil_digisha_deposer(authorization, depot_fil[0], depot_fil[1], derniere_question(body),
+        seance = await fil_digisha_deposer(authorization, depot_fil[0], depot_fil[1], question_du_tour(body, jointe),
                                            text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), body.mode)
         await garder_pieces_et_illustrations(seance, body, illus + vids, suivi)
+        await garder_jointe(seance, piece_jointe, suivi)
     if journal_permis(body):
         await log_exchange(
             "render-tuteur",
@@ -2415,7 +2625,7 @@ async def _digisha_chat(
             svlbh_id=(str(ident["svlbh_id"]) if ident and ident.get("svlbh_id") else None),
             supabase_user_id=caller_uid,
         )
-    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None,
+    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None, video_jointe=piece_jointe,
                         heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
                         **suivi.champs())
 
@@ -2432,6 +2642,8 @@ class AccompagnementRequest(BaseModel):
     # smart » ; « les deux avec le même QR » — l'autrice, l'apprenante, la consultante). Réclamé d'abord par
     # decodage_reprendre(jeton) (migration 2026-10-17j) ; le serveur le relit avec le jeton de la personne (RLS).
     decodage_id: str | None = None
+    # 16.12.2026 (carte e812f1cb) : une vidéo de la Vidéothèque jointe au dernier message, dès ST3.
+    video_jointe: VideoJointe | None = None
     # « À propos de X » fait deux choses (Patrick, 18.10.2026 04h0x : « A propos devrait me permettre de faire les deux
     # choses : écrire une relecture réservée et écrire un décodage pour la personne ») : "relecture" (défaut, réservée,
     # 2026-10-17k/18c/18f) ou "decodage" (un décodage POUR elle, déposé dans SES pages DiGiSha, qu'elle lit).
@@ -2555,6 +2767,7 @@ async def _digisha_accompagnement(
     if ident and ident.get("profondeur") and ident.get("svlbh_id") and used <= PROFONDEUR_FAIR_USE:
         model = ACCOMPAGNEMENT_MODEL_PROFONDEUR
     raw_messages = avec_heures([t.model_dump(exclude_none=True) for t in body.messages])
+    jointe = await joindre_video(body, ident, raw_messages)      # 16.12.2026 (carte e812f1cb) : avant le modèle
 
     async def cout_resume(data: dict) -> None:
         # 15.11.2026 (carte 5142f03a) : au-delà de 20 messages, l'historique se résume par blocs — des appels au modèle
@@ -2731,8 +2944,9 @@ async def _digisha_accompagnement(
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
     text, vids = await videos_montrees(text, montrer, stade, videos)
+    piece_jointe = await piece_de_jointe(jointe)
     if moi_acc and canal_acc:
-        seance = await fil_digisha_deposer(authorization, cible_acc, canal_acc, derniere_question(body),
+        seance = await fil_digisha_deposer(authorization, cible_acc, canal_acc, question_du_tour(body, jointe),
                                            text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), "accompagnement",
                                            pour_elle=decoder_pour_elle(body))
         if cible_acc and prenom_cible and not decoder_pour_elle(body):
@@ -2753,6 +2967,7 @@ async def _digisha_accompagnement(
             # pour … » de la réponse ne peut pas être posé.
             suivi.noter("consignes", digisha_non_garde.MOTIF_CONSIGNES, "prenom")
         await garder_pieces_et_illustrations(seance, body, illus + vids, suivi)
+        await garder_jointe(seance, piece_jointe, suivi)
     # Un fil en contexte n'entre JAMAIS dans digisha_chat_log (carte b8d68119) : la réponse peut le citer.
     if journal_permis(body):
         await log_exchange(
@@ -2762,6 +2977,6 @@ async def _digisha_accompagnement(
             svlbh_id=(str(ident["svlbh_id"]) if ident and ident.get("svlbh_id") else None),
             supabase_user_id=(str(ident["uid"]) if ident and ident.get("uid") else None),
         )
-    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None,
+    return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None, video_jointe=piece_jointe,
                         heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
                         **suivi.champs())

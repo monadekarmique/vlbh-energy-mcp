@@ -260,6 +260,56 @@ async def pieces_choisies(choix, recherche: Recherche, signer, heure: str) -> li
     return await pieces([dict(c, code=code(c["video_id"])) for c in choix], recherche, signer, heure)
 
 
+# ── Une vidéo jointe par la personne à son message (16.12.2026, carte e812f1cb) ─────────────────────────────────────────
+# Patrick, 16.12 vers 11:10 (fenêtre de mother bee chroma apps apple) : « J'aimerais moi aussi ajouter des vidéos dans
+# DiGiSha depuis la viédothèque - possible ? » ; à 14:08 : « Chaque personne de DiGiSha » (dès ST3).
+STADE_JOINTE = 3
+MAX_CAR_JOINTE = 12_000          # ce que DiGiSha lit d'une vidéo jointe, au plus (titre, résumé, passages minutés)
+
+
+def segments_de_l_extrait(segments, debut: float | None, fin: float | None) -> list[dict]:
+    """Les segments minutés qui touchent l'extrait [debut, fin] (tous sans extrait)."""
+    sortie = []
+    for s in segments or []:
+        if not isinstance(s, dict) or not str(s.get("t") or "").strip():
+            continue
+        d, f = s.get("d"), s.get("f")
+        if debut is not None and fin is not None and isinstance(d, (int, float)) and isinstance(f, (int, float)):
+            if f <= debut or d >= fin:
+                continue
+        sortie.append(s)
+    return sortie
+
+
+def texte_jointe(v: dict, debut: float | None, fin: float | None) -> str:
+    """Ce que DiGiSha lit d'une vidéo jointe : son titre, sa durée, sa langue, l'extrait, le résumé, et ce qui s'y dit,
+    minuté (seulement dans l'extrait quand il y en a un), borné à MAX_CAR_JOINTE."""
+    titre = v.get("titre") or v.get("nom_origine") or "vidéo"
+    extrait = f"extrait {mmss(debut)}–{mmss(fin)}" if debut is not None else "la vidéo entière"
+    tete = (f"[Vidéo jointe à ce message, de la Vidéothèque : « {titre} » · {mmss(v.get('duree_s'))} · "
+            f"{v.get('langue_detectee') or '?'} · {extrait}. La personne la voit dans sa bulle ; tu n'en dis que ce qui "
+            f"est écrit ici.]")
+    lignes = [tete]
+    if (v.get("resume") or "").strip():
+        lignes.append("Résumé : " + v["resume"].strip())
+    segs = segments_de_l_extrait(v.get("segments"), debut, fin)
+    if segs:
+        lignes.append("Ce qui s'y dit" + (" dans l'extrait" if debut is not None else "") + " :")
+        for s in segs:
+            lignes.append(f"[{mmss(s.get('d'))}-{mmss(s.get('f'))}] « {str(s.get('t')).strip()} »")
+    elif not (v.get("resume") or "").strip():
+        lignes.append("(ni résumé ni transcription pour cette vidéo)")
+    texte = "\n".join(lignes)
+    return texte if len(texte) <= MAX_CAR_JOINTE else texte[:MAX_CAR_JOINTE] + "\n(… la suite de la transcription n'est pas lue ici)"
+
+
+def avec_jointe(contenu, texte: str):
+    """Le contenu du dernier tour (texte ou blocs) suivi du texte de la vidéo jointe."""
+    if isinstance(contenu, list):
+        return list(contenu) + [{"type": "text", "text": texte}]
+    return (str(contenu or "").rstrip() + "\n\n" + texte).lstrip()
+
+
 def fusion(d_abord: list[dict], ensuite: list[dict]) -> list[dict]:
     """Les vidéos d'un savoir (deux extraits d'une même vidéo restent deux), puis celles que DiGiSha a choisies seule et
     qui n'y sont pas déjà ; cinq au plus."""

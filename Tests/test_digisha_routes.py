@@ -12,7 +12,10 @@ def test_les_routes_digisha(client):
     # /digisha/suite/videos : la recherche de la feuille Savoir dans la Vidéothèque, propriétaire seul (carte c9242775, 16.12.2026)
     assert chemins == {"/digisha/chat", "/digisha/accompagnement", "/digisha/savoirs",
                        "/digisha/suite/resumer", "/digisha/suite/enregistrer", "/digisha/suite/retirer",
-                       "/digisha/suite/videos"}
+                       "/digisha/suite/videos",
+                       # /digisha/videotheque : joindre soi-même une vidéo, dès ST3 (carte e812f1cb, 16.12.2026)
+                       # /digisha/etude-cle/devinette : la devinette du jour 5 de l'étude de la clé (carte eac6b984)
+                       "/digisha/videotheque", "/digisha/etude-cle/devinette"}
 
 
 def test_compare_n_existe_plus(client):

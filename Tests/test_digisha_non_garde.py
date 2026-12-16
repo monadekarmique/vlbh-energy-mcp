@@ -353,9 +353,10 @@ def test_le_json_garde_ses_champs_et_en_gagne_deux(client, base):
     """Une app qui ne lit pas `non_garde` ne voit rien changer : les cinq champs d'avant sont là, inchangés."""
     garde = _poster(client)
     # voir_comme : la personne observée en « voir comme », None sinon (8e5d667, 08.12.2026)
-    assert set(garde) == CHAMPS_D_AVANT | {"non_garde", "non_garde_motif", "voir_comme"}
+    # video_jointe : la vidéo de la Vidéothèque jointe par la personne, None sinon (carte e812f1cb, 16.12.2026)
+    assert set(garde) == CHAMPS_D_AVANT | {"non_garde", "non_garde_motif", "voir_comme", "video_jointe"}
     assert garde["reply"] == "R" and garde["non_garde"] is False and garde["non_garde_motif"] is None
-    assert garde["voir_comme"] is None
+    assert garde["voir_comme"] is None and garde["video_jointe"] is None
     base.rpc["digisha_relecture_deposer"] = REFUS_RELECTURE
     refuse = _poster(client, fil_consultante_id=FICHE)
     assert set(refuse) == set(garde) and refuse["reply"] == "R"
