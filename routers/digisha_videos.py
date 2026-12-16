@@ -96,6 +96,13 @@ def secondes(t: str) -> float | None:
     return total
 
 
+def score(v: dict, ms: list[str]) -> int:
+    """Le nombre de mots (racines de 5 lettres, sans accents) présents dans le titre, le résumé et la transcription minutée."""
+    t = _plat((v.get("titre") or "") + " " + (v.get("resume") or "") + " "
+              + " ".join(s.get("t", "") for s in (v.get("segments") or []) if isinstance(s, dict)))
+    return sum(t.count(m[:5]) for m in ms)
+
+
 def passages(segments, ms: list[str]) -> list[dict]:
     """Les segments où un mot apparaît (racine de 5 lettres au plus, sans accents), trois au plus."""
     racines = [m[:5] for m in ms]
@@ -158,14 +165,9 @@ class Recherche:
         par_id = {v["video_id"]: v for v in await self._videos(ids=[g["video_id"] for g in gardees])} if gardees else {}
         trouvees = await self._videos(ms=mr)
 
-        def score(v):     # nombre de mots présents dans le résumé et la transcription minutée
-            t = _plat((v.get("titre") or "") + " " + (v.get("resume") or "") + " "
-                      + " ".join(s.get("t", "") for s in (v.get("segments") or []) if isinstance(s, dict)))
-            return sum(t.count(m[:5]) for m in ms)
-
         liste: list[tuple[dict, dict | None]] = [(par_id[g["video_id"]], g) for g in gardees if g["video_id"] in par_id]
         deja = {v["video_id"] for v, _ in liste}
-        for v in sorted(trouvees, key=score, reverse=True):
+        for v in sorted(trouvees, key=lambda v: score(v, ms), reverse=True):
             if len(liste) >= MAX_VIDEOS:
                 break
             if v["video_id"] not in deja:
@@ -237,4 +239,39 @@ async def pieces(choix, recherche: Recherche, signer, heure: str) -> list[dict]:
                        "titre": ch.get("libelle") or v.get("titre") or v.get("nom_origine") or "Vidéo", "url": url,
                        "video_id": v["video_id"], "debut_s": ch.get("debut_s"), "fin_s": ch.get("fin_s"),
                        "vibration": ch.get("vibration")})
+    return sortie
+
+
+# ── Les vidéos que Patrick a choisies pour un savoir fait de bulles (16.12.2026, carte c9242775 ; pose 2026-12-16a) ──────
+# Patrick, 16.12 (fenêtre digisha) : « comment est ce que j'ajoute une vidéo dans DiGiSha depuis la vidéothpèque ? », puis
+# « oui tu prépares la spec pour les voix qui devront implémenter cela » et « oui tu commnces ». Quand DiGiSha cite un tel
+# savoir (⟦Montrer : <titre>⟧), ses vidéos partent sous la réponse, à l'extrait choisi, dans la forme des pièces ci-dessus.
+# Elles passent AVANT celles que DiGiSha choisit seule (« la sélection de ces extraits est ce qui fait la valeur du
+# travail », 13.12) ; le tout reste à 5 vidéos par réponse.
+async def pieces_choisies(choix, recherche: Recherche, signer, heure: str) -> list[dict]:
+    """`choix` : [{video_id, debut_s, fin_s, vibration, libelle}] (un savoir) → pièces « video », cinq au plus ; une vidéo
+    absente de la Vidéothèque ou pas déposée est sautée. Les lignes lues rejoignent les candidates de la réponse."""
+    choix = [c for c in choix or [] if isinstance(c, dict) and c.get("video_id")][:MAX_VIDEOS]
+    if not choix:
+        return []
+    ids = list(dict.fromkeys(str(c["video_id"]) for c in choix))
+    for v in await recherche._videos(ids=ids):
+        recherche.candidates[code(v["video_id"])] = v
+    return await pieces([dict(c, code=code(c["video_id"])) for c in choix], recherche, signer, heure)
+
+
+def fusion(d_abord: list[dict], ensuite: list[dict]) -> list[dict]:
+    """Les vidéos d'un savoir (deux extraits d'une même vidéo restent deux), puis celles que DiGiSha a choisies seule et
+    qui n'y sont pas déjà ; cinq au plus."""
+    sortie, vus = [], set()
+    for p in d_abord or []:
+        cle = (p.get("video_id"), p.get("debut_s"), p.get("fin_s"))
+        if cle not in vus and len(sortie) < MAX_VIDEOS:
+            vus.add(cle)
+            sortie.append(p)
+    deja = {p.get("video_id") for p in sortie}
+    for p in ensuite or []:
+        if p.get("video_id") not in deja and len(sortie) < MAX_VIDEOS:
+            deja.add(p.get("video_id"))
+            sortie.append(p)
     return sortie

@@ -68,6 +68,29 @@ def illustrations(termes, heure: str, stade: int, deja=()) -> list[dict]:
     return sortie
 
 
+def videos_des_savoirs(termes, stade: int, plafond: int = 5) -> list[dict]:
+    """Les vidéos que Patrick a choisies pour les entrées de savoir vivant désignées par ⟦Montrer : <clé>⟧ (16.12.2026, pose
+    2026-12-16a : les suites de chat), lisibles à ce stade seulement : [{video_id, debut_s, fin_s, vibration, libelle}],
+    dans l'ordre des termes puis de son choix, sans doublon (même vidéo au même extrait), `plafond` au plus."""
+    sortie, vus = [], set()
+    for t in termes or []:
+        cle = _cle_large(t)
+        for s in list(VIVANTS.values()):
+            for v in s.get("versions", []) if isinstance(s, dict) else []:
+                if int(v.get("stade") or 99) > stade:
+                    continue
+                for e in v.get("entrees", []):
+                    if not e.get("videos_choisies") or not e.get("cle") or _cle_large(e["cle"]) != cle:
+                        continue
+                    for vid in e["videos_choisies"]:
+                        k = (vid.get("video_id"), vid.get("debut_s"), vid.get("fin_s"))
+                        if k in vus or len(sortie) >= plafond:
+                            continue
+                        vus.add(k)
+                        sortie.append(dict(vid))
+    return sortie
+
+
 def _illustrations_vivantes(cle: str) -> list[tuple[int, list[dict]]]:
     """Les images d'une entrée d'un savoir vivant (15.12.2026 : les photos des suites de chat) — relues à chaque appel, car
     ces savoirs changent sans redémarrage ; le lexique, lui, a les siennes (digisha_apprendre)."""

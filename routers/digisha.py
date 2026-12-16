@@ -14,6 +14,8 @@ Routage modèle (DEC Patrick 2026-06-12) :
 from __future__ import annotations
 
 import asyncio
+import math
+import urllib.parse
 import base64
 import hashlib
 import json
@@ -29,7 +31,7 @@ from typing import Literal
 
 import httpx
 from fastapi import APIRouter, Header, HTTPException, Request, status
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from routers import digisha_non_garde, digisha_semantique, digisha_signalement
 from routers import digisha_voir_comme as voir_comme
@@ -40,6 +42,7 @@ from routers.digisha_apprendre import APPRENDRE_CADRE, extraire as extraire_a_ap
 from routers.digisha_apprendre import apprendre_en_seance, extraire_appris, corriger_en_seance, extraire_corrige
 from routers.digisha_savoirs import SAVOIRS as SAVOIRS_APPS, SAVOIRS_CADRE, appeler_avec_savoirs, stade_de
 from routers.digisha_savoirs import illustrations as illustrations_des_savoirs
+from routers.digisha_savoirs import videos_des_savoirs
 from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers import digisha_suites
@@ -1382,6 +1385,18 @@ async def videos_du_tour(text: str, videos: "digisha_videos.Recherche") -> tuple
     return text, vids
 
 
+async def videos_montrees(text: str, montrer: list[str], stade: int, videos: "digisha_videos.Recherche") -> tuple[str, list[dict]]:
+    """Les vidéos que Patrick a choisies pour les savoirs désignés par ⟦Montrer⟧ (16.12.2026, pose 2026-12-16a, carte
+    c9242775), puis celles que DiGiSha a désignées seule (⟦Vidéo⟧) : cinq au plus par réponse, les siennes d'abord."""
+    text, vids = await videos_du_tour(text, videos)
+    choisies = videos_des_savoirs(montrer, stade, digisha_videos.MAX_VIDEOS) if montrer else []
+    if not choisies:
+        return text, vids
+    des_savoirs = await digisha_videos.pieces_choisies(choisies, videos, signer_service, heure_zurich())
+    log.info("digisha — vidéos des savoirs %s → %d pièce(s)", montrer, len(des_savoirs))
+    return text, digisha_videos.fusion(des_savoirs, vids)
+
+
 def heure_zurich() -> str:
     return datetime.now(ZoneInfo("Europe/Zurich")).strftime("%Hh%M")
 
@@ -1870,6 +1885,41 @@ class SuiteEnregistrerRequest(BaseModel):
     bulles: list[SuiteBulle] = Field(min_length=1, max_length=digisha_suites.MAX_BULLES)
     app: str | None = Field(default=None, max_length=60)
     photos: list[SuitePhoto] = Field(default_factory=list, max_length=digisha_suites.MAX_PHOTOS)
+    # 16.12.2026 (pose 2026-12-16a, carte c9242775) : des vidéos de la Vidéothèque choisies dans la feuille Savoir.
+    videos: list["SuiteVideo"] = Field(default_factory=list, max_length=digisha_suites.MAX_VIDEOS)
+
+
+class SuiteVideo(BaseModel):
+    """Une vidéo de la Vidéothèque dans un savoir fait de bulles (16.12.2026, pose 2026-12-16a) : l'extrait (début et fin en
+    secondes, ou aucun des deux : la vidéo entière), la vibration (« excès » ou « manque » ; « exces » aussi) et un libellé."""
+    video_id: str = Field(pattern=r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+    debut_s: float | None = Field(default=None, ge=0)
+    fin_s: float | None = Field(default=None, gt=0)
+    vibration: str
+    libelle: str | None = Field(default=None, max_length=300)
+
+    @field_validator("vibration")
+    @classmethod
+    def _vibration(cls, v: str) -> str:
+        plat = digisha_videos._plat(v).strip()
+        if plat not in digisha_suites.VIBRATIONS:
+            raise ValueError("vibration : « excès » ou « manque »")
+        return plat
+
+    @model_validator(mode="after")
+    def _extrait(self):
+        if (self.debut_s is None) != (self.fin_s is None):
+            raise ValueError("extrait : le début et la fin, ou aucun des deux (la vidéo entière)")
+        if self.debut_s is not None and self.fin_s <= self.debut_s:
+            raise ValueError("extrait : la fin après le début")
+        return self
+
+
+class SuiteVideosRequest(BaseModel):
+    q: str = Field(min_length=1, max_length=200)
+
+
+SuiteEnregistrerRequest.model_rebuild()
 
 
 class SuiteRetirerRequest(BaseModel):
@@ -1999,20 +2049,89 @@ async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | 
     bulles = [b for _, b in numerotees]
     if not bulles:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="aucune bulle lisible")
+    videos = await videos_de_suite(body.videos)          # avant les photos : un refus ne laisse rien dans le seau
     a_ranger = photos_a_ranger(body.photos, {i: k for k, (i, _) in enumerate(numerotees)})
     photos = await ranger_photos_de_suite(a_ranger)
     corps = {"p_titre": body.titre.strip(), "p_stade": body.stade, "p_resume": body.resume.strip(),
              "p_bulles": bulles, "p_app": body.app}
     if photos:           # sans photo, l'appel d'avant la pose 2026-12-15b : il marche avant comme après elle
         corps["p_photos"] = photos
+    if videos:           # sans vidéo, l'appel d'avant la pose 2026-12-16a : il marche avant comme après elle
+        corps["p_videos"] = videos
+        corps.setdefault("p_photos", [])
     suite = await _rpc_personne(authorization, "digisha_suite_savoir_enregistrer", corps, timeout=15)
     if not isinstance(suite, str):
         if photos:
             log.warning("digisha — suite refusée par la base ; photos restées dans le seau : %s", [p["chemin"] for p in photos])
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas gardé la suite")
     await digisha_suites.suites(_rpc_service, force=True)
-    log.info("digisha — suite enregistrée %s ST%s %d bulles %d photos", suite[:8], body.stade, len(bulles), len(photos))
-    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos)}
+    log.info("digisha — suite enregistrée %s ST%s %d bulles %d photos %d vidéos", suite[:8], body.stade, len(bulles),
+             len(photos), len(videos))
+    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos), "videos": len(videos)}
+
+
+async def videos_de_suite(videos: list[SuiteVideo]) -> list[dict]:
+    """Les vidéos choisies, vérifiées dans la Vidéothèque avant la base (qui les revérifie) : chacune connue, déposée, et
+    son extrait dans la vidéo ; la même vidéo au même extrait une seule fois. 422 avec la raison, sinon la liste pour
+    p_videos (pose 2026-12-16a)."""
+    if not videos:
+        return []
+    def refus(detail: str):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=detail)
+    cles = [(v.video_id.lower(), v.debut_s, v.fin_s) for v in videos]
+    if len(set(cles)) != len(cles):
+        refus("la même vidéo au même extrait deux fois")
+    ids = list(dict.fromkeys(v.video_id.lower() for v in videos))
+    lues = await _lire_service(f"video_index?select=video_id,titre,duree_s,chemin_video&video_id=in.({','.join(ids)})")
+    if not isinstance(lues, list):
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la Vidéothèque n'a pas répondu")
+    par_id = {str(l.get("video_id")).lower(): l for l in lues if isinstance(l, dict)}
+    sortie = []
+    for v in videos:
+        l = par_id.get(v.video_id.lower())
+        if not l:
+            refus(f"vidéo inconnue de la Vidéothèque : {v.video_id}")
+        if not l.get("chemin_video"):
+            refus(f"vidéo pas encore déposée : {l.get('titre') or v.video_id} (le dépôt se fait la nuit)")
+        duree = l.get("duree_s")
+        if v.fin_s is not None and isinstance(duree, (int, float)) and v.fin_s > math.ceil(duree):
+            refus(f"extrait hors de la vidéo : fin à {digisha_videos.mmss(v.fin_s)} pour une vidéo de {digisha_videos.mmss(duree)}")
+        sortie.append({"video_id": v.video_id.lower(), "debut_s": v.debut_s, "fin_s": v.fin_s, "vibration": v.vibration,
+                       "libelle": (v.libelle or "").strip() or None})
+    return sortie
+
+
+SUITE_VIDEOS_MAX = 20
+SUITE_VIDEOS_LIEN = 3600           # l'aperçu dans la feuille : un lien d'une heure
+
+
+@router.post("/suite/videos")
+async def suite_videos(body: SuiteVideosRequest, authorization: str | None = Header(None)):
+    """La recherche de la feuille Savoir dans la Vidéothèque (16.12.2026, carte c9242775) : par des mots (titre, résumé, ce
+    qui est dit), les vidéos DÉPOSÉES seulement (les seules que DiGiSha peut montrer), 20 au plus, avec leurs passages
+    minutés et un lien d'une heure pour l'aperçu ; `non_deposees` compte celles qui répondent mais attendent le dépôt."""
+    await _proprietaire_seul(authorization)
+    mr, ms = digisha_videos.mots_requete(body.q), digisha_videos.mots(body.q)
+    if not mr:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="donne quelques mots (trois lettres au moins)")
+    q = urllib.parse.quote(" | ".join(mr))
+    champs = "select=video_id,titre,nom_origine,resume,duree_s,date_prise,segments,chemin_video"
+    trouvees = await _lire_service(f"video_index?{champs}&chemin_video=not.is.null&recherche=fts(french).{q}&limit=60")
+    attente = await _lire_service(f"video_index?select=video_id&chemin_video=is.null&recherche=fts(french).{q}&limit=100")
+    if not isinstance(trouvees, list):
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la Vidéothèque n'a pas répondu")
+    rangees = sorted((v for v in trouvees if isinstance(v, dict) and v.get("chemin_video")),
+                     key=lambda v: digisha_videos.score(v, ms), reverse=True)[:SUITE_VIDEOS_MAX]
+    liens = await asyncio.gather(*(signer_service(digisha_videos.SEAU, v["chemin_video"], SUITE_VIDEOS_LIEN) for v in rangees))
+    videos = [{"video_id": v["video_id"], "code": digisha_videos.code(v["video_id"]),
+               "titre": v.get("titre") or v.get("nom_origine") or "Vidéo", "duree_s": v.get("duree_s"),
+               "date_prise": v.get("date_prise"), "resume": (v.get("resume") or "").strip()[:digisha_videos._MAX_RESUME],
+               "passages": [{"d": p.get("d"), "f": p.get("f"), "t": p.get("t")}
+                            for p in digisha_videos.passages(v.get("segments"), ms)],
+               "url": url}
+              for v, url in zip(rangees, liens)]
+    return {"videos": videos, "non_deposees": len(attente) if isinstance(attente, list) else 0}
 
 
 @router.post("/suite/retirer")
@@ -2276,7 +2395,7 @@ async def _digisha_chat(
     illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
-    text, vids = await videos_du_tour(text, videos)
+    text, vids = await videos_montrees(text, montrer, stade, videos)
     if depot_fil is None and moi:
         cible = body.fil_consultante_id if body.mode == "fil" else None
         depot_fil = (cible, await canal_digisha(authorization, moi, sur_soi=(cible is None),
@@ -2611,7 +2730,7 @@ async def _digisha_accompagnement(
     illus += illustrations_des_savoirs(montrer, heure_zurich(), stade, {p["chemin"] for p in illus})   # 12.12.2026
     if montrer:
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
-    text, vids = await videos_du_tour(text, videos)
+    text, vids = await videos_montrees(text, montrer, stade, videos)
     if moi_acc and canal_acc:
         seance = await fil_digisha_deposer(authorization, cible_acc, canal_acc, derniere_question(body),
                                            text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), "accompagnement",

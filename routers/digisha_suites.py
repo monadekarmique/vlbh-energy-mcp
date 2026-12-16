@@ -19,14 +19,24 @@ d'autres (photothèque). Chaque photo est rangée sous lexique/suites/ du seau d
 (les illustrations du lexique et des savoirs y sont) ; l'entrée « <titre> » porte alors ses images et la ligne
 ⟦Montrer : <titre>⟧, que DiGiSha écrit pour les afficher sous sa réponse quand elle cite ce savoir. Une bulle qui ne porte
 qu'une photo, sans texte, reste une bulle (« [photo] »).
+
+16.12.2026 (digisha, pose 2026-12-16a, carte c9242775 ; part Apple : carte f8fe6cce) — Patrick : « comment est ce que
+j'ajoute une vidéo dans DiGiSha depuis la vidéothpèque ? », puis « oui tu prépares la spec pour les voix qui devront
+implémenter cela » et « oui tu commnces ». La feuille Savoir cherche dans la Vidéothèque (POST /digisha/suite/videos) et
+garde jusqu'à 5 vidéos déposées, chacune avec son extrait (ou la vidéo entière), sa vibration (excès ou manque) et un
+libellé. La même ligne ⟦Montrer : <titre>⟧ les rend sous la réponse, à l'extrait choisi, avant celles que DiGiSha choisit
+seule (digisha_videos.fusion), cinq au plus par réponse.
 """
 import re
 import time
 from datetime import datetime
 
 from routers.digisha_savoirs import VIVANTS
+from routers.digisha_videos import mmss
 
 SUITES_ID = "suites_de_chat"
+MAX_VIDEOS = 5                    # 16.12.2026 (pose 2026-12-16a) : DEC 13.12 « 5 viédos au maximum »
+VIBRATIONS = {"exces": "excès", "manque": "manque"}
 MAX_PHOTOS = 20
 MAX_OCTETS_PHOTO = 10 * 1024 * 1024
 PHOTO_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
@@ -98,6 +108,31 @@ def photos_lisibles(photos, n_bulles: int) -> list[dict]:
         sortie.append({"chemin": chemin, "media_type": mt} | ({"legende": legende} if legende else {})
                       | ({"bulle": bulle} if bulle is not None else {}))
     return sortie[:MAX_PHOTOS]
+
+
+def videos_lisibles(videos) -> list[dict]:
+    """Les vidéos d'une suite telles que la base les rend (pose 2026-12-16a) → [{video_id, debut_s, fin_s, vibration,
+    libelle}] ; une vidéo sans identifiant ou à la vibration inconnue est écartée, un extrait boiteux devient la vidéo
+    entière ; cinq au plus."""
+    sortie = []
+    for v in videos if isinstance(videos, list) else []:
+        if not isinstance(v, dict) or not str(v.get("video_id") or "").strip() or v.get("vibration") not in VIBRATIONS:
+            continue
+        debut, fin = v.get("debut_s"), v.get("fin_s")
+        if not (isinstance(debut, (int, float)) and isinstance(fin, (int, float)) and 0 <= debut < fin):
+            debut = fin = None
+        libelle = str(v.get("libelle") or "").strip()[:300] or None
+        sortie.append({"video_id": str(v["video_id"]).strip(), "debut_s": debut, "fin_s": fin,
+                       "vibration": v["vibration"], "libelle": libelle})
+        if len(sortie) >= MAX_VIDEOS:
+            break
+    return sortie
+
+
+def ligne_de_video(n: int, v: dict) -> str:
+    """« vidéo 1 : le passage — 0:30–1:00 — manque » (la vidéo entière : « vidéo entière »)."""
+    extrait = f"{mmss(v['debut_s'])}–{mmss(v['fin_s'])}" if v.get("debut_s") is not None else "vidéo entière"
+    return f"vidéo {n}" + (f" : {v['libelle']}" if v.get("libelle") else "") + f" — {extrait} — {VIBRATIONS[v['vibration']]}"
 
 
 def _qui(role: str) -> str:
@@ -191,17 +226,28 @@ def savoir_des_suites(lignes) -> dict | None:
                 + (f" (dans la bulle {position[ph['bulle']] + 1})" if ph.get("bulle") in position else " (ajoutée par Patrick)")
                 for n, ph in enumerate(photos, 1)]
             for e in (resume, mot_pour_mot):
-                e["montrer"] = f"⟦Montrer : {e['cle']}⟧"
                 e["illustrations"] = [{"chemin": ph["chemin"], "media_type": ph["media_type"],
                                        "titre": ph.get("legende") or f"{cle} — photo {n}"}
                                       for n, ph in enumerate(photos, 1)]
+        # 16.12.2026 (pose 2026-12-16a, carte c9242775) : ses vidéos de la Vidéothèque, choisies par Patrick — listées pour que
+        # DiGiSha sache ce qu'elles portent, et rendues sous sa réponse par la même ligne ⟦Montrer⟧ que les photos.
+        videos = videos_lisibles(l.get("videos"))
+        if videos:
+            resume["videos"] = [ligne_de_video(n, v) for n, v in enumerate(videos, 1)]
+            for e in (resume, mot_pour_mot):
+                e["videos_choisies"] = [dict(v) for v in videos]
+        if photos or videos:
+            for e in (resume, mot_pour_mot):
+                e["montrer"] = f"⟦Montrer : {e['cle']}⟧"
         par_stade.setdefault(stade, []).extend([resume, mot_pour_mot])
     if not par_stade:
         return None
     return {"titre": "Suites de chat que Patrick a choisies",
             "description": "des passages de conversations avec DiGiSha que Patrick a choisis bulle par bulle et validés comme "
                            "savoir : pour chacun, le résumé validé (fait foi) et les bulles mot pour mot (« <titre> › bulles »), "
-                           "avec ses photos quand il en a ; cherche par le sujet, un terme, une mesure, ou le titre.",
+                           "avec ses photos et ses vidéos de la Vidéothèque quand il en a (« montrer » les affiche sous ta "
+                           "réponse, les vidéos à l'extrait que Patrick a choisi) ; cherche par le sujet, un terme, une "
+                           "mesure, ou le titre.",
             "versions": [{"nom": f"suites ST{s}", "stade": s, "app": "DiGiSha (suites de chat choisies par Patrick)",
                           "entrees": par_stade[s]} for s in sorted(par_stade)]}
 
