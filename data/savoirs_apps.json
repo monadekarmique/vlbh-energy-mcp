@@ -13473,27 +13473,64 @@
    ]
   },
   "energies_parasitaires": {
-   "titre": "Énergies parasitaires — 49 permanentes, 22 temporaires",
-   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 49 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 22 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye »), par famille et rang, la place que la praticienne voit dans la liste (« permanente 14 »), ou par la clé qu'un soin enregistré porte quand elle diffère du rang (« clé 14 »). Dès ST3, la fiche d'une génération de l'onglet : Phases (Survie, Pouvoir, Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime ; et les 8 pierres de la séance avec leur fiche d'enseignement (Tourmaline noire, Obsidienne noire, Nuummite, Shungite, Aegyrine, Apache Tears, Labradorite, Kyanite noire), la charge qui dit combien en poser. Dès ST4, la fenêtre « Énergies parasites qui m'épuisent » de la Clé électro Mac : ses parties, la suite des générations G1, G2… (validées, méridien dominant), le Fork galactique, le dosage des pierres, les soins enregistrés et leur rappel.",
+   "titre": "Énergies parasitaires — 50 permanentes, 22 temporaires",
+   "description": "La classification des énergies parasitaires du socle des apps (onglet Épuisement) : 50 permanentes (l'héritage lignager, D7-D11 pour l'essentiel : Anchors, Chains, and Hooks, Black Magick, Core Wound, Evil Eye, Hex…) et 22 temporaires (le situationnel, D1-D6 : Addiction Energy, Gaslighting Energy, Psychic Attack, Vampire Energy…). Chacune porte sa description, son niveau et sa libération. Cherche une énergie par son nom (« Evil Eye »), par famille et rang, la place que la praticienne voit dans la liste (« permanente 14 »), ou par la clé qu'un soin enregistré porte quand elle diffère du rang (« clé 14 »). Dès ST3, la fiche d'une génération de l'onglet : Phases (Survie, Pouvoir, Expression, Déconnexion), Statut, ouvertures temporaires et permanentes, Gu, méridiens, Abuseur et Victime ; et les 8 pierres de la séance avec leur fiche d'enseignement (Tourmaline noire, Obsidienne noire, Nuummite, Shungite, Aegyrine, Apache Tears, Labradorite, Kyanite noire), la charge qui dit combien en poser. Dès ST4, la fenêtre « Énergies parasites qui m'épuisent » de la Clé électro Mac : ses parties, la suite des générations G1, G2… (validées, méridien dominant), le Fork galactique, le dosage des pierres, les soins enregistrés et leur rappel.",
    "versions": [
     {
      "stade": 2,
      "app": "Énergies parasitaires (onglet Épuisement : Priv-1, ChronoFu, Clé électro, Pro 1)",
-     "nom": "49 permanentes · 22 temporaires",
+     "nom": "50 permanentes · 22 temporaires",
      "source": "svlbh-socle/Sources/SVLBHSocle/Models/SVLBHParasiteEnergies.swift",
-     "commit": "e9e5f5d 2026-12-15",
+     "commit": "ccf732a 2026-12-17",
      "entrees": [
       {
        "cle": "Énergies parasitaires — comment lire",
        "genre": "usage",
-       "classification": "SVLBHParasiteEnergies.swift — Classification des énergies parasitaires (Provocation, v4.8.0) : 49 PERMANENTES (D7-D11 pour l'essentiel, l'héritage lignager) et 22 TEMPORAIRES (D1-D6, le situationnel). Doctrine partagée.",
+       "classification": "SVLBHParasiteEnergies.swift — Classification des énergies parasitaires (Provocation, v4.8.0) : 50 PERMANENTES (D7-D11 pour l'essentiel, l'héritage lignager) et 22 TEMPORAIRES (D1-D6, le situationnel). Doctrine partagée.",
        "familles": {
-        "permanentes (49)": "l'héritage lignager — niveaux D7-D11 pour l'essentiel ; couleur #8B5CF6",
+        "permanentes (50)": "l'héritage lignager — niveaux D7-D11 pour l'essentiel ; couleur #8B5CF6",
         "temporaires (22)": "le situationnel — niveaux D1-D6 ; couleur #10B981"
        },
        "champs": "numéro = le rang dans sa famille (la place dans la liste de Patrick, ce que la praticienne voit), nom, description, niveau (dimensions hDOM), libération ; id_enregistre, l'identifiant que les soins enregistrent (« temporary-14 ») ; cle_enregistree quand la clé diffère du rang",
        "rang_et_cle": "Patrick insère une énergie à une place de la liste : celles qui suivent descendent d'un rang. La CLÉ, elle, ne bouge jamais : c'est le numéro que les soins enregistrent (« temporary-14 », energies.temporaires). Une énergie ajoutée prend une clé neuve. Un numéro venu d'un soin enregistré est donc une clé : cherche son identifiant tel quel (« temporary-14 »). Un numéro dit par la praticienne ou lu dans l'app est un rang (« temporaire 16 »).",
        "cles_qui_different_du_rang": [
+        "permanent-50 = Prion - particules infectieueses protéiques (permanente 14)",
+        "permanent-14 = Evil Eye (permanente 15)",
+        "permanent-15 = Healer's Curse (permanente 16)",
+        "permanent-16 = Hex (permanente 17)",
+        "permanent-17 = Impersonation Energy (permanente 18)",
+        "permanent-18 = Infinity Curse (permanente 19)",
+        "permanent-19 = Insanity Energy (permanente 20)",
+        "permanent-20 = Mark (permanente 21)",
+        "permanent-21 = Mind Control Energy (permanente 22)",
+        "permanent-22 = Mutation Curse (permanente 23)",
+        "permanent-23 = Narcissism Energy (permanente 24)",
+        "permanent-24 = Occult (permanente 25)",
+        "permanent-25 = Satanic Energy (permanente 26)",
+        "permanent-26 = Seed (permanente 27)",
+        "permanent-27 = Self-Abuse Energy (permanente 28)",
+        "permanent-28 = Self-Cord (permanente 29)",
+        "permanent-29 = Self-Criticism Energy (permanente 30)",
+        "permanent-30 = Self-Deception Energy (permanente 31)",
+        "permanent-31 = Self-Destruct Switch (permanente 32)",
+        "permanent-32 = Self-Harm (permanente 33)",
+        "permanent-33 = Self-Hatred (permanente 34)",
+        "permanent-34 = Self-Punishment (permanente 35)",
+        "permanent-35 = Self-Recrimination (permanente 36)",
+        "permanent-36 = Self-Sabotage Energy (permanente 37)",
+        "permanent-37 = Sorcery (permanente 38)",
+        "permanent-38 = Spell (permanente 39)",
+        "permanent-39 = Spitting Curse (permanente 40)",
+        "permanent-40 = Stain (permanente 41)",
+        "permanent-41 = Stamp (permanente 42)",
+        "permanent-42 = Subliminal Entity (permanente 43)",
+        "permanent-43 = Voodoo (permanente 44)",
+        "permanent-44 = Warlock Energy (permanente 45)",
+        "permanent-45 = Witch Energy (permanente 46)",
+        "permanent-46 = Witchcraft (permanente 47)",
+        "permanent-47 = Wizard Energy (permanente 48)",
+        "permanent-48 = Written Curse (permanente 49)",
+        "permanent-49 = DNA Consciousness (permanente 50)",
         "temporary-20 = Other Consciousness (temporaire 14)",
         "temporary-21 = Narcissist Consciousness (temporaire 15)",
         "temporary-14 = Sarcasm Energy (temporaire 16)",
@@ -13507,7 +13544,7 @@
        "dans_l_app": "onglet Épuisement : deux colonnes PERMANENTES et TEMPORAIRES, une énergie choisie par case"
       },
       {
-       "cle": "Énergies parasitaires permanentes (49)",
+       "cle": "Énergies parasitaires permanentes (50)",
        "genre": "liste",
        "items": [
         "1. Anchors, Chains, and Hooks",
@@ -13523,42 +13560,43 @@
         "11. Demonic Energy",
         "12. Desperation Energy",
         "13. Domination Energy",
-        "14. Evil Eye",
-        "15. Healer's Curse",
-        "16. Hex",
-        "17. Impersonation Energy",
-        "18. Infinity Curse",
-        "19. Insanity Energy",
-        "20. Mark",
-        "21. Mind Control Energy",
-        "22. Mutation Curse",
-        "23. Narcissism Energy",
-        "24. Occult",
-        "25. Satanic Energy",
-        "26. Seed",
-        "27. Self-Abuse Energy",
-        "28. Self-Cord",
-        "29. Self-Criticism Energy",
-        "30. Self-Deception Energy",
-        "31. Self-Destruct Switch",
-        "32. Self-Harm",
-        "33. Self-Hatred",
-        "34. Self-Punishment",
-        "35. Self-Recrimination",
-        "36. Self-Sabotage Energy",
-        "37. Sorcery",
-        "38. Spell",
-        "39. Spitting Curse",
-        "40. Stain",
-        "41. Stamp",
-        "42. Subliminal Entity",
-        "43. Voodoo",
-        "44. Warlock Energy",
-        "45. Witch Energy",
-        "46. Witchcraft",
-        "47. Wizard Energy",
-        "48. Written Curse",
-        "49. DNA Consciousness"
+        "14. Prion - particules infectieueses protéiques (clé 50)",
+        "15. Evil Eye (clé 14)",
+        "16. Healer's Curse (clé 15)",
+        "17. Hex (clé 16)",
+        "18. Impersonation Energy (clé 17)",
+        "19. Infinity Curse (clé 18)",
+        "20. Insanity Energy (clé 19)",
+        "21. Mark (clé 20)",
+        "22. Mind Control Energy (clé 21)",
+        "23. Mutation Curse (clé 22)",
+        "24. Narcissism Energy (clé 23)",
+        "25. Occult (clé 24)",
+        "26. Satanic Energy (clé 25)",
+        "27. Seed (clé 26)",
+        "28. Self-Abuse Energy (clé 27)",
+        "29. Self-Cord (clé 28)",
+        "30. Self-Criticism Energy (clé 29)",
+        "31. Self-Deception Energy (clé 30)",
+        "32. Self-Destruct Switch (clé 31)",
+        "33. Self-Harm (clé 32)",
+        "34. Self-Hatred (clé 33)",
+        "35. Self-Punishment (clé 34)",
+        "36. Self-Recrimination (clé 35)",
+        "37. Self-Sabotage Energy (clé 36)",
+        "38. Sorcery (clé 37)",
+        "39. Spell (clé 38)",
+        "40. Spitting Curse (clé 39)",
+        "41. Stain (clé 40)",
+        "42. Stamp (clé 41)",
+        "43. Subliminal Entity (clé 42)",
+        "44. Voodoo (clé 43)",
+        "45. Warlock Energy (clé 44)",
+        "46. Witch Energy (clé 45)",
+        "47. Witchcraft (clé 46)",
+        "48. Wizard Energy (clé 47)",
+        "49. Written Curse (clé 48)",
+        "50. DNA Consciousness (clé 49)"
        ]
       },
       {
@@ -13733,9 +13771,22 @@
        "famille": "permanente"
       },
       {
-       "cle": "Evil Eye (permanente 14)",
+       "cle": "Prion - particules infectieueses protéiques (permanente 14)",
        "genre": "énergie parasitaire permanente",
        "numero": 14,
+       "cle_enregistree": 50,
+       "id_enregistre": "permanent-50",
+       "nom": "Prion - particules infectieueses protéiques",
+       "description": "Même si un organisme physique n'est pas présent sa forme énergétique très déséquilibrante peut potentiellement créer les mêmes symptômes",
+       "niveau": "D10",
+       "liberation": "Libération de l'énergie avec un aimant ou ta main sur n'importe quelle longueur du méridien gouverneur",
+       "famille": "permanente"
+      },
+      {
+       "cle": "Evil Eye (permanente 15)",
+       "genre": "énergie parasitaire permanente",
+       "numero": 15,
+       "cle_enregistree": 14,
        "id_enregistre": "permanent-14",
        "nom": "Evil Eye",
        "description": "Mauvais œil profondément ancré",
@@ -13744,9 +13795,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Healer's Curse (permanente 15)",
+       "cle": "Healer's Curse (permanente 16)",
        "genre": "énergie parasitaire permanente",
-       "numero": 15,
+       "numero": 16,
+       "cle_enregistree": 15,
        "id_enregistre": "permanent-15",
        "nom": "Healer's Curse",
        "description": "Malédiction liée à un don de guérison",
@@ -13755,9 +13807,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Hex (permanente 16)",
+       "cle": "Hex (permanente 17)",
        "genre": "énergie parasitaire permanente",
-       "numero": 16,
+       "numero": 17,
+       "cle_enregistree": 16,
        "id_enregistre": "permanent-16",
        "nom": "Hex",
        "description": "Malédiction rituelle ancienne",
@@ -13766,9 +13819,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Impersonation Energy (permanente 17)",
+       "cle": "Impersonation Energy (permanente 18)",
        "genre": "énergie parasitaire permanente",
-       "numero": 17,
+       "numero": 18,
+       "cle_enregistree": 17,
        "id_enregistre": "permanent-17",
        "nom": "Impersonation Energy",
        "description": "Entité usurpant l'identité (possession partielle)",
@@ -13777,9 +13831,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Infinity Curse (permanente 18)",
+       "cle": "Infinity Curse (permanente 19)",
        "genre": "énergie parasitaire permanente",
-       "numero": 18,
+       "numero": 19,
+       "cle_enregistree": 18,
        "id_enregistre": "permanent-18",
        "nom": "Infinity Curse",
        "description": "Malédiction à répétition infinie dans la lignée",
@@ -13788,9 +13843,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Insanity Energy (permanente 19)",
+       "cle": "Insanity Energy (permanente 20)",
        "genre": "énergie parasitaire permanente",
-       "numero": 19,
+       "numero": 20,
+       "cle_enregistree": 19,
        "id_enregistre": "permanent-19",
        "nom": "Insanity Energy",
        "description": "Folie héritée transgénérationnellement",
@@ -13799,9 +13855,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Mark (permanente 20)",
+       "cle": "Mark (permanente 21)",
        "genre": "énergie parasitaire permanente",
-       "numero": 20,
+       "numero": 21,
+       "cle_enregistree": 20,
        "id_enregistre": "permanent-20",
        "nom": "Mark",
        "description": "Marque énergétique permanente (sceau, tatouage astral)",
@@ -13810,9 +13867,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Mind Control Energy (permanente 21)",
+       "cle": "Mind Control Energy (permanente 22)",
        "genre": "énergie parasitaire permanente",
-       "numero": 21,
+       "numero": 22,
+       "cle_enregistree": 21,
        "id_enregistre": "permanent-21",
        "nom": "Mind Control Energy",
        "description": "Contrôle mental profond (MK, programmation)",
@@ -13821,9 +13879,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Mutation Curse (permanente 22)",
+       "cle": "Mutation Curse (permanente 23)",
        "genre": "énergie parasitaire permanente",
-       "numero": 22,
+       "numero": 23,
+       "cle_enregistree": 22,
        "id_enregistre": "permanent-22",
        "nom": "Mutation Curse",
        "description": "Malédiction affectant le code génétique/énergétique",
@@ -13832,9 +13891,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Narcissism Energy (permanente 23)",
+       "cle": "Narcissism Energy (permanente 24)",
        "genre": "énergie parasitaire permanente",
-       "numero": 23,
+       "numero": 24,
+       "cle_enregistree": 23,
        "id_enregistre": "permanent-23",
        "nom": "Narcissism Energy",
        "description": "Pattern narcissique hérité de la lignée",
@@ -13843,9 +13903,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Occult (permanente 24)",
+       "cle": "Occult (permanente 25)",
        "genre": "énergie parasitaire permanente",
-       "numero": 24,
+       "numero": 25,
+       "cle_enregistree": 24,
        "id_enregistre": "permanent-24",
        "nom": "Occult",
        "description": "Liens occultes transgénérationnels",
@@ -13854,9 +13915,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Satanic Energy (permanente 25)",
+       "cle": "Satanic Energy (permanente 26)",
        "genre": "énergie parasitaire permanente",
-       "numero": 25,
+       "numero": 26,
+       "cle_enregistree": 25,
        "id_enregistre": "permanent-25",
        "nom": "Satanic Energy",
        "description": "Énergie satanique ancrée dans la lignée",
@@ -13865,9 +13927,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Seed (permanente 26)",
+       "cle": "Seed (permanente 27)",
        "genre": "énergie parasitaire permanente",
-       "numero": 26,
+       "numero": 27,
+       "cle_enregistree": 26,
        "id_enregistre": "permanent-26",
        "nom": "Seed",
        "description": "Graine de programme destructeur dans l'inconscient",
@@ -13876,9 +13939,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Abuse Energy (permanente 27)",
+       "cle": "Self-Abuse Energy (permanente 28)",
        "genre": "énergie parasitaire permanente",
-       "numero": 27,
+       "numero": 28,
+       "cle_enregistree": 27,
        "id_enregistre": "permanent-27",
        "nom": "Self-Abuse Energy",
        "description": "Pattern d'auto-abus transgénérationnel",
@@ -13887,9 +13951,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Cord (permanente 28)",
+       "cle": "Self-Cord (permanente 29)",
        "genre": "énergie parasitaire permanente",
-       "numero": 28,
+       "numero": 29,
+       "cle_enregistree": 28,
        "id_enregistre": "permanent-28",
        "nom": "Self-Cord",
        "description": "Cordon avec une partie dissociée de soi",
@@ -13898,9 +13963,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Criticism Energy (permanente 29)",
+       "cle": "Self-Criticism Energy (permanente 30)",
        "genre": "énergie parasitaire permanente",
-       "numero": 29,
+       "numero": 30,
+       "cle_enregistree": 29,
        "id_enregistre": "permanent-29",
        "nom": "Self-Criticism Energy",
        "description": "Auto-critique profonde héritée",
@@ -13909,9 +13975,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Deception Energy (permanente 30)",
+       "cle": "Self-Deception Energy (permanente 31)",
        "genre": "énergie parasitaire permanente",
-       "numero": 30,
+       "numero": 31,
+       "cle_enregistree": 30,
        "id_enregistre": "permanent-30",
        "nom": "Self-Deception Energy",
        "description": "Auto-illusion structurelle",
@@ -13920,9 +13987,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Destruct Switch (permanente 31)",
+       "cle": "Self-Destruct Switch (permanente 32)",
        "genre": "énergie parasitaire permanente",
-       "numero": 31,
+       "numero": 32,
+       "cle_enregistree": 31,
        "id_enregistre": "permanent-31",
        "nom": "Self-Destruct Switch",
        "description": "Programmation d'auto-destruction",
@@ -13931,9 +13999,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Harm (permanente 32)",
+       "cle": "Self-Harm (permanente 33)",
        "genre": "énergie parasitaire permanente",
-       "numero": 32,
+       "numero": 33,
+       "cle_enregistree": 32,
        "id_enregistre": "permanent-32",
        "nom": "Self-Harm",
        "description": "Pattern d'auto-mutilation transgénérationnel",
@@ -13942,9 +14011,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Hatred (permanente 33)",
+       "cle": "Self-Hatred (permanente 34)",
        "genre": "énergie parasitaire permanente",
-       "numero": 33,
+       "numero": 34,
+       "cle_enregistree": 33,
        "id_enregistre": "permanent-33",
        "nom": "Self-Hatred",
        "description": "Haine de soi profonde héritée",
@@ -13953,9 +14023,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Punishment (permanente 34)",
+       "cle": "Self-Punishment (permanente 35)",
        "genre": "énergie parasitaire permanente",
-       "numero": 34,
+       "numero": 35,
+       "cle_enregistree": 34,
        "id_enregistre": "permanent-34",
        "nom": "Self-Punishment",
        "description": "Auto-punition structurelle héritée",
@@ -13964,9 +14035,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Recrimination (permanente 35)",
+       "cle": "Self-Recrimination (permanente 36)",
        "genre": "énergie parasitaire permanente",
-       "numero": 35,
+       "numero": 36,
+       "cle_enregistree": 35,
        "id_enregistre": "permanent-35",
        "nom": "Self-Recrimination",
        "description": "Auto-accusation permanente",
@@ -13975,9 +14047,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Self-Sabotage Energy (permanente 36)",
+       "cle": "Self-Sabotage Energy (permanente 37)",
        "genre": "énergie parasitaire permanente",
-       "numero": 36,
+       "numero": 37,
+       "cle_enregistree": 36,
        "id_enregistre": "permanent-36",
        "nom": "Self-Sabotage Energy",
        "description": "Pattern de sabotage transgénérationnel",
@@ -13986,9 +14059,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Sorcery (permanente 37)",
+       "cle": "Sorcery (permanente 38)",
        "genre": "énergie parasitaire permanente",
-       "numero": 37,
+       "numero": 38,
+       "cle_enregistree": 37,
        "id_enregistre": "permanent-37",
        "nom": "Sorcery",
        "description": "Sorcellerie ancestrale active",
@@ -13997,9 +14071,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Spell (permanente 38)",
+       "cle": "Spell (permanente 39)",
        "genre": "énergie parasitaire permanente",
-       "numero": 38,
+       "numero": 39,
+       "cle_enregistree": 38,
        "id_enregistre": "permanent-38",
        "nom": "Spell",
        "description": "Sort ancien actif dans la lignée",
@@ -14008,9 +14083,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Spitting Curse (permanente 39)",
+       "cle": "Spitting Curse (permanente 40)",
        "genre": "énergie parasitaire permanente",
-       "numero": 39,
+       "numero": 40,
+       "cle_enregistree": 39,
        "id_enregistre": "permanent-39",
        "nom": "Spitting Curse",
        "description": "Malédiction transmise par crachat (ancestral)",
@@ -14019,9 +14095,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Stain (permanente 40)",
+       "cle": "Stain (permanente 41)",
        "genre": "énergie parasitaire permanente",
-       "numero": 40,
+       "numero": 41,
+       "cle_enregistree": 40,
        "id_enregistre": "permanent-40",
        "nom": "Stain",
        "description": "Tache énergétique permanente (honte, déshonneur)",
@@ -14030,9 +14107,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Stamp (permanente 41)",
+       "cle": "Stamp (permanente 42)",
        "genre": "énergie parasitaire permanente",
-       "numero": 41,
+       "numero": 42,
+       "cle_enregistree": 41,
        "id_enregistre": "permanent-41",
        "nom": "Stamp",
        "description": "Tampon karmique de la lignée",
@@ -14041,9 +14119,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Subliminal Entity (permanente 42)",
+       "cle": "Subliminal Entity (permanente 43)",
        "genre": "énergie parasitaire permanente",
-       "numero": 42,
+       "numero": 43,
+       "cle_enregistree": 42,
        "id_enregistre": "permanent-42",
        "nom": "Subliminal Entity",
        "description": "Entité subliminale installée",
@@ -14052,9 +14131,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Voodoo (permanente 43)",
+       "cle": "Voodoo (permanente 44)",
        "genre": "énergie parasitaire permanente",
-       "numero": 43,
+       "numero": 44,
+       "cle_enregistree": 43,
        "id_enregistre": "permanent-43",
        "nom": "Voodoo",
        "description": "Travail vaudou ancestral ou actif",
@@ -14063,9 +14143,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Warlock Energy (permanente 44)",
+       "cle": "Warlock Energy (permanente 45)",
        "genre": "énergie parasitaire permanente",
-       "numero": 44,
+       "numero": 45,
+       "cle_enregistree": 44,
        "id_enregistre": "permanent-44",
        "nom": "Warlock Energy",
        "description": "Énergie de sorcier masculin dans la lignée",
@@ -14074,9 +14155,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Witch Energy (permanente 45)",
+       "cle": "Witch Energy (permanente 46)",
        "genre": "énergie parasitaire permanente",
-       "numero": 45,
+       "numero": 46,
+       "cle_enregistree": 45,
        "id_enregistre": "permanent-45",
        "nom": "Witch Energy",
        "description": "Énergie de sorcière dans la lignée féminine",
@@ -14085,9 +14167,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Witchcraft (permanente 46)",
+       "cle": "Witchcraft (permanente 47)",
        "genre": "énergie parasitaire permanente",
-       "numero": 46,
+       "numero": 47,
+       "cle_enregistree": 46,
        "id_enregistre": "permanent-46",
        "nom": "Witchcraft",
        "description": "Sorcellerie héritée ou active",
@@ -14096,9 +14179,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Wizard Energy (permanente 47)",
+       "cle": "Wizard Energy (permanente 48)",
        "genre": "énergie parasitaire permanente",
-       "numero": 47,
+       "numero": 48,
+       "cle_enregistree": 47,
        "id_enregistre": "permanent-47",
        "nom": "Wizard Energy",
        "description": "Énergie de magicien dans la lignée",
@@ -14107,9 +14191,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "Written Curse (permanente 48)",
+       "cle": "Written Curse (permanente 49)",
        "genre": "énergie parasitaire permanente",
-       "numero": 48,
+       "numero": 49,
+       "cle_enregistree": 48,
        "id_enregistre": "permanent-48",
        "nom": "Written Curse",
        "description": "Malédiction écrite (testament, contrat)",
@@ -14118,9 +14203,10 @@
        "famille": "permanente"
       },
       {
-       "cle": "DNA Consciousness (permanente 49)",
+       "cle": "DNA Consciousness (permanente 50)",
        "genre": "énergie parasitaire permanente",
-       "numero": 49,
+       "numero": 50,
+       "cle_enregistree": 49,
        "id_enregistre": "permanent-49",
        "nom": "DNA Consciousness",
        "description": "Aspect permanent de sa conscience, relié à l'ADN d'un ancêtre",
@@ -14767,7 +14853,7 @@
      "app": "Clé électro Mac — fenêtre « Énergies parasites qui m'épuisent » (outil Épuisement)",
      "nom": "La fenêtre « Énergies parasites qui m'épuisent » : ses parties, les générations, le Fork, les pierres, les soins",
      "source": "svlbh-cleelectro-ios/CleElectroApp/Epuisement/EpuisementVueMac.swift",
-     "commit": "0fb4be2 2026-12-03",
+     "commit": "60e95b4 2026-12-17",
      "entrees": [
       {
        "cle": "La fenêtre « Énergies parasites qui m'épuisent » (Clé électro Mac, outil Épuisement) — comment lire",
@@ -14914,7 +15000,7 @@
        "cle": "EnePar — les codes du soin enregistré",
        "genre": "lecture du soin poursuivi",
        "texte": "Le soin que DiGiSha poursuit arrive tel qu'enregistré : des numéros et des codes. Les voici, nommés comme la ligne ⟦EnePar : …⟧ les nomme.",
-       "energies": "energies.permanentes, energies.temporaires : les CLÉS du catalogue, jamais le rang ; dans le savoir « energies_parasitaires », cherche l'identifiant « permanent-<clé> » ou « temporary-<clé> ». Une clé est égale au rang de son énergie, sauf : temporary-20 = Other Consciousness (temporaire 14) ; temporary-21 = Narcissist Consciousness (temporaire 15) ; temporary-14 = Sarcasm Energy (temporaire 16) ; temporary-15 = Self-Doubt (temporaire 17) ; temporary-22 = Relationship Consciousness (temporaire 18) ; temporary-16 = Suppression Energy (temporaire 19) ; temporary-17 = Vampire Energy (temporaire 20) ; temporary-18 = Vex Energy (temporaire 21) ; temporary-19 = Verbal Curse (temporaire 22)",
+       "energies": "energies.permanentes, energies.temporaires : les CLÉS du catalogue, jamais le rang ; dans le savoir « energies_parasitaires », cherche l'identifiant « permanent-<clé> » ou « temporary-<clé> ». Une clé est égale au rang de son énergie, sauf : permanent-50 = Prion - particules infectieueses protéiques (permanente 14) ; permanent-14 = Evil Eye (permanente 15) ; permanent-15 = Healer's Curse (permanente 16) ; permanent-16 = Hex (permanente 17) ; permanent-17 = Impersonation Energy (permanente 18) ; permanent-18 = Infinity Curse (permanente 19) ; permanent-19 = Insanity Energy (permanente 20) ; permanent-20 = Mark (permanente 21) ; permanent-21 = Mind Control Energy (permanente 22) ; permanent-22 = Mutation Curse (permanente 23) ; permanent-23 = Narcissism Energy (permanente 24) ; permanent-24 = Occult (permanente 25) ; permanent-25 = Satanic Energy (permanente 26) ; permanent-26 = Seed (permanente 27) ; permanent-27 = Self-Abuse Energy (permanente 28) ; permanent-28 = Self-Cord (permanente 29) ; permanent-29 = Self-Criticism Energy (permanente 30) ; permanent-30 = Self-Deception Energy (permanente 31) ; permanent-31 = Self-Destruct Switch (permanente 32) ; permanent-32 = Self-Harm (permanente 33) ; permanent-33 = Self-Hatred (permanente 34) ; permanent-34 = Self-Punishment (permanente 35) ; permanent-35 = Self-Recrimination (permanente 36) ; permanent-36 = Self-Sabotage Energy (permanente 37) ; permanent-37 = Sorcery (permanente 38) ; permanent-38 = Spell (permanente 39) ; permanent-39 = Spitting Curse (permanente 40) ; permanent-40 = Stain (permanente 41) ; permanent-41 = Stamp (permanente 42) ; permanent-42 = Subliminal Entity (permanente 43) ; permanent-43 = Voodoo (permanente 44) ; permanent-44 = Warlock Energy (permanente 45) ; permanent-45 = Witch Energy (permanente 46) ; permanent-46 = Witchcraft (permanente 47) ; permanent-47 = Wizard Energy (permanente 48) ; permanent-48 = Written Curse (permanente 49) ; permanent-49 = DNA Consciousness (permanente 50) ; temporary-20 = Other Consciousness (temporaire 14) ; temporary-21 = Narcissist Consciousness (temporaire 15) ; temporary-14 = Sarcasm Energy (temporaire 16) ; temporary-15 = Self-Doubt (temporaire 17) ; temporary-22 = Relationship Consciousness (temporaire 18) ; temporary-16 = Suppression Energy (temporaire 19) ; temporary-17 = Vampire Energy (temporaire 20) ; temporary-18 = Vex Energy (temporaire 21) ; temporary-19 = Verbal Curse (temporaire 22)",
        "generations": "generations[] : id = numéro de la génération, validated, gu, phases, victime, abuseur, meridiens, porteTemp, portePerm, statuts",
        "phases": [
         "0 = Survie",
@@ -17449,7 +17535,7 @@
      "app": "Cartes d'audit (Audit Entités) — alphabet sacré, champ « Nombre visé »",
      "nom": "La règle, 3 exemples, les combinaisons des totaux 1 à 999 (200 dizaines)",
      "source": "svlbh-socle/Sources/SVLBHSocle/UI/AuditEntites/AuditInspectors.swift",
-     "commit": "3cf80e8 2026-12-15",
+     "commit": "011dc9f 2026-12-15",
      "entrees": [
       {
        "cle": "Gématrie des cartes d'audit — du nombre visé au nombre de combinaisons (la règle de l'app)",

@@ -1397,8 +1397,10 @@ function enepar() {
   const vide = un(sw, /static let vide = "([^"]+)"/, 'le texte d\'une liste vide');
   const iCle = vue.indexOf('etiquette("Clé", "paintpalette")'), iEne = vue.indexOf('etiquette(SVLBHEnePar.titre, "ant")');
   if (iCle < 0 || iEne < iCle) throw new Error(`${quoi} : le bouton n'est plus après « Clé » sous la saisie`);
+  // 17.12.2026 : socle e1b4ad7 (carte 10badf26) écrit la saisie par poserSaisie(…), qui pose aussi le curseur à la fin ;
+  // l'énergie se nomme toujours en tête de la saisie, une seule fois — le savoir ne change pas.
   exige(vue, 'la reprise', ['if backend.offreEnePar {',
-    'if !input.contains(m) { input = input.isEmpty ? m + "\\n" : m + "\\n" + input }']);
+    'if !input.contains(m) { poserSaisie(input.isEmpty ? m + "\\n" : m + "\\n" + input) }']);
   exige(reprise, 'le bandeau', ['"Tu poursuis : « %@ » du %02d.%02d"']);
 
   // ce que la Clé électro lit en base

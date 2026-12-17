@@ -331,10 +331,11 @@ def test_les_energies_parasitaires_du_socle():
     v = sv.SAVOIRS["energies_parasitaires"]["versions"][0]
     assert v["stade"] == 2
     # 15.12.2026 (carte 3113f4bd) : 49e permanente « DNA Consciousness », temporaires insérées en 14, 15 et 18.
-    assert sum(e.get("famille") == "permanente" for e in v["entrees"]) == 49
+    # 17.12.2026 (carte 8aea3747, socle v0.2.60) : 50e permanente « Prion », insérée à la place 14 ; Evil Eye passe en 15.
+    assert sum(e.get("famille") == "permanente" for e in v["entrees"]) == 50
     assert sum(e.get("famille") == "temporaire" for e in v["entrees"]) == 22
     evil = json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 2))["resultats"][0]["entree"]
-    assert evil["numero"] == 14 and evil["niveau"] == "D6-D4" and "VB37" in evil["liberation"]
+    assert evil["numero"] == 15 and evil["niveau"] == "D6-D4" and "VB37" in evil["liberation"]
     assert "erreur" in json.loads(sv.chercher("energies_parasitaires", "Evil Eye", 1))
 
 
@@ -355,8 +356,16 @@ def test_une_energie_inseree_decale_le_rang_mais_garde_la_cle_des_soins_enregist
     assert (sarcasm["numero"], sarcasm["cle_enregistree"], sarcasm["id_enregistre"]) == (16, 14, "temporary-14")
     assert _premier("energies_parasitaires", "temporaire 14", 2)[1]["nom"] == "Other Consciousness"
     assert _premier("energies_parasitaires", "temporaire 18", 2)[1]["nom"] == "Relationship Consciousness"
-    dna = _premier("energies_parasitaires", "permanente 49", 2)[1]
-    assert (dna["nom"], dna["id_enregistre"], "cle_enregistree" in dna) == ("DNA Consciousness", "permanent-49", False)
+    dna = _premier("energies_parasitaires", "permanente 50", 2)[1]
+    assert (dna["nom"], dna["id_enregistre"], dna.get("cle_enregistree")) == ("DNA Consciousness", "permanent-49", 49)
+    # socle v0.2.60 (carte 8aea3747) : la Prion, dans les mots de Patrick (nom tel que tapé), rang 14, clé neuve 50
+    prion = _premier("energies_parasitaires", "permanente 14", 2)[1]
+    assert (prion["nom"], prion["numero"], prion["id_enregistre"], prion["niveau"]) == (
+        "Prion - particules infectieueses protéiques", 14, "permanent-50", "D10")
+    assert prion["description"] == ("Même si un organisme physique n'est pas présent sa forme énergétique très "
+                                    "déséquilibrante peut potentiellement créer les mêmes symptômes")
+    assert prion["liberation"] == ("Libération de l'énergie avec un aimant ou ta main sur n'importe quelle longueur du "
+                                   "méridien gouverneur")
     # socle v0.2.56 : les libérations des trois nouvelles, dans les mots de Patrick
     assert dna["liberation"] == "Réalignement du Hara et de la Monade pour transmuter le plomb"
     par_nom = {e.get("nom"): e for e in v if e.get("famille") == "temporaire"}
@@ -367,12 +376,14 @@ def test_une_energie_inseree_decale_le_rang_mais_garde_la_cle_des_soins_enregist
     usage = _premier("energies_parasitaires", "comment lire", 2)[1]
     assert "temporary-14 = Sarcasm Energy (temporaire 16)" in usage["cles_qui_different_du_rang"]
     assert "temporary-20 = Other Consciousness (temporaire 14)" in usage["cles_qui_different_du_rang"]
+    assert "permanent-50 = Prion - particules infectieueses protéiques (permanente 14)" in usage["cles_qui_different_du_rang"]
+    assert "permanent-14 = Evil Eye (permanente 15)" in usage["cles_qui_different_du_rang"]
     # la ligne ⟦EnePar⟧ de la Clé électro porte le rang ; les codes d'un soin enregistré, la clé
     enepar = {e["cle"]: e for e in sv.SAVOIRS["enepar"]["versions"][0]["entrees"]}
     assert "n° <rang dans sa famille" in enepar["EnePar — la ligne ⟦EnePar : …⟧"]["forme"][0]
     codes = enepar["EnePar — les codes du soin enregistré"]["energies"]
     assert "jamais le rang" in codes and "temporary-14 = Sarcasm Energy (temporaire 16)" in codes
-    assert "(49 permanentes, 22 temporaires)" in sv.SAVOIRS_CADRE
+    assert "(50 permanentes, 22 temporaires)" in sv.SAVOIRS_CADRE
 
 
 def test_la_fiche_de_generation_epuisement_en_st3():
