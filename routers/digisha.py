@@ -47,6 +47,7 @@ from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers import digisha_suites
 from routers import digisha_approfondir
+from routers import digisha_plusieurs
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -700,7 +701,7 @@ async def sondage_sur_son_mot(body, authorization: str | None, ident: dict | Non
     """« envoie » du propriétaire, sur lui-même, avec un sondage en suspens : la phrase à rendre (le tour est déposé dans
     son fil comme les autres). None sinon."""
     moi = str((ident or {}).get("svlbh_id") or "").lower() or None
-    if not moi or getattr(body, "fil_consultante_id", None):
+    if not moi or getattr(body, "fil_consultante_id", None) or getattr(body, "fil_consultante_ids", None):
         return None
     question = derniere_question(body)
     parti = await envoyer_sur_son_mot(_rpc_personne, _rpc_service, authorization, moi, question)
@@ -787,7 +788,8 @@ def journal_permis(body) -> bool:
     qu'envoie l'écran : /chat en mode « fil » et /accompagnement avec fil_consultante_id."""
     if body.no_log:
         return False
-    return getattr(body, "mode", None) != "fil" and not getattr(body, "fil_consultante_id", None)
+    return (getattr(body, "mode", None) != "fil" and not getattr(body, "fil_consultante_id", None)
+            and not getattr(body, "fil_consultante_ids", None))      # 17.12.2026 : plusieurs fils en contexte
 
 
 async def log_exchange(source: str, mode: str, user_message: str, reply: str,
@@ -912,6 +914,9 @@ class ChatResponse(BaseModel):
     # 08.12.2026 (carte 5142f03a) : en « voir comme », le svlbh_id de la personne observée — l'écran dit « tu parles à
     # DiGiSha comme <elle> : ce tour va dans son fil ». null hors « voir comme ».
     voir_comme: str | None = None
+    # 17.12.2026 (carte fc3f1472) : un décodage pour plusieurs — [{consultante_id, garde, partie}] dans l'ordre demandé ;
+    # garde = le tour est dans ses pages ; partie = elle y a reçu SA partie en plus du tronc. null hors de ce chemin.
+    gardes: list[dict] | None = None
 
 
 async def fetch_proche_parcours(consultante_id: str, authorization: str | None) -> str:
@@ -1709,6 +1714,72 @@ async def peut_relire(authorization: str | None, sujet: str | None) -> bool:
         return False
     ids = {str(x if not isinstance(x, dict) else next(iter(x.values()), "")).lower() for x in r}
     return str(sujet).lower() in ids
+
+
+async def personnes_du_decodage(body, ident: dict | None, authorization: str | None) -> list[dict] | None:
+    """Un décodage pour plusieurs (17.12.2026, carte fc3f1472) : [{id, prenom}] dans l'ordre demandé, vérifié AVANT le
+    modèle — 422 pour la forme, 401 sans session, 403 en « voir comme » ou si UNE des personnes n'est pas à elle (sans dire
+    laquelle : l'existence d'une fiche ne se dit pas). None hors de ce chemin."""
+    ids = getattr(body, "fil_consultante_ids", None)
+    if ids is None:
+        return None
+    erreur = digisha_plusieurs.erreur_de_forme(ids, getattr(body, "fil_consultante_id", None), getattr(body, "a_propos", None))
+    if erreur:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=erreur)
+    moi = str((ident or {}).get("svlbh_id") or "").lower()
+    if not moi:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="connexion requise")
+    if (ident or {}).get("voir_comme"):
+        # En « voir comme », la base dépose comme la personne observée (2026-12-08b) : un décodage pour plusieurs ne s'y fait pas.
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                            detail="en « voir comme », un décodage pour plusieurs personnes ne se fait pas")
+    ids = [i.lower() for i in ids]
+    fiches = await _lire_service("consultante_record?select=consultante_id,first_name,self_praticienne_svlbh_id,"
+                                 "accompagnante_svlbh_id&consultante_id=in.(" + ",".join(ids) + ")")
+    if not isinstance(fiches, list):
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas répondu")
+    par_id = {str(f.get("consultante_id") or "").lower(): f for f in fiches}
+    proprio = await _rpc_personne(authorization, "is_owner_st6", {}) is True
+    lisibles: set[str] = set()
+    if not proprio:
+        r = await _rpc_personne(authorization, "fils_lisibles", {})
+        if isinstance(r, list):
+            lisibles = {str(x if not isinstance(x, dict) else next(iter(x.values()), "")).lower() for x in r}
+    personnes = []
+    for i in ids:
+        if not digisha_plusieurs.peut_ecrire(par_id.get(i), moi, proprio, lisibles):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
+                                detail="une de ces personnes n'est pas la tienne à accompagner")
+        personnes.append({"id": i, "prenom": (par_id[i].get("first_name") or "").strip() or None})
+    return personnes
+
+
+async def deposer_pour_plusieurs(authorization: str | None, personnes: list[dict], canal: str, question: str, texte: str,
+                                 marques: str, pieces: list[dict], body, piece_jointe: dict | None,
+                                 suivi: digisha_non_garde.Suivi) -> list[dict]:
+    """Chez chacune : le tronc et SA partie (Patrick, 17.12 : « Tronc + sa partie »), ses pièces, la vidéo jointe. Une
+    réponse sans ligne de partie ne part chez personne. → [{consultante_id, garde, partie}]."""
+    decoupe = digisha_plusieurs.decouper(texte, len(personnes))
+    if decoupe is None:
+        suivi.noter("plusieurs", digisha_plusieurs.MOTIF_SANS_PARTIES, "sans_parties")
+        return [{"consultante_id": p["id"], "garde": False, "partie": False} for p in personnes]
+    tronc, parties = decoupe
+    gardes = []
+    for n, p in enumerate(personnes, 1):
+        sien = digisha_plusieurs.texte_pour(tronc, parties.get(n), n, p.get("prenom"))
+        seance = None
+        if sien:
+            seance = await fil_digisha_deposer(authorization, p["id"], canal, question, sien + marques, "accompagnement",
+                                               pour_elle=True)
+        if seance:
+            await garder_pieces_et_illustrations(seance, body, pieces, suivi)
+            await garder_jointe(seance, piece_jointe, suivi)
+        gardes.append({"consultante_id": p["id"], "garde": bool(seance), "partie": n in parties})
+    if any(g["garde"] and not g["partie"] for g in gardes):
+        suivi.noter("plusieurs_partie", digisha_plusieurs.MOTIF_PARTIE_MANQUE, "partie")
+    log.info("digisha — plusieurs : %d personnes, parties=%s, gardes=%d", len(personnes), sorted(parties),
+             sum(g["garde"] for g in gardes))
+    return gardes
 
 
 async def est_abonnee_myshamanfamily(authorization: str | None) -> bool:
@@ -2648,6 +2719,9 @@ class AccompagnementRequest(BaseModel):
     # choses : écrire une relecture réservée et écrire un décodage pour la personne ») : "relecture" (défaut, réservée,
     # 2026-10-17k/18c/18f) ou "decodage" (un décodage POUR elle, déposé dans SES pages DiGiSha, qu'elle lit).
     a_propos: str | None = None
+    # 17.12.2026 (carte fc3f1472, routers/digisha_plusieurs.py) : un décodage POUR plusieurs personnes à la fois, 2 à 10,
+    # seulement avec a_propos "decodage", jamais avec fil_consultante_id. Chacune lit le tronc commun et SA partie.
+    fil_consultante_ids: list[str] | None = None
 
 
 FIL_CADRE_ACCOMPAGNEMENT = """## Passages du fil de la personne dont on parle
@@ -2737,6 +2811,7 @@ async def _digisha_accompagnement(
     if compte_de_revue(ident):
         log.info("digisha — compte de revue : réponse fixe, sans modèle (accompagnement)")
         return ChatResponse(reply=REPONSE_REVUE, model="revue-sans-modele", heure=heure_zurich())
+    plusieurs = await personnes_du_decodage(body, ident, authorization)     # 17.12.2026 (carte fc3f1472) : avant le modèle
     # 13.11.2026 (carte 280b0b5a) : « envoie » du propriétaire, un sondage en suspens → il part en file, sans modèle.
     parti = await sondage_sur_son_mot(body, authorization, ident)
     if parti:
@@ -2792,17 +2867,31 @@ async def _digisha_accompagnement(
         # 2329fddd, 17.10.2026 14h30). Plus de passages du fil cherchés pour répondre ; ses séances restent plus bas, pour
         # situer ce qu'il cite (RELECTURE_SEANCES).
         system_blocks.append({"type": "text", "text": DECODAGE_POUR_CADRE if decoder_pour_elle(body) else RELECTURE_CADRE})
+    elif plusieurs:
+        system_blocks.append(du_tour(digisha_plusieurs.cadre(plusieurs)))       # 17.12.2026 (carte fc3f1472)
     # La reprise du fil DiGiSha AVANT la réponse — mesuré le 17.10.2026 09h24 chez Patrick (z12, 7 tours déposés)
     # : « Je n'ai pas de trace de notre échange précédent ». Ce chemin déposait chaque tour sans jamais le relire ;
     # seul le chemin formation M1 de /chat le faisait. Même fiche et même canal que le dépôt, plus bas.
     moi_acc = str((ident or {}).get("svlbh_id") or "").lower() or None
-    cible_acc = body.fil_consultante_id or None
+    # 17.12.2026 (carte fc3f1472) : pour plusieurs, la première porte ce qui ne connaît qu'une fiche (canal pour une
+    # autre, savoir du Cercle, impasses, à apprendre) ; les séances et les dépôts, eux, sont ceux de chacune.
+    cible_acc = body.fil_consultante_id or (plusieurs[0]["id"] if plusieurs else None)
     prenom_cible: str | None = None
     canal_acc: str | None = None
     if moi_acc:
         canal_acc = await canal_digisha(authorization, moi_acc, sur_soi=(cible_acc is None),
                                         choisi=body.canal, stx=(ident or {}).get("stx"))
-        if cible_acc and decoder_pour_elle(body):
+        if plusieurs:
+            # Décodage pour plusieurs (17.12.2026) : les séances de chacune, sous son numéro et son prénom.
+            total = 0
+            for n, p in enumerate(plusieurs, 1):
+                reprise = await contexte_personne(authorization, p["id"], None, qui=moi_acc)
+                total += len(reprise)
+                if reprise:
+                    system_blocks.append(du_tour(digisha_plusieurs.titre_seances(n, p.get("prenom"))
+                                                 + donnees_de_tiers(f"reprise_des_seances_{n}", reprise)))
+            mesure_fil += f" decodage_pour={len(plusieurs)} reprise_car={total}"
+        elif cible_acc and decoder_pour_elle(body):
             # Décodage POUR elle (18.10.2026) : ses séances en mémoire ; le tour ira dans SES pages (dépôt plus bas).
             reprise = await contexte_personne(authorization, cible_acc, None, qui=moi_acc)
             mesure_fil += f" decodage_pour=1 reprise_car={len(reprise)}"
@@ -2945,7 +3034,15 @@ async def _digisha_accompagnement(
         log.info("digisha — montrer %s → %d image(s)", montrer, len(illus))
     text, vids = await videos_montrees(text, montrer, stade, videos)
     piece_jointe = await piece_de_jointe(jointe)
-    if moi_acc and canal_acc:
+    gardes: list[dict] | None = None
+    if moi_acc and canal_acc and plusieurs:
+        gardes = await deposer_pour_plusieurs(
+            authorization, plusieurs, canal_acc, question_du_tour(body, jointe), text,
+            ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""),
+            illus + vids, body, piece_jointe, suivi)
+    elif plusieurs:
+        gardes = [{"consultante_id": p["id"], "garde": False, "partie": False} for p in plusieurs]
+    elif moi_acc and canal_acc:
         seance = await fil_digisha_deposer(authorization, cible_acc, canal_acc, question_du_tour(body, jointe),
                                            text + ("\n" + marques_illustrations(illus) if illus else "") + ("\n" + digisha_videos.marques(vids) if vids else ""), "accompagnement",
                                            pour_elle=decoder_pour_elle(body))
@@ -2977,6 +3074,8 @@ async def _digisha_accompagnement(
             svlbh_id=(str(ident["svlbh_id"]) if ident and ident.get("svlbh_id") else None),
             supabase_user_id=(str(ident["uid"]) if ident and ident.get("uid") else None),
         )
+    if plusieurs:          # 17.12.2026 (carte fc3f1472) : la praticienne voit tout, chaque partie sous son prénom
+        text = digisha_plusieurs.texte_entier(text, plusieurs)
     return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None, video_jointe=piece_jointe,
-                        heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"),
+                        heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"), gardes=gardes,
                         **suivi.champs())
