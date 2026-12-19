@@ -81,12 +81,13 @@ Réponse 200 :
 `POST /digisha/savoir-adresse/apercu` `{ "savoir_id": "…", "pont": "z3" }` (`pont` facultatif : celui de (c))
 
 ```json
-{ "texte": "Chloé, voici mon point de situation pour Monique, à lire dans SVLBH 5 Elements & Hues : <lien>",
+{ "texte": "Chloé, mon point de situation pour Monique : <lien>",
   "pont": "z3", "cible_nom": "Chloé Gattlen Sar", "lien": "…" }
 ```
 
-- Le texte est en nom de Patrick, sans ligne Claude, sans le symptôme. Sa forme est une PROPOSITION : Patrick la voit à chaque
-  fois et peut la corriger dans l'app avant d'envoyer ; c'est le texte affiché qui part, tel quel.
+- Le texte est en nom de Patrick, sans ligne Claude, sans le symptôme : « <prénom de la destinataire>, mon point de situation
+  pour <prénom de la fiche> : <lien> » (Patrick, 19.12, fenêtre digisha : « Plus court »). Patrick le voit à chaque fois et
+  peut le corriger dans l'app avant d'envoyer ; c'est le texte affiché qui part, tel quel.
 - Le bouton « Envoyer à <prénom> » n'apparaît que sous ce texte affiché en entier.
 
 ## (e) L'envoi et son journal — Patrick seul
@@ -107,8 +108,9 @@ Réponse 200 :
   - `demande_par` = Patrick.
 - L'envoyeur local (pont-envois, launchd, MacBook Pro — carte 040fd4ec) la ramasse après 5 s, la verrouille, l'envoie, écrit
   `parti` ou `refuse`. Pour `origine` = « savoir_adresse », il refuse aussi z5 et un `cible_jid` en @lid (motif écrit), et une
-  demande dont le pont reste déconnecté passe à `refuse` après 30 minutes (motif « pont zN déconnecté depuis 30 min ») — durée
-  PROPOSÉE, à confirmer par Patrick.
+  demande dont le pont reste déconnecté passe à `refuse` après 30 minutes (motif « pont zN déconnecté depuis 30 min »). Patrick
+  ne veut pas qu'un message parte des heures plus tard (« non », fenêtre de mother bee android, 19.12) ; les 30 minutes sont
+  la proposition retenue sauf mot contraire. Seul Patrick dépose une demande (« moi pour l'instant », même fenêtre).
 - Pendant les 5 s : `POST /digisha/savoir-adresse/annuler` `{ "demande_id": "…" }` → `{ "annule": true|false }`.
 - Refus : 403 Patrick seul ; 404 « savoir inconnu » ; 422 « le texte ne porte pas le lien du savoir » ; 422 « pont : z1 à
   z4 » ; 422 « la destinataire n'a pas de numéro WhatsApp » ; 409 « un envoi de ce savoir attend déjà » ; 502 « la base n'a
