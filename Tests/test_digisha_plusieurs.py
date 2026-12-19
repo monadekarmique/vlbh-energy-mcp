@@ -24,6 +24,22 @@ FICHES = {
     B: {"consultante_id": B, "first_name": "Léa", "self_praticienne_svlbh_id": None, "accompagnante_svlbh_id": None},
     C: {"consultante_id": C, "first_name": "Zoé", "self_praticienne_svlbh_id": None, "accompagnante_svlbh_id": None},
 }
+# Deux ST0 que Patrick (MOI, en ST6) est seul à lire, et une ST0 qui a une accompagnante (19.12.2026).
+E1 = "eeeeeeee-1111-4111-8111-111111111111"
+E2 = "eeeeeeee-2222-4222-8222-222222222222"
+E3 = "eeeeeeee-3333-4333-8333-333333333333"
+AUTRE = "99999999-9999-4999-8999-999999999999"
+FICHES.update({
+    E1: {"consultante_id": E1, "first_name": "L'étrier de Nora", "parcours": "ST0", "self_praticienne_svlbh_id": None,
+         "accompagnante_svlbh_id": MOI, "praticienne_svlbh_id": MOI, "referrer_svlbh_id": None,
+         "collaborating_praticienne_ids": []},
+    E2: {"consultante_id": E2, "first_name": "L'étrier de Sami", "parcours": "ST0", "self_praticienne_svlbh_id": None,
+         "accompagnante_svlbh_id": MOI, "praticienne_svlbh_id": MOI, "referrer_svlbh_id": None,
+         "collaborating_praticienne_ids": []},
+    E3: {"consultante_id": E3, "first_name": "L'étrier de Yan", "parcours": "ST0", "self_praticienne_svlbh_id": None,
+         "accompagnante_svlbh_id": AUTRE, "praticienne_svlbh_id": MOI, "referrer_svlbh_id": None,
+         "collaborating_praticienne_ids": []},
+})
 REPONSE = ("Le tronc : libérer la forme énergétique protéique, pour toutes.\n\n"
            "⟦Partie 1 : Iris⟧\nSa lignée maternelle porte la forme depuis trois générations.\n\n"
            "⟦Partie 2 : Léa⟧\nSon foie répond en premier.")
@@ -85,6 +101,9 @@ def base(monkeypatch):
 
     async def lire(chemin, timeout=10):
         b.lus.append(chemin)
+        if chemin.startswith("consultante_record?") and "consultante_id=eq." in chemin:
+            i = chemin.split("consultante_id=eq.", 1)[1]
+            return [dict(FICHES[i])] if i in FICHES else []
         if chemin.startswith("consultante_record?"):
             ids = chemin.split("consultante_id=in.(", 1)[1].rstrip(")").split(",")
             return [dict(FICHES[i]) for i in ids if i in FICHES]
@@ -267,3 +286,128 @@ def test_peut_ecrire_suit_la_porte_du_depot_en_base():
     assert pl.peut_ecrire(dict(f, accompagnante_svlbh_id=MOI.upper()), MOI, False, set())
     assert pl.peut_ecrire(dict(f, self_praticienne_svlbh_id=MOI), MOI, False, set())
     assert not pl.peut_ecrire(None, MOI, True, {A})
+
+
+# ── Des ST0 que Patrick est seul à lire (19.12.2026) ─────────────────────────────────────────────────────────────────────
+# Patrick : « Etrier Renata et Etrier Ranata sont des ST0 qui ne sont pas distribués et donc je suis le seul relecteur ».
+
+def _patrick(base):
+    base.ident["stx"] = "ST6"
+    base.rpc["is_owner_st6"] = (200, True)
+    base.rpc["fils_lisibles"] = (200, [])
+
+
+def test_pour_des_st0_que_patrick_seul_lit_il_nomme_qui_il_veut_et_elle_lui_ecrit(base):
+    _patrick(base)
+    _accompagnement(fil_consultante_ids=[E1, E2])
+    s = _systeme(base)
+    assert "que Patrick seul lit" in s and "Nomme qui il nomme, partout, tronc compris" in s
+    assert "pas de « toi » pour une fiche" in s and "1. L'étrier de Nora\n2. L'étrier de Sami" in s
+    assert "Aucun prénom" not in s and "ne nomme aucune autre personne" not in s and "elles le liront" not in s
+    assert len(base.appel("digisha_fil_deposer")) == 2                 # rangé chez chacune, comme avant
+
+
+@pytest.mark.parametrize("ids", [[E1, E3], [E1, A]])
+def test_une_seule_fiche_lue_par_une_autre_garde_la_consigne_stricte(base, ids):
+    _patrick(base)
+    _accompagnement(fil_consultante_ids=ids)
+    s = _systeme(base)
+    assert "Aucun prénom" in s and "que Patrick seul lit" not in s
+
+
+def test_une_praticienne_n_a_jamais_la_consigne_de_patrick_seul(base):
+    base.rpc["fils_lisibles"] = (200, [E1, E2])
+    _accompagnement(fil_consultante_ids=[E1, E2])
+    assert "que Patrick seul lit" not in _systeme(base)
+
+
+def test_pour_une_seule_st0_que_patrick_seul_lit(base):
+    _patrick(base)
+    base.reponse = "Pour la fiche."
+    _accompagnement(fil_consultante_id=E1)
+    s = _systeme(base)
+    assert "un décodage pour une fiche que Patrick seul lit" in s and "un décodage POUR elle\n" not in s
+    (depot,) = base.appel("digisha_fil_deposer")
+    assert depot["p_consultante"] == E1
+
+
+def test_pour_une_seule_fiche_lue_par_une_autre_la_consigne_d_avant(base):
+    _patrick(base)
+    _accompagnement(fil_consultante_id=E3)
+    s = _systeme(base)
+    assert "un décodage POUR elle\n" in s and "que Patrick seul lit" not in s
+
+
+def test_sous_st6_pas_de_lecture_en_plus(base):
+    base.reponse = "Pour elle."
+    _accompagnement(fil_consultante_id=E1)
+    assert not any("consultante_id=eq." in l for l in base.lus)
+    assert "un décodage POUR elle\n" in _systeme(base)
+
+
+@pytest.mark.parametrize("change", [
+    {"parcours": "ST1"}, {"self_praticienne_svlbh_id": AUTRE}, {"accompagnante_svlbh_id": AUTRE},
+    {"praticienne_svlbh_id": AUTRE}, {"referrer_svlbh_id": AUTRE}, {"collaborating_praticienne_ids": [AUTRE]},
+    {"collaborating_praticienne_ids": {"x": AUTRE}},
+])
+def test_lue_par_patrick_seul_tout_doute_est_non(change):
+    assert pl.lue_par_patrick_seul(FICHES[E1], MOI) is True
+    assert pl.lue_par_patrick_seul({**FICHES[E1], **change}, MOI) is False
+    assert pl.lue_par_patrick_seul(FICHES[E1], "") is False and pl.lue_par_patrick_seul(None, MOI) is False
+
+
+# ── L'en-tête « Pour Prénom » que le modèle écrit lui-même (mesuré le 19.12.2026, 17h36) ───────────────────────────────
+
+ENTETES = ("Le tronc.\n\n**Pour Iris**\n⟦Partie 1 : Iris⟧\nI.\n\n**Pour Léa**\n\n⟦Partie 2 : Léa⟧\n**Pour Léa**\nL.")
+
+
+def test_l_en_tete_du_modele_ne_passe_pas_chez_l_autre():
+    tronc, parties = pl.decouper(ENTETES, 2)
+    assert tronc == "Le tronc." and parties == {1: "I.", 2: "L."}
+
+
+def test_la_praticienne_ne_voit_pas_d_en_tete_double():
+    t = pl.texte_entier(ENTETES, [{"prenom": "Iris"}, {"prenom": "Léa"}])
+    assert t.count("**Pour Iris**") == 1 and t.count("**Pour Léa**") == 1
+
+
+def test_chez_chacune_ni_l_en_tete_de_l_autre_ni_un_double(base):
+    base.reponse = ENTETES
+    _accompagnement(fil_consultante_ids=[A, B])
+    dep = _depots(base)
+    assert "Léa" not in dep[A] and dep[A].count("**Pour Iris**") == 1
+    assert "Iris" not in dep[B] and dep[B].count("**Pour Léa**") == 1
+
+
+def test_les_deux_consignes_disent_de_ne_pas_ecrire_l_en_tete():
+    p = [{"prenom": "Iris"}, {"prenom": "Léa"}]
+    assert pl.SANS_ENTETE in pl.cadre(p) and pl.SANS_ENTETE in pl.cadre(p, patrick_seul=True)
+
+
+# ── Le savoir du Cercle écrit sur la fiche même (19.12.2026, « SAVOIR : » de 09h14 manquant à 17h47) ────────────────────
+
+def _exclusions(base, monkeypatch, **k):
+    vus = []
+
+    async def savoir(question, exclure_fiche=None, exclure_svlbh=None):
+        vus.append(exclure_fiche)
+        return ""
+    monkeypatch.setattr(d, "savoir_pour", savoir)
+    _accompagnement(**k)
+    return vus
+
+
+def test_pour_des_fiches_que_patrick_seul_lit_le_savoir_ecrit_sur_elles_revient(base, monkeypatch):
+    _patrick(base)
+    assert _exclusions(base, monkeypatch, fil_consultante_ids=[E1, E2]) == [None]
+
+
+def test_pour_une_seule_fiche_que_patrick_seul_lit_aussi(base, monkeypatch):
+    _patrick(base)
+    assert _exclusions(base, monkeypatch, fil_consultante_id=E1) == [None]
+
+
+def test_des_qu_une_autre_lit_la_fiche_ecrite_reste_exclue(base, monkeypatch):
+    _patrick(base)
+    assert _exclusions(base, monkeypatch, fil_consultante_ids=[E1, E3]) == [E1]
+    assert _exclusions(base, monkeypatch, fil_consultante_id=E3) == [E3]

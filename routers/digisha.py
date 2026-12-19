@@ -50,6 +50,7 @@ from routers import digisha_schemas
 from routers import digisha_approfondir
 from routers import digisha_plusieurs
 from routers import digisha_savoir_adresse
+from routers import digisha_savoir_majuscule
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -1664,6 +1665,15 @@ DECODAGE_POUR_CADRE = (
     "s'écrit ici va dans SES pages DiGiSha et elle le lira : écris pour qu'elle puisse le recevoir, sans jugement sur elle et "
     "sans rien de ce que la praticienne garde pour elle (ce qui est réservé passe par une relecture, pas ici).\n\n"
 )
+# 19.12.2026 (digisha) : Patrick, « Etrier Renata et Etrier Ranata sont des ST0 qui ne sont pas distribués et donc je suis
+# le seul relecteur » — DiGiSha écrivait à la fiche (« je n'ai pas de séance de toi ») et taisait les prénoms qu'il nomme.
+DECODAGE_PATRICK_SEUL_CADRE = (
+    "## « À propos de » — un décodage pour une fiche que Patrick seul lit\n"
+    "Patrick décode pour cette fiche. Elle n'est distribuée à personne : il en est le seul lecteur (Patrick, 19.12.2026). "
+    "Accompagne ce décodage comme une séance — mesures, lignées, canal — en t'appuyant sur ses séances ci-dessous ; ce qui "
+    "s'écrit ici va dans les pages de la fiche. Tu écris à Patrick, pas à la fiche : jamais « toi » pour elle, jamais « si "
+    "tu as mesuré de ton côté ». Nomme qui il nomme — les personnes, leurs prénoms, ce qui les relie.\n\n"
+)
 SES_SEANCES_CADRE = (
     "## Ses séances DiGiSha — ce qui a déjà été décodé pour elle\n"
     "Les derniers tours de ses pages, tous canaux : pars de là, ne redemande pas ce qui est déjà posé.\n\n"
@@ -1675,11 +1685,14 @@ SES_SEANCES_CADRE = (
 # de l'app l'enregistre (POST /digisha/suite/enregistrer, Patrick seul).
 RANGER_SAVOIR_CADRE = (
     "## Ranger un savoir\n"
-    "Tu n'enregistres pas de savoir toi-même : aucun de tes outils ne le fait. Tu ne promets donc jamais de « l'inscrire » "
-    "ou de « le ranger » comme savoir, sous un titre ou autrement. Quand Patrick écrit « SAVOIR », tu reprends son texte tel "
-    "qu'il l'a posé et tu peux lui proposer un titre ; tu lui dis que le savoir sera enregistré quand il choisira ces bulles "
-    "dans la feuille Savoir de son app, et que ses schémas synoptiques s'y ajouteront alors s'il porte des points "
-    "d'acupression, des méridiens ou des chaînes écrites avec des flèches. Seul Patrick enregistre un savoir."
+    "Tu n'enregistres pas de savoir toi-même : aucun de tes outils ne le fait. Quand Patrick écrit un message qui commence "
+    "par « SAVOIR » en majuscules, le serveur le garde lui-même comme savoir, mot pour mot, avec ses schémas synoptiques "
+    "s'il porte des points d'acupression, des méridiens ou des chaînes écrites avec des flèches (Patrick, 19.12.2026 : "
+    "« chaque fois que dans la base Il y a du savoir masjuscule comme ceci : c'est conservé comme du savoir »). Tu reprends "
+    "son texte tel qu'il l'a posé et tu lui proposes un titre, sur une ligne « Titre possible : **<le titre>** » : le serveur "
+    "le prend. Tu ne dis ni qu'il est gardé ni qu'il le sera : le serveur l'écrit lui-même sous ta réponse, une fois fait. "
+    "Un savoir écrit autrement (« savoir » en minuscules, ou au milieu d'un message) n'est pas gardé : celui-là, Patrick le "
+    "garde en choisissant ses bulles dans la feuille Savoir de son app. Seul Patrick enregistre un savoir."
 )
 
 SAVOIR_CADRE = (
@@ -1730,6 +1743,21 @@ async def peut_relire(authorization: str | None, sujet: str | None) -> bool:
     return str(sujet).lower() in ids
 
 
+async def decodage_lu_par_patrick_seul(body, ident: dict | None, authorization: str | None) -> bool:
+    """Le décodage POUR une seule fiche : est-ce une ST0 que Patrick est seul à lire (digisha_plusieurs.lue_par_patrick_seul) ?
+    Seulement pour Patrick lui-même, hors « voir comme ». Toute panne = non : la consigne d'avant s'applique."""
+    fiche_id = str(getattr(body, "fil_consultante_id", None) or "").lower()
+    moi = str((ident or {}).get("svlbh_id") or "").lower()
+    if (not decoder_pour_elle(body) or not moi or (ident or {}).get("voir_comme") or not digisha_plusieurs.est_uuid(fiche_id)
+            or stade_de((ident or {}).get("stx")) < 6):
+        return False
+    if await _rpc_personne(authorization, "is_owner_st6", {}) is not True:
+        return False
+    fiches = await _lire_service("consultante_record?select=consultante_id," + digisha_plusieurs.CHAMPS_LECTEURS
+                                 + "&consultante_id=eq." + fiche_id)
+    return isinstance(fiches, list) and len(fiches) == 1 and digisha_plusieurs.lue_par_patrick_seul(fiches[0], moi)
+
+
 async def personnes_du_decodage(body, ident: dict | None, authorization: str | None) -> list[dict] | None:
     """Un décodage pour plusieurs (17.12.2026, carte fc3f1472) : [{id, prenom}] dans l'ordre demandé, vérifié AVANT le
     modèle — 422 pour la forme, 401 sans session, 403 en « voir comme » ou si UNE des personnes n'est pas à elle (sans dire
@@ -1748,8 +1776,8 @@ async def personnes_du_decodage(body, ident: dict | None, authorization: str | N
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
                             detail="en « voir comme », un décodage pour plusieurs personnes ne se fait pas")
     ids = [i.lower() for i in ids]
-    fiches = await _lire_service("consultante_record?select=consultante_id,first_name,self_praticienne_svlbh_id,"
-                                 "accompagnante_svlbh_id&consultante_id=in.(" + ",".join(ids) + ")")
+    fiches = await _lire_service("consultante_record?select=consultante_id,first_name," + digisha_plusieurs.CHAMPS_LECTEURS
+                                 + "&consultante_id=in.(" + ",".join(ids) + ")")
     if not isinstance(fiches, list):
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas répondu")
     par_id = {str(f.get("consultante_id") or "").lower(): f for f in fiches}
@@ -1764,7 +1792,8 @@ async def personnes_du_decodage(body, ident: dict | None, authorization: str | N
         if not digisha_plusieurs.peut_ecrire(par_id.get(i), moi, proprio, lisibles):
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,
                                 detail="une de ces personnes n'est pas la tienne à accompagner")
-        personnes.append({"id": i, "prenom": (par_id[i].get("first_name") or "").strip() or None})
+        personnes.append({"id": i, "prenom": (par_id[i].get("first_name") or "").strip() or None,
+                          "patrick_seul": proprio and digisha_plusieurs.lue_par_patrick_seul(par_id[i], moi)})
     return personnes
 
 
@@ -2253,6 +2282,69 @@ async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | 
              len(bulles), len(photos), len(schemas), len(videos))
     return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos), "schemas": len(schemas),
             "videos": len(videos)}
+
+
+async def garder_savoir_majuscule(authorization: str | None, s: dict) -> dict:
+    """Un SAVOIR de Patrick gardé comme savoir (digisha_savoir_majuscule) : le même enregistrement que la feuille Savoir, avec
+    son jeton, ses schémas compris. → {titre, suite_id, schemas} ; {titre, deja} s'il l'était déjà ; {titre, raison} sinon."""
+    corps = digisha_savoir_majuscule.corps_enregistrer(s)
+    titre = corps["p_titre"]
+    suites_lues = await _lire_service("digisha_suite_savoir?select=resume,bulles&retiree_le=is.null")
+    if not isinstance(suites_lues, list):
+        return {"titre": titre, "raison": "la base n'a pas répondu"}
+    if digisha_savoir_majuscule.empreinte(s["texte"]) in digisha_savoir_majuscule.deja_gardes(suites_lues):
+        return {"titre": titre, "deja": True}
+    schemas = await schemas_a_ranger(titre, s["texte"], corps["p_bulles"], 0)
+    photos = await ranger_photos_de_suite(schemas) if schemas else []
+    if photos:
+        corps["p_photos"] = photos
+    suite = await _rpc_personne(authorization, "digisha_suite_savoir_enregistrer", corps, timeout=15)
+    if not isinstance(suite, str):
+        if photos:
+            log.warning("digisha — SAVOIR refusé par la base ; schémas restés dans le seau : %s", [p["chemin"] for p in photos])
+        return {"titre": titre, "raison": "la base ne l'a pas pris"}
+    await digisha_suites.suites(_rpc_service, force=True)
+    log.info("digisha — SAVOIR gardé %s ST%d « %s » %d schéma(s)", suite[:8], digisha_savoir_majuscule.STADE, titre[:60],
+             len(photos))
+    return {"titre": titre, "suite_id": suite, "schemas": len(photos)}
+
+
+_rattrapage = asyncio.Lock()
+_taches_de_fond: set = set()        # une tâche sans référence peut être ramassée avant d'avoir fini
+
+
+async def rattraper_savoirs_majuscules(authorization: str | None, moi: str) -> list[dict]:
+    """Les SAVOIR de Patrick dans ses pages DiGiSha des RATTRAPAGE_JOURS derniers jours, pas encore gardés, gardés
+    (RATTRAPAGE_PAR_TOUR au plus). Un seul rattrapage à la fois ; toute panne laisse le reste au tour suivant."""
+    if _rattrapage.locked() or not moi:
+        return []
+    async with _rattrapage:
+        depuis = (datetime.now(timezone.utc) - timedelta(days=digisha_savoir_majuscule.RATTRAPAGE_JOURS)).strftime("%Y-%m-%dT%H:%M:%S")
+        seances = await _lire_service(f"session?select=session_id&praticienne_svlbh_id=eq.{moi}&notes=like.digisha:*"
+                                      f"&created_at=gte.{depuis}")
+        if not isinstance(seances, list) or not seances:
+            return []
+        ids = ",".join(str(x.get("session_id")) for x in seances if x.get("session_id"))
+        pages = await _lire_service(f"session_attachment?select=payload&kind=eq.fiche&session_id=in.({ids})"
+                                    f"&order=created_at.asc", timeout=20)
+        suites_lues = await _lire_service("digisha_suite_savoir?select=resume,bulles&retiree_le=is.null")
+        if not isinstance(pages, list) or not isinstance(suites_lues, list):
+            return []
+        a_faire = digisha_savoir_majuscule.a_garder(pages, digisha_savoir_majuscule.deja_gardes(suites_lues),
+                                                    digisha_savoir_majuscule.RATTRAPAGE_PAR_TOUR)
+        faits = []
+        for s in a_faire:
+            faits.append(await garder_savoir_majuscule(authorization, s))
+        if faits:
+            log.info("digisha — rattrapage SAVOIR : %d gardé(s) sur %d", sum(1 for f in faits if f.get("suite_id")), len(faits))
+        return faits
+
+
+async def _rattraper_en_fond(authorization: str | None, moi: str) -> None:
+    try:
+        await rattraper_savoirs_majuscules(authorization, moi)
+    except Exception as exc:          # le tour de Patrick est déjà rendu : le journal le dit, le tour suivant reprend
+        log.warning("digisha — rattrapage SAVOIR interrompu : %r", exc)
 
 
 async def schemas_a_ranger(titre: str, resume: str, bulles: list[dict], deja: int) -> list[dict]:
@@ -2849,6 +2941,8 @@ async def _digisha_accompagnement(
     # 19.12.2026 (carte 39a78383) : un point de situation — Patrick seul, une fiche — se refuse avant le modèle.
     point = await digisha_savoir_adresse.garde_du_point(body, authorization)
     plusieurs = await personnes_du_decodage(body, ident, authorization)     # 17.12.2026 (carte fc3f1472) : avant le modèle
+    seul_patrick = (not point) and await decodage_lu_par_patrick_seul(body, ident, authorization)   # 19.12.2026
+    tout_patrick = seul_patrick or bool(plusieurs and all(p.get("patrick_seul") for p in plusieurs))
     # 13.11.2026 (carte 280b0b5a) : « envoie » du propriétaire, un sondage en suspens → il part en file, sans modèle.
     parti = await sondage_sur_son_mot(body, authorization, ident)
     if parti:
@@ -2904,9 +2998,11 @@ async def _digisha_accompagnement(
         # 2329fddd, 17.10.2026 14h30). Plus de passages du fil cherchés pour répondre ; ses séances restent plus bas, pour
         # situer ce qu'il cite (RELECTURE_SEANCES).
         system_blocks.append({"type": "text", "text": digisha_savoir_adresse.POINT_DE_SITUATION_CADRE if point
+                              else DECODAGE_PATRICK_SEUL_CADRE if seul_patrick
                               else DECODAGE_POUR_CADRE if decoder_pour_elle(body) else RELECTURE_CADRE})
     elif plusieurs:
-        system_blocks.append(du_tour(digisha_plusieurs.cadre(plusieurs)))       # 17.12.2026 (carte fc3f1472)
+        # 17.12.2026 (carte fc3f1472) ; 19.12.2026 : des ST0 que Patrick seul lit → il nomme qui il veut, elle lui écrit à lui.
+        system_blocks.append(du_tour(digisha_plusieurs.cadre(plusieurs, patrick_seul=tout_patrick)))
     # La reprise du fil DiGiSha AVANT la réponse — mesuré le 17.10.2026 09h24 chez Patrick (z12, 7 tours déposés)
     # : « Je n'ai pas de trace de notre échange précédent ». Ce chemin déposait chaque tour sans jamais le relire ;
     # seul le chemin formation M1 de /chat le faisait. Même fiche et même canal que le dépôt, plus bas.
@@ -2961,7 +3057,10 @@ async def _digisha_accompagnement(
                 system_blocks.append({"type": "text", "text": RELECTURE_COULISSE + coulisse})
                 await _rpc_service("digisha_relecture_servie", {"p_svlbh": moi_acc})
     if moi_acc:
-        savoir = await savoir_pour(derniere_question(body), exclure_fiche=cible_acc,
+        # 19.12.2026 : le savoir du Cercle ne rend jamais à une fiche ce qui a été écrit sur elle (17.10). Une fiche que
+        # Patrick seul lit n'a rien à protéger d'elle-même : son « SAVOIR : » de 09h14, écrit en relecture de l'étrier,
+        # manquait au décodage de 17h47 pour ce même étrier.
+        savoir = await savoir_pour(derniere_question(body), exclure_fiche=(None if tout_patrick else cible_acc),
                                    exclure_svlbh=(None if cible_acc else moi_acc))
         if savoir:
             system_blocks.append(du_tour(SAVOIR_CADRE + donnees_de_tiers("savoir_du_cercle", savoir)))
@@ -3116,6 +3215,19 @@ async def _digisha_accompagnement(
         )
     if plusieurs:          # 17.12.2026 (carte fc3f1472) : la praticienne voit tout, chaque partie sous son prénom
         text = digisha_plusieurs.texte_entier(text, plusieurs)
+    # 19.12.2026 (digisha_savoir_majuscule) : le SAVOIR de Patrick est gardé, la réponse le dit vérifié ; puis ses SAVOIR
+    # restés en arrière sont rattrapés en fond.
+    if proprio:
+        savoir_du_tour = digisha_savoir_majuscule.texte_du_savoir(derniere_question(body))
+        if savoir_du_tour:
+            garde = await garder_savoir_majuscule(authorization, {
+                "heure": heure_zurich(), "texte": savoir_du_tour,
+                **({"titre": t} if (t := digisha_savoir_majuscule.titre_propose(text)) else {})})
+            text += digisha_savoir_majuscule.ligne_de_reponse(garde)
+        if moi_acc:
+            tache = asyncio.create_task(_rattraper_en_fond(authorization, moi_acc))
+            _taches_de_fond.add(tache)
+            tache.add_done_callback(_taches_de_fond.discard)
     return ChatResponse(reply=text, model=model, release=await release_courante(_rpc_service), illustrations=(illus + vids) or None, video_jointe=piece_jointe,
                         heure=heure_zurich(), voir_comme=((ident or {}).get("voir_comme") or {}).get("cible"), gardes=gardes,
                         **suivi.champs())

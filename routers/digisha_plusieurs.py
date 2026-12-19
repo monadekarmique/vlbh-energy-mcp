@@ -28,6 +28,21 @@ MOTIF_PARTIE_MANQUE = "Une partie manquait : une personne n'a reçu que le tronc
 _UUID = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 # Une ligne seule « ⟦Partie 2 : Prénom⟧ » (le prénom est facultatif ; seul le numéro compte).
 _MARQUE = re.compile(r"^[ \t]*⟦[ \t]*Partie[ \t]+(\d+)[ \t]*(?::[^⟧\n]*)?⟧[ \t]*$", re.M | re.I)
+# Le modèle imite l'historique, où chaque ligne de partie est déjà devenue « **Pour Prénom** » (texte_entier) : il écrit alors
+# lui-même cet en-tête juste avant (ou juste après) la ligne ⟦Partie n⟧. Mesuré le 19.12.2026 (décodage de 17h36 pour deux
+# fiches) : l'en-tête de la première restait au bout du tronc et arrivait, vide, dans les pages de la seconde. Retiré avant
+# de couper.
+_ENTETE_AVANT = re.compile(r"^[ \t]*\*\*Pour[ \t][^\n]*\*\*[ \t]*\n(?:[ \t]*\n)*(?=[ \t]*⟦[ \t]*Partie[ \t]+\d)", re.M | re.I)
+_ENTETE_APRES = re.compile(r"(^[ \t]*⟦[ \t]*Partie[ \t]+\d+[ \t]*(?::[^⟧\n]*)?⟧[ \t]*\n)(?:[ \t]*\n)*[ \t]*\*\*Pour[ \t][^\n]*\*\*[ \t]*(?:\n|$)",
+                           re.M | re.I)
+
+# Les champs d'une fiche qui disent qui la lit (lue_par_patrick_seul).
+CHAMPS_LECTEURS = ("parcours,self_praticienne_svlbh_id,accompagnante_svlbh_id,praticienne_svlbh_id,referrer_svlbh_id,"
+                   "collaborating_praticienne_ids")
+
+
+def est_uuid(x) -> bool:
+    return isinstance(x, str) and bool(_UUID.match(x))
 
 
 def est_decodage(a_propos: str | None) -> bool:
@@ -66,9 +81,52 @@ def _nom(n: int, prenom: str | None) -> str:
     return prenom or f"personne {n}"
 
 
-def cadre(personnes: list[dict]) -> str:
-    """La consigne du tour : pour qui, et la forme tronc + parties que le serveur découpe."""
+def lue_par_patrick_seul(fiche: dict | None, patrick: str) -> bool:
+    """Une ST0 que Patrick est seul à lire : sans titulaire, et chaque lien (accompagnante, praticienne, référente,
+    collaboratrices) vide ou lui. Patrick, 19.12.2026 : « Etrier Renata et Etrier Ranata sont des ST0 qui ne sont pas
+    distribués et donc je suis le seul relecteur ». Tout doute = non."""
+    patrick = str(patrick or "").lower()
+    if not fiche or not patrick or str(fiche.get("parcours") or "").upper() != "ST0":
+        return False
+    if fiche.get("self_praticienne_svlbh_id"):
+        return False
+    for champ in ("accompagnante_svlbh_id", "praticienne_svlbh_id", "referrer_svlbh_id"):
+        lien = str(fiche.get(champ) or "").lower()
+        if lien and lien != patrick:
+            return False
+    collab = fiche.get("collaborating_praticienne_ids")
+    if collab is None:
+        return True
+    return isinstance(collab, list) and all(str(x or "").lower() == patrick for x in collab)
+
+
+def _sans_entetes_du_modele(texte: str) -> str:
+    return _ENTETE_APRES.sub(r"\1", _ENTETE_AVANT.sub("", texte or ""))
+
+
+SANS_ENTETE = ("N'écris pas toi-même d'en-tête « Pour Prénom » avant ou après une ligne de partie : la ligne ⟦Partie n⟧ "
+               "en tient lieu, le serveur l'écrit.")
+
+
+def cadre(personnes: list[dict], patrick_seul: bool = False) -> str:
+    """La consigne du tour : pour qui, et la forme tronc + parties que le serveur découpe. `patrick_seul` : toutes ces
+    fiches sont des ST0 que Patrick est seul à lire (lue_par_patrick_seul) — il nomme qui il veut, DiGiSha lui écrit à lui."""
     liste = "\n".join(f"{n}. {_nom(n, p.get('prenom'))}" for n, p in enumerate(personnes, 1))
+    if patrick_seul:
+        return (
+            "## « À propos de » — un décodage POUR plusieurs fiches à la fois, que Patrick seul lit\n"
+            "Patrick décode en une fois pour ces fiches, qui ont la même cause :\n"
+            f"{liste}\n"
+            "Elles ne sont distribuées à personne : il en est le seul lecteur (Patrick, 19.12.2026). Tu lui écris à lui, "
+            "jamais à elles : pas de « toi » pour une fiche, pas de « si tu as mesuré de ton côté ». Nomme qui il nomme, "
+            "partout, tronc compris : les personnes, leurs prénoms, ce qui les relie. Accompagne ce décodage comme une "
+            "séance — mesures, lignées, canal — en t'appuyant sur les séances de chacune ci-dessous. Le serveur range ta "
+            "réponse dans les pages de chaque fiche ; écris donc ainsi :\n"
+            "1. D'abord le tronc commun : la cause commune, et tout ce qui vaut pour toutes.\n"
+            "2. Puis, pour chacune, dans l'ordre de la liste, une ligne seule « ⟦Partie n : Prénom⟧ » (n = son numéro "
+            "ci-dessus), suivie de ce qui lui est propre, appuyé sur SES séances.\n"
+            "Chacune a sa partie, même courte. " + SANS_ENTETE
+        )
     return (
         "## « À propos de » — un décodage POUR plusieurs personnes à la fois\n"
         "Celle qui te parle (sa praticienne, ou Patrick) décode en une fois pour ces personnes, qui ont le même besoin :\n"
@@ -82,7 +140,8 @@ def cadre(personnes: list[dict]) -> str:
         "ci-dessus), suivie de ce qui la concerne, elle seule, appuyé sur SES séances. Dans sa partie, ne nomme aucune "
         "autre personne.\n"
         "Chacune a sa partie, même courte. Tout ce qui vaut pour toutes va dans le tronc, jamais après une partie. Écris "
-        "pour qu'elles puissent le recevoir, sans jugement sur elles et sans rien de ce que la praticienne garde pour elle."
+        "pour qu'elles puissent le recevoir, sans jugement sur elles et sans rien de ce que la praticienne garde pour elle. "
+        + SANS_ENTETE
     )
 
 
@@ -94,6 +153,7 @@ def titre_seances(n: int, prenom: str | None) -> str:
 def decouper(texte: str, n: int) -> tuple[str, dict[int, str]] | None:
     """(tronc, {numéro: partie}) ; None quand aucune ligne de partie n'est là. Un numéro hors de la liste ou déjà vu : son
     texte ne va chez personne (il peut viser une autre)."""
+    texte = _sans_entetes_du_modele(texte)
     marques = list(_MARQUE.finditer(texte or ""))
     if not marques:
         return None
@@ -125,4 +185,4 @@ def texte_entier(texte: str, personnes: list[dict]) -> str:
     def titre(m: re.Match) -> str:
         k = int(m.group(1))
         return f"**Pour {_nom(k, personnes[k - 1].get('prenom'))}**" if 1 <= k <= len(personnes) else m.group(0)
-    return _MARQUE.sub(titre, texte or "")
+    return _MARQUE.sub(titre, _sans_entetes_du_modele(texte))
