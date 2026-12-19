@@ -49,6 +49,7 @@ from routers import digisha_suites
 from routers import digisha_schemas
 from routers import digisha_approfondir
 from routers import digisha_plusieurs
+from routers import digisha_savoir_adresse
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
 from routers.digisha_envoi import une_seule_fois
 from routers.digisha_apprendre import extraire_montrer, illustrations as illustrations_du_lexique, marques as marques_illustrations
@@ -2845,6 +2846,8 @@ async def _digisha_accompagnement(
     if compte_de_revue(ident):
         log.info("digisha — compte de revue : réponse fixe, sans modèle (accompagnement)")
         return ChatResponse(reply=REPONSE_REVUE, model="revue-sans-modele", heure=heure_zurich())
+    # 19.12.2026 (carte 39a78383) : un point de situation — Patrick seul, une fiche — se refuse avant le modèle.
+    point = await digisha_savoir_adresse.garde_du_point(body, authorization)
     plusieurs = await personnes_du_decodage(body, ident, authorization)     # 17.12.2026 (carte fc3f1472) : avant le modèle
     # 13.11.2026 (carte 280b0b5a) : « envoie » du propriétaire, un sondage en suspens → il part en file, sans modèle.
     parti = await sondage_sur_son_mot(body, authorization, ident)
@@ -2900,7 +2903,8 @@ async def _digisha_accompagnement(
         # « À propos de X » = un retour et des consignes de Patrick pour le profil X, pas la matière de la réponse (fiche
         # 2329fddd, 17.10.2026 14h30). Plus de passages du fil cherchés pour répondre ; ses séances restent plus bas, pour
         # situer ce qu'il cite (RELECTURE_SEANCES).
-        system_blocks.append({"type": "text", "text": DECODAGE_POUR_CADRE if decoder_pour_elle(body) else RELECTURE_CADRE})
+        system_blocks.append({"type": "text", "text": digisha_savoir_adresse.POINT_DE_SITUATION_CADRE if point
+                              else DECODAGE_POUR_CADRE if decoder_pour_elle(body) else RELECTURE_CADRE})
     elif plusieurs:
         system_blocks.append(du_tour(digisha_plusieurs.cadre(plusieurs)))       # 17.12.2026 (carte fc3f1472)
     # La reprise du fil DiGiSha AVANT la réponse — mesuré le 17.10.2026 09h24 chez Patrick (z12, 7 tours déposés)
@@ -2925,10 +2929,11 @@ async def _digisha_accompagnement(
                     system_blocks.append(du_tour(digisha_plusieurs.titre_seances(n, p.get("prenom"))
                                                  + donnees_de_tiers(f"reprise_des_seances_{n}", reprise)))
             mesure_fil += f" decodage_pour={len(plusieurs)} reprise_car={total}"
-        elif cible_acc and decoder_pour_elle(body):
+        elif cible_acc and (decoder_pour_elle(body) or point):
             # Décodage POUR elle (18.10.2026) : ses séances en mémoire ; le tour ira dans SES pages (dépôt plus bas).
+            # Point de situation (19.12.2026) : ses séances aussi ; le tour reste réservé (dépôt de relecture, plus bas).
             reprise = await contexte_personne(authorization, cible_acc, None, qui=moi_acc)
-            mesure_fil += f" decodage_pour=1 reprise_car={len(reprise)}"
+            mesure_fil += f" {'point_de_situation' if point else 'decodage_pour'}=1 reprise_car={len(reprise)}"
             if reprise:
                 system_blocks.append(du_tour(CONTEXTE_CADRE + donnees_de_tiers("reprise_des_seances", reprise)))
         elif cible_acc:
@@ -3093,7 +3098,7 @@ async def _digisha_accompagnement(
                     suivi.noter("consignes", digisha_non_garde.MOTIF_CONSIGNES, "echec")
             elif nouvelles or retirees:      # réponse coupée : rien n'est posé — cela se dit aussi
                 suivi.noter("consignes", digisha_non_garde.MOTIF_CONSIGNES, "coupee")
-        elif cible_acc and not decoder_pour_elle(body) and consignes_annoncees(text):
+        elif cible_acc and not decoder_pour_elle(body) and not point and consignes_annoncees(text):
             # Le prénom de la fiche n'a pas pu être lu — digisha_consignes_contexte rend null tant que la fiche n'est pas dans
             # fils_lisibles() (une fiche neuve, avant sa première séance), ou la base n'a pas répondu : le bloc « Consignes
             # pour … » de la réponse ne peut pas être posé.

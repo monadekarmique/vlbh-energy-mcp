@@ -66,13 +66,14 @@ Réponse 200 :
 
 ```json
 [ { "svlbh_id": "…", "prenom": "Chloé", "role": "référente", "stade": "ST5",
-    "canal": "z3", "joignable": true, "appareil": "ios" } ]
+    "canal": "z1", "joignable": true, "appareil": "ios" } ]
 ```
 
 - Les praticiennes liées à la fiche : référente (`referrer_svlbh_id`), accompagnante, praticienne, collaboratrices — Patrick
   lui-même exclu. Une seule ligne par personne ; l'ordre ci-dessus.
-- `canal` : celui de sa propre fiche (`canal_atteint`, sinon `whatsapp_bridge`, sinon `canal`), z1 à z4. Patrick peut en
-  choisir un autre à l'envoi (e).
+- `canal` : le pont proposé. **z1 pour une thérapeute ST3 et au-delà** (Patrick, 19.12, fenêtre digisha : « un envoie est
+  déposé sur le z1 de la Théreopezte St3+ »), quel que soit le canal de sa fiche ; en dessous, celui de sa propre fiche
+  (`canal_atteint`, sinon `whatsapp_bridge`, sinon `canal`), z1 à z4. Patrick peut en choisir un autre à l'envoi (e).
 - `joignable` : sa propre fiche porte un numéro WhatsApp. Le numéro n'est jamais rendu à l'app.
 - Liste vide : la fiche n'a personne à qui adresser (l'app le dit, sans bouton).
 
@@ -82,7 +83,7 @@ Réponse 200 :
 
 ```json
 { "texte": "Chloé, mon point de situation pour Monique : <lien>",
-  "pont": "z3", "cible_nom": "Chloé Gattlen Sar", "lien": "…" }
+  "pont": "z1", "cible_nom": "Chloé Gattlen Sar", "lien": "…", "joignable": true }
 ```
 
 - Le texte est en nom de Patrick, sans ligne Claude, sans le symptôme : « <prénom de la destinataire>, mon point de situation

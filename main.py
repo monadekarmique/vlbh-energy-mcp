@@ -15,6 +15,7 @@ from routers import auth
 from routers import invite
 from routers import tarif590
 from routers import digisha
+from routers import digisha_savoir_adresse
 from routers.digisha_corps import LimiteCorpsDigisha
 from routers import digisha_semantique
 from routers import comms
@@ -87,6 +88,8 @@ app.include_router(tarif590.router)
 
 # digiSha — tuteur formation « Les 26 ponts » + accompagnement (auth X-DigiSha-Token)
 app.include_router(digisha.router)
+# Le savoir adressé (19.12.2026, carte 39a78383) : garder, aperçu, envoi, journal, lecture
+app.include_router(digisha_savoir_adresse.router)
 
 mcp = monter_mcp(app)
 

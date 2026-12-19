@@ -15,7 +15,12 @@ def test_les_routes_digisha(client):
                        "/digisha/suite/videos",
                        # /digisha/videotheque : joindre soi-même une vidéo, dès ST3 (carte e812f1cb, 16.12.2026)
                        # /digisha/etude-cle/devinette : la devinette du jour 5 de l'étude de la clé (carte eac6b984)
-                       "/digisha/videotheque", "/digisha/etude-cle/devinette"}
+                       "/digisha/videotheque", "/digisha/etude-cle/devinette",
+                       # /digisha/savoir-adresse/… : le savoir adressé, pose 2026-12-19c (carte 39a78383, 19.12.2026)
+                       "/digisha/savoir-adresse/destinataires", "/digisha/savoir-adresse/garder",
+                       "/digisha/savoir-adresse/apercu", "/digisha/savoir-adresse/envoyer",
+                       "/digisha/savoir-adresse/annuler", "/digisha/savoir-adresse/{savoir_id}",
+                       "/digisha/savoir-adresse/{savoir_id}/journal"}
 
 
 def test_compare_n_existe_plus(client):
