@@ -130,7 +130,8 @@ def test_enregistrer_est_reserve_a_patrick_et_relit_le_savoir(monkeypatch):
     corps = dg.SuiteEnregistrerRequest(titre=" Sarcasme ", stade=4, resume=" Le résumé. ", app="cle_electro",
                                        bulles=[{"role": "user", "texte": "oui", "heure": "10h31"}])
     r = asyncio.run(dg.suite_enregistrer(corps, "Bearer patrick"))
-    assert r == {"suite_id": "55555555-5555-5555-5555-555555555555", "stade": 4, "bulles": 1, "photos": 0, "videos": 0}
+    assert r == {"suite_id": "55555555-5555-5555-5555-555555555555", "stade": 4, "bulles": 1, "photos": 0, "schemas": 0,
+                 "videos": 0}                                         # 19.12.2026 : sans point ni chaîne, aucun schéma
     nom, envoye = appels[-1]
     assert nom == "digisha_suite_savoir_enregistrer"
     assert envoye == {"p_titre": "Sarcasme", "p_stade": 4, "p_resume": "Le résumé.", "p_app": "cle_electro",

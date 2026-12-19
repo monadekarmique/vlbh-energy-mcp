@@ -46,6 +46,7 @@ from routers.digisha_savoirs import videos_des_savoirs
 from routers import digisha_videos
 from routers.digisha_srotas import STADE as SROTAS_STADE, seances_srotas
 from routers import digisha_suites
+from routers import digisha_schemas
 from routers import digisha_approfondir
 from routers import digisha_plusieurs
 from routers.digisha_sondage import SONDAGE_CADRE, cle_jointe, envoyer_sur_son_mot, extraire_sondage, proposer_sondage
@@ -1668,6 +1669,18 @@ SES_SEANCES_CADRE = (
 )
 
 
+# 19.12.2026 (digisha) : le 19.12 à 07h34, Patrick écrit « SAVOIR » ; DiGiSha répond « Une fois que tu me le donnes, je
+# l'inscris sous ce titre » — elle n'a aucun moyen de le faire (aucun outil n'enregistre un savoir). Seule la feuille Savoir
+# de l'app l'enregistre (POST /digisha/suite/enregistrer, Patrick seul).
+RANGER_SAVOIR_CADRE = (
+    "## Ranger un savoir\n"
+    "Tu n'enregistres pas de savoir toi-même : aucun de tes outils ne le fait. Tu ne promets donc jamais de « l'inscrire » "
+    "ou de « le ranger » comme savoir, sous un titre ou autrement. Quand Patrick écrit « SAVOIR », tu reprends son texte tel "
+    "qu'il l'a posé et tu peux lui proposer un titre ; tu lui dis que le savoir sera enregistré quand il choisira ces bulles "
+    "dans la feuille Savoir de son app, et que ses schémas synoptiques s'y ajouteront alors s'il porte des points "
+    "d'acupression, des méridiens ou des chaînes écrites avec des flèches. Seul Patrick enregistre un savoir."
+)
+
 SAVOIR_CADRE = (
     "## Savoir du Cercle — décodages déjà posés ailleurs, sans les noms\n"
     "Des décodages radiesthésiques réellement posés dans le Cercle (fils et séances), gardés tels quels, sans les noms. "
@@ -2220,7 +2233,8 @@ async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | 
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="aucune bulle lisible")
     videos = await videos_de_suite(body.videos)          # avant les photos : un refus ne laisse rien dans le seau
     a_ranger = photos_a_ranger(body.photos, {i: k for k, (i, _) in enumerate(numerotees)})
-    photos = await ranger_photos_de_suite(a_ranger)
+    schemas = await schemas_a_ranger(body.titre.strip(), body.resume.strip(), bulles, len(a_ranger))
+    photos = await ranger_photos_de_suite(a_ranger + schemas)
     corps = {"p_titre": body.titre.strip(), "p_stade": body.stade, "p_resume": body.resume.strip(),
              "p_bulles": bulles, "p_app": body.app}
     if photos:           # sans photo, l'appel d'avant la pose 2026-12-15b : il marche avant comme après elle
@@ -2234,9 +2248,28 @@ async def suite_enregistrer(body: SuiteEnregistrerRequest, authorization: str | 
             log.warning("digisha — suite refusée par la base ; photos restées dans le seau : %s", [p["chemin"] for p in photos])
         raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="la base n'a pas gardé la suite")
     await digisha_suites.suites(_rpc_service, force=True)
-    log.info("digisha — suite enregistrée %s ST%s %d bulles %d photos %d vidéos", suite[:8], body.stade, len(bulles),
-             len(photos), len(videos))
-    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos), "videos": len(videos)}
+    log.info("digisha — suite enregistrée %s ST%s %d bulles %d photos (dont %d schémas) %d vidéos", suite[:8], body.stade,
+             len(bulles), len(photos), len(schemas), len(videos))
+    return {"suite_id": suite, "stade": body.stade, "bulles": len(bulles), "photos": len(photos), "schemas": len(schemas),
+            "videos": len(videos)}
+
+
+async def schemas_a_ranger(titre: str, resume: str, bulles: list[dict], deja: int) -> list[dict]:
+    """Les schémas synoptiques du savoir (digisha_schemas, 19.12.2026 — Patrick : « produire et ajouter à chaque savoir »),
+    prêts à rejoindre ses photos après celles que Patrick a choisies. Un schéma qui échoue, ou qui ne tient plus sous les
+    20 photos, n'empêche jamais l'enregistrement : le journal le dit."""
+    try:
+        faits = await asyncio.to_thread(digisha_schemas.schemas, titre, resume, bulles)
+    except Exception as exc:
+        log.warning("digisha — schémas du savoir non dessinés (%r) : le savoir s'enregistre sans eux", exc)
+        return []
+    place = max(digisha_suites.MAX_PHOTOS - deja, 0)
+    if len(faits) > place:
+        log.warning("digisha — %d schéma(s) sur %d sans place sous les %d photos du savoir", len(faits) - place, len(faits),
+                    digisha_suites.MAX_PHOTOS)
+        faits = faits[:place]
+    return [{"n": deja + k, "source": "data", "media_type": f["media_type"], "octets": f["octets"], "bulle": None,
+             "legende": f["legende"]} for k, f in enumerate(faits, 1)]
 
 
 async def videos_de_suite(videos: list[SuiteVideo]) -> list[dict]:
@@ -2606,6 +2639,7 @@ async def _digisha_chat(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    ajouter_au_systeme(payload, RANGER_SAVOIR_CADRE)        # 19.12.2026 : DiGiSha ne promet pas de ranger un savoir
     ajouter_au_systeme(payload, digisha_videos.VIDEO_CADRE if stade >= digisha_videos.VIDEO_STADE else "")   # 13.12.2026
     videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
@@ -2948,6 +2982,7 @@ async def _digisha_accompagnement(
     stade = stade_de((ident or {}).get("stx"))
     # 04.12.2026 : dès ST1 — les pages publiques 110 Hz de svlbh.com sont un savoir sans seuil (l'outil ne montre que son stade)
     ajouter_au_systeme(payload, SAVOIRS_CADRE if stade >= 1 else "")
+    ajouter_au_systeme(payload, RANGER_SAVOIR_CADRE)        # 19.12.2026 : DiGiSha ne promet pas de ranger un savoir
     ajouter_au_systeme(payload, digisha_videos.VIDEO_CADRE if stade >= digisha_videos.VIDEO_STADE else "")   # 13.12.2026
     videos = digisha_videos.Recherche(_lire_service)
     if stade >= SROTAS_STADE:            # 12.12.2026 (carte 68375d8e) : les séances réelles du décodeur, relues au quart d'heure
