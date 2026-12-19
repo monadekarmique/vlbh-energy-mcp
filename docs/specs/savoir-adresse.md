@@ -127,8 +127,12 @@ Réponse 200 :
 
 ## (f) Le lien et la lecture — la destinataire, Patrick, les ST4 et ST5
 
-- Le lien : `https://<domaine associé à SVLBH 5 Elements & Hues>/savoir/<savoir_id>` — un lien universel. LE DOMAINE EST À
-  FIXER avec mother bee priv apps apple (carte ed1b707d) : celui dont l'app sert déjà l'apple-app-site-association.
+- Le lien : `https://priv.svlbh.com/savoir/<savoir_id>` — un lien universel. Mesuré le 19.12 vers 08:58 (mother bee priv
+  apps apple) : aucun domaine n'est encore associé à l'app ; priv.svlbh.com sert déjà celui des apps Priv
+  (svlbh-priv-web, src/app/.well-known/apple-app-site-association/route.ts : /invite/*, /auth/native-callback*,
+  /programmes/*, /digisha/*). priv.svlbh.com est retenu (la proposition recommandée à Patrick, sans mot contraire) :
+  il y faut l'appID NKJ86L447D.M100-LS100-DM85.SVLBH-FiveElementsHues avec le chemin /savoir/*, et « applinks:priv.svlbh.com »
+  dans les droits de l'app.
 - L'app ouvre le lien, connecte la personne, puis lit :
 
 `GET /digisha/savoir-adresse/<savoir_id>` (jeton de la lectrice)
