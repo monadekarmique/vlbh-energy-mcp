@@ -104,6 +104,14 @@ def _sans_entetes_du_modele(texte: str) -> str:
     return _ENTETE_APRES.sub(r"\1", _ENTETE_AVANT.sub("", texte or ""))
 
 
+# Patrick, 19.12.2026 : « ST0 Chaud n'est pas une personne : c'est un pattern de décodage » ; plus tôt : « Etrier Renata et
+# Etrier Ranata sont des ST0 qui ne sont pas distribués et donc je suis le seul relecteur ».
+PATTERN = (
+    "Un ST0 chaud n'est pas une personne : c'est un pattern de décodage (Patrick, 19.12.2026). Son nom (« Christiane sur "
+    "Augustin », « L'étrier de Gwenael ») dit les personnes du pattern ; Patrick est seul à le lire. Tu n'écris donc jamais à "
+    "un pattern : pas de « toi », pas de « ta séance », pas de « si tu as mesuré de ton côté » ; tu écris à Patrick. Nomme "
+    "qui il nomme, partout, tronc compris : les personnes, leurs prénoms, ce qui les relie.\n"
+)
 SANS_ENTETE = ("N'écris pas toi-même d'en-tête « Pour Prénom » avant ou après une ligne de partie : la ligne ⟦Partie n⟧ "
                "en tient lieu, le serveur l'écrit.")
 
@@ -114,18 +122,16 @@ def cadre(personnes: list[dict], patrick_seul: bool = False) -> str:
     liste = "\n".join(f"{n}. {_nom(n, p.get('prenom'))}" for n, p in enumerate(personnes, 1))
     if patrick_seul:
         return (
-            "## « À propos de » — un décodage POUR plusieurs fiches à la fois, que Patrick seul lit\n"
-            "Patrick décode en une fois pour ces fiches, qui ont la même cause :\n"
+            "## « À propos de » — un décodage pour plusieurs ST0 chauds à la fois, que Patrick seul lit\n"
+            "Patrick décode en une fois ces ST0 chauds, qui ont la même cause :\n"
             f"{liste}\n"
-            "Elles ne sont distribuées à personne : il en est le seul lecteur (Patrick, 19.12.2026). Tu lui écris à lui, "
-            "jamais à elles : pas de « toi » pour une fiche, pas de « si tu as mesuré de ton côté ». Nomme qui il nomme, "
-            "partout, tronc compris : les personnes, leurs prénoms, ce qui les relie. Accompagne ce décodage comme une "
-            "séance — mesures, lignées, canal — en t'appuyant sur les séances de chacune ci-dessous. Le serveur range ta "
-            "réponse dans les pages de chaque fiche ; écris donc ainsi :\n"
-            "1. D'abord le tronc commun : la cause commune, et tout ce qui vaut pour toutes.\n"
-            "2. Puis, pour chacune, dans l'ordre de la liste, une ligne seule « ⟦Partie n : Prénom⟧ » (n = son numéro "
+            + PATTERN +
+            "Accompagne ce décodage comme une séance — mesures, lignées, canal — en t'appuyant sur les séances de chaque "
+            "pattern ci-dessous. Le serveur range ta réponse dans les pages de chaque pattern ; écris donc ainsi :\n"
+            "1. D'abord le tronc commun : la cause commune, et tout ce qui vaut pour tous.\n"
+            "2. Puis, pour chaque pattern, dans l'ordre de la liste, une ligne seule « ⟦Partie n : Nom⟧ » (n = son numéro "
             "ci-dessus), suivie de ce qui lui est propre, appuyé sur SES séances.\n"
-            "Chacune a sa partie, même courte. " + SANS_ENTETE
+            "Chaque pattern a sa partie, même courte. " + SANS_ENTETE
         )
     return (
         "## « À propos de » — un décodage POUR plusieurs personnes à la fois\n"
@@ -145,7 +151,11 @@ def cadre(personnes: list[dict], patrick_seul: bool = False) -> str:
     )
 
 
-def titre_seances(n: int, prenom: str | None) -> str:
+def titre_seances(n: int, prenom: str | None, pattern: bool = False) -> str:
+    if pattern:            # un ST0 chaud que Patrick seul lit : un pattern de décodage, pas une personne (19.12.2026)
+        return (f"## Pattern {n} — {_nom(n, prenom)} : ses séances DiGiSha\n"
+                "Ce qui a déjà été décodé sur ce pattern : pars de là pour SA partie, ne redemande pas ce qui est déjà "
+                "posé.\n\n")
     return (f"## Personne {n} — {_nom(n, prenom)} : ses séances DiGiSha\n"
             "Ce qui a déjà été décodé pour elle : pars de là pour SA partie, ne redemande pas ce qui est déjà posé.\n\n")
 

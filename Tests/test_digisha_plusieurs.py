@@ -302,7 +302,9 @@ def test_pour_des_st0_que_patrick_seul_lit_il_nomme_qui_il_veut_et_elle_lui_ecri
     _accompagnement(fil_consultante_ids=[E1, E2])
     s = _systeme(base)
     assert "que Patrick seul lit" in s and "Nomme qui il nomme, partout, tronc compris" in s
-    assert "pas de « toi » pour une fiche" in s and "1. L'étrier de Nora\n2. L'étrier de Sami" in s
+    assert "n'est pas une personne : c'est un pattern de décodage" in s and "Tu n'écris donc jamais à un pattern" in s
+    assert "1. L'étrier de Nora\n2. L'étrier de Sami" in s
+    assert "## Pattern 1 — L'étrier de Nora" in s and "## Personne 1" not in s
     assert "Aucun prénom" not in s and "ne nomme aucune autre personne" not in s and "elles le liront" not in s
     assert len(base.appel("digisha_fil_deposer")) == 2                 # rangé chez chacune, comme avant
 
@@ -312,7 +314,8 @@ def test_une_seule_fiche_lue_par_une_autre_garde_la_consigne_stricte(base, ids):
     _patrick(base)
     _accompagnement(fil_consultante_ids=ids)
     s = _systeme(base)
-    assert "Aucun prénom" in s and "que Patrick seul lit" not in s
+    assert "Aucun prénom" in s and "que Patrick seul lit" not in s and "pattern de décodage" not in s
+    assert "## Personne 1" in s
 
 
 def test_une_praticienne_n_a_jamais_la_consigne_de_patrick_seul(base):
@@ -326,7 +329,8 @@ def test_pour_une_seule_st0_que_patrick_seul_lit(base):
     base.reponse = "Pour la fiche."
     _accompagnement(fil_consultante_id=E1)
     s = _systeme(base)
-    assert "un décodage pour une fiche que Patrick seul lit" in s and "un décodage POUR elle\n" not in s
+    assert "un décodage sur un ST0 chaud, que Patrick seul lit" in s and "un décodage POUR elle\n" not in s
+    assert "n'est pas une personne : c'est un pattern de décodage" in s
     (depot,) = base.appel("digisha_fil_deposer")
     assert depot["p_consultante"] == E1
 

@@ -1668,11 +1668,10 @@ DECODAGE_POUR_CADRE = (
 # 19.12.2026 (digisha) : Patrick, « Etrier Renata et Etrier Ranata sont des ST0 qui ne sont pas distribués et donc je suis
 # le seul relecteur » — DiGiSha écrivait à la fiche (« je n'ai pas de séance de toi ») et taisait les prénoms qu'il nomme.
 DECODAGE_PATRICK_SEUL_CADRE = (
-    "## « À propos de » — un décodage pour une fiche que Patrick seul lit\n"
-    "Patrick décode pour cette fiche. Elle n'est distribuée à personne : il en est le seul lecteur (Patrick, 19.12.2026). "
+    "## « À propos de » — un décodage sur un ST0 chaud, que Patrick seul lit\n"
+    "Patrick décode sur ce ST0 chaud. " + digisha_plusieurs.PATTERN +
     "Accompagne ce décodage comme une séance — mesures, lignées, canal — en t'appuyant sur ses séances ci-dessous ; ce qui "
-    "s'écrit ici va dans les pages de la fiche. Tu écris à Patrick, pas à la fiche : jamais « toi » pour elle, jamais « si "
-    "tu as mesuré de ton côté ». Nomme qui il nomme — les personnes, leurs prénoms, ce qui les relie.\n\n"
+    "s'écrit ici va dans les pages du pattern.\n\n"
 )
 SES_SEANCES_CADRE = (
     "## Ses séances DiGiSha — ce qui a déjà été décodé pour elle\n"
@@ -3022,7 +3021,7 @@ async def _digisha_accompagnement(
                 reprise = await contexte_personne(authorization, p["id"], None, qui=moi_acc)
                 total += len(reprise)
                 if reprise:
-                    system_blocks.append(du_tour(digisha_plusieurs.titre_seances(n, p.get("prenom"))
+                    system_blocks.append(du_tour(digisha_plusieurs.titre_seances(n, p.get("prenom"), pattern=tout_patrick)
                                                  + donnees_de_tiers(f"reprise_des_seances_{n}", reprise)))
             mesure_fil += f" decodage_pour={len(plusieurs)} reprise_car={total}"
         elif cible_acc and (decoder_pour_elle(body) or point):
